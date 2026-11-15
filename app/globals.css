@@ -182,6 +182,8 @@ body {
   position: relative;
   padding-top: var(--section-py);
   padding-bottom: var(--section-py);
+}
+.section:not(.section_curriculum):not(#roadmap):not(.curriculum-new) {
   overflow: hidden;
 }
 
@@ -344,6 +346,36 @@ header.site-floating-nav {
   max-width: 1280px !important;
   line-height: normal !important;
 }
+
+/* ============================================================
+   CURRICULUM SECTION STICKY & 12-COLUMN OVERRIDE
+   ============================================================ */
+.section_curriculum,
+#roadmap,
+#curriculum-portal-root,
+.curriculum-new,
+.section.curriculum-new,
+.curriculum-section-wrapper {
+  overflow: visible !important;
+}
+
+@media screen and (min-width: 1024px) {
+  .curriculum-new.lg\:grid-cols-12 {
+    display: grid !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    overflow: visible !important;
+  }
+
+  .curriculum-sticky-title {
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    top: 7rem !important; /* 112px */
+    align-self: flex-start !important;
+    z-index: 30 !important;
+  }
+}
+
 
 
 

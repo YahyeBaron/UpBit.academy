@@ -13,7 +13,7 @@ export default function DashboardSkeleton() {
       {/* Main Container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         {/* Welcome banner skeleton */}
-        <div className="h-36 rounded-3xl bg-gradient-to-r from-blue-950/40 via-indigo-950/30 to-purple-950/20 border border-white/10 p-8 space-y-3">
+        <div className="h-36 rounded-3xl bg-gradient-to-r from-blue-950/40 via-indigo-950/30 to-blue-950/30 border border-white/10 p-8 space-y-3">
           <div className="w-64 h-7 rounded-lg bg-white/10" />
           <div className="w-96 h-4 rounded bg-white/5" />
         </div>

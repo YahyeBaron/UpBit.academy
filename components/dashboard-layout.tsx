@@ -99,9 +99,9 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
       {/* Main Container */}
       <div className="flex-1 flex">
         {/* Sidebar */}
-        <aside className="w-64 border-r border-white/10 bg-black/60 p-6 flex flex-col justify-between hidden md:flex shrink-0">
+        <aside className="w-64 border-r border-white/10 bg-[#080c1e] p-6 flex flex-col justify-between hidden md:flex shrink-0">
           <div className="space-y-2">
-            <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-4 px-3 font-space-grotesk">
+            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-4 px-3 font-space-grotesk">
               Navigation
             </p>
 
@@ -114,11 +114,11 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                   href={item.href}
                   className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold font-space-grotesk transition-all ${
                     isActive
-                      ? 'bg-gradient-to-r from-[#4d65ff] to-[#b23fe0] text-white shadow-lg shadow-[#4d65ff]/30'
-                      : 'text-gray-400 hover:text-white hover:bg-white/5'
+                      ? 'bg-gradient-to-r from-[#2563eb] to-[#3b82f6] text-white shadow-lg shadow-blue-500/25 border border-blue-400/30 font-bold'
+                      : 'text-gray-300 hover:text-white hover:bg-white/10'
                   }`}
                 >
-                  <Icon size={18} />
+                  <Icon size={18} className={isActive ? 'text-white' : 'text-blue-400'} />
                   {item.label}
                 </Link>
               );

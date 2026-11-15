@@ -32,21 +32,21 @@ export default function Footer() {
           {/* Ambient Corner Glows */}
           <div
             className="absolute top-0 right-0 w-80 h-80 rounded-full pointer-events-none blur-[100px]"
-            style={{ background: 'rgba(178, 63, 224, 0.15)' }}
+            style={{ background: 'rgba(59, 130, 246, 0.2)' }}
           />
           <div
             className="absolute bottom-0 left-0 w-80 h-80 rounded-full pointer-events-none blur-[100px]"
-            style={{ background: 'rgba(77, 101, 255, 0.2)' }}
+            style={{ background: 'rgba(77, 101, 255, 0.25)' }}
           />
 
           <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#4d65ff]/30 bg-[#4d65ff]/10 text-xs font-bold uppercase tracking-widest text-[#4d65ff] mb-5">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#4d65ff]/30 bg-[#4d65ff]/10 text-xs font-bold uppercase tracking-widest text-[#60a5fa] mb-5">
               <Sparkles size={13} /> The Premier AI Engineering Academy
             </div>
 
             <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold font-space-grotesk text-white mb-4 tracking-tight">
               Become One of the World&apos;s First{' '}
-              <span className="bg-gradient-to-r from-[#4d65ff] to-[#b23fe0] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#4d65ff] via-[#3b82f6] to-[#60a5fa] bg-clip-text text-transparent">
                 Forward Deployed Engineers
               </span>
             </h3>
@@ -111,24 +111,24 @@ export default function Footer() {
             <h4 className="font-space-grotesk font-bold text-sm uppercase tracking-wider text-white mb-4">
               Curriculum
             </h4>
-            <ul className="space-y-2.5 text-sm text-gray-400">
+            <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/courses" className="hover:text-white transition-colors">
+                <Link href="/courses" className="text-white hover:text-[#60a5fa] font-medium transition-colors">
                   All Courses
                 </Link>
               </li>
               <li>
-                <Link href="/roadmap" className="hover:text-white transition-colors">
+                <Link href="/roadmap" className="text-white hover:text-[#60a5fa] font-medium transition-colors">
                   32-Week Roadmap
                 </Link>
               </li>
               <li>
-                <Link href="/instructors" className="hover:text-white transition-colors">
+                <Link href="/instructors" className="text-white hover:text-[#60a5fa] font-medium transition-colors">
                   Faculty &amp; Mentors
                 </Link>
               </li>
               <li>
-                <Link href="/#blog" className="hover:text-white transition-colors">
+                <Link href="/#blog" className="text-white hover:text-[#60a5fa] font-medium transition-colors">
                   Blog &amp; Insights
                 </Link>
               </li>
@@ -140,24 +140,24 @@ export default function Footer() {
             <h4 className="font-space-grotesk font-bold text-sm uppercase tracking-wider text-white mb-4">
               Programs
             </h4>
-            <ul className="space-y-2.5 text-sm text-gray-400">
+            <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/courses" className="hover:text-white transition-colors">
+                <Link href="/courses" className="text-white hover:text-[#60a5fa] font-medium transition-colors">
                   Forward Deployed Engineer
                 </Link>
               </li>
               <li>
-                <Link href="/courses" className="hover:text-white transition-colors">
+                <Link href="/courses" className="text-white hover:text-[#60a5fa] font-medium transition-colors">
                   Applied AI Solutions
                 </Link>
               </li>
               <li>
-                <Link href="/courses" className="hover:text-white transition-colors">
+                <Link href="/courses" className="text-white hover:text-[#60a5fa] font-medium transition-colors">
                   IIT Certification Track
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard" className="hover:text-white transition-colors">
+                <Link href="/dashboard" className="text-white hover:text-[#60a5fa] font-medium transition-colors">
                   Student Portal
                 </Link>
               </li>
@@ -181,10 +181,10 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="h-10 w-10 flex items-center justify-center rounded-xl border border-white/10 bg-white/5 hover:border-[#4d65ff] hover:bg-[#4d65ff]/10 transition-all p-2.5"
+                  className="h-10 w-10 flex items-center justify-center rounded-xl border border-white/10 bg-white/5 hover:border-[#60a5fa] hover:bg-[#3b82f6]/10 transition-all p-2.5"
                   title={social.name}
                 >
-                  <img src={social.icon} alt={social.name} className="w-full h-full opacity-70 hover:opacity-100 invert" />
+                  <img src={social.icon} alt={social.name} className="w-full h-full opacity-80 hover:opacity-100 invert" />
                 </a>
               ))}
             </div>
@@ -193,14 +193,14 @@ export default function Footer() {
         </div>
 
         {/* ── Bottom Bar ── */}
-        <div className="flex flex-col sm:flex-row items-center justify-between pt-8 border-t border-white/5 text-xs text-gray-500 gap-4">
+        <div className="flex flex-col sm:flex-row items-center justify-between pt-8 border-t border-white/5 text-xs text-gray-400 gap-4">
           <p>© 2026 UpBit Academy. All rights reserved.</p>
 
           <div className="flex items-center gap-6">
-            <Link href="/" className="hover:text-white transition-colors">
+            <Link href="/" className="text-white hover:text-[#60a5fa] font-medium transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/" className="hover:text-white transition-colors">
+            <Link href="/" className="text-white hover:text-[#60a5fa] font-medium transition-colors">
               Terms of Service
             </Link>
 
@@ -208,7 +208,7 @@ export default function Footer() {
               whileHover={{ y: -2 }}
               whileTap={{ y: 0 }}
               onClick={scrollToTop}
-              className="group flex items-center gap-1.5 text-[#4d65ff] hover:text-[#b23fe0] font-bold ml-2 cursor-pointer transition-colors"
+              className="group flex items-center gap-1.5 text-[#60a5fa] hover:text-white font-bold ml-2 cursor-pointer transition-colors"
             >
               <span>Back to top</span>
               <ArrowUp size={14} className="group-hover:-translate-y-1 transition-transform duration-300" />

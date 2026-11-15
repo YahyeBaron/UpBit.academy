@@ -53,7 +53,7 @@ export default async function StudentDashboardPage() {
             <div className="space-y-3 max-w-2xl">
               <div className="flex items-center gap-2">
                 <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#4d65ff]/15 text-[#a5b4fc] border border-[#4d65ff]/30 flex items-center gap-1.5 font-space-grotesk">
-                  <Sparkles size={13} className="text-[#b23fe0]" />
+                  <Sparkles size={13} className="text-[#60a5fa]" />
                   {hasEnrollments ? 'Welcome back!' : 'Welcome to UpBit Academy!'}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
@@ -227,16 +227,16 @@ export default async function StudentDashboardPage() {
             </div>
 
             {/* Featured Course Recommendation */}
-            <div className="rounded-2xl border border-white/10 bg-gradient-to-r from-indigo-950/40 via-purple-950/20 to-black p-6 backdrop-blur-md">
+            <div className="rounded-2xl border border-white/10 bg-gradient-to-r from-blue-950/40 via-indigo-950/30 to-black p-6 backdrop-blur-md">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <span className="text-[10px] font-extrabold uppercase text-purple-400 tracking-wider">Recommended Starter Course</span>
+                  <span className="text-[10px] font-extrabold uppercase text-blue-400 tracking-wider">Recommended Starter Course</span>
                   <h3 className="text-lg font-bold text-white">The Ultimate Next.js 15 Guide</h3>
                   <p className="text-xs text-gray-400">Master Server Components, App Router, Dynamic Data Fetching, and Prisma.</p>
                 </div>
                 <Link
                   href="/courses/ultimate-nextjs-guide"
-                  className="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-colors shrink-0 text-center"
+                  className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-colors shrink-0 text-center shadow-md shadow-blue-600/30"
                 >
                   View Details
                 </Link>

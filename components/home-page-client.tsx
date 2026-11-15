@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import CurriculumSection from '@/components/curriculum-section';
 
 interface HomePageClientProps {
   html: string;
@@ -8,6 +9,11 @@ interface HomePageClientProps {
 
 export default function HomePageClient({ html }: HomePageClientProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+
+  // Split template cleanly at slot marker so CurriculumSection is a native React component
+  const parts = html.split('<!-- CURRICULUM_SECTION_SLOT -->');
+  const part1 = parts[0] || '';
+  const part2 = parts[1] || '';
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -42,11 +48,18 @@ export default function HomePageClient({ html }: HomePageClientProps) {
   }, [html]);
 
   return (
-    <div
-      ref={containerRef}
-      dangerouslySetInnerHTML={{ __html: html }}
-      suppressHydrationWarning
-    />
+    <div ref={containerRef}>
+      <div
+        dangerouslySetInnerHTML={{ __html: part1 }}
+        suppressHydrationWarning
+      />
+      <CurriculumSection />
+      {part2 && (
+        <div
+          dangerouslySetInnerHTML={{ __html: part2 }}
+          suppressHydrationWarning
+        />
+      )}
+    </div>
   );
 }
-

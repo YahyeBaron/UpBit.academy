@@ -35,7 +35,7 @@ export function getHomePageHtml(courses: Course[]): string {
         ? `<img src="${escapeHtml(course.image)}" alt="${escapeHtml(title)}" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" />`
         : `<div class="course-card__thumb-art" style="background:linear-gradient(135deg,#0d1a3a 0%,#1a0d3a 60%,#0a0a1a 100%)">
             <span class="thumb-glow" style="width:120px;height:120px;top:-20px;left:-20px;background:#4d65ff"></span>
-            <span class="thumb-glow" style="width:90px;height:90px;bottom:-10px;right:10px;background:#B23FE0"></span>
+            <span class="thumb-glow" style="width:90px;height:90px;bottom:-10px;right:10px;background:#38bdf8"></span>
           </div>`;
 
       return `
