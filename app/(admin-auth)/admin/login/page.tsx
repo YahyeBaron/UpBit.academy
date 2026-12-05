@@ -39,47 +39,39 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#020813] text-white flex flex-col items-center justify-center p-4 selection:bg-blue-500 selection:text-white font-sans relative overflow-hidden">
-      
-      {/* Background Radial Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
+    <div className="min-h-screen bg-[#050914] text-white flex flex-col items-center justify-center p-4 selection:bg-[#A8D8FF] selection:text-[#050914] font-sans relative overflow-hidden">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#A8D8FF]/10 rounded-full blur-[140px] pointer-events-none" />
 
-      {/* Main Container */}
       <div className="w-full max-w-md space-y-6 relative z-10">
-        
-        {/* Header Branding */}
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-extrabold text-blue-400 uppercase tracking-wider">
-            <ShieldCheck size={14} /> EST Studio Admin Gateway
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A8D8FF]/15 border border-[#A8D8FF]/30 text-xs font-extrabold text-[#A8D8FF] uppercase tracking-wider">
+            <ShieldCheck size={14} /> UpBit Studio Admin Gateway
           </div>
           <h1 className="text-3xl font-black tracking-tight text-white">Administrator Portal</h1>
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-white/70">
             Sign in with authorized database credentials to manage courses and platform content.
           </p>
         </div>
 
-        {/* Security Alert Banner */}
-        <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-300 flex items-start gap-2.5">
-          <Lock size={16} className="shrink-0 text-amber-400 mt-0.5" />
+        <div className="p-3.5 rounded-2xl bg-[#A8D8FF]/10 border border-[#A8D8FF]/25 text-xs text-[#A8D8FF] flex items-start gap-2.5">
+          <Lock size={16} className="shrink-0 text-[#A8D8FF] mt-0.5" />
           <div>
-            <strong className="block font-bold text-amber-200">Registration Restricted</strong>
+            <strong className="block font-bold text-white">Registration Restricted</strong>
             New admin registration is strictly disabled. Only existing accounts in the database are allowed access.
           </div>
         </div>
 
-        {/* Login Form */}
-        <form onSubmit={handleSubmit} className="rounded-3xl border border-white/10 bg-white/[0.03] p-7 backdrop-blur-xl space-y-5 shadow-2xl">
-          
+        <form onSubmit={handleSubmit} className="rounded-3xl border border-[#A8D8FF]/20 bg-[#0A1124] p-7 backdrop-blur-xl space-y-5 shadow-2xl">
           {error && (
-            <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-xs text-red-400 font-semibold flex items-center gap-2">
-              <AlertCircle size={16} className="shrink-0 text-red-400" />
+            <div className="p-3.5 rounded-xl bg-[#FF4D5A]/15 border border-[#FF4D5A]/35 text-xs text-[#FF4D5A] font-semibold flex items-center gap-2">
+              <AlertCircle size={16} className="shrink-0 text-[#FF4D5A]" />
               {error}
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2 flex items-center gap-1.5">
-              <User size={13} /> Admin Username / Email
+            <label className="block text-xs font-bold uppercase tracking-wider text-white/75 mb-2 flex items-center gap-1.5">
+              <User size={13} className="text-[#A8D8FF]" /> Admin Username / Email
             </label>
             <input
               type="text"
@@ -87,13 +79,13 @@ export default function AdminLoginPage() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="Enter admin username or email"
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white text-sm focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-[#050914] border border-[#A8D8FF]/25 text-white text-sm focus:outline-none focus:border-[#A8D8FF] transition-colors"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2 flex items-center gap-1.5">
-              <Lock size={13} /> Master Password
+            <label className="block text-xs font-bold uppercase tracking-wider text-white/75 mb-2 flex items-center gap-1.5">
+              <Lock size={13} className="text-[#A8D8FF]" /> Master Password
             </label>
             <input
               type="password"
@@ -101,27 +93,25 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white text-sm font-mono focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-[#050914] border border-[#A8D8FF]/25 text-white text-sm font-mono focus:outline-none focus:border-[#A8D8FF] transition-colors"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-blue-600 via-cyan-600 to-blue-500 hover:from-blue-500 hover:to-cyan-400 text-white font-extrabold text-sm shadow-xl shadow-blue-500/25 transition-all flex items-center justify-center gap-2 disabled:opacity-50 mt-2"
+            className="w-full py-3.5 px-6 rounded-2xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-extrabold text-sm shadow-xl shadow-[#FF4D5A]/25 transition-all flex items-center justify-center gap-2 disabled:opacity-50 mt-2"
           >
-            {loading ? 'Authenticating...' : 'Sign In to EST Studio'}
+            {loading ? 'Authenticating...' : 'Sign In to UpBit Studio'}
             <ArrowRight size={16} />
           </button>
         </form>
 
-        {/* Footer Link */}
         <div className="text-center">
-          <Link href="/dashboard" className="text-xs text-gray-500 hover:text-gray-300 font-semibold transition-colors">
+          <Link href="/dashboard" className="text-xs text-[#A8D8FF]/75 hover:text-white font-semibold transition-colors">
             ← Return to Student Learner Dashboard
           </Link>
         </div>
-
       </div>
     </div>
   );

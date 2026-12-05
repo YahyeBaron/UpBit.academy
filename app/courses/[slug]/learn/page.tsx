@@ -173,10 +173,10 @@ export default function CoursePlayerPage() {
 
   if (pageState === 'loading') {
     return (
-      <div className="min-h-screen bg-[#020813] flex items-center justify-center">
+      <div className="min-h-screen bg-[#050914] flex items-center justify-center">
         <div className="space-y-3 text-center">
-          <Loader2 className="w-8 h-8 text-blue-500/60 animate-spin mx-auto" />
-          <p className="text-xs text-gray-500">Loading course…</p>
+          <Loader2 className="w-8 h-8 text-[#A8D8FF]/60 animate-spin mx-auto" />
+          <p className="text-xs text-white/50">Loading course…</p>
         </div>
       </div>
     );
@@ -186,18 +186,18 @@ export default function CoursePlayerPage() {
 
   if (pageState === 'unauthorized') {
     return (
-      <div className="min-h-screen bg-[#020813] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-[#050914] flex items-center justify-center p-4">
         <div className="max-w-md w-full text-center space-y-4 p-8 rounded-2xl bg-white/5 border border-white/10">
-          <AlertCircle className="w-12 h-12 text-amber-400 mx-auto" />
+          <AlertCircle className="w-12 h-12 text-[#A8D8FF] mx-auto" />
           <h2 className="text-xl font-bold text-white">Access Denied</h2>
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-white/60">
             You need an active enrollment to access this course. Please enroll or sign in.
           </p>
           <div className="flex flex-col gap-2">
-            <Link href={`/courses/${slug}`} className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition-colors">
+            <Link href={`/courses/${slug}`} className="px-5 py-2.5 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white text-sm font-bold transition-colors">
               Enroll in Course
             </Link>
-            <Link href="/dashboard" className="text-xs text-gray-400 hover:text-white transition-colors">
+            <Link href="/dashboard" className="text-xs text-white/60 hover:text-white transition-colors">
               Back to Dashboard
             </Link>
           </div>
@@ -208,29 +208,29 @@ export default function CoursePlayerPage() {
 
   if (pageState === 'coming_soon') {
     return (
-      <div className="min-h-screen bg-[#020813] flex items-center justify-center p-4">
-        <div className="max-w-md w-full text-center space-y-5 p-8 rounded-3xl bg-white/[0.03] border border-indigo-500/30 backdrop-blur-xl shadow-2xl">
-          <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mx-auto">
+      <div className="min-h-screen bg-[#050914] flex items-center justify-center p-4">
+        <div className="max-w-md w-full text-center space-y-5 p-8 rounded-3xl bg-white/[0.03] border border-[#A8D8FF]/30 backdrop-blur-xl shadow-2xl">
+          <div className="w-14 h-14 rounded-2xl bg-[#A8D8FF]/10 border border-[#A8D8FF]/30 flex items-center justify-center text-[#A8D8FF] mx-auto">
             <Rocket className="w-7 h-7" />
           </div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#A8D8FF]/10 text-[#A8D8FF] border border-[#A8D8FF]/20">
             Coming Soon • Pre-Launch Mode
           </div>
           <h2 className="text-2xl font-black text-white">{course?.title || 'Course In Pre-Release'}</h2>
-          <p className="text-sm text-gray-400 leading-relaxed">
+          <p className="text-sm text-white/60 leading-relaxed">
             This course is currently locked and preparing for launch{course?.releaseDate ? ` (${course.releaseDate})` : ''}.
             Direct player access will unlock automatically on launch day!
           </p>
           <div className="flex flex-col gap-3 pt-2">
             <Link
               href={`/courses/${slug}`}
-              className="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-sm font-bold transition-all shadow-lg shadow-indigo-500/25"
+              className="w-full py-3 px-5 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white text-sm font-bold transition-all shadow-lg shadow-[#A8D8FF]/25"
             >
               Join Priority Waitlist
             </Link>
             <Link
               href="/courses"
-              className="text-xs text-gray-400 hover:text-white transition-colors"
+              className="text-xs text-white/60 hover:text-white transition-colors"
             >
               Browse Available Courses
             </Link>
@@ -242,11 +242,11 @@ export default function CoursePlayerPage() {
 
   if (pageState === 'error' || !course) {
     return (
-      <div className="min-h-screen bg-[#020813] flex items-center justify-center p-4">
-        <div className="max-w-md w-full text-center space-y-4 p-8 rounded-2xl bg-white/5 border border-red-500/20">
-          <AlertCircle className="w-12 h-12 text-red-400 mx-auto" />
+      <div className="min-h-screen bg-[#050914] flex items-center justify-center p-4">
+        <div className="max-w-md w-full text-center space-y-4 p-8 rounded-2xl bg-white/5 border border-[#FF4D5A]/20">
+          <AlertCircle className="w-12 h-12 text-[#FF4D5A] mx-auto" />
           <h2 className="text-xl font-bold text-white">Something Went Wrong</h2>
-          <p className="text-sm text-gray-400">{errorMessage || 'An unexpected error occurred.'}</p>
+          <p className="text-sm text-white/60">{errorMessage || 'An unexpected error occurred.'}</p>
           <button
             onClick={() => window.location.reload()}
             className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold transition-colors"
@@ -899,7 +899,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
   const displayProgress = serverProgress || Math.round((completedIds.length / (allLessons.length || 1)) * 100);
 
   return (
-    <div className="min-h-screen bg-[#020813] text-white flex flex-col font-sans">
+    <div className="min-h-screen bg-[#050914] text-white flex flex-col font-sans">
       {/* Accessible live region for completion announcements */}
       <div role="status" aria-live="polite" className="sr-only" id="live-announcer" />
 
@@ -907,7 +907,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
       {toast && (
         <div
           role="alert"
-          className="fixed top-4 right-4 z-[100] flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold shadow-xl backdrop-blur-md"
+          className="fixed top-4 right-4 z-[100] flex items-center gap-2 px-4 py-3 rounded-xl bg-[#A8D8FF]/20 border border-[#A8D8FF]/30 text-[#A8D8FF] text-xs font-bold shadow-xl backdrop-blur-md"
         >
           <Check size={14} /> {toast}
         </div>
@@ -915,7 +915,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
 
       {/* ── Auto-Advance Banner ───────────────────── */}
       {autoAdvanceCountdown !== null && nextLesson && (
-        <div className="fixed bottom-6 right-6 z-[90] flex items-center gap-3 px-5 py-3 rounded-2xl bg-blue-600/90 border border-blue-500/40 text-white text-xs font-bold shadow-2xl backdrop-blur-md">
+        <div className="fixed bottom-6 right-6 z-[90] flex items-center gap-3 px-5 py-3 rounded-2xl bg-[#FF4D5A]/90 border border-[#A8D8FF]/40 text-white text-xs font-bold shadow-2xl backdrop-blur-md">
           <span>Next: {nextLesson.title}</span>
           <span className="px-2 py-0.5 rounded-lg bg-white/20 font-mono">{autoAdvanceCountdown}s</span>
           <button onClick={() => { clearInterval(autoAdvanceTimerRef.current!); setAutoAdvanceCountdown(null); }} className="ml-1 p-1 rounded hover:bg-white/20">
@@ -927,14 +927,14 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
       {/* ── Completion Modal ──────────────────────── */}
       {showCompletionModal && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-          <div className="relative bg-[#030d1a] border border-blue-500/30 rounded-3xl p-8 sm:p-10 max-w-md w-full text-center space-y-5 shadow-2xl shadow-blue-500/20 max-h-[90vh] overflow-y-auto">
-            <button onClick={() => setShowCompletionModal(false)} className="absolute top-4 right-4 p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400">
+          <div className="relative bg-[#0A1124] border border-[#A8D8FF]/30 rounded-3xl p-8 sm:p-10 max-w-md w-full text-center space-y-5 shadow-2xl shadow-[#A8D8FF]/20 max-h-[90vh] overflow-y-auto">
+            <button onClick={() => setShowCompletionModal(false)} className="absolute top-4 right-4 p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/60">
               <X size={16} />
             </button>
             <div className="text-5xl sm:text-6xl">🏆</div>
             <div>
               <h2 className="text-2xl font-extrabold text-white">Course Complete!</h2>
-              <p className="text-xs sm:text-sm text-gray-400 mt-1">
+              <p className="text-xs sm:text-sm text-white/60 mt-1">
                 You have completed all {allLessons.length} lessons of{' '}
                 <span className="text-white font-bold">{course.title}</span>. Congratulations!
               </p>
@@ -942,13 +942,13 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
 
             {/* Series Next Course Suggestion */}
             {course.seriesName && (
-              <div className="p-4 rounded-2xl bg-gradient-to-br from-blue-950/70 via-indigo-950/40 to-[#020813] border border-blue-500/30 text-left space-y-2.5">
+              <div className="p-4 rounded-2xl bg-[#0A1124] border border-[#A8D8FF]/30 text-left space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
-                    <Compass size={12} className="text-blue-400" />
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#A8D8FF]/20 text-[#A8D8FF] border border-[#A8D8FF]/30">
+                    <Compass size={12} className="text-[#A8D8FF]" />
                     Next in Series
                   </span>
-                  <span className="text-[11px] text-gray-400 font-medium">
+                  <span className="text-[11px] text-white/60 font-medium">
                     {course.seriesName}
                   </span>
                 </div>
@@ -961,14 +961,14 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                     <div className="pt-1 flex flex-col gap-2">
                       <Link
                         href={`/courses/${course.nextCourseSlug}`}
-                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs shadow-lg shadow-blue-500/25 transition-all group"
+                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-bold text-xs shadow-lg shadow-[#A8D8FF]/25 transition-all group"
                       >
                         <span>Continue to Next Week {(course.seriesOrder !== undefined ? course.seriesOrder + 1 : '')}</span>
                         <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
                       </Link>
                       <Link
-                        href="/courses?category=roadmap"
-                        className="text-[11px] text-center text-blue-400 hover:text-blue-300 transition-colors"
+                        href="/roadmap"
+                        className="text-[11px] text-center text-[#A8D8FF] hover:text-[#A8D8FF] transition-colors"
                       >
                         View Entire RoadMap →
                       </Link>
@@ -976,12 +976,12 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                   </>
                 ) : (
                   <div className="text-center py-2 space-y-1">
-                    <p className="text-xs text-emerald-400 font-bold">
+                    <p className="text-xs text-[#A8D8FF] font-bold">
                       🎉 Congratulations! You reached the final week of {course.seriesName}!
                     </p>
                     <Link
-                      href="/courses?category=roadmap"
-                      className="text-[11px] inline-block text-blue-400 hover:underline pt-1"
+                      href="/roadmap"
+                      className="text-[11px] inline-block text-[#A8D8FF] hover:underline pt-1"
                     >
                       Explore Complete Track RoadMap
                     </Link>
@@ -993,11 +993,11 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
             <div className="flex flex-col gap-2.5 pt-1">
               <button
                 onClick={handleIssueCertificate}
-                className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold text-sm transition-all shadow-lg shadow-blue-500/20"
+                className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-bold text-sm transition-all shadow-lg shadow-[#A8D8FF]/20"
               >
                 <Trophy size={16} /> Get Certificate
               </button>
-              <Link href="/dashboard" className="text-xs text-gray-400 hover:text-white transition-colors">
+              <Link href="/dashboard" className="text-xs text-white/60 hover:text-white transition-colors">
                 Back to Dashboard
               </Link>
             </div>
@@ -1019,7 +1019,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
         <div className="flex items-center gap-3">
           <Link
             href={`/courses/${course.slug}`}
-            className="flex items-center gap-2 text-xs font-semibold text-gray-400 hover:text-white px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 transition-colors"
+            className="flex items-center gap-2 text-xs font-semibold text-white/60 hover:text-white px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 transition-colors"
           >
             <ArrowLeft size={14} /> Back
           </Link>
@@ -1028,8 +1028,8 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
             {course.seriesName && (
               <div className="flex items-center gap-1.5">
                 <Link
-                  href="/courses?category=roadmap"
-                  className="text-[10px] font-bold text-blue-400 hover:text-blue-300 transition-colors uppercase tracking-wider truncate"
+                  href="/roadmap"
+                  className="text-[10px] font-bold text-[#A8D8FF] hover:text-[#A8D8FF] transition-colors uppercase tracking-wider truncate"
                 >
                   {course.seriesName} {course.seriesOrder !== undefined ? `• Week ${course.seriesOrder}` : ''}
                 </Link>
@@ -1040,19 +1040,19 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="hidden md:flex items-center gap-2 text-xs text-gray-400">
+          <div className="hidden md:flex items-center gap-2 text-xs text-white/60">
             Completion:
-            <span className="text-blue-400 font-bold">{displayProgress}%</span>
+            <span className="text-[#A8D8FF] font-bold">{displayProgress}%</span>
           </div>
           <div className="hidden md:block w-24 h-1.5 bg-white/10 rounded-full overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full transition-all duration-500"
+              className="h-full bg-[#A8D8FF] rounded-full transition-all duration-500"
               style={{ width: `${displayProgress}%` }}
             />
           </div>
           <button
             onClick={() => { navigator.clipboard.writeText(window.location.href); showToast('Link copied!'); }}
-            className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 transition-colors"
+            className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white/75 transition-colors"
             title="Share"
             aria-label="Copy link to clipboard"
           >
@@ -1060,7 +1060,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
           </button>
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="lg:hidden p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 transition-colors"
+            className="lg:hidden p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white/75 transition-colors"
             aria-label={sidebarOpen ? 'Close curriculum sidebar' : 'Open curriculum sidebar'}
           >
             {sidebarOpen ? <X size={16} /> : <Menu size={16} />}
@@ -1086,13 +1086,13 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
 
             {/* Loading skeleton */}
             {(playerState === 'idle' || playerState === 'loading') && activeLesson.type === 'video' && activeLesson.muxPlaybackId && (
-              <div className="absolute inset-0 bg-[#030d1a] flex items-center justify-center z-10">
+              <div className="absolute inset-0 bg-[#0A1124] flex items-center justify-center z-10">
                 <div className="space-y-3 w-full px-8">
                   <div className="h-2 bg-white/5 rounded-full overflow-hidden">
-                    <div className="h-full w-2/3 bg-gradient-to-r from-blue-500/30 to-transparent animate-pulse rounded-full" />
+                    <div className="h-full w-2/3 bg-[#A8D8FF] animate-pulse rounded-full" />
                   </div>
-                  <div className="flex items-center justify-center gap-3 text-xs text-gray-500">
-                    <Loader2 size={16} className="animate-spin text-blue-500/60" />
+                  <div className="flex items-center justify-center gap-3 text-xs text-white/50">
+                    <Loader2 size={16} className="animate-spin text-[#A8D8FF]/60" />
                     <p>Loading video player…</p>
                   </div>
                 </div>
@@ -1108,7 +1108,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                 playbackId={activeLesson.muxPlaybackId}
                 tokens={playbackTokens || undefined}
                 metadata={{ video_title: activeLesson.title, video_id: activeLesson.id }}
-                accentColor="#3b82f6"
+                accentColor="#A8D8FF"
                 className="w-full h-full object-cover"
                 onCanPlay={handlePlayerReady}
                 onLoadedData={handlePlayerReady}
@@ -1127,11 +1127,11 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
             {/* Player error overlay */}
             {playerState === 'error' && (
               <div className="absolute inset-0 bg-black/80 flex flex-col items-center justify-center gap-3 z-20">
-                <AlertCircle className="text-red-400" size={40} />
-                <p className="text-sm text-gray-300">{playerError}</p>
+                <AlertCircle className="text-[#FF4D5A]" size={40} />
+                <p className="text-sm text-white/75">{playerError}</p>
                 <button
                   onClick={() => { setPlayerState('idle'); setPlayerError(null); }}
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold"
+                  className="px-4 py-2 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white text-xs font-bold"
                 >
                   Retry
                 </button>
@@ -1140,19 +1140,19 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
 
             {/* Video unavailable — no Mux playback ID */}
             {activeLesson.type === 'video' && !activeLesson.muxPlaybackId && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-[#040e1a] via-[#020813] to-black text-center p-6">
-                <div className="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
-                  <Volume2 size={28} className="text-blue-400" />
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[#FF4D5A] hover:bg-[#E63B48] text-center p-6">
+                <div className="w-16 h-16 rounded-2xl bg-[#A8D8FF]/10 border border-[#A8D8FF]/20 flex items-center justify-center shrink-0">
+                  <Volume2 size={28} className="text-[#A8D8FF]" />
                 </div>
                 <div className="space-y-1.5 max-w-xs">
                   <p className="text-white font-bold text-base">{activeLesson.title}</p>
-                  <p className="text-xs text-gray-400 leading-relaxed">
+                  <p className="text-xs text-white/60 leading-relaxed">
                     Video unavailable — the instructor has not uploaded media for this lesson yet.
                   </p>
                 </div>
                 <button
                   onClick={() => markComplete(activeLesson.id)}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600/80 hover:bg-blue-600 border border-blue-500/30 text-white text-xs font-bold transition-colors"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF4D5A]/80 hover:bg-[#FF4D5A] border border-[#A8D8FF]/30 text-white text-xs font-bold transition-colors"
                 >
                   <Check size={14} />
                   {completedIds.includes(activeLesson.id) ? (nextLesson ? 'Next Lesson →' : 'All Done!') : 'Mark Complete & Continue'}
@@ -1162,7 +1162,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
 
             {/* Quiz lesson type */}
             {activeLesson.type === 'quiz' && (
-              <div className="absolute inset-0 bg-[#020813] overflow-y-auto p-4 sm:p-8">
+              <div className="absolute inset-0 bg-[#050914] overflow-y-auto p-4 sm:p-8">
                 <StudentQuizPlayer
                   lessonId={activeLesson.id}
                   lessonTitle={activeLesson.title}
@@ -1179,12 +1179,12 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
 
             {/* Project lesson type */}
             {activeLesson.type === 'project' && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-8 bg-gradient-to-br from-[#030d1a] to-[#060f20]">
-                <div className="w-16 h-16 rounded-2xl bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center">
-                  <Rocket className="text-cyan-400" size={32} />
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-8 bg-[#FF4D5A] hover:bg-[#E63B48]">
+                <div className="w-16 h-16 rounded-2xl bg-[#A8D8FF]/20 border border-[#A8D8FF]/30 flex items-center justify-center">
+                  <Rocket className="text-[#A8D8FF]" size={32} />
                 </div>
                 <h3 className="text-xl font-bold text-white">Project Submission</h3>
-                <p className="text-sm text-gray-400 text-center max-w-xs">
+                <p className="text-sm text-white/60 text-center max-w-xs">
                   Upload your project files for review. Accepted: ZIP archives, PDFs, and images.
                 </p>
                 <UploadDropzone
@@ -1195,7 +1195,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                     markComplete(activeLesson.id);
                   }}
                   onUploadError={(err) => showToast(`Upload failed: ${err.message}`)}
-                  className="ut-label:text-gray-400 ut-allowed-content:text-gray-500 ut-upload-icon:text-blue-400 border-white/10 bg-white/5 rounded-xl"
+                  className="ut-label:text-white/60 ut-allowed-content:text-white/50 ut-upload-icon:text-[#A8D8FF] border-white/10 bg-white/5 rounded-xl"
                 />
               </div>
             )}
@@ -1205,7 +1205,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
           {activeLesson.type === 'video' && (
             <div className="h-1 bg-white/5 w-full" role="progressbar" aria-valuenow={videoProgress} aria-valuemin={0} aria-valuemax={100}>
               <div
-                className="h-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-300"
+                className="h-full bg-[#A8D8FF] transition-all duration-300"
                 style={{ width: `${videoProgress}%` }}
               />
             </div>
@@ -1218,8 +1218,8 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
               onClick={() => markComplete(activeLesson.id)}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 completedIds.includes(activeLesson.id)
-                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                  : 'bg-blue-600 text-white hover:bg-blue-500'
+                  ? 'bg-[#A8D8FF]/20 text-[#A8D8FF] border border-[#A8D8FF]/40'
+                  : 'bg-[#FF4D5A] text-white hover:bg-[#E63B48]'
               }`}
             >
               <CheckCircle size={14} />
@@ -1232,7 +1232,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                 disabled={!prevLesson}
                 onClick={() => prevLesson && goToLesson(prevLesson)}
                 aria-label={prevLesson ? `Go to previous lesson: ${prevLesson.title}` : 'No previous lesson'}
-                className="flex items-center gap-1 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-gray-300 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                className="flex items-center gap-1 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white/75 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
               >
                 <ChevronLeft size={14} /> Previous
               </button>
@@ -1241,7 +1241,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                 disabled={!nextLesson}
                 onClick={() => nextLesson && goToLesson(nextLesson)}
                 aria-label={nextLesson ? `Go to next lesson: ${nextLesson.title}` : 'No next lesson'}
-                className="flex items-center gap-1 px-3 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-500 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                className="flex items-center gap-1 px-3 py-2 rounded-xl bg-[#FF4D5A] text-white text-xs font-bold hover:bg-[#E63B48] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
               >
                 Next Lesson <ChevronRight size={14} />
               </button>
@@ -1270,8 +1270,8 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                     onClick={() => setActiveTab(tab.id)}
                     className={`flex items-center gap-1.5 text-xs font-bold py-3 px-2 border-b-2 whitespace-nowrap transition-all ${
                       activeTab === tab.id
-                        ? 'border-blue-500 text-blue-400'
-                        : 'border-transparent text-gray-500 hover:text-gray-300'
+                        ? 'border-[#A8D8FF] text-[#A8D8FF]'
+                        : 'border-transparent text-white/50 hover:text-white/75'
                     }`}
                   >
                     <Icon size={13} /> {tab.label}
@@ -1282,15 +1282,15 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
 
             {/* TAB: OVERVIEW */}
             {activeTab === 'overview' && (
-              <div className="space-y-4 text-sm text-gray-300">
+              <div className="space-y-4 text-sm text-white/75">
                 <h2 className="text-xl font-bold text-white">{activeLesson.title}</h2>
-                <p className="leading-relaxed text-gray-400">
-                  In this lesson, we explore <strong className="text-gray-200">{activeLesson.title}</strong>. Follow along
+                <p className="leading-relaxed text-white/60">
+                  In this lesson, we explore <strong className="text-white/90">{activeLesson.title}</strong>. Follow along
                   with the starter source code provided in the resources section.
                 </p>
-                <div className="flex items-center gap-3 text-xs text-gray-500 pt-2">
+                <div className="flex items-center gap-3 text-xs text-white/50 pt-2">
                   <span className="flex items-center gap-1">
-                    <span className={`w-2 h-2 rounded-full ${completedIds.includes(activeLesson.id) ? 'bg-emerald-400' : 'bg-gray-600'}`} />
+                    <span className={`w-2 h-2 rounded-full ${completedIds.includes(activeLesson.id) ? 'bg-[#A8D8FF]' : 'bg-white/20'}`} />
                     {completedIds.includes(activeLesson.id) ? 'Completed' : 'In progress'}
                   </span>
                   <span>•</span>
@@ -1307,7 +1307,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-sm font-bold text-white">Interactive Lesson Sandbox</h3>
-                    <p className="text-xs text-gray-400">Write, test, and execute JavaScript and HTML code in real time.</p>
+                    <p className="text-xs text-white/60">Write, test, and execute JavaScript and HTML code in real time.</p>
                   </div>
                 </div>
                 <CodeSandbox />
@@ -1318,7 +1318,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
             {activeTab === 'notes' && (
               <div className="space-y-6">
                 <div className="space-y-3">
-                  <label htmlFor="note-input" className="block text-xs font-bold text-gray-400 uppercase tracking-wider">
+                  <label htmlFor="note-input" className="block text-xs font-bold text-white/60 uppercase tracking-wider">
                     Add Note at {formatVideoTime(displayVideoTimeSec)}
                   </label>
                   <textarea
@@ -1328,15 +1328,15 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                     onChange={(e) => { setNoteInput(e.target.value); noteDraftRef.current = e.target.value; }}
                     placeholder="Write a personal note for this moment in the video…"
                     maxLength={5000}
-                    className="w-full p-3.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition-colors resize-none"
+                    className="w-full p-3.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF] transition-colors resize-none"
                   />
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] text-gray-600">{noteInput.length}/5000</span>
+                    <span className="text-[10px] text-white/40">{noteInput.length}/5000</span>
                     <button
                       id="btn-save-note"
                       onClick={saveNote}
                       disabled={noteSaving || !noteInput.trim()}
-                      className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white text-xs font-bold transition-colors"
+                      className="px-4 py-2 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] disabled:opacity-40 text-white text-xs font-bold transition-colors"
                     >
                       {noteSaving ? 'Saving…' : 'Save Note'}
                     </button>
@@ -1345,13 +1345,13 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
 
                 {notes.length > 0 && (
                   <div className="space-y-3 pt-4 border-t border-white/10">
-                    <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Saved Notes</h4>
+                    <h4 className="text-xs font-bold text-white/60 uppercase tracking-wider">Saved Notes</h4>
                     {notes.map((note) => (
-                      <div key={note.id} className="p-3.5 rounded-xl bg-white/5 border border-white/5 text-xs text-gray-300 group">
+                      <div key={note.id} className="p-3.5 rounded-xl bg-white/5 border border-white/5 text-xs text-white/75 group">
                         <div className="flex items-center justify-between mb-1.5">
                           <button
                             onClick={() => seekToNoteTime(note.videoTime)}
-                            className="font-mono text-[10px] text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded-md hover:bg-blue-500/20 transition-colors"
+                            className="font-mono text-[10px] text-[#A8D8FF] bg-[#A8D8FF]/10 px-2 py-0.5 rounded-md hover:bg-[#E63B48]/20 transition-colors"
                             title="Click to seek to this moment"
                             aria-label={`Seek to ${formatVideoTime(note.videoTime)}`}
                           >
@@ -1361,14 +1361,14 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                             <button
                               onClick={() => startEditNote(note)}
                               aria-label="Edit note"
-                              className="p-1 rounded hover:text-blue-400 text-gray-500"
+                              className="p-1 rounded hover:text-[#A8D8FF] text-white/50"
                             >
                               <FileText size={12} />
                             </button>
                             <button
                               onClick={() => deleteNote(note.id)}
                               aria-label="Delete note"
-                              className="p-1 rounded hover:text-red-400 text-gray-500"
+                              className="p-1 rounded hover:text-[#FF4D5A] text-white/50"
                             >
                               <Trash2 size={12} />
                             </button>
@@ -1383,19 +1383,19 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                               onChange={(e) => setEditingNoteContent(e.target.value)}
                               maxLength={5000}
                               autoFocus
-                              className="w-full p-2.5 rounded-lg bg-white/5 border border-blue-500/40 text-xs text-white focus:outline-none resize-none"
+                              className="w-full p-2.5 rounded-lg bg-white/5 border border-[#A8D8FF]/40 text-xs text-white focus:outline-none resize-none"
                             />
                             <div className="flex items-center gap-2">
                               <button
                                 onClick={() => saveEditNote(note.id)}
                                 disabled={noteUpdating || !editingNoteContent.trim()}
-                                className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white text-[11px] font-bold"
+                                className="px-3 py-1.5 rounded-lg bg-[#FF4D5A] hover:bg-[#E63B48] disabled:opacity-40 text-white text-[11px] font-bold"
                               >
                                 {noteUpdating ? 'Saving…' : 'Save'}
                               </button>
                               <button
                                 onClick={cancelEditNote}
-                                className="px-3 py-1.5 rounded-lg bg-white/5 text-gray-400 text-[11px] hover:text-white"
+                                className="px-3 py-1.5 rounded-lg bg-white/5 text-white/60 text-[11px] hover:text-white"
                               >
                                 Cancel
                               </button>
@@ -1410,7 +1410,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                 )}
 
                 {notes.length === 0 && (
-                  <p className="text-xs text-gray-500 pt-2">No notes yet. Add your first note above.</p>
+                  <p className="text-xs text-white/50 pt-2">No notes yet. Add your first note above.</p>
                 )}
               </div>
             )}
@@ -1419,13 +1419,13 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
             {activeTab === 'resources' && (
               <div className="space-y-4">
                 {resourcesLoading && (
-                  <div className="flex items-center gap-2 text-xs text-gray-500 py-2">
+                  <div className="flex items-center gap-2 text-xs text-white/50 py-2">
                     <Loader2 size={14} className="animate-spin" /> Loading resources…
                   </div>
                 )}
 
                 {!resourcesLoading && resourcesError && (
-                  <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-xs text-red-300 flex items-start gap-2">
+                  <div className="p-4 rounded-xl bg-[#FF4D5A]/10 border border-[#FF4D5A]/20 text-xs text-[#FF4D5A] flex items-start gap-2">
                     <AlertCircle size={14} className="shrink-0 mt-0.5" />
                     <div>
                       <p className="font-bold">Resources unavailable</p>
@@ -1444,10 +1444,10 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                     download
                   >
                     <div>
-                      <p className="font-bold text-gray-200">{res.name}</p>
-                      <p className="text-[10px] text-gray-500 mt-0.5">{formatFileSize(res.size)} · {res.type?.split('/')[1]?.toUpperCase() || 'FILE'}</p>
+                      <p className="font-bold text-white/90">{res.name}</p>
+                      <p className="text-[10px] text-white/50 mt-0.5">{formatFileSize(res.size)} · {res.type?.split('/')[1]?.toUpperCase() || 'FILE'}</p>
                     </div>
-                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600/80 hover:bg-blue-600 text-white font-bold transition-colors">
+                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FF4D5A]/80 hover:bg-[#FF4D5A] text-white font-bold transition-colors">
                       <Download size={13} /> Download
                     </div>
                   </a>
@@ -1455,9 +1455,9 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
 
                 {!resourcesLoading && !resourcesError && resources.length === 0 && (
                   <div className="space-y-4">
-                    <p className="text-xs text-gray-500">No resources uploaded yet for this lesson.</p>
+                    <p className="text-xs text-white/50">No resources uploaded yet for this lesson.</p>
                     <div className="pt-2">
-                      <p className="text-xs font-bold text-gray-400 mb-3">Upload a resource for this lesson:</p>
+                      <p className="text-xs font-bold text-white/60 mb-3">Upload a resource for this lesson:</p>
                       <UploadDropzone
                         endpoint="courseResourceUploader"
                         headers={{ 'x-course-id': slug, 'x-lesson-id': activeLesson.id }}
@@ -1473,7 +1473,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                           showToast(`${res.length} file(s) uploaded!`);
                         }}
                         onUploadError={(err) => showToast(`Error: ${err.message}`)}
-                        className="ut-label:text-gray-400 ut-allowed-content:text-gray-500 ut-upload-icon:text-blue-400 border-white/10 bg-white/5 rounded-xl min-h-[120px]"
+                        className="ut-label:text-white/60 ut-allowed-content:text-white/50 ut-upload-icon:text-[#A8D8FF] border-white/10 bg-white/5 rounded-xl min-h-[120px]"
                       />
                     </div>
                   </div>
@@ -1492,7 +1492,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                     onChange={(e) => setNewThreadTitle(e.target.value)}
                     placeholder="Question title…"
                     maxLength={200}
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF] transition-colors"
                   />
                   <div className="flex gap-3">
                     <textarea
@@ -1502,13 +1502,13 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                       placeholder="Ask a question about this lesson…"
                       rows={2}
                       maxLength={5000}
-                      className="flex-1 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition-colors resize-none"
+                      className="flex-1 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF] transition-colors resize-none"
                     />
                     <button
                       id="btn-post-thread"
                       type="submit"
                       disabled={postingThread || !newThreadTitle.trim() || !newThreadContent.trim()}
-                      className="px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white font-bold text-xs flex items-center gap-1.5 transition-colors shrink-0 self-end"
+                      className="px-4 py-3 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] disabled:opacity-40 text-white font-bold text-xs flex items-center gap-1.5 transition-colors shrink-0 self-end"
                     >
                       {postingThread ? <Loader2 size={12} className="animate-spin" /> : <Send size={12} />}
                       Post
@@ -1517,13 +1517,13 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                 </form>
 
                 {threadsLoading && (
-                  <div className="flex items-center gap-2 text-xs text-gray-500">
+                  <div className="flex items-center gap-2 text-xs text-white/50">
                     <Loader2 size={14} className="animate-spin" /> Loading discussions…
                   </div>
                 )}
 
                 {!threadsLoading && threads.length === 0 && (
-                  <p className="text-xs text-gray-500">No questions yet. Be the first to ask!</p>
+                  <p className="text-xs text-white/50">No questions yet. Be the first to ask!</p>
                 )}
 
                 <div className="space-y-3">
@@ -1546,7 +1546,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
           className={`
             fixed lg:relative inset-y-0 right-0 z-50 lg:z-auto
             w-80 lg:w-96 xl:w-[26rem]
-            border-l border-white/10 bg-[#020712]
+            border-l border-white/10 bg-[#050914]
             flex flex-col shrink-0
             transition-transform duration-300 ease-in-out
             ${sidebarOpen ? 'translate-x-0' : 'translate-x-full lg:translate-x-0'}
@@ -1560,27 +1560,27 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
             <div className="flex items-center gap-2 mt-2">
               <div className="flex-1 h-1.5 bg-white/10 rounded-full overflow-hidden" role="progressbar" aria-valuenow={displayProgress}>
                 <div
-                  className="h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full transition-all duration-500"
+                  className="h-full bg-[#A8D8FF] rounded-full transition-all duration-500"
                   style={{ width: `${displayProgress}%` }}
                 />
               </div>
-              <p className="text-xs text-gray-400 shrink-0">
+              <p className="text-xs text-white/60 shrink-0">
                 {completedIds.length}/{allLessons.length}
               </p>
             </div>
           </div>
 
           {course.seriesName && (
-            <div className="px-4 py-2.5 bg-blue-500/10 border-b border-white/5 flex items-center justify-between text-xs">
+            <div className="px-4 py-2.5 bg-[#A8D8FF]/10 border-b border-white/5 flex items-center justify-between text-xs">
               <div className="flex items-center gap-2 min-w-0">
-                <Compass size={14} className="text-blue-400 shrink-0" />
-                <span className="text-[11px] font-bold text-blue-300 truncate">
+                <Compass size={14} className="text-[#A8D8FF] shrink-0" />
+                <span className="text-[11px] font-bold text-[#A8D8FF] truncate">
                   {course.seriesName} {course.seriesOrder !== undefined ? `• Wk ${course.seriesOrder}` : ''}
                 </span>
               </div>
               <Link
-                href="/courses?category=roadmap"
-                className="text-[10px] font-bold text-blue-400 hover:text-blue-300 px-2 py-0.5 rounded bg-blue-500/15 border border-blue-500/20 shrink-0 transition-colors"
+                href="/roadmap"
+                className="text-[10px] font-bold text-[#A8D8FF] hover:text-[#A8D8FF] px-2 py-0.5 rounded bg-[#A8D8FF]/15 border border-[#A8D8FF]/20 shrink-0 transition-colors"
               >
                 RoadMap
               </Link>
@@ -1599,12 +1599,12 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                     aria-expanded={isOpen}
                   >
                     <div>
-                      <p className="text-[11px] font-bold text-gray-200 uppercase tracking-wider">{section.title}</p>
-                      <p className="text-[10px] text-gray-500 mt-0.5">
+                      <p className="text-[11px] font-bold text-white/90 uppercase tracking-wider">{section.title}</p>
+                      <p className="text-[10px] text-white/50 mt-0.5">
                         {sectionDone}/{section.lessons.length} lessons
                       </p>
                     </div>
-                    {isOpen ? <ChevronUp size={14} className="text-gray-400 shrink-0" /> : <ChevronDown size={14} className="text-gray-400 shrink-0" />}
+                    {isOpen ? <ChevronUp size={14} className="text-white/60 shrink-0" /> : <ChevronDown size={14} className="text-white/60 shrink-0" />}
                   </button>
 
                   {isOpen && (
@@ -1619,21 +1619,21 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                             onClick={() => goToLesson(lesson)}
                             aria-current={isCurrent ? 'true' : undefined}
                             className={`w-full text-left pl-4 pr-3 py-3 flex items-center justify-between transition-colors border-l-2 ${
-                              isCurrent ? 'bg-blue-600/20 border-blue-500' : 'border-transparent hover:bg-white/[0.04]'
+                              isCurrent ? 'bg-[#FF4D5A]/20 border-[#A8D8FF]' : 'border-transparent hover:bg-white/[0.04]'
                             }`}
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
                               {isDone
-                                ? <CheckCircle size={15} className="text-emerald-400 shrink-0" />
-                                : <Circle size={15} className={`shrink-0 ${isCurrent ? 'text-blue-400' : 'text-gray-600'}`} />
+                                ? <CheckCircle size={15} className="text-[#A8D8FF] shrink-0" />
+                                : <Circle size={15} className={`shrink-0 ${isCurrent ? 'text-[#A8D8FF]' : 'text-white/40'}`} />
                               }
                               <div className="min-w-0">
-                                <span className={`text-xs block truncate ${isCurrent ? 'text-white font-semibold' : isDone ? 'text-gray-400' : 'text-gray-300'}`}>
+                                <span className={`text-xs block truncate ${isCurrent ? 'text-white font-semibold' : isDone ? 'text-white/60' : 'text-white/75'}`}>
                                   {typeIcon} {lesson.title}
                                 </span>
                               </div>
                             </div>
-                            <span className="text-[10px] text-gray-500 font-mono shrink-0 ml-2">{lesson.duration}</span>
+                            <span className="text-[10px] text-white/50 font-mono shrink-0 ml-2">{lesson.duration}</span>
                           </button>
                         );
                       })}
@@ -1645,13 +1645,13 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
           </div>
 
           {course.seriesName && course.nextCourseSlug && (
-            <div className="p-3.5 border-t border-white/10 bg-[#040e1f] shrink-0">
+            <div className="p-3.5 border-t border-white/10 bg-[#101B36] shrink-0">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1">
-                  <Compass size={11} className="text-blue-400" />
+                <span className="text-[10px] font-bold uppercase tracking-wider text-white/60 flex items-center gap-1">
+                  <Compass size={11} className="text-[#A8D8FF]" />
                   Next in Track
                 </span>
-                <span className="text-[10px] text-blue-400 font-semibold">
+                <span className="text-[10px] text-[#A8D8FF] font-semibold">
                   Week {(course.seriesOrder ?? 0) + 1}
                 </span>
               </div>
@@ -1660,12 +1660,12 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                 className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 group transition-all"
               >
                 <div className="min-w-0 pr-2">
-                  <p className="text-xs font-bold text-white truncate group-hover:text-blue-400 transition-colors">
+                  <p className="text-xs font-bold text-white truncate group-hover:text-[#A8D8FF] transition-colors">
                     {nextCourseData?.title || 'Next Course in Series'}
                   </p>
-                  <p className="text-[10px] text-gray-500">Click to view course</p>
+                  <p className="text-[10px] text-white/50">Click to view course</p>
                 </div>
-                <ChevronRight size={14} className="text-gray-400 group-hover:text-blue-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+                <ChevronRight size={14} className="text-white/60 group-hover:text-[#A8D8FF] group-hover:translate-x-0.5 transition-all shrink-0" />
               </Link>
             </div>
           )}
@@ -1753,30 +1753,30 @@ function ThreadCard({
           <h4 className="text-xs font-bold text-white flex items-center gap-2">
             {thread.title}
             {thread.user.role === 'INSTRUCTOR' && (
-              <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 font-mono">Instructor</span>
+              <span className="text-[9px] px-1.5 py-0.2 rounded bg-[#A8D8FF]/20 text-[#A8D8FF] font-mono">Instructor</span>
             )}
             {thread.user.role === 'ADMIN' && (
-              <span className="text-[9px] px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-300 font-mono">Admin</span>
+              <span className="text-[9px] px-1.5 py-0.2 rounded bg-[#A8D8FF]/20 text-[#A8D8FF] font-mono">Admin</span>
             )}
           </h4>
           <div className="flex items-center gap-1.5 shrink-0">
             {thread.isPinned && (
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-400 font-bold">Pinned</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#A8D8FF]/20 text-[#A8D8FF] font-bold">Pinned</span>
             )}
             {onDeleteThread && (
               <button
                 onClick={deleteThread}
                 aria-label="Delete thread"
-                className="opacity-0 group-hover:opacity-100 p-1 text-gray-500 hover:text-red-400 transition-all"
+                className="opacity-0 group-hover:opacity-100 p-1 text-white/50 hover:text-[#FF4D5A] transition-all"
               >
                 <Trash2 size={12} />
               </button>
             )}
           </div>
         </div>
-        <p className="text-xs text-gray-300 leading-relaxed">{thread.content}</p>
-        <div className="flex items-center gap-2 text-[10px] text-gray-500">
-          <span className="font-semibold text-gray-400">{thread.user.name}</span>
+        <p className="text-xs text-white/75 leading-relaxed">{thread.content}</p>
+        <div className="flex items-center gap-2 text-[10px] text-white/50">
+          <span className="font-semibold text-white/60">{thread.user.name}</span>
           <span>•</span>
           <span>{formatRelativeTime(thread.createdAt)}</span>
         </div>
@@ -1787,14 +1787,14 @@ function ThreadCard({
           {replies.map((reply) => (
             <div key={reply.id} className="space-y-0.5 group/reply flex items-start justify-between">
               <div>
-                <p className="text-xs text-gray-300 leading-relaxed">{reply.content}</p>
-                <div className="flex items-center gap-1.5 text-[10px] text-gray-500">
-                  <span className="font-semibold text-gray-400">{reply.user.name}</span>
+                <p className="text-xs text-white/75 leading-relaxed">{reply.content}</p>
+                <div className="flex items-center gap-1.5 text-[10px] text-white/50">
+                  <span className="font-semibold text-white/60">{reply.user.name}</span>
                   {reply.user.role === 'INSTRUCTOR' && (
-                    <span className="text-[9px] px-1 py-0.1 rounded bg-amber-500/20 text-amber-300 font-mono">Instructor</span>
+                    <span className="text-[9px] px-1 py-0.1 rounded bg-[#A8D8FF]/20 text-[#A8D8FF] font-mono">Instructor</span>
                   )}
                   {reply.user.role === 'ADMIN' && (
-                    <span className="text-[9px] px-1 py-0.1 rounded bg-purple-500/20 text-purple-300 font-mono">Admin</span>
+                    <span className="text-[9px] px-1 py-0.1 rounded bg-[#A8D8FF]/20 text-[#A8D8FF] font-mono">Admin</span>
                   )}
                   <span>•</span>
                   <span>{formatRelativeTime(reply.createdAt)}</span>
@@ -1803,7 +1803,7 @@ function ThreadCard({
               <button
                 onClick={() => deleteReply(reply.id)}
                 aria-label="Delete reply"
-                className="opacity-0 group-hover/reply:opacity-100 p-1 text-gray-500 hover:text-red-400 transition-all shrink-0 ml-2"
+                className="opacity-0 group-hover/reply:opacity-100 p-1 text-white/50 hover:text-[#FF4D5A] transition-all shrink-0 ml-2"
               >
                 <Trash2 size={11} />
               </button>
@@ -1812,7 +1812,7 @@ function ThreadCard({
         </div>
       )}
 
-      {replyError && <p className="text-[11px] text-red-400">{replyError}</p>}
+      {replyError && <p className="text-[11px] text-[#FF4D5A]">{replyError}</p>}
 
       {!thread.isLocked && (
         <>
@@ -1824,19 +1824,19 @@ function ThreadCard({
                 onChange={(e) => setReplyContent(e.target.value)}
                 placeholder="Write a reply…"
                 maxLength={2000}
-                className="flex-1 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
+                className="flex-1 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF]"
               />
               <button
                 type="submit"
                 disabled={posting || !replyContent.trim()}
-                className="px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white text-xs font-bold"
+                className="px-3 py-2 rounded-lg bg-[#FF4D5A] hover:bg-[#E63B48] disabled:opacity-40 text-white text-xs font-bold"
               >
                 {posting ? <Loader2 size={12} className="animate-spin" /> : <Send size={12} />}
               </button>
               <button
                 type="button"
                 onClick={() => { setShowReplyForm(false); setReplyError(null); }}
-                className="px-3 py-2 rounded-lg bg-white/5 text-gray-400 text-xs"
+                className="px-3 py-2 rounded-lg bg-white/5 text-white/60 text-xs"
               >
                 Cancel
               </button>
@@ -1844,7 +1844,7 @@ function ThreadCard({
           ) : (
             <button
               onClick={() => setShowReplyForm(true)}
-              className="flex items-center gap-1.5 text-[11px] text-gray-500 hover:text-blue-400 transition-colors"
+              className="flex items-center gap-1.5 text-[11px] text-white/50 hover:text-[#A8D8FF] transition-colors"
             >
               <Reply size={12} /> Reply
             </button>
@@ -1922,8 +1922,8 @@ function StudentQuizPlayer({
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center h-full text-xs text-gray-500 space-y-2">
-        <Loader2 size={20} className="animate-spin text-cyan-500" />
+      <div className="flex flex-col items-center justify-center h-full text-xs text-white/50 space-y-2">
+        <Loader2 size={20} className="animate-spin text-[#A8D8FF]" />
         <p>Loading Quiz…</p>
       </div>
     );
@@ -1932,8 +1932,8 @@ function StudentQuizPlayer({
   if (error) {
     return (
       <div className="flex flex-col items-center justify-center h-full gap-3 text-center">
-        <AlertCircle className="text-red-400" size={32} />
-        <p className="text-sm text-gray-400">{error}</p>
+        <AlertCircle className="text-[#FF4D5A]" size={32} />
+        <p className="text-sm text-white/60">{error}</p>
         <button onClick={() => window.location.reload()} className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold">
           Retry
         </button>
@@ -1944,11 +1944,11 @@ function StudentQuizPlayer({
   if (!quiz) {
     return (
       <div className="flex flex-col items-center justify-center h-full gap-4 max-w-md mx-auto text-center">
-        <div className="w-16 h-16 rounded-2xl bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center">
-          <ClipboardList className="text-cyan-400" size={32} />
+        <div className="w-16 h-16 rounded-2xl bg-[#A8D8FF]/20 border border-[#A8D8FF]/30 flex items-center justify-center">
+          <ClipboardList className="text-[#A8D8FF]" size={32} />
         </div>
         <h3 className="text-xl font-bold text-white">{lessonTitle} — Quiz</h3>
-        <p className="text-xs text-gray-400">
+        <p className="text-xs text-white/60">
           Review the material for this lesson and mark it complete when you are confident with the concepts.
         </p>
         <button
@@ -1956,8 +1956,8 @@ function StudentQuizPlayer({
           onClick={onMarkComplete}
           className={`flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs transition-all ${
             isCompleted
-              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-              : 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white hover:from-cyan-500'
+              ? 'bg-[#A8D8FF]/20 text-[#A8D8FF] border border-[#A8D8FF]/40'
+              : 'bg-[#FF4D5A] hover:bg-[#E63B48] text-white'
           }`}
         >
           <CheckCircle size={16} />
@@ -1970,11 +1970,11 @@ function StudentQuizPlayer({
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div className="border-b border-white/10 pb-4">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-md">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-[#A8D8FF] bg-[#A8D8FF]/10 px-2.5 py-1 rounded-md">
           Interactive Quiz • Passing Score: {quiz.passingScore}%
         </span>
         <h2 className="text-xl font-black text-white mt-2">{quiz.title}</h2>
-        {quiz.description && <p className="text-xs text-gray-400 mt-1">{quiz.description}</p>}
+        {quiz.description && <p className="text-xs text-white/60 mt-1">{quiz.description}</p>}
       </div>
 
       {result && (
@@ -1982,8 +1982,8 @@ function StudentQuizPlayer({
           role="alert"
           className={`p-5 rounded-2xl border ${
             result.passed
-              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-              : 'bg-red-500/10 border-red-500/30 text-red-300'
+              ? 'bg-[#A8D8FF]/10 border-[#A8D8FF]/30 text-[#A8D8FF]'
+              : 'bg-[#FF4D5A]/10 border-[#FF4D5A]/30 text-[#FF4D5A]'
           } space-y-2`}
         >
           <div className="flex items-center justify-between">
@@ -2006,7 +2006,7 @@ function StudentQuizPlayer({
         {quiz.questions.map((q: any, qIdx: number) => (
           <div key={q.id || qIdx} className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] space-y-3">
             <h4 className="text-xs font-bold text-white flex items-start gap-2">
-              <span className="font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded text-[11px]">
+              <span className="font-mono text-[#A8D8FF] bg-[#A8D8FF]/10 px-2 py-0.5 rounded text-[11px]">
                 Q{qIdx + 1}
               </span>
               {q.question}
@@ -2019,8 +2019,8 @@ function StudentQuizPlayer({
                     key={c.id}
                     className={`flex items-center gap-3 p-3 rounded-xl border text-xs cursor-pointer transition-all ${
                       isSelected
-                        ? 'bg-cyan-500/15 border-cyan-500/50 text-white font-semibold'
-                        : 'bg-white/5 border-white/5 text-gray-300 hover:bg-white/10'
+                        ? 'bg-[#A8D8FF]/15 border-[#A8D8FF]/50 text-white font-semibold'
+                        : 'bg-white/5 border-white/5 text-white/75 hover:bg-white/10'
                     }`}
                   >
                     <input
@@ -2029,7 +2029,7 @@ function StudentQuizPlayer({
                       value={c.id}
                       checked={isSelected}
                       onChange={() => setUserAnswers({ ...userAnswers, [q.id]: c.id })}
-                      className="w-4 h-4 text-cyan-500 focus:ring-cyan-500"
+                      className="w-4 h-4 text-[#A8D8FF] focus:ring-[#A8D8FF]"
                     />
                     <span>{c.text}</span>
                   </label>
@@ -2044,7 +2044,7 @@ function StudentQuizPlayer({
             id="btn-submit-quiz"
             type="submit"
             disabled={submitting}
-            className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 text-white font-bold text-xs shadow-xl shadow-cyan-500/20 transition-all disabled:opacity-50"
+            className="px-6 py-3 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-bold text-xs shadow-xl shadow-[#A8D8FF]/20 transition-all disabled:opacity-50"
           >
             {submitting ? 'Submitting & Grading…' : 'Submit Quiz Answers'}
           </button>
@@ -2054,8 +2054,8 @@ function StudentQuizPlayer({
             onClick={onMarkComplete}
             className={`px-4 py-2.5 rounded-xl border text-xs font-bold transition-all ${
               isCompleted
-                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-                : 'bg-white/5 text-gray-400 border-white/10 hover:bg-white/10'
+                ? 'bg-[#A8D8FF]/20 text-[#A8D8FF] border-[#A8D8FF]/30'
+                : 'bg-white/5 text-white/60 border-white/10 hover:bg-white/10'
             }`}
           >
             {isCompleted ? 'Completed ✓' : 'Mark Completed'}

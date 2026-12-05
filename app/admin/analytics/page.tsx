@@ -17,12 +17,12 @@ interface ProviderData {
 }
 
 const PROVIDER_COLORS: Record<string, string> = {
-  ZAAD: 'from-emerald-500 to-teal-400',
-  EDAHAB: 'from-blue-500 to-cyan-400',
-  EVC_PLUS: 'from-violet-500 to-purple-400',
-  STRIPE: 'from-indigo-500 to-blue-400',
-  MANUAL: 'from-gray-500 to-slate-400',
-  GOLIS_SAHAL: 'from-amber-500 to-orange-400',
+  ZAAD: '',
+  EDAHAB: '',
+  EVC_PLUS: '',
+  STRIPE: '',
+  MANUAL: 'from-[#A8D8FF]',
+  GOLIS_SAHAL: '',
 };
 
 export default function AdminAnalyticsPage() {
@@ -59,17 +59,17 @@ export default function AdminAnalyticsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-white flex items-center gap-2">
-            <BarChart3 size={22} className="text-rose-400" /> Analytics & Revenue
+            <BarChart3 size={22} className="text-[#FF4D5A]" /> Analytics & Revenue
           </h1>
-          <p className="text-sm text-gray-400 mt-1">Platform performance, revenue breakdown, and student insights</p>
+          <p className="text-sm text-white/60 mt-1">Platform performance, revenue breakdown, and student insights</p>
         </div>
-        <button onClick={fetchAll} className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-xs font-bold hover:bg-white/10 transition-all">
+        <button onClick={fetchAll} className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-white/75 text-xs font-bold hover:bg-white/10 transition-all">
           <RefreshCw size={14} className={loading ? 'animate-spin' : ''} /> Refresh
         </button>
       </div>
 
       {loading ? (
-        <div className="flex items-center justify-center py-32 text-gray-400 text-sm">
+        <div className="flex items-center justify-center py-32 text-white/60 text-sm">
           <RefreshCw size={16} className="animate-spin mr-2" /> Loading analytics…
         </div>
       ) : (
@@ -77,14 +77,14 @@ export default function AdminAnalyticsPage() {
           {/* KPI Row */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { label: 'Total Courses', value: stats?.totalCourses || 0, icon: BookOpen, color: 'text-blue-400', bg: 'bg-blue-500/10 border-blue-500/20' },
-              { label: 'Total Students', value: (stats?.totalStudents || 0).toLocaleString(), icon: Users, color: 'text-violet-400', bg: 'bg-violet-500/10 border-violet-500/20' },
-              { label: 'Total Revenue', value: `$${(stats?.totalRevenue || 0).toLocaleString()}`, icon: DollarSign, color: 'text-emerald-400', bg: 'bg-emerald-500/10 border-emerald-500/20' },
-              { label: 'Recent Sales', value: stats?.recentEnrollments?.length || 0, icon: TrendingUp, color: 'text-amber-400', bg: 'bg-amber-500/10 border-amber-500/20' },
+              { label: 'Total Courses', value: stats?.totalCourses || 0, icon: BookOpen, color: 'text-[#A8D8FF]', bg: 'bg-[#A8D8FF]/10 border-[#A8D8FF]/20' },
+              { label: 'Total Students', value: (stats?.totalStudents || 0).toLocaleString(), icon: Users, color: 'text-[#A8D8FF]', bg: 'bg-[#A8D8FF]/10 border-[#A8D8FF]/20' },
+              { label: 'Total Revenue', value: `$${(stats?.totalRevenue || 0).toLocaleString()}`, icon: DollarSign, color: 'text-[#A8D8FF]', bg: 'bg-[#A8D8FF]/10 border-[#A8D8FF]/20' },
+              { label: 'Recent Sales', value: stats?.recentEnrollments?.length || 0, icon: TrendingUp, color: 'text-[#A8D8FF]', bg: 'bg-[#A8D8FF]/10 border-[#A8D8FF]/20' },
             ].map(({ label, value, icon: Icon, color, bg }) => (
               <div key={label} className="p-5 rounded-2xl border border-white/10 bg-white/[0.03] space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">{label}</span>
+                  <span className="text-xs font-bold text-white/60 uppercase tracking-wider">{label}</span>
                   <div className={`p-2 rounded-xl border ${bg}`}>
                     <Icon size={16} className={color} />
                   </div>
@@ -98,7 +98,7 @@ export default function AdminAnalyticsPage() {
           {providers.length > 0 && (
             <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
               <h2 className="text-lg font-extrabold text-white mb-5 flex items-center gap-2">
-                <DollarSign size={18} className="text-emerald-400" /> Revenue by Payment Provider
+                <DollarSign size={18} className="text-[#A8D8FF]" /> Revenue by Payment Provider
               </h2>
               <div className="space-y-4">
                 {providers
@@ -107,15 +107,15 @@ export default function AdminAnalyticsPage() {
                     const name = p.provider || 'Unknown';
                     const revenue = p._sum.amountPaid || 0;
                     const pct = totalProviderRevenue > 0 ? Math.round((revenue / totalProviderRevenue) * 100) : 0;
-                    const gradient = PROVIDER_COLORS[name] || 'from-gray-500 to-slate-400';
+                    const gradient = PROVIDER_COLORS[name] || 'from-[#A8D8FF]';
                     return (
                       <div key={name} className="space-y-1.5">
                         <div className="flex items-center justify-between text-sm">
                           <span className="font-bold text-white">{name}</span>
                           <div className="flex items-center gap-3 text-right">
-                            <span className="text-gray-400 text-xs">{p._count} sales</span>
-                            <span className="font-extrabold text-emerald-400">${revenue.toLocaleString()}</span>
-                            <span className="text-gray-500 text-xs w-8 text-right">{pct}%</span>
+                            <span className="text-white/60 text-xs">{p._count} sales</span>
+                            <span className="font-extrabold text-[#A8D8FF]">${revenue.toLocaleString()}</span>
+                            <span className="text-white/50 text-xs w-8 text-right">{pct}%</span>
                           </div>
                         </div>
                         <div className="h-2 rounded-full bg-white/5 overflow-hidden">
@@ -136,16 +136,16 @@ export default function AdminAnalyticsPage() {
             <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
               <div className="flex items-center justify-between mb-5">
                 <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
-                  <TrendingUp size={18} className="text-amber-400" /> Recent Completed Sales
+                  <TrendingUp size={18} className="text-[#A8D8FF]" /> Recent Completed Sales
                 </h2>
-                <a href="/admin/enrollments" className="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1">
+                <a href="/admin/enrollments" className="text-xs font-bold text-[#A8D8FF] hover:text-[#A8D8FF] flex items-center gap-1">
                   View All <ArrowUpRight size={12} />
                 </a>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-white/10 text-xs font-bold text-gray-400 uppercase tracking-wider">
+                    <tr className="border-b border-white/10 text-xs font-bold text-white/60 uppercase tracking-wider">
                       <th className="text-left pb-3">Student</th>
                       <th className="text-left pb-3">Course</th>
                       <th className="text-right pb-3">Amount</th>
@@ -156,10 +156,10 @@ export default function AdminAnalyticsPage() {
                       <tr key={enr.id} className="hover:bg-white/[0.02]">
                         <td className="py-3">
                           <p className="font-bold text-white">{enr.user?.name}</p>
-                          <p className="text-xs text-gray-400">{enr.user?.email}</p>
+                          <p className="text-xs text-white/60">{enr.user?.email}</p>
                         </td>
-                        <td className="py-3 text-gray-300 text-xs">{enr.course?.title}</td>
-                        <td className="py-3 text-right font-bold text-emerald-400">${enr.amountPaid || 0}</td>
+                        <td className="py-3 text-white/75 text-xs">{enr.course?.title}</td>
+                        <td className="py-3 text-right font-bold text-[#A8D8FF]">${enr.amountPaid || 0}</td>
                       </tr>
                     ))}
                   </tbody>

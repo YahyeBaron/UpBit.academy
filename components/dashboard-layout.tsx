@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -12,6 +12,8 @@ import {
   Zap,
   LogOut,
   Compass,
+  Menu,
+  X,
 } from 'lucide-react';
 import { UserButton, useUser, SignOutButton, ClerkLoaded, ClerkLoading } from '@clerk/nextjs';
 import { MOCK_STUDENT } from '@/lib/data';
@@ -22,47 +24,60 @@ import Logo from '@/components/logo';
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const { user, isLoaded } = useUser();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
     { href: '/dashboard', label: 'Overview', icon: LayoutDashboard },
     { href: '/dashboard/my-courses', label: 'My Courses', icon: BookOpen },
     { href: '/roadmap', label: 'Learning Path', icon: Compass },
     { href: '/dashboard/achievements', label: 'Achievements', icon: Award },
-    { href: '/dashboard/profile', label: 'Profile Settings', icon: UserIcon },
+    { href: '/dashboard/profile', label: 'Profile', icon: UserIcon },
   ];
 
   const displayName = isLoaded && user ? user.fullName || user.firstName || MOCK_STUDENT.name : MOCK_STUDENT.name;
   const avatarUrl = isLoaded && user ? user.imageUrl : MOCK_STUDENT.avatar;
 
   return (
-    <div className="min-h-screen bg-[#000000] text-white flex flex-col font-sans selection:bg-[#4d65ff] selection:text-white">
-      {/* Dashboard Topbar */}
-      <header className="h-16 border-b border-white/10 bg-black/80 backdrop-blur-xl px-6 flex items-center justify-between sticky top-0 z-40">
-        <div className="flex items-center gap-4">
+    <div className="min-h-screen bg-[#050914] text-white flex flex-col font-sans selection:bg-[#A8D8FF] selection:text-[#050914]">
+      {/* ── Dashboard Topbar ── */}
+      <header className="h-16 border-b border-[#A8D8FF]/15 bg-[#050914]/90 backdrop-blur-xl px-4 md:px-6 flex items-center justify-between sticky top-0 z-40">
+        {/* Left: Mobile drawer toggle + Logo + badge */}
+        <div className="flex items-center gap-3 flex-shrink-0">
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            className="md:hidden inline-flex items-center justify-center p-2 rounded-xl border border-[#A8D8FF]/25 bg-[#0A1124] text-white hover:border-[#A8D8FF] transition-colors"
+            aria-label="Toggle Dashboard Menu"
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
           <Link href="/" className="flex items-center gap-2">
-            <Logo imageSize={36} />
+            <Logo imageSize={32} />
           </Link>
-          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#4d65ff]/15 text-[#a5b4fc] border border-[#4d65ff]/30 uppercase tracking-wider font-space-grotesk">
+          <span className="hidden sm:inline px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#A8D8FF]/15 text-[#A8D8FF] border border-[#A8D8FF]/30 uppercase tracking-wider font-space-grotesk">
             Student Portal
           </span>
         </div>
 
-        {/* Right Stats & Profile */}
-        <div className="flex items-center gap-6">
-          {/* Streak Counter */}
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-500/10 border border-orange-500/30 text-orange-400 text-xs font-bold font-space-grotesk">
-            <Flame size={16} className="fill-orange-400" />
-            <span>{MOCK_STUDENT.streak} Day Streak!</span>
+        {/* Right: stats + avatar */}
+        <div className="flex items-center gap-2 md:gap-3 flex-shrink-0">
+          {/* Streak */}
+          <div className="flex items-center gap-1 md:gap-1.5 px-2 md:px-3 py-1.5 rounded-xl bg-[#FF4D5A]/15 border border-[#FF4D5A]/35 text-[#FF4D5A] text-xs font-bold font-space-grotesk">
+            <Flame size={15} className="shrink-0" />
+            <span className="hidden sm:inline">{MOCK_STUDENT.streak} Day Streak!</span>
+            <span className="sm:hidden text-[11px]">{MOCK_STUDENT.streak}d</span>
           </div>
 
-          {/* XP Points */}
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#4d65ff]/10 border border-[#4d65ff]/30 text-[#a5b4fc] text-xs font-bold font-space-grotesk">
-            <Zap size={16} className="fill-[#4d65ff]" />
-            <span>{MOCK_STUDENT.totalPoints} XP</span>
+          {/* XP */}
+          <div className="flex items-center gap-1 md:gap-1.5 px-2 md:px-3 py-1.5 rounded-xl bg-[#A8D8FF]/15 border border-[#A8D8FF]/30 text-[#A8D8FF] text-xs font-bold font-space-grotesk">
+            <Zap size={15} className="shrink-0" />
+            <span className="hidden sm:inline">{MOCK_STUDENT.totalPoints} XP</span>
+            <span className="sm:hidden text-[11px]">{MOCK_STUDENT.totalPoints}</span>
           </div>
 
-          {/* User Avatar / Clerk UserButton */}
-          <div className="flex items-center gap-3">
+          {/* Avatar */}
+          <div className="flex items-center gap-2 md:gap-3">
             {isLoaded && user ? (
               <>
                 <ClerkLoaded>
@@ -70,9 +85,9 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                     appearance={{
                       elements: {
                         avatarBox: {
-                          width: '36px',
-                          height: '36px',
-                          border: '2px solid rgba(77, 101, 255, 0.4)',
+                          width: '34px',
+                          height: '34px',
+                          border: '2px solid #A8D8FF',
                           borderRadius: '50%',
                         },
                       },
@@ -80,31 +95,63 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                   />
                 </ClerkLoaded>
                 <ClerkLoading>
-                  <div className="w-9 h-9 rounded-full bg-white/10 animate-pulse border border-[#4d65ff]/40" />
+                  <div className="w-8 h-8 rounded-full bg-[#A8D8FF]/15 animate-pulse border border-[#A8D8FF]/40" />
                 </ClerkLoading>
               </>
             ) : (
-              <div className="relative w-9 h-9 rounded-full overflow-hidden border border-[#4d65ff]/40">
+              <div className="relative w-8 h-8 rounded-full overflow-hidden border border-[#A8D8FF]/40">
                 <Image src={avatarUrl} alt={displayName} fill className="object-cover" />
               </div>
             )}
-            <div className="hidden sm:block text-left">
+            <div className="hidden lg:block text-left">
               <p className="text-xs font-bold text-white font-space-grotesk">{displayName}</p>
-              <p className="text-[10px] text-gray-400">{MOCK_STUDENT.level}</p>
+              <p className="text-[10px] text-[#A8D8FF]/70">{MOCK_STUDENT.level}</p>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Main Container */}
-      <div className="flex-1 flex">
-        {/* Sidebar */}
-        <aside className="w-64 border-r border-white/10 bg-[#080c1e] p-6 flex flex-col justify-between hidden md:flex shrink-0">
-          <div className="space-y-2">
-            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-4 px-3 font-space-grotesk">
+      {/* Mobile Dropdown Drawer (no bottom bar) */}
+      {mobileMenuOpen && (
+        <div className="md:hidden border-b border-[#A8D8FF]/20 bg-[#0A1124] px-4 py-4 space-y-2 z-30">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold font-space-grotesk transition-all ${
+                  isActive
+                    ? 'bg-[#FF4D5A] text-white font-bold'
+                    : 'text-white/80 hover:text-white hover:bg-[#A8D8FF]/10'
+                }`}
+              >
+                <Icon size={17} className={isActive ? 'text-white' : 'text-[#A8D8FF]'} />
+                {item.label}
+              </Link>
+            );
+          })}
+          <div className="pt-2 border-t border-[#A8D8FF]/15">
+            <SignOutButton>
+              <button className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-[#FF4D5A] hover:bg-[#FF4D5A]/15 transition-colors">
+                <LogOut size={17} />
+                Sign Out
+              </button>
+            </SignOutButton>
+          </div>
+        </div>
+      )}
+
+      {/* ── Body ── */}
+      <div className="flex-1 flex overflow-x-hidden">
+        {/* Sidebar — md+ only */}
+        <aside className="w-64 border-r border-[#A8D8FF]/15 bg-[#0A1124] p-6 flex-col justify-between hidden md:flex shrink-0">
+          <div className="space-y-1">
+            <p className="text-[10px] font-bold text-[#A8D8FF]/70 uppercase tracking-wider mb-4 px-3 font-space-grotesk">
               Navigation
             </p>
-
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = pathname === item.href;
@@ -114,21 +161,20 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                   href={item.href}
                   className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold font-space-grotesk transition-all ${
                     isActive
-                      ? 'bg-gradient-to-r from-[#2563eb] to-[#3b82f6] text-white shadow-lg shadow-blue-500/25 border border-blue-400/30 font-bold'
-                      : 'text-gray-300 hover:text-white hover:bg-white/10'
+                      ? 'bg-[#FF4D5A] text-white shadow-lg shadow-[#FF4D5A]/25 border border-[#FF4D5A]'
+                      : 'text-white/80 hover:text-white hover:bg-[#A8D8FF]/10'
                   }`}
                 >
-                  <Icon size={18} className={isActive ? 'text-white' : 'text-blue-400'} />
+                  <Icon size={18} className={isActive ? 'text-white' : 'text-[#A8D8FF]'} />
                   {item.label}
                 </Link>
               );
             })}
           </div>
 
-          {/* Bottom actions */}
-          <div className="pt-6 border-t border-white/10">
+          <div className="pt-6 border-t border-[#A8D8FF]/15">
             <SignOutButton>
-              <button className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-gray-400 hover:text-red-400 hover:bg-red-500/10 transition-colors">
+              <button className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-white/75 hover:text-[#FF4D5A] hover:bg-[#FF4D5A]/10 transition-colors">
                 <LogOut size={18} />
                 Sign Out
               </button>
@@ -136,8 +182,8 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           </div>
         </aside>
 
-        {/* Dashboard Body */}
-        <main className="flex-1 p-6 md:p-10 overflow-y-auto">{children}</main>
+        {/* Main content */}
+        <main className="flex-1 p-4 md:p-10 overflow-y-auto">{children}</main>
       </div>
     </div>
   );

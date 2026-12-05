@@ -19,13 +19,13 @@ export default function AdminLogoutBtn({ adminName }: { adminName?: string }) {
   return (
     <div className="flex items-center gap-3">
       {adminName && (
-        <span className="text-xs font-bold text-gray-300 hidden sm:inline-block">
+        <span className="text-xs font-bold text-white/80 hidden sm:inline-block">
           {adminName}
         </span>
       )}
       <button
         onClick={handleLogout}
-        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 text-xs font-bold transition-all"
+        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FF4D5A]/15 border border-[#FF4D5A]/35 text-[#FF4D5A] hover:bg-[#FF4D5A] hover:text-white text-xs font-bold transition-all"
         title="Sign Out of Admin Portal"
       >
         <LogOut size={13} /> Exit Studio

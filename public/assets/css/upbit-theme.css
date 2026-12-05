@@ -120,12 +120,12 @@ body {
 
 
 /* ============================================================
-   COURSES SECTION â€” card grid
+   COURSES SECTION - card grid (4-Color System)
    ============================================================ */
 
 /* Section wrapper */
 .section_courses {
-  background: #07080f;
+  background: #050914;
   padding: 80px 0;
 }
 .section_courses .section-label {
@@ -135,21 +135,21 @@ body {
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #B23FE0;
+  color: #A8D8FF;
   margin-bottom: 1rem;
 }
 .section_courses .section-heading {
   font-family: 'Space Grotesk', sans-serif;
   font-size: clamp(1.75rem, 4vw, 2.75rem);
   font-weight: 700;
-  color: #ffffff;
+  color: #FFFFFF;
   margin: 0 0 0.75rem;
   line-height: 1.15;
 }
 .section_courses .section-subheading {
   font-family: 'Inter', sans-serif;
   font-size: 1.0625rem;
-  color: rgba(255,255,255,0.55);
+  color: rgba(255, 255, 255, 0.72);
   margin: 0 0 3rem;
   max-width: 540px;
 }
@@ -163,14 +163,14 @@ body {
 @media (max-width: 991px) {
   .courses-grid { grid-template-columns: repeat(2, 1fr); }
 }
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .courses-grid { grid-template-columns: 1fr; }
 }
 
 /* Card */
 .course-card {
-  background: #0e1120;
-  border: 1px solid rgba(77,101,255,0.18);
+  background: #0A1124;
+  border: 1px solid rgba(168, 216, 255, 0.22);
   border-radius: 18px;
   overflow: hidden;
   display: flex;
@@ -180,8 +180,8 @@ body {
 }
 .course-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 20px 50px rgba(77,101,255,0.18);
-  border-color: rgba(77,101,255,0.5);
+  box-shadow: 0 20px 50px rgba(5, 9, 20, 0.65);
+  border-color: #A8D8FF;
 }
 
 /* Thumbnail */
@@ -189,7 +189,7 @@ body {
   position: relative;
   width: 100%;
   aspect-ratio: 16/9;
-  background: linear-gradient(135deg, #0d1230 0%, #1a1050 60%, #0a0a1a 100%);
+  background: #0A1124;
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -210,7 +210,7 @@ body {
   justify-content: center;
   opacity: 0;
   transition: opacity 0.2s;
-  background: rgba(10,10,20,0.45);
+  background: rgba(5, 9, 20, 0.6);
   backdrop-filter: blur(2px);
 }
 .course-card:hover .course-card__preview-btn { opacity: 1; }
@@ -218,23 +218,22 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255,255,255,0.12);
-  border: 1px solid rgba(255,255,255,0.25);
-  color: #fff;
+  background: #FF4D5A;
+  border: 1px solid #FF4D5A;
+  color: #FFFFFF;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 700;
   padding: 8px 18px;
   border-radius: 100px;
-  backdrop-filter: blur(4px);
 }
 .course-card__badge {
   position: absolute;
   bottom: 12px;
   left: 12px;
-  background: rgba(10,10,20,0.85);
-  border: 1px solid rgba(255,255,255,0.15);
-  color: #fff;
+  background: rgba(5, 9, 20, 0.88);
+  border: 1px solid rgba(168, 216, 255, 0.35);
+  color: #FFFFFF;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
@@ -242,27 +241,27 @@ body {
   border-radius: 100px;
   backdrop-filter: blur(6px);
 }
-.course-card__badge.beginner  { border-color: #22c55e55; color: #4ade80; }
-.course-card__badge.intermediate { border-color: #f59e0b55; color: #fbbf24; }
-.course-card__badge.advanced  { border-color: #ef444455; color: #f87171; }
+.course-card__badge.beginner  { border-color: #A8D8FF; color: #A8D8FF; }
+.course-card__badge.intermediate { border-color: #FFFFFF; color: #FFFFFF; }
+.course-card__badge.advanced  { border-color: #FF4D5A; color: #FF4D5A; }
 .course-card__bookmark {
   position: absolute;
   top: 12px;
   right: 12px;
   width: 36px;
   height: 36px;
-  background: rgba(10,10,20,0.75);
-  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(5, 9, 20, 0.8);
+  border: 1px solid rgba(168, 216, 255, 0.25);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255,255,255,0.6);
+  color: #A8D8FF;
   font-size: 1rem;
   backdrop-filter: blur(4px);
   transition: color 0.2s, border-color 0.2s;
 }
-.course-card:hover .course-card__bookmark { color: #fff; border-color: rgba(255,255,255,0.4); }
+.course-card:hover .course-card__bookmark { color: #FFFFFF; border-color: #A8D8FF; }
 
 /* Body */
 .course-card__body {
@@ -284,30 +283,30 @@ body {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: #fff;
+  color: #FFFFFF;
 }
-.course-card__rating .star { color: #f59e0b; font-size: 0.875rem; }
-.course-card__rating .count { color: rgba(255,255,255,0.45); font-weight: 400; }
+.course-card__rating .star { color: #FF4D5A; font-size: 0.875rem; }
+.course-card__rating .count { color: rgba(255, 255, 255, 0.55); font-weight: 400; }
 .course-card__duration {
   display: flex;
   align-items: center;
   gap: 5px;
   font-family: 'Inter', sans-serif;
   font-size: 0.8rem;
-  color: rgba(255,255,255,0.45);
+  color: rgba(168, 216, 255, 0.78);
 }
 .course-card__title {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 1.125rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #FFFFFF;
   line-height: 1.3;
   margin: 0 0 0.5rem;
 }
 .course-card__desc {
   font-family: 'Inter', sans-serif;
   font-size: 0.875rem;
-  color: rgba(255,255,255,0.5);
+  color: rgba(255, 255, 255, 0.7);
   line-height: 1.6;
   margin: 0 0 1rem;
   display: -webkit-box;
@@ -323,7 +322,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid rgba(255,255,255,0.07);
+  border-top: 1px solid rgba(168, 216, 255, 0.14);
   padding-top: 0.875rem;
 }
 .course-card__mentor {
@@ -332,13 +331,14 @@ body {
   gap: 8px;
   font-family: 'Inter', sans-serif;
   font-size: 0.8125rem;
-  color: rgba(255,255,255,0.55);
+  color: rgba(255, 255, 255, 0.72);
 }
 .course-card__mentor-icon {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #B23FE0, #EC3B87);
+  background: #FF4D5A;
+  color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -351,31 +351,26 @@ body {
   gap: 5px;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.875rem;
-  font-weight: 600;
-  color: #4d65ff;
+  font-weight: 700;
+  color: #A8D8FF;
   text-decoration: none;
   transition: gap 0.2s, color 0.2s;
 }
-.course-card:hover .course-card__cta { color: #7b8fff; gap: 9px; }
+.course-card:hover .course-card__cta { color: #FF4D5A; gap: 9px; }
 
 /* Decorative glows inside thumbnails */
 .thumb-glow {
   position: absolute;
   border-radius: 50%;
   filter: blur(40px);
-  opacity: 0.45;
+  opacity: 0.35;
   pointer-events: none;
 }
 
-/* Fluid Design */
-:root{--font-from:18;--font-to:20;--vw-from:calc(1920 / 100);--vw-to:calc(2400 / 100);--coefficient:calc((var(--font-to) - var(--font-from)) / (var(--vw-to) - var(--vw-from)));--base:calc((var(--font-from) - var(--vw-from) * var(--coefficient)) / 16);}html{font-size:calc(var(--base) * 1rem + var(--coefficient) * 1vw);}@media screen and (max-width: 1920px){:root{--font-from:16;--font-to:18;--vw-from:calc(1440 / 100);--vw-to:calc(1920 / 100);}}@media screen and (max-width: 1440px){:root{--font-from:14;--font-to:16;--vw-from:calc(479 / 100);--vw-to:calc(1440 / 100);}}@media screen and (max-width: 479px){:root{--font-from:12;--font-to:16;--vw-from:calc(1 / 100);--vw-to:calc(479 / 100);}}
-
-
-
-/* Focus state style for keyboard navigation for the focusable elements */
+/* Focus state style for keyboard navigation */
 *[tabindex]:focus-visible,
   input[type="file"]:focus-visible {
-   outline: 0.125rem solid #4d65ff;
+   outline: 0.125rem solid #A8D8FF;
    outline-offset: 0.125rem;
 }
 
@@ -617,15 +612,13 @@ section,
 
 
 
-/* Chamfered buttons â€” the outline follows angled corners, which a
-   border can't do. Two clipped layers: ::before = edge, ::after = fill.
-   Geometry and state colours live here; type, padding and text colour
-   stay editable on .button.is-chamfer / .is-white in the Designer. */
+/* Chamfered buttons — Hot Coral CTA, White secondary, Midnight Navy outline */
 .button.is-chamfer {
   --btn-chamfer: 12px;
   --btn-chamfer-in: 11px;
-  --btn-edge: rgba(255, 255, 255, 0.75);
-  --btn-fill: #000000;
+  --btn-edge: rgba(168, 216, 255, 0.75);
+  --btn-fill: #050914;
+  color: #FFFFFF;
 }
 .button.is-chamfer::before,
 .button.is-chamfer::after {
@@ -659,83 +652,83 @@ section,
   );
 }
 
-/* Outline variant â€” nav */
-.button.is-chamfer:hover  { --btn-edge: #ffffff; --btn-fill: #141414; }
-.button.is-chamfer:active { --btn-edge: #ffffff; --btn-fill: #292929; }
+/* Outline variant */
+.button.is-chamfer:hover  { --btn-edge: #A8D8FF; --btn-fill: #0A1124; }
+.button.is-chamfer:active { --btn-edge: #FFFFFF; --btn-fill: #101B36; }
 .button.is-chamfer:focus-visible {
-  --btn-edge: #ffffff;
-  --btn-fill: #141414;
+  --btn-edge: #A8D8FF;
+  --btn-fill: #0A1124;
   outline: none;
 }
 .button.is-chamfer:focus-visible::after {
   top: 2px; right: 2px; bottom: 2px; left: 2px;
 }
 
-/* Solid white variant â€” in-page CTAs */
+/* Solid white variant — in-page CTAs */
 .button.is-chamfer.is-white {
   --btn-chamfer: 14px;
   --btn-chamfer-in: 13.4px;
-  --btn-edge: #ffffff;
-  --btn-fill: #ffffff;
+  --btn-edge: #FFFFFF;
+  --btn-fill: #FFFFFF;
+  color: #050914;
 }
-.button.is-chamfer.is-white:hover  { --btn-edge: #ffffff; --btn-fill: #e8e8e8; }
-.button.is-chamfer.is-white:active { --btn-edge: #ffffff; --btn-fill: #d0d0d0; }
-/* Focus inverts â€” a lighter ring would be invisible on a white fill */
+.button.is-chamfer.is-white:hover  { --btn-edge: #A8D8FF; --btn-fill: #A8D8FF; color: #050914; }
+.button.is-chamfer.is-white:active { --btn-edge: #A8D8FF; --btn-fill: #FFFFFF; color: #050914; }
 .button.is-chamfer.is-white:focus-visible {
-  --btn-edge: #ffffff;
-  --btn-fill: #000000;
-  color: #ffffff;
+  --btn-edge: #A8D8FF;
+  --btn-fill: #050914;
+  color: #FFFFFF;
 }
 .button.is-chamfer.is-white:focus-visible::after {
   top: 1px; right: 1px; bottom: 1px; left: 1px;
 }
 
-/* Solid white variant 2 â€” in-page CTAs */
+/* Solid white variant 2 — in-page CTAs */
 .button.is-chamfer.is-white2 {
   --btn-chamfer: 14px;
   --btn-chamfer-in: 13.4px;
-  --btn-edge: #ffffff;
-  --btn-fill: #ffffff;
+  --btn-edge: #FFFFFF;
+  --btn-fill: #FFFFFF;
+  color: #050914;
 }
-.button.is-chamfer.is-white2:hover  { --btn-edge: #ffffff; --btn-fill: #e8e8e8; }
-.button.is-chamfer.is-white2:active { --btn-edge: #ffffff; --btn-fill: #d0d0d0; }
-/* Focus inverts â€” a lighter ring would be invisible on a white fill */
+.button.is-chamfer.is-white2:hover  { --btn-edge: #A8D8FF; --btn-fill: #A8D8FF; color: #050914; }
+.button.is-chamfer.is-white2:active { --btn-edge: #A8D8FF; --btn-fill: #FFFFFF; color: #050914; }
 .button.is-chamfer.is-white2:focus-visible {
-  --btn-edge: #ffffff;
-  --btn-fill: #000000;
-  color: #ffffff;
+  --btn-edge: #A8D8FF;
+  --btn-fill: #050914;
+  color: #FFFFFF;
 }
 .button.is-chamfer.is-white2:focus-visible::after {
   top: 1px; right: 1px; bottom: 1px; left: 1px;
 }
 
-/* Gradient variant â€” white text, transparent border */
+/* Primary CTA variant — Hot Coral (#FF4D5A) */
 .button.is-chamfer.is-grad {
   --btn-chamfer: 12px;
-  --btn-chamfer-in: 12px;          /* same as outer, since fill has no inset */
+  --btn-chamfer-in: 12px;
   --btn-edge: transparent;
-  --btn-fill: #a855f7;             /* fallback colour behind the gradient */
-  --btn-fill-image: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
-  color: #ffffff;
+  --btn-fill: #FF4D5A;
+  --btn-fill-image: none;
+  background-color: #FF4D5A !important;
+  color: #FFFFFF !important;
 }
 .button.is-chamfer.is-grad::after {
-  top: 0; right: 0; bottom: 0; left: 0;   /* gradient fills the full shape */
-  background-image: var(--btn-fill-image);
-  transition: background-color 200ms ease, filter 200ms ease;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background-color: #FF4D5A;
+  background-image: none;
+  transition: background-color 200ms ease;
 }
-/* Keep the edge transparent and the text white in every state */
 .button.is-chamfer.is-grad:hover,
 .button.is-chamfer.is-grad:active,
 .button.is-chamfer.is-grad:focus-visible {
   --btn-edge: transparent;
-  --btn-fill: #B23FE0;
-  color: #ffffff;
+  --btn-fill: #E63B48;
+  color: #FFFFFF !important;
   outline: none;
 }
-/* Gradients can't be darkened via a colour variable, so use brightness */
 .button.is-chamfer.is-grad:hover::after,
-.button.is-chamfer.is-grad:focus-visible::after { filter: brightness(0.92); }
-.button.is-chamfer.is-grad:active::after        { filter: brightness(0.8); }
+.button.is-chamfer.is-grad:focus-visible::after { background-color: #E63B48; }
+.button.is-chamfer.is-grad:active::after        { background-color: #E63B48; }
 .button.is-chamfer.is-grad:focus-visible::after {
   top: 0; right: 0; bottom: 0; left: 0;
 }
@@ -1123,3 +1116,445 @@ section,
   z-index: 1 !important;
 }
 
+
+/* ============================================================
+   STRICT 4-COLOR PALETTE OVERRIDES FOR WEBFLOW SECTIONS
+   Midnight Navy (#050914 / #0A1124), Ice Blue (#A8D8FF),
+   Hot Coral (#FF4D5A), White (#FFFFFF)
+   Preserves white bands, white bg images, and original images.
+   ============================================================ */
+
+body {
+  background-color: #050914;
+  color: #FFFFFF;
+}
+
+/* Preserved white/light bands & crisp Midnight Navy typography */
+.theme-light,
+.theme-light.yellow,
+.section_report_industry.theme-light,
+.section_cohort.theme-light,
+.section_steps.theme-light {
+  background-color: #FFFFFF !important;
+  color: #050914 !important;
+}
+
+.theme-light2,
+.section_curriculum.theme-light2 {
+  background-color: #FFFFFF !important;
+  color: #050914 !important;
+}
+
+.theme-light .text-color-secondary,
+.theme-light2 .text-color-secondary,
+.section_curriculum.theme-light2 .text-color-secondary {
+  color: rgba(5, 9, 20, 0.72) !important;
+}
+
+.bg-color-gradient {
+  background-image: linear-gradient(#050914, #0A1124 60%) !important;
+}
+.bg-color-gradient:where(.w-variant-c7dc261d-98a9-0092-b749-aee37df9c89c) {
+  background-image: linear-gradient(#0A1124 40%, #050914) !important;
+}
+.bg-color-gradient:where(.w-variant-94b7a6a9-0291-ea5d-60eb-dd7ec3aaa98d),
+.bg-color-gradient:where(.w-variant-3cad9033-ece1-f28e-7034-9fa6f23fce88),
+.bg-color-gradient:where(.w-variant-ad7b7eb2-14de-3b61-af1e-d562266c80e7) {
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+}
+
+/* Preserved distinct card backgrounds */
+.bg-overlay-label {
+  background-color: #0A1124 !important;
+}
+.bg-overlay-label.curriculum-light,
+.bg-overlay-label:where(.w-variant-27f381b4-b84d-fdc6-755e-c5fa450ecc6f) {
+  background-color: #FFFFFF !important;
+}
+.bg-overlay-label.fde-lab,
+.bg-overlay-label.curriculum {
+  background-color: #0A1124 !important;
+  background-image: none !important;
+}
+.bg-overlay-label.glass,
+.bg-overlay-label:where(.w-variant-951cf188-2c20-4f1d-8414-bdde461f03c5),
+.bg-overlay-label:where(.w-variant-ae3fc83c-2bc2-4a87-c03f-8c460d4d46a4),
+.bg-overlay-label:where(.w-variant-c6636576-691e-40bb-a563-22d068297117) {
+  background-color: rgba(168, 216, 255, 0.08) !important;
+  background-image: none !important;
+  opacity: 1 !important;
+}
+.bg-overlay-label:where(.w-variant-087d41bd-28f8-4f22-4d7a-80659bfe94cb),
+.bg-overlay-label:where(.w-variant-f8b668f9-f9c9-bb99-173d-b32171a533d7),
+.bg-overlay-label:where(.w-variant-a323163a-6fcd-13db-c5aa-b23f53a0ec57),
+.bg-overlay-label:where(.w-variant-3b8a2659-7591-64d6-44f8-10a660c15d54) {
+  background-color: #0A1124 !important;
+  background-image: none !important;
+}
+
+.border-color-grad {
+  background: rgba(168, 216, 255, 0.45) !important;
+}
+.border-color-grad:where(.w-variant-ae3fc83c-2bc2-4a87-c03f-8c460d4d46a4),
+.border-color-grad:where(.w-variant-c6636576-691e-40bb-a563-22d068297117),
+.border-color-grad.glass {
+  border-color: rgba(168, 216, 255, 0.3) !important;
+}
+
+/* Text gradients & accent typography -> Ice Blue / Hot Coral / White */
+.text-gradient,
+.text-grad2,
+.text-grad3,
+.text-grad4,
+.heading-style-display.gradient,
+.fde_lab_slider_title,
+.text_str.purple,
+.text_str.yellow {
+  background: none !important;
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: #A8D8FF !important;
+}
+.theme-light .text-gradient,
+.theme-light2 .text-gradient,
+.section_curriculum.theme-light2 .text-gradient {
+  color: #FF4D5A !important;
+}
+.text-color-pink,
+.text-color-orange,
+.text-color-yellow,
+.text-color-yellow-dark,
+.label-cur.text-color-pink,
+.label-cur.text-color-yellow-dark {
+  color: #050914 !important;
+}
+.text-color-pink {
+  color: #FF4D5A !important;
+}
+.text-color-yellow-dark {
+  color: #050914 !important;
+}
+.font-space-grotesk.text-color-light-purple,
+.text-color-purple {
+  color: #A8D8FF !important;
+}
+.text-color-lighter {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+/* Curriculum card icons & tags */
+.tag-text-curr {
+  color: #050914 !important;
+  background-color: #A8D8FF !important;
+}
+.circle_icon-wrap-curr {
+  background-color: #FF4D5A !important;
+  color: #FFFFFF !important;
+}
+.circle_icon-wrap-curr.yellow {
+  background-color: #050914 !important;
+  color: #A8D8FF !important;
+}
+
+/* Cards & Sliders across homepage sections */
+.card_wrap_fde,
+.card_wrap_adds,
+.cohort_block,
+.media-stat-card,
+.news_item,
+.cta_sticky,
+.fde_lab_slider_slide-bg,
+.card_wrap_fde.salary {
+  background: #0A1124 !important;
+  background-image: none !important;
+  border-color: rgba(168, 216, 255, 0.22) !important;
+  color: #FFFFFF !important;
+}
+.card_wrap_adds .purple_wrap {
+  background-color: #050914 !important;
+}
+.swiper-slide.highlight-borders,
+.swiper-slide.highlight-borders-stats,
+.str_wrap,
+.div-block {
+  background: rgba(168, 216, 255, 0.28) !important;
+  background-image: none !important;
+}
+.pick_path_card,
+.pick_path_card._2,
+.pick_path_card._3,
+.card_webinar,
+.card_how-fde-works,
+.form_fde,
+.form_brochure,
+.form_enterprise,
+.form_fde_webinar,
+.tab_fde_content {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border-color: rgba(168, 216, 255, 0.65) !important;
+  color: #050914 !important;
+}
+.icon_path,
+.icon_path._2,
+.icon_path._3 {
+  background: #A8D8FF !important;
+  background-image: none !important;
+}
+.form_fde.form-class.otp-form-wrapper.aim-report,
+.form_fde.form-class.otp-form-wrapper.fde-new {
+  background-color: #0A1124 !important;
+  border-color: rgba(168, 216, 255, 0.25) !important;
+  color: #FFFFFF !important;
+}
+
+/* Process Steps (White section) & Lines */
+.process_step_number,
+.number-wrap,
+.number-wrap.gradient {
+  background: #FF4D5A !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+}
+.process_step_line-fill,
+.line1,
+.line2,
+.line3,
+.circle1,
+.circle1._2,
+.circle1._3,
+.progress_circle,
+.progress_progress-line,
+.line-ver-grad {
+  background: #FF4D5A !important;
+  background-image: none !important;
+}
+.dot.grad {
+  background: #A8D8FF !important;
+  background-image: none !important;
+}
+.circle_icon-wrap {
+  background: #FF4D5A !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+}
+
+/* Charts, Report Tabs & Lab Slider */
+.tab-link-report.w--current,
+.tab-link-fde.w--current,
+.button-009__bg,
+.button-009__bg:where(.w-variant-09ba9556-b13c-8eb9-8e91-0c19bd8f4671),
+.button.is-form-submit,
+.button-otp,
+.read-more-toggle,
+.banner-form-top,
+.banner-form-top.fde,
+.btn-animate-chars {
+  background: #FF4D5A !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+}
+.button.is-form-submit:hover,
+.button-otp:hover {
+  background: #E63B48 !important;
+}
+.fde_lab_slider_tab.is-active {
+  background: none !important;
+  -webkit-text-fill-color: #FF4D5A !important;
+  color: #FF4D5A !important;
+}
+.fde_lab_slider_indicator {
+  background: #FF4D5A !important;
+  background-image: none !important;
+}
+.fde_lab_slider_slide {
+  background-color: rgba(168, 216, 255, 0.25) !important;
+}
+.fde_lab_slider_label {
+  color: #A8D8FF !important;
+  background-image: linear-gradient(90deg, #A8D8FF, #FF4D5A) !important;
+}
+.fde_lab_slider_icon {
+  background: rgba(168, 216, 255, 0.14) !important;
+  background-image: none !important;
+}
+.box-identifier,
+.bar-line-yellow,
+.bar-line-purple,
+.bar-line-yellow-2nd,
+.bar-line-purple-2nd,
+.bar-line-blue_neon-2nd,
+.bar-line-orange-2nd,
+.bar_3rd,
+.bar_3rd.neon,
+.bar_3rd.orange,
+.bar_3rd.purple {
+  background: #A8D8FF !important;
+  background-image: none !important;
+}
+.box-identifier.purple,
+.bar-line-purple,
+.bar-line-purple-2nd,
+.bar_3rd.purple {
+  background: #FF4D5A !important;
+}
+.live_prog_info.car-acc {
+  background: rgba(168, 216, 255, 0.45) !important;
+}
+.circle-blur-small,
+.blob-btn,
+.blur-top-btn {
+  background: #A8D8FF !important;
+  opacity: 0.25 !important;
+}
+.cta_wrap_landing.dark-fde {
+  background: #0A1124 !important;
+  background-image: none !important;
+}
+.bottom-grad-dark-overlay {
+  background-image: linear-gradient(transparent, #050914 92%) !important;
+}
+.left-black-overlay {
+  background-image: linear-gradient(90deg, #050914 76%, transparent) !important;
+}
+.left-fade_grad {
+  background-image: linear-gradient(90deg, #050914, transparent) !important;
+}
+.overlay-dark-grad-full {
+  background-image: linear-gradient(90deg, #050914, transparent) !important;
+}
+.media-overlay {
+  background-image: linear-gradient(90deg, #050914, transparent 25%, transparent 70%, #050914) !important;
+}
+.accordion-css__item:where(.w-variant-153b853c-a8fb-5d76-27c3-0fd6323123f5) {
+  background-color: #0A1124 !important;
+  border-color: rgba(168, 216, 255, 0.22) !important;
+}
+.countdown-wrap {
+  color: #FF4D5A !important;
+  background-color: rgba(255, 77, 90, 0.12) !important;
+  border-color: rgba(255, 77, 90, 0.35) !important;
+}
+.bunny-player__timeline-progress,
+.bunny-player__timeline-handle,
+.bunny-player__pause-svg {
+  background-color: #FF4D5A !important;
+}
+
+/* ============================================================
+   RESPONSIVE SAFETY FOR MOBILE & TABLET VIEWPORTS
+   ============================================================ */
+@media screen and (max-width: 991px) {
+  .header_content,
+  .webinar-2-col-wra,
+  .career_acceleration_wrap,
+  .footer-wrapper {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+  .report_industry_wrap {
+    flex-direction: column !important;
+    gap: 2rem !important;
+  }
+  .left-black-overlay {
+    width: 100% !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .padding-global {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  .padding-section-medium {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+  .heading-style-h1,
+  .heading-style-display {
+    font-size: clamp(2rem, 8vw, 2.75rem) !important;
+  }
+  .heading-style-h2,
+  .heading-style-h2.lg-desktop,
+  .heading-style-h2.lg-report {
+    font-size: clamp(1.65rem, 6.5vw, 2.25rem) !important;
+  }
+  .curriculum-card-new {
+    padding: 1.25rem !important;
+  }
+  .fde_lab_slider_slide {
+    padding: 2rem 1.25rem !important;
+  }
+  .wrap-radius {
+    padding: 1.5rem !important;
+  }
+  .info_stat {
+    max-width: 100% !important;
+  }
+}
+
+/* ============================================================
+   ISOLATE REACT #footer FROM GLOBAL WEBFLOW ELEMENT RESETS
+   Matches clean Tailwind footer styling on /courses and all routes
+   ============================================================ */
+#footer {
+  font-size: 1rem !important;
+  line-height: 1.5 !important;
+}
+#footer h3 {
+  margin-top: 0 !important;
+  font-size: 1.875rem !important;
+  line-height: 1.15 !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+}
+@media (min-width: 640px) {
+  #footer h3 {
+    font-size: 2.25rem !important;
+  }
+}
+@media (min-width: 768px) {
+  #footer h3 {
+    font-size: 3rem !important;
+  }
+}
+#footer h4 {
+  margin-top: 0 !important;
+  margin-bottom: 1rem !important;
+  font-size: 0.875rem !important;
+  line-height: 1.25rem !important;
+  font-weight: 700 !important;
+  color: #A8D8FF !important;
+  letter-spacing: 0.05em !important;
+}
+#footer ul {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#footer li {
+  margin-bottom: 0 !important;
+}
+#footer p {
+  margin-top: 0 !important;
+}
+#footer a {
+  text-decoration: none !important;
+}
+#footer ul a,
+#footer .footer-bottom-link {
+  color: #FFFFFF !important;
+  font-size: inherit !important;
+  font-weight: 500 !important;
+}
+#footer ul a:hover,
+#footer .footer-bottom-link:hover {
+  color: #A8D8FF !important;
+}
+#footer a.footer-cta-primary {
+  color: #FFFFFF !important;
+}
+#footer a.footer-cta-secondary {
+  color: #050914 !important;
+}

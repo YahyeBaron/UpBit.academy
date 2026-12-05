@@ -33,9 +33,9 @@ export function getHomePageHtml(courses: Course[]): string {
 
       const thumbContent = course.image
         ? `<img src="${escapeHtml(course.image)}" alt="${escapeHtml(title)}" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" />`
-        : `<div class="course-card__thumb-art" style="background:linear-gradient(135deg,#0d1a3a 0%,#1a0d3a 60%,#0a0a1a 100%)">
-            <span class="thumb-glow" style="width:120px;height:120px;top:-20px;left:-20px;background:#4d65ff"></span>
-            <span class="thumb-glow" style="width:90px;height:90px;bottom:-10px;right:10px;background:#38bdf8"></span>
+        : `<div class="course-card__thumb-art" style="background:#0A1124">
+            <span class="thumb-glow" style="width:120px;height:120px;top:-20px;left:-20px;background:#A8D8FF"></span>
+            <span class="thumb-glow" style="width:90px;height:90px;bottom:-10px;right:10px;background:#FF4D5A"></span>
           </div>`;
 
       return `
@@ -75,7 +75,7 @@ export function getHomePageHtml(courses: Course[]): string {
 
   const viewAllBtnHtml = `
 <div class="courses-view-all-wrap" style="display:flex;justify-content:center;margin-top:3.5rem;width:100%;">
-  <a href="/courses" class="button is-chamfer is-grad w-button" style="padding:16px 44px;font-size:1.05rem;font-weight:700;display:inline-flex;align-items:center;gap:12px;text-decoration:none;border-radius:100px;letter-spacing:0.02em;box-shadow:0 12px 36px rgba(77,101,255,0.4);">
+  <a href="/courses" class="button is-chamfer is-grad w-button" style="padding:16px 44px;font-size:1.05rem;font-weight:700;display:inline-flex;align-items:center;gap:12px;text-decoration:none;letter-spacing:0.02em;box-shadow:0 12px 36px rgba(255,77,90,0.35);">
     View All Courses &amp; Categories &#8594;
   </a>
 </div>

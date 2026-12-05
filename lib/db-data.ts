@@ -351,34 +351,51 @@ export const getCurrentDbUserAsync = cache(async () => {
     if (process.env.DATABASE_URL) {
       const { prisma } = await import('@/lib/prisma');
 
-      // 1. Try resolving by clerkId first (authoritative — avoids duplicate records)
-      const byClerkId = await withDbRetry(() =>
-        prisma.user.findUnique({
-          where: { clerkId: user.id },
-          include: {
-            enrollments: { include: { course: true } },
-            achievements: true,
-          },
-        })
-      );
-
-      if (byClerkId) {
-        // Update mutable fields (name, avatar) but never change existing role
-        await withDbRetry(() =>
-          prisma.user.update({
+      /**
+       * Single-query upsert by clerkId — eliminates the find+update two-connection
+       * pattern that was draining the connection pool.
+       *
+       * Strategy:
+       *  • If a user with this clerkId already exists → update name/avatar/email.
+       *  • If not → create a fresh record (clerkId as the authoritative key).
+       *
+       * We deliberately do NOT upsert on email here because email can change and
+       * we don't want to silently merge different accounts.  The old email-fallback
+       * path is preserved below as a one-time migration for users who signed up
+       * before clerkId was stored.
+       */
+      try {
+        const upserted = await withDbRetry(() =>
+          prisma.user.upsert({
             where: { clerkId: user.id },
-            data: {
+            update: {
               name: fullName,
               avatar: avatar,
-              // Sync email only if it has changed (controlled — no email hijacking)
-              ...(byClerkId.email !== email ? { email } : {}),
+              // Only overwrite email when it has actually changed (no hijacking)
+              email: email,
+            },
+            create: {
+              clerkId: user.id,
+              email: email,
+              name: fullName,
+              avatar: avatar,
+              role: defaultRole,
+              joinedDate: joinedDate,
+            },
+            include: {
+              enrollments: { include: { course: true } },
+              achievements: true,
             },
           })
-        ).catch(() => null); // Non-blocking profile sync
-        return byClerkId;
+        );
+        return upserted;
+      } catch (upsertErr: any) {
+        // Unique-constraint on email: another record owns this email without a clerkId.
+        // Fall back to the email-based lookup + link path (one-time migration).
+        if (upsertErr?.code !== 'P2002') throw upsertErr;
       }
 
-      // 2. Fallback: find by email (existing user without clerkId linked) and link clerkId
+      // Migration fallback: link clerkId to an existing email-based account
       const byEmail = await withDbRetry(() =>
         prisma.user.findUnique({
           where: { email },
@@ -390,15 +407,10 @@ export const getCurrentDbUserAsync = cache(async () => {
       );
 
       if (byEmail) {
-        // Link clerkId to this email-matched user, update profile
         const linked = await withDbRetry(() =>
           prisma.user.update({
             where: { email },
-            data: {
-              clerkId: user.id,
-              name: fullName,
-              avatar: avatar,
-            },
+            data: { clerkId: user.id, name: fullName, avatar: avatar },
             include: {
               enrollments: { include: { course: true } },
               achievements: true,
@@ -408,24 +420,7 @@ export const getCurrentDbUserAsync = cache(async () => {
         return linked;
       }
 
-      // 3. New user — create with clerkId as primary identifier (always student by default)
-      const dbUser = await withDbRetry(() =>
-        prisma.user.create({
-          data: {
-            clerkId: user.id,
-            email: email,
-            name: fullName,
-            avatar: avatar,
-            role: defaultRole,
-            joinedDate: joinedDate,
-          },
-          include: {
-            enrollments: { include: { course: true } },
-            achievements: true,
-          },
-        })
-      );
-      return dbUser;
+      return null;
     }
 
     // No DATABASE_URL — only allow session-only user in non-production

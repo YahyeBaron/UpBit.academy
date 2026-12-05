@@ -1,6 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap');
 @import "tailwindcss";
 
+/* ─── Canonical 4-Color Design System ───────────────────────────────────────
+   1. Midnight Navy : #050914 (base), #0A1124 (surface), #101B36 (elevated)
+   2. Ice Blue      : #A8D8FF (highlights, borders, active cues, secondary ink)
+   3. Hot Coral     : #FF4D5A (primary buttons, CTAs, interactive highlights)
+   4. White         : #FFFFFF (primary ink on dark/coral, preserved light bands)
+   ─────────────────────────────────────────────────────────────────────────── */
 :root {
   --layer-content: 0;
   --layer-sticky: 20;
@@ -10,6 +16,32 @@
   --layer-modal: 1050;
   --layer-toast: 1100;
   --layer-tooltip: 1200;
+
+  --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --navy-950: #050914;
+  --navy-900: #0A1124;
+  --navy-800: #101B36;
+  --ice-blue: #A8D8FF;
+  --hot-coral: #FF4D5A;
+  --hot-coral-hover: #E63B48;
+  --pure-white: #FFFFFF;
+
+  --bg-base: #050914;
+  --bg-lift: #0A1124;
+  --bg-card: rgba(10, 17, 36, 0.85);
+
+  --accent-1: #A8D8FF;
+  --accent-2: #FF4D5A;
+  --accent-3: #FFFFFF;
+  --accent-grad: #FF4D5A;
+
+  --text-1: #FFFFFF;
+  --text-2: rgba(255, 255, 255, 0.78);
+  --text-3: rgba(168, 216, 255, 0.65);
+
+  --section-py: clamp(72px, 9vw, 128px);
 }
 
 @theme {
@@ -17,38 +49,85 @@
 }
 
 @keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes charIn {
-  0% { opacity: 0; transform: translateY(40%) scale(0.8); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+  0% {
+    opacity: 0;
+    transform: translateY(40%) scale(0.8);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
 }
 
 @keyframes gradient-x {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 @keyframes shimmer {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(100%); }
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
 }
 
 @keyframes float-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
 @keyframes glow-pulse {
-  0%, 100% { opacity: 0.45; transform: scale(1); }
-  50% { opacity: 0.75; transform: scale(1.04); }
+
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.75;
+    transform: scale(1.04);
+  }
 }
 
 .animate-marquee {
@@ -75,199 +154,135 @@
   animation: glow-pulse 4s ease-in-out infinite;
 }
 
-/* ─── Design tokens ──────────────────────────────────────────────────────── */
-:root {
-  /* Easing curves */
-  --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-
-  /* Background scale — ONE source of truth.
-     bg-base  = hero / very dark sections
-     bg-lift  = alternating lighter sections (subtle separation)
-     bg-card  = glass card surface                                           */
-  --bg-base:    #05080f;
-  --bg-lift:    #080c16;
-  --bg-card:    rgba(10, 15, 30, 0.75);
-
-  /* Brand accent — UpBit Spectrum */
-  --accent-1:  #4d65ff;   /* UpBit Electric Blue */
-  --accent-2:  #b23fe0;   /* UpBit Vivid Violet  */
-  --accent-3:  #7030a0;   /* Deep Magenta        */
-  --accent-grad: linear-gradient(135deg, #4d65ff 0%, #b23fe0 100%);
-
-  /* Text hierarchy */
-  --text-1: #f1f5f9;   /* headings   */
-  --text-2: #94a3b8;   /* body / lede*/
-  --text-3: #475569;   /* muted      */
-
-  /* Section vertical rhythm */
-  --section-py: clamp(72px, 9vw, 128px);
-}
-
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
+  overflow-x: clip;
 }
 
-/* Refined custom scrollbar */
+/* Custom scrollbar (Midnight Navy + Ice Blue) */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #05080f;
+  background: #050914;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(168, 216, 255, 0.25);
   border-radius: 999px;
-  border: 2px solid #05080f;
+  border: 2px solid #050914;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(59, 130, 246, 0.45);
+  background: rgba(168, 216, 255, 0.5);
 }
 
 body {
   background-color: var(--bg-base);
   color: var(--text-1);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-/* ─── UpBit Chamfer & Button Utilities ────────────────────────────────────── */
+/* ─── UpBit Chamfer & Button Utilities (Hot Coral / White / Midnight Navy) ─── */
 .is-chamfer {
   clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
 }
 
 .button.is-chamfer.is-grad,
 .is-grad {
-  background: linear-gradient(135deg, #4d65ff 0%, #b23fe0 100%) !important;
-  color: #ffffff !important;
+  background: #FF4D5A !important;
+  color: #FFFFFF !important;
   border: none;
-  box-shadow: 0 8px 24px rgba(77, 101, 255, 0.35);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 8px 24px rgba(255, 77, 90, 0.35);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .button.is-chamfer.is-grad:hover,
 .is-grad:hover {
-  opacity: 0.9;
+  background: #E63B48 !important;
   transform: translateY(-1px);
-}
-
-.button.is-chamfer.is-white2 {
-  background: rgba(255, 255, 255, 0.08) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  backdrop-filter: blur(10px);
-  transition: background 0.25s ease, border-color 0.25s ease;
-}
-
-.button.is-chamfer.is-white2:hover {
-  background: rgba(255, 255, 255, 0.14) !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 12px 28px rgba(255, 77, 90, 0.45);
 }
 
 .font-space-grotesk {
   font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
 }
 
-/* ─── Shared section anatomy ─────────────────────────────────────────────── */
+/* ─── Scoped Shared Utilities (inside @layer components so Tailwind utilities win) ─── */
+@layer components {
+  .section-base { background-color: var(--bg-base); }
+  .section-lift { background-color: var(--bg-lift); }
 
-/* Every section gets the same vertical breathing room */
-.section {
-  position: relative;
-  padding-top: var(--section-py);
-  padding-bottom: var(--section-py);
-}
-.section:not(.section_curriculum):not(#roadmap):not(.curriculum-new) {
-  overflow: hidden;
-}
+  .card {
+    background: var(--bg-card);
+    border: 1px solid rgba(168, 216, 255, 0.16);
+    border-radius: 1.5rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: border-color 0.35s var(--ease-fluid), transform 0.35s var(--ease-fluid), box-shadow 0.35s var(--ease-fluid);
+  }
+  .card:hover {
+    border-color: rgba(168, 216, 255, 0.4);
+  }
 
-/* Alternating section tints — use .section-base (dark) / .section-lift (slightly lighter) */
-.section-base { background-color: var(--bg-base); }
-.section-lift { background-color: var(--bg-lift); }
+  .section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(168, 216, 255, 0.32);
+    background: rgba(168, 216, 255, 0.1);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #A8D8FF;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    margin-bottom: 1rem;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+  }
+  .section-badge:hover {
+    border-color: rgba(168, 216, 255, 0.55);
+    background: rgba(168, 216, 255, 0.16);
+  }
 
-/* Shared glass card */
-.card {
-  background: var(--bg-card);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 1.5rem;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: border-color 0.35s var(--ease-fluid), transform 0.35s var(--ease-fluid), box-shadow 0.35s var(--ease-fluid);
-}
-.card:hover {
-  border-color: rgba(37,99,235,0.32);
-}
-
-/* Shared section badge (replaces each component's inline version) */
-.section-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(37,99,235,0.30);
-  background: rgba(37,99,235,0.08);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #60a5fa;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  margin-bottom: 1rem;
-  transition: border-color 0.3s ease, background-color 0.3s ease;
-}
-.section-badge:hover {
-  border-color: rgba(59,130,246,0.5);
-  background: rgba(37,99,235,0.14);
+.section-lift {
+  background-color: var(--bg-lift);
 }
 
-/* Shared heading gradient */
-.gradient-text {
-  background: linear-gradient(90deg, #60a5fa 0%, #38bdf8 45%, #818cf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  .gradient-text {
+    color: #A8D8FF;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.82em 1.6em;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #FFFFFF;
+    background-color: #FF4D5A;
+    box-shadow: 0 8px 28px rgba(255, 77, 90, 0.35);
+    transition: background-color 0.25s var(--ease-fluid), transform 0.25s var(--ease-fluid), box-shadow 0.25s var(--ease-fluid);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-primary:hover {
+    background-color: #E63B48;
+    box-shadow: 0 12px 36px rgba(255, 77, 90, 0.5);
+    transform: translateY(-2px);
+  }
+  .btn-primary:active { transform: translateY(0); }
 }
 
-/* Shared primary CTA button */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
-  padding: 0.82em 1.6em;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: #fff;
-  background: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%);
-  box-shadow: 0 0 28px rgba(37,99,235,0.40);
-  transition: filter 0.3s var(--ease-fluid), transform 0.3s var(--ease-fluid), box-shadow 0.3s var(--ease-fluid);
-  text-decoration: none;
-  white-space: nowrap;
-}
-.btn-primary:hover {
-  filter: brightness(1.12);
-  box-shadow: 0 0 44px rgba(37,99,235,0.65);
-  transform: translateY(-2px);
-}
-.btn-primary:active { transform: translateY(0); }
-
-/* Subtle ambient glow blob used in multiple sections */
-.glow-blob {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  filter: blur(130px);
-  opacity: 0.55;
-  transition: opacity 0.5s ease;
-}
 
 @media screen and (max-width: 991px) {
   .mobile-nav-toggle {
@@ -284,6 +299,7 @@ body {
   margin-top: 0 !important;
   padding-top: 0 !important;
   width: 100% !important;
+  background-color: #050914;
 }
 
 .section_header .background-img {
@@ -302,14 +318,14 @@ body {
 }
 
 .padding-global.padding-section-medium.add-hero-padding {
-  padding-top: 5.5rem !important;
+  padding-top: 6rem !important;
   position: relative !important;
   z-index: 1 !important;
 }
 
 @media screen and (max-width: 767px) {
   .padding-global.padding-section-medium.add-hero-padding {
-    padding-top: 4.75rem !important;
+    padding-top: 5.25rem !important;
   }
 }
 
@@ -320,21 +336,20 @@ body {
 }
 
 /* ============================================================
-   SINGLE BULLETPROOF FLOATING STICKY NAVBAR
+   SINGLE FLOATING STICKY NAVBAR
    ============================================================ */
 .site-floating-nav {
   position: fixed !important;
   top: 1rem !important;
   left: 50% !important;
   transform: translateX(-50%) !important;
-  width: 90% !important;
+  width: 92% !important;
   max-width: 1280px !important;
   z-index: 1000 !important;
   pointer-events: auto !important;
   margin: 0 !important;
 }
 
-/* Ensure Webflow's global header rules never alter .site-floating-nav */
 header.site-floating-nav {
   display: flex !important;
   flex-direction: row !important;
@@ -342,41 +357,27 @@ header.site-floating-nav {
   align-items: center !important;
   grid-template-columns: none !important;
   grid-template-rows: none !important;
-  width: 90% !important;
+  width: 92% !important;
   max-width: 1280px !important;
   line-height: normal !important;
 }
 
 /* ============================================================
-   CURRICULUM SECTION STICKY & 12-COLUMN OVERRIDE
+   CURRICULUM SECTION STICKY & RESPONSIVE LAYOUT
    ============================================================ */
 .section_curriculum,
 #roadmap,
-#curriculum-portal-root,
 .curriculum-new,
-.section.curriculum-new,
-.curriculum-section-wrapper {
+.section.curriculum-new {
   overflow: visible !important;
 }
 
 @media screen and (min-width: 1024px) {
-  .curriculum-new.lg\:grid-cols-12 {
-    display: grid !important;
-    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
-    align-items: start !important;
-    overflow: visible !important;
-  }
-
   .curriculum-sticky-title {
     position: -webkit-sticky !important;
     position: sticky !important;
-    top: 7rem !important; /* 112px */
+    top: 7rem !important;
     align-self: flex-start !important;
-    z-index: 30 !important;
+    z-index: 20 !important;
   }
 }
-
-
-
-
-

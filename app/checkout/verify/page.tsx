@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, Suspense } from 'react';
+import { useEffect, useState, useCallback, useRef, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -14,8 +14,8 @@ import {
 export default function CheckoutVerifyPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-[#020813] flex items-center justify-center">
-        <Loader2 size={24} className="animate-spin text-blue-400" />
+      <div className="min-h-screen bg-[#050914] flex items-center justify-center">
+        <Loader2 size={24} className="animate-spin text-[#A8D8FF]" />
       </div>
     }>
       <VerifyContent />
@@ -27,18 +27,21 @@ type VerifyState = 'loading' | 'success' | 'pending' | 'error';
 
 function VerifyContent() {
   const searchParams = useSearchParams();
-  const router       = useRouter();
+  const router = useRouter();
 
-  const sid         = searchParams?.get('sid')        || '';
-  const orderId     = searchParams?.get('order_id')   || searchParams?.get('orderId') || '';
-  const courseSlug  = searchParams?.get('courseSlug') || searchParams?.get('course')  || '';
-  const statusParam = (searchParams?.get('status')    || '').toLowerCase();
-  const isCancelled = searchParams?.get('cancelled') === 'true' || statusParam === 'cancelled' || statusParam === 'failed' || statusParam === 'error';
+  const sid = searchParams?.get('sid') || '';
+  const orderId = searchParams?.get('order_id') || searchParams?.get('orderId') || '';
+  const courseSlug = searchParams?.get('courseSlug') || searchParams?.get('course') || '';
+  const statusParam = (searchParams?.get('status') || '').toLowerCase();
+  const isCancelled =
+    searchParams?.get('cancelled') === 'true' ||
+    statusParam === 'cancelled' ||
+    statusParam === 'failed' ||
+    statusParam === 'error';
 
-  // Derive initial state synchronously — avoids a synchronous setState inside useEffect
   const initialError = isCancelled
     ? 'Payment was not completed or was cancelled. Your account has not been charged.'
-    : (!sid && !orderId)
+    : !sid && !orderId
     ? 'Missing payment reference. Could not verify this transaction.'
     : '';
 
@@ -51,32 +54,23 @@ function VerifyContent() {
     courseSlug: string;
   } | null>(null);
   const [errorMsg, setErrorMsg] = useState(initialError);
+  const redirectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Explicit back-to-checkout destination preserving course state
   const backToCheckoutUrl = courseSlug
     ? `/checkout?course=${encodeURIComponent(courseSlug)}&cancelled=true`
     : '/courses';
 
-  useEffect(() => {
-    // Skip verification if we already know there's an error from initial state
-    if (initialError) return;
-
-    verifyPayment();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const verifyPayment = async () => {
-    setState('loading');
+  const verifyPayment = useCallback(async (withLoadingState = true) => {
+    if (withLoadingState) setState('loading');
     try {
-      // POST VERIFY action strictly validates the existing order on server
       const res = await fetch('/api/checkout/sifalo', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'VERIFY',
-          courseSlug: courseSlug,
+          courseSlug,
           sid: sid || orderId,
-          orderId: orderId,
+          orderId,
         }),
       });
 
@@ -94,7 +88,8 @@ function VerifyContent() {
 
         const destinationSlug = data.courseSlug || courseSlug;
         if (destinationSlug) {
-          setTimeout(() => {
+          if (redirectTimerRef.current) clearTimeout(redirectTimerRef.current);
+          redirectTimerRef.current = setTimeout(() => {
             router.push(`/courses/${destinationSlug}/learn`);
           }, 5000);
         }
@@ -109,144 +104,151 @@ function VerifyContent() {
       setState('error');
       setErrorMsg('Network error while verifying payment. Please try refreshing the page or returning to checkout.');
     }
-  };
+  }, [courseSlug, sid, orderId, router]);
+
+  useEffect(() => {
+    if (initialError) return;
+    // Defer invocation to a microtask so React effect body has no synchronous setState
+    const id = setTimeout(() => {
+      void verifyPayment(false);
+    }, 0);
+    return () => {
+      clearTimeout(id);
+      if (redirectTimerRef.current) clearTimeout(redirectTimerRef.current);
+    };
+  }, [initialError, verifyPayment]);
 
   return (
-    <>
-      <section className="flex items-center justify-center min-h-[85vh] px-4">
-
-        {/* ── LOADING ── */}
-        {state === 'loading' && (
-          <div className="max-w-sm w-full text-center space-y-4 p-8 rounded-3xl border border-blue-500/20 bg-[#040e1a]">
-            <div className="w-16 h-16 rounded-full bg-blue-500/20 border border-blue-500/30 flex items-center justify-center mx-auto animate-pulse">
-              <Loader2 size={28} className="animate-spin text-blue-400" />
-            </div>
-            <h2 className="text-xl font-black text-white">Verifying Payment…</h2>
-            <p className="text-xs text-gray-400">Please wait while we confirm your transaction with Sifalo Pay.</p>
-            <div className="flex items-center justify-center gap-1.5">
-              {['Order Reference:', sid || orderId].map((t, i) => (
-                <span key={i} className={i === 0 ? 'text-xs text-gray-500' : 'text-xs font-mono text-cyan-300'}>{t}</span>
-              ))}
-            </div>
+    <section className="flex items-center justify-center min-h-[85vh] px-4 pt-24 pb-12 bg-[#050914]">
+      {/* ── LOADING ── */}
+      {state === 'loading' && (
+        <div className="max-w-sm w-full text-center space-y-4 p-8 rounded-3xl border border-[#A8D8FF]/25 bg-[#0A1124]">
+          <div className="w-16 h-16 rounded-full bg-[#A8D8FF]/15 border border-[#A8D8FF]/30 flex items-center justify-center mx-auto animate-pulse">
+            <Loader2 size={28} className="animate-spin text-[#A8D8FF]" />
           </div>
-        )}
+          <h2 className="text-xl font-black text-white">Verifying Payment…</h2>
+          <p className="text-xs text-white/70">Please wait while we confirm your transaction with Sifalo Pay.</p>
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
+            {['Order Reference:', sid || orderId].map((t, i) => (
+              <span key={i} className={i === 0 ? 'text-xs text-white/55' : 'text-xs font-mono text-[#A8D8FF]'}>{t}</span>
+            ))}
+          </div>
+        </div>
+      )}
 
-        {/* ── SUCCESS ── */}
-        {state === 'success' && receipt && (
-          <div className="max-w-md w-full space-y-6 p-8 rounded-3xl border border-emerald-500/30 bg-[#030d10] text-center shadow-2xl animate-in fade-in slide-in-from-bottom-4">
-            <div className="w-20 h-20 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center mx-auto shadow-xl shadow-emerald-500/20">
-              <CheckCircle size={40} className="text-emerald-400" />
+      {/* ── SUCCESS ── */}
+      {state === 'success' && receipt && (
+        <div className="max-w-md w-full space-y-6 p-8 rounded-3xl border border-[#A8D8FF]/35 bg-[#0A1124] text-center shadow-2xl">
+          <div className="w-20 h-20 rounded-full bg-[#A8D8FF]/15 border border-[#A8D8FF]/40 flex items-center justify-center mx-auto shadow-xl">
+            <CheckCircle size={40} className="text-[#A8D8FF]" />
+          </div>
+
+          <div className="space-y-1">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#A8D8FF]/15 text-[#A8D8FF] border border-[#A8D8FF]/30">
+              ✓ Payment Confirmed
+            </span>
+            <h2 className="text-2xl font-black text-white">You&apos;re Enrolled!</h2>
+            <p className="text-sm text-white/75">
+              Your Sifalo Pay transaction was successful. You now have full lifetime access.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-[#050914] border border-[#A8D8FF]/20 text-left space-y-2 font-mono text-xs">
+            <div className="flex justify-between text-white/65">
+              <span>Transaction ID:</span>
+              <span className="text-[#A8D8FF]">{receipt.sid}</span>
             </div>
-
-            <div className="space-y-1">
-              <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                ✓ Payment Confirmed
-              </span>
-              <h2 className="text-2xl font-black text-white">You're Enrolled!</h2>
-              <p className="text-sm text-gray-400">
-                Your Sifalo Pay transaction was successful. You now have full lifetime access.
-              </p>
+            <div className="flex justify-between text-white/65">
+              <span>Payment Method:</span>
+              <span className="text-white">{receipt.paymentType}</span>
             </div>
-
-            {/* Receipt */}
-            <div className="p-4 rounded-2xl bg-white/5 border border-white/10 text-left space-y-2 font-mono text-xs">
-              <div className="flex justify-between text-gray-400">
-                <span>Transaction ID:</span>
-                <span className="text-cyan-300">{receipt.sid}</span>
+            {receipt.account !== '—' && (
+              <div className="flex justify-between text-white/65">
+                <span>Account:</span>
+                <span className="text-white">{receipt.account}</span>
               </div>
-              <div className="flex justify-between text-gray-400">
-                <span>Payment Method:</span>
-                <span className="text-white">{receipt.paymentType}</span>
+            )}
+            {receipt.amount !== '—' && (
+              <div className="flex justify-between text-white/65 border-t border-[#A8D8FF]/15 pt-2">
+                <span>Amount Paid:</span>
+                <span className="text-[#A8D8FF] font-bold">${receipt.amount} USD</span>
               </div>
-              {receipt.account !== '—' && (
-                <div className="flex justify-between text-gray-400">
-                  <span>Account:</span>
-                  <span className="text-white">{receipt.account}</span>
-                </div>
-              )}
-              {receipt.amount !== '—' && (
-                <div className="flex justify-between text-gray-400 border-t border-white/10 pt-2">
-                  <span>Amount Paid:</span>
-                  <span className="text-emerald-400 font-bold">${receipt.amount} USD</span>
-                </div>
-              )}
-            </div>
-
-            <p className="text-xs text-gray-500">
-              Redirecting you to the course in 5 seconds…
-            </p>
-
-            <div className="flex flex-col gap-3">
-              {receipt.courseSlug && (
-                <Link
-                  href={`/courses/${receipt.courseSlug}/learn`}
-                  className="flex items-center justify-center gap-2 py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-black font-extrabold text-sm hover:opacity-90 transition-all shadow-xl shadow-emerald-500/30"
-                >
-                  Start Learning Now <ArrowRight size={18} />
-                </Link>
-              )}
-              <Link href="/dashboard" className="flex items-center justify-center gap-1.5 text-xs text-gray-400 hover:text-white transition-colors">
-                <LayoutDashboard size={13} /> My Dashboard
-              </Link>
-            </div>
+            )}
           </div>
-        )}
 
-        {/* ── PENDING ── */}
-        {state === 'pending' && (
-          <div className="max-w-sm w-full text-center space-y-5 p-8 rounded-3xl border border-amber-500/30 bg-[#0d0a02]">
-            <div className="w-16 h-16 rounded-full bg-amber-500/20 border border-amber-500/30 flex items-center justify-center mx-auto">
-              <Loader2 size={28} className="text-amber-400 animate-spin" />
-            </div>
-            <h2 className="text-xl font-black text-white">Payment Pending</h2>
-            <p className="text-sm text-gray-400 leading-relaxed">
-              Your payment is still being processed by Sifalo Pay. This can take a few minutes.
-            </p>
-            <p className="text-xs text-gray-500 font-mono">
-              Reference: {sid || orderId || '—'}
-            </p>
-            <div className="flex flex-col gap-3">
-              <button
-                type="button"
-                onClick={verifyPayment}
-                className="flex items-center justify-center gap-2 w-full py-3 px-6 rounded-2xl bg-amber-500/20 border border-amber-500/30 text-amber-300 text-sm font-bold hover:bg-amber-500/30 transition-colors"
+          <p className="text-xs text-white/60">
+            Redirecting you to the course in 5 seconds…
+          </p>
+
+          <div className="flex flex-col gap-3">
+            {receipt.courseSlug && (
+              <Link
+                href={`/courses/${receipt.courseSlug}/learn`}
+                className="flex items-center justify-center gap-2 py-4 px-6 rounded-2xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-extrabold text-sm transition-all shadow-xl shadow-[#FF4D5A]/25"
               >
-                <Loader2 size={16} className="animate-spin" /> Retry Verification
-              </button>
-              <Link href={backToCheckoutUrl} className="text-xs text-gray-500 hover:text-white transition-colors">
-                ← Back to Checkout
+                Start Learning Now <ArrowRight size={18} />
               </Link>
-              <Link href="/dashboard" className="text-xs text-gray-500 hover:text-white transition-colors">
-                Go to Dashboard
-              </Link>
-            </div>
+            )}
+            <Link href="/dashboard" className="flex items-center justify-center gap-1.5 text-xs text-[#A8D8FF]/80 hover:text-white transition-colors">
+              <LayoutDashboard size={13} /> My Dashboard
+            </Link>
           </div>
-        )}
+        </div>
+      )}
 
-        {/* ── ERROR ── */}
-        {state === 'error' && (
-          <div className="max-w-sm w-full text-center space-y-5 p-8 rounded-3xl border border-red-500/30 bg-[#0d0203]">
-            <div className="w-16 h-16 rounded-full bg-red-500/20 border border-red-500/30 flex items-center justify-center mx-auto">
-              <AlertCircle size={28} className="text-red-400" />
-            </div>
-            <h2 className="text-xl font-black text-white">Verification Failed</h2>
-            <p className="text-sm text-gray-400 leading-relaxed">{errorMsg}</p>
-            <div className="flex flex-col gap-3">
-              <button
-                type="button"
-                onClick={verifyPayment}
-                className="w-full py-3 px-6 rounded-2xl bg-red-500/20 border border-red-500/30 text-red-300 text-sm font-bold hover:bg-red-500/30 transition-colors"
-              >
-                Retry
-              </button>
-              <Link href={backToCheckoutUrl} className="text-xs text-gray-400 hover:text-white transition-colors">
-                ← Back to Checkout
-              </Link>
-            </div>
+      {/* ── PENDING ── */}
+      {state === 'pending' && (
+        <div className="max-w-sm w-full text-center space-y-5 p-8 rounded-3xl border border-[#A8D8FF]/30 bg-[#0A1124]">
+          <div className="w-16 h-16 rounded-full bg-[#A8D8FF]/15 border border-[#A8D8FF]/30 flex items-center justify-center mx-auto">
+            <Loader2 size={28} className="text-[#A8D8FF] animate-spin" />
           </div>
-        )}
+          <h2 className="text-xl font-black text-white">Payment Pending</h2>
+          <p className="text-sm text-white/75 leading-relaxed">
+            Your payment is still being processed by Sifalo Pay. This can take a few minutes.
+          </p>
+          <p className="text-xs text-[#A8D8FF]/80 font-mono">
+            Reference: {sid || orderId || '—'}
+          </p>
+          <div className="flex flex-col gap-3">
+            <button
+              type="button"
+              onClick={() => void verifyPayment(true)}
+              className="flex items-center justify-center gap-2 w-full py-3 px-6 rounded-2xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white text-sm font-bold transition-colors"
+            >
+              <Loader2 size={16} className="animate-spin" /> Retry Verification
+            </button>
+            <Link href={backToCheckoutUrl} className="text-xs text-[#A8D8FF]/75 hover:text-white transition-colors">
+              ← Back to Checkout
+            </Link>
+            <Link href="/dashboard" className="text-xs text-white/60 hover:text-white transition-colors">
+              Go to Dashboard
+            </Link>
+          </div>
+        </div>
+      )}
 
-      </section>
-    </>
+      {/* ── ERROR ── */}
+      {state === 'error' && (
+        <div className="max-w-sm w-full text-center space-y-5 p-8 rounded-3xl border border-[#FF4D5A]/35 bg-[#0A1124]">
+          <div className="w-16 h-16 rounded-full bg-[#FF4D5A]/15 border border-[#FF4D5A]/35 flex items-center justify-center mx-auto">
+            <AlertCircle size={28} className="text-[#FF4D5A]" />
+          </div>
+          <h2 className="text-xl font-black text-white">Verification Failed</h2>
+          <p className="text-sm text-white/75 leading-relaxed">{errorMsg}</p>
+          <div className="flex flex-col gap-3">
+            <button
+              type="button"
+              onClick={() => void verifyPayment(true)}
+              className="w-full py-3 px-6 rounded-2xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white text-sm font-bold transition-colors"
+            >
+              Retry
+            </button>
+            <Link href={backToCheckoutUrl} className="text-xs text-[#A8D8FF]/75 hover:text-white transition-colors">
+              ← Back to Checkout
+            </Link>
+          </div>
+        </div>
+      )}
+    </section>
   );
 }

@@ -196,8 +196,8 @@ export default function AdminInstructorsPage() {
         <div
           className={`fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-2xl border ${
             toast.type === 'success'
-              ? 'bg-emerald-950 border-emerald-500/30 text-emerald-300'
-              : 'bg-rose-950 border-rose-500/30 text-rose-300'
+              ? 'bg-[#0A1124] border-[#A8D8FF]/30 text-[#A8D8FF]'
+              : 'bg-[#0A1124] border-[#FF4D5A]/30 text-[#FF4D5A]'
           }`}
         >
           {toast.type === 'success' ? <Check size={16} /> : <AlertCircle size={16} />}
@@ -209,14 +209,14 @@ export default function AdminInstructorsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 font-bold text-[10px] uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#A8D8FF]/10 border border-[#A8D8FF]/20 text-[#A8D8FF] font-bold text-[10px] uppercase tracking-wider">
               Faculty & Mentors
             </span>
           </div>
           <h1 className="text-3xl font-black text-white tracking-tight flex items-center gap-2.5">
-            <GraduationCap size={28} className="text-cyan-400" /> Instructor Management Hub
+            <GraduationCap size={28} className="text-[#A8D8FF]" /> Instructor Management Hub
           </h1>
-          <p className="text-sm text-gray-400 mt-1">
+          <p className="text-sm text-white/60 mt-1">
             Manage course instructors, update bios, and oversee assigned catalog curricula.
           </p>
         </div>
@@ -224,7 +224,7 @@ export default function AdminInstructorsPage() {
         <div className="flex items-center gap-3 shrink-0">
           <button
             onClick={fetchInstructors}
-            className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-gray-300 text-xs font-bold transition-all"
+            className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-white/75 text-xs font-bold transition-all"
             title="Refresh instructors list"
           >
             <RefreshCw size={13} className={loading ? 'animate-spin' : ''} /> Refresh
@@ -232,7 +232,7 @@ export default function AdminInstructorsPage() {
 
           <button
             onClick={openCreateModal}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white font-bold text-xs shadow-xl shadow-cyan-500/20 transition-all"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-bold text-xs shadow-xl shadow-[#A8D8FF]/20 transition-all"
           >
             <Plus size={15} /> Add New Instructor
           </button>
@@ -242,24 +242,24 @@ export default function AdminInstructorsPage() {
       {/* Search & Stats Bar */}
       <div className="flex flex-col sm:flex-row gap-3 items-center justify-between p-4 rounded-2xl border border-white/10 bg-white/[0.02]">
         <div className="relative w-full sm:w-80">
-          <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500" />
+          <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/50" />
           <input
             type="text"
             placeholder="Search by name, expertise, or title…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 transition-colors"
+            className="w-full pl-9 pr-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF] transition-colors"
           />
         </div>
 
-        <div className="text-xs text-gray-400 flex items-center gap-3">
+        <div className="text-xs text-white/60 flex items-center gap-3">
           <span>
             Total Instructors: <strong className="text-white font-mono">{instructors.length}</strong>
           </span>
           <span className="h-3 w-px bg-white/10" />
           <span>
             Assigned Courses:{' '}
-            <strong className="text-cyan-400 font-mono">
+            <strong className="text-[#A8D8FF] font-mono">
               {instructors.reduce((acc, i) => acc + (i.coursesCount || 0), 0)}
             </strong>
           </span>
@@ -268,14 +268,14 @@ export default function AdminInstructorsPage() {
 
       {/* Instructors Grid */}
       {loading ? (
-        <div className="p-12 text-center text-gray-400 text-xs flex items-center justify-center gap-2">
-          <RefreshCw size={16} className="animate-spin text-cyan-400" /> Loading instructors…
+        <div className="p-12 text-center text-white/60 text-xs flex items-center justify-center gap-2">
+          <RefreshCw size={16} className="animate-spin text-[#A8D8FF]" /> Loading instructors…
         </div>
       ) : filtered.length === 0 ? (
         <div className="p-12 rounded-2xl border border-white/10 bg-white/[0.01] text-center space-y-3">
-          <GraduationCap size={36} className="mx-auto text-gray-600" />
-          <p className="text-sm font-bold text-gray-300">No instructors found</p>
-          <p className="text-xs text-gray-500">
+          <GraduationCap size={36} className="mx-auto text-white/40" />
+          <p className="text-sm font-bold text-white/75">No instructors found</p>
+          <p className="text-xs text-white/50">
             {search ? 'Try clearing your search query.' : 'Click "Add New Instructor" to create your first teacher profile.'}
           </p>
         </div>
@@ -284,42 +284,42 @@ export default function AdminInstructorsPage() {
           {filtered.map((inst) => (
             <div
               key={inst.id}
-              className="rounded-2xl border border-white/10 bg-white/[0.02] hover:border-cyan-500/30 hover:bg-white/[0.03] transition-all p-6 flex flex-col justify-between space-y-4 shadow-xl group relative overflow-hidden"
+              className="rounded-2xl border border-white/10 bg-white/[0.02] hover:border-[#A8D8FF]/30 hover:bg-white/[0.03] transition-all p-6 flex flex-col justify-between space-y-4 shadow-xl group relative overflow-hidden"
             >
               <div className="space-y-4">
                 {/* Header Profile */}
                 <div className="flex items-start gap-4">
-                  <div className="relative w-14 h-14 rounded-2xl overflow-hidden border-2 border-white/15 shrink-0 bg-gray-900 shadow-md">
+                  <div className="relative w-14 h-14 rounded-2xl overflow-hidden border-2 border-white/15 shrink-0 bg-[#050914] shadow-md">
                     <Image src={inst.avatar || '/assets/pri-next.jpg'} alt={inst.name} fill className="object-cover" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between">
-                      <h3 className="font-extrabold text-white text-base truncate group-hover:text-cyan-300 transition-colors">
+                      <h3 className="font-extrabold text-white text-base truncate group-hover:text-[#A8D8FF] transition-colors">
                         {inst.name}
                       </h3>
-                      <span className="text-[10px] font-mono text-gray-500 uppercase px-2 py-0.5 rounded bg-white/5">
+                      <span className="text-[10px] font-mono text-white/50 uppercase px-2 py-0.5 rounded bg-white/5">
                         /{inst.id}
                       </span>
                     </div>
-                    <p className="text-xs text-cyan-400 font-semibold truncate mt-0.5">{inst.title}</p>
+                    <p className="text-xs text-[#A8D8FF] font-semibold truncate mt-0.5">{inst.title}</p>
                   </div>
                 </div>
 
                 {/* Bio Snippet */}
-                <p className="text-xs text-gray-400 line-clamp-3 leading-relaxed">{inst.bio}</p>
+                <p className="text-xs text-white/60 line-clamp-3 leading-relaxed">{inst.bio}</p>
 
                 {/* Expertise Badges */}
                 <div className="flex items-center gap-1.5 flex-wrap">
                   {(inst.expertise || []).slice(0, 4).map((tag, idx) => (
                     <span
                       key={idx}
-                      className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] text-gray-300 font-medium"
+                      className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] text-white/75 font-medium"
                     >
                       {tag}
                     </span>
                   ))}
                   {(inst.expertise || []).length > 4 && (
-                    <span className="text-[10px] text-gray-500 font-mono">
+                    <span className="text-[10px] text-white/50 font-mono">
                       +{(inst.expertise || []).length - 4}
                     </span>
                   )}
@@ -327,26 +327,26 @@ export default function AdminInstructorsPage() {
 
                 {/* Metrics */}
                 <div className="pt-2 border-t border-white/5 flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-1.5 text-gray-400">
-                    <BookOpen size={13} className="text-blue-400" />
+                  <div className="flex items-center gap-1.5 text-white/60">
+                    <BookOpen size={13} className="text-[#A8D8FF]" />
                     <span className="font-mono font-bold text-white">{inst.coursesCount || 0}</span>
                     <span>courses</span>
                   </div>
 
                   {/* Social Links */}
-                  <div className="flex items-center gap-2 text-gray-500">
+                  <div className="flex items-center gap-2 text-white/50">
                     {inst.social?.github && (
                       <a href={inst.social.github} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
                         <Github size={13} />
                       </a>
                     )}
                     {inst.social?.twitter && (
-                      <a href={inst.social.twitter} target="_blank" rel="noreferrer" className="hover:text-cyan-400 transition-colors">
+                      <a href={inst.social.twitter} target="_blank" rel="noreferrer" className="hover:text-[#A8D8FF] transition-colors">
                         <Twitter size={13} />
                       </a>
                     )}
                     {inst.social?.linkedin && (
-                      <a href={inst.social.linkedin} target="_blank" rel="noreferrer" className="hover:text-blue-400 transition-colors">
+                      <a href={inst.social.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#A8D8FF] transition-colors">
                         <Linkedin size={13} />
                       </a>
                     )}
@@ -358,14 +358,14 @@ export default function AdminInstructorsPage() {
               <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
                 <button
                   onClick={() => openEditModal(inst)}
-                  className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white text-xs font-bold transition-all border border-white/10"
+                  className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 text-white/75 hover:text-white text-xs font-bold transition-all border border-white/10"
                 >
                   <Edit3 size={13} /> Edit Profile
                 </button>
 
                 <button
                   onClick={() => handleDelete(inst.id, inst.name)}
-                  className="p-2 rounded-xl bg-white/5 hover:bg-red-500/20 text-gray-400 hover:text-red-300 border border-white/10 hover:border-red-500/30 transition-all"
+                  className="p-2 rounded-xl bg-white/5 hover:bg-[#FF4D5A]/20 text-white/60 hover:text-[#FF4D5A] border border-white/10 hover:border-[#FF4D5A]/30 transition-all"
                   title="Delete instructor"
                 >
                   <Trash2 size={14} />
@@ -379,17 +379,17 @@ export default function AdminInstructorsPage() {
       {/* ── Create / Edit Modal ── */}
       {modalOpen && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
-          <div className="bg-[#0b1322] border border-white/15 rounded-3xl p-6 sm:p-8 w-full max-w-lg shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
+          <div className="bg-[#0A1124] border border-white/15 rounded-3xl p-6 sm:p-8 w-full max-w-lg shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                <div className="p-2 rounded-xl bg-[#A8D8FF]/10 text-[#A8D8FF] border border-[#A8D8FF]/20">
                   <GraduationCap size={20} />
                 </div>
                 <div>
                   <h3 className="text-lg font-black text-white">
                     {editingInstructor ? 'Edit Instructor Profile' : 'Add New Instructor'}
                   </h3>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-xs text-white/60">
                     {editingInstructor
                       ? `Updating details for ${editingInstructor.name}`
                       : 'Create a new faculty member profile for course authoring.'}
@@ -398,7 +398,7 @@ export default function AdminInstructorsPage() {
               </div>
               <button
                 onClick={() => setModalOpen(false)}
-                className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+                className="p-1.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition-colors"
               >
                 <X size={18} />
               </button>
@@ -407,19 +407,19 @@ export default function AdminInstructorsPage() {
             <form onSubmit={handleSave} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-gray-300">Instructor Name *</label>
+                  <label className="block text-xs font-bold text-white/75">Instructor Name *</label>
                   <input
                     type="text"
                     required
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="e.g. Yahye Baron"
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF]"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-gray-300">
+                  <label className="block text-xs font-bold text-white/75">
                     Identifier Slug {editingInstructor ? '(Immutable)' : '(Auto-generated)'}
                   </label>
                   <input
@@ -434,49 +434,49 @@ export default function AdminInstructorsPage() {
                     }
                     onChange={(e) => setForm({ ...form, id: e.target.value })}
                     placeholder="e.g. yahye"
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-cyan-300 font-mono focus:outline-none focus:border-cyan-500 disabled:opacity-50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-[#A8D8FF] font-mono focus:outline-none focus:border-[#A8D8FF] disabled:opacity-50"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold text-gray-300">Professional Title *</label>
+                <label className="block text-xs font-bold text-white/75">Professional Title *</label>
                 <input
                   type="text"
                   required
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                   placeholder="e.g. Lead Instructor & Full-Stack Architect"
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold text-gray-300">Avatar Image URL *</label>
+                <label className="block text-xs font-bold text-white/75">Avatar Image URL *</label>
                 <input
                   type="text"
                   required
                   value={form.avatar}
                   onChange={(e) => setForm({ ...form, avatar: e.target.value })}
                   placeholder="/assets/pri-next.jpg or https://..."
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold text-gray-300">Bio & Qualifications *</label>
+                <label className="block text-xs font-bold text-white/75">Bio & Qualifications *</label>
                 <textarea
                   rows={3}
                   required
                   value={form.bio}
                   onChange={(e) => setForm({ ...form, bio: e.target.value })}
                   placeholder="Experienced engineer with 10+ years specializing in Next.js, TypeScript, and high-scale applications."
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 resize-none"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF] resize-none"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold text-gray-300">
+                <label className="block text-xs font-bold text-white/75">
                   Expertise Areas (comma-separated)
                 </label>
                 <input
@@ -484,12 +484,12 @@ export default function AdminInstructorsPage() {
                   value={form.expertise}
                   onChange={(e) => setForm({ ...form, expertise: e.target.value })}
                   placeholder="Next.js 15, Three.js, TypeScript, Cloud"
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF]"
                 />
               </div>
 
               <div className="pt-2 border-t border-white/10 space-y-3">
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+                <p className="text-[11px] font-bold text-white/60 uppercase tracking-wider">
                   Social & Profile Links (Optional)
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -498,21 +498,21 @@ export default function AdminInstructorsPage() {
                     value={form.github}
                     onChange={(e) => setForm({ ...form, github: e.target.value })}
                     placeholder="GitHub URL"
-                    className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500"
+                    className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF]"
                   />
                   <input
                     type="text"
                     value={form.twitter}
                     onChange={(e) => setForm({ ...form, twitter: e.target.value })}
                     placeholder="Twitter/X URL"
-                    className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500"
+                    className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF]"
                   />
                   <input
                     type="text"
                     value={form.linkedin}
                     onChange={(e) => setForm({ ...form, linkedin: e.target.value })}
                     placeholder="LinkedIn URL"
-                    className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500"
+                    className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF]"
                   />
                 </div>
               </div>
@@ -521,14 +521,14 @@ export default function AdminInstructorsPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs font-bold transition-all"
+                  className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/75 text-xs font-bold transition-all"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white font-bold text-xs shadow-lg shadow-cyan-500/20 transition-all disabled:opacity-50 flex items-center gap-1.5"
+                  className="px-6 py-2.5 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-bold text-xs shadow-lg shadow-[#A8D8FF]/20 transition-all disabled:opacity-50 flex items-center gap-1.5"
                 >
                   {submitting ? 'Saving…' : editingInstructor ? 'Update Instructor' : 'Create Instructor'}
                 </button>

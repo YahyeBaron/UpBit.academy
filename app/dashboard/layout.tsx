@@ -1,5 +1,4 @@
 import { auth } from '@clerk/nextjs/server';
-import { redirect } from 'next/navigation';
 import { getCurrentDbUserAsync } from '@/lib/db-data';
 
 export const dynamic = 'force-dynamic';
@@ -20,4 +19,3 @@ export default async function DashboardRootLayout({
 
   return <>{children}</>;
 }
-

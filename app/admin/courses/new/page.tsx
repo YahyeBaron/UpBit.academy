@@ -84,24 +84,24 @@ export default function NewCourseAuthoringPage() {
       <div className="flex items-center justify-between">
         <Link
           href="/admin/courses"
-          className="flex items-center gap-2 text-xs font-semibold text-gray-400 hover:text-white px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 transition-colors"
+          className="flex items-center gap-2 text-xs font-semibold text-white/60 hover:text-white px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 transition-colors"
         >
           <ArrowLeft size={14} /> Back to Courses
         </Link>
-        <span className="text-xs font-bold text-blue-400 bg-blue-500/10 border border-blue-500/20 px-3 py-1 rounded-full flex items-center gap-1">
+        <span className="text-xs font-bold text-[#A8D8FF] bg-[#A8D8FF]/10 border border-[#A8D8FF]/20 px-3 py-1 rounded-full flex items-center gap-1">
           <Sparkles size={13} /> Step 1: Core Setup & Settings
         </span>
       </div>
 
       <div className="space-y-1">
         <h1 className="text-3xl font-black text-white tracking-tight">Create New Course</h1>
-        <p className="text-sm text-gray-400">
+        <p className="text-sm text-white/60">
           Set up basic course metadata, publication status, accreditation, pricing, and cover image.
         </p>
       </div>
 
       {error && (
-        <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs flex items-center gap-2">
+        <div className="p-4 rounded-xl bg-[#FF4D5A]/10 border border-[#FF4D5A]/30 text-[#FF4D5A] text-xs flex items-center gap-2">
           <AlertCircle size={16} /> {error}
         </div>
       )}
@@ -121,7 +121,7 @@ export default function NewCourseAuthoringPage() {
           <button
             type="submit"
             disabled={saving || isUploading}
-            className="flex items-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-600 to-blue-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold text-xs shadow-xl shadow-blue-500/25 transition-all disabled:opacity-50"
+            className="flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-bold text-xs shadow-xl shadow-[#A8D8FF]/25 transition-all disabled:opacity-50"
           >
             <Save size={15} /> {saving ? 'Creating Course…' : 'Create Course & Open Studio →'}
           </button>

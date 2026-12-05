@@ -8,8 +8,13 @@ export default function MarketingLayout({
   children: ReactNode;
 }) {
   return (
-    <div className="relative min-h-screen bg-[#050508] text-white">
-      {/* Single, unified public marketing navbar - fixed directly to viewport */}
+    <div className="relative min-h-screen bg-[#050914] text-white">
+      {/* Marketing stylesheets scoped strictly to the homepage layout */}
+      <link href="/assets/css/webflow.css" rel="stylesheet" type="text/css" />
+      <link href="/assets/css/swiper-bundle.min.css" rel="stylesheet" type="text/css" />
+      <link href="/assets/css/upbit-theme.css" rel="stylesheet" type="text/css" />
+
+      {/* Single, unified public marketing navbar */}
       <Navbar />
 
       {/* Main page content landmark */}
@@ -22,4 +27,3 @@ export default function MarketingLayout({
     </div>
   );
 }
-

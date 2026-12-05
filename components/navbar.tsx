@@ -9,9 +9,12 @@ import Logo from '@/components/logo';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [openForPath, setOpenForPath] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const { isSignedIn, isLoaded } = useUser();
+
+  const drawerVisible = isOpen && openForPath === pathname;
 
   const isHome = pathname === '/';
   const isCourses = pathname.startsWith('/courses');
@@ -27,10 +30,20 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile drawer on route change
-  useEffect(() => {
+  const toggleDrawer = () => {
+    if (drawerVisible) {
+      setIsOpen(false);
+      setOpenForPath(null);
+    } else {
+      setIsOpen(true);
+      setOpenForPath(pathname);
+    }
+  };
+
+  const closeDrawer = () => {
     setIsOpen(false);
-  }, [pathname]);
+    setOpenForPath(null);
+  };
 
   const navLinks = [
     { href: isHome ? '#header' : '/', label: 'Home', active: isHome },
@@ -41,24 +54,19 @@ export default function Navbar() {
 
   return (
     <>
-      {/* ============================================================
-          Single Continuous Floating Sticky Pill Navbar
-          Fixed at top: 1rem, centered, 90% width (max 1280px),
-          pill border-radius, dark semi-transparent glassmorphic blur.
-          ============================================================ */}
       <header
         role="banner"
         className="site-floating-nav"
         style={{
-          backgroundColor: scrolled ? 'rgba(12, 9, 20, 0.94)' : 'rgba(16, 12, 24, 0.85)',
+          backgroundColor: scrolled ? 'rgba(5, 9, 20, 0.96)' : 'rgba(10, 17, 36, 0.88)',
           backdropFilter: 'blur(24px)',
           WebkitBackdropFilter: 'blur(24px)',
-          border: '1px solid rgba(255, 255, 255, 0.12)',
+          border: '1px solid rgba(168, 216, 255, 0.22)',
           borderRadius: '9999px',
           boxShadow: scrolled
-            ? '0 16px 40px -10px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08) inset'
-            : '0 10px 32px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset',
-          padding: '7px 12px 7px 22px',
+            ? '0 16px 40px -10px rgba(5, 9, 20, 0.9), 0 0 0 1px rgba(168, 216, 255, 0.12) inset'
+            : '0 10px 32px -8px rgba(5, 9, 20, 0.7), 0 0 0 1px rgba(168, 216, 255, 0.08) inset',
+          padding: '7px 12px 7px 20px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -79,7 +87,7 @@ export default function Navbar() {
           <Logo imageSize={32} />
         </Link>
 
-        {/* Navigation Links - Visible on desktop (lg+), transparent background, active purple badge */}
+        {/* Navigation Links - Desktop (lg+) */}
         <nav
           role="navigation"
           aria-label="Primary"
@@ -95,14 +103,14 @@ export default function Navbar() {
                     textDecoration: 'none',
                     fontSize: '0.9rem',
                     fontWeight: 600,
-                    color: '#ffffff',
-                    backgroundColor: 'rgba(88, 28, 92, 0.55)',
-                    border: '1px solid rgba(168, 85, 247, 0.22)',
+                    color: '#050914',
+                    backgroundColor: '#A8D8FF',
+                    border: '1px solid #A8D8FF',
                     borderRadius: '9999px',
                     padding: '6px 18px',
                     whiteSpace: 'nowrap',
                     lineHeight: 1.2,
-                    boxShadow: '0 2px 8px rgba(0,0,0,0.25)',
+                    boxShadow: '0 2px 10px rgba(168, 216, 255, 0.25)',
                     transition: 'all 0.2s ease',
                   }}
                 >
@@ -119,7 +127,7 @@ export default function Navbar() {
                   textDecoration: 'none',
                   fontSize: '0.9rem',
                   fontWeight: 500,
-                  color: 'rgba(255, 255, 255, 0.72)',
+                  color: 'rgba(255, 255, 255, 0.82)',
                   background: 'transparent',
                   backgroundColor: 'transparent',
                   border: 'none',
@@ -130,10 +138,10 @@ export default function Navbar() {
                   lineHeight: 1.2,
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.color = '#ffffff';
+                  e.currentTarget.style.color = '#A8D8FF';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.color = 'rgba(255, 255, 255, 0.72)';
+                  e.currentTarget.style.color = 'rgba(255, 255, 255, 0.82)';
                 }}
               >
                 {item.label}
@@ -142,12 +150,11 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right Action Buttons & Circular Phone Icon */}
+        {/* Right Action Buttons & Phone Icon */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
-
-          {/* Button 1: Download FDE Jobs Report (Black #0D0D0D, 1px #444 border, 10px chamfered corners, desktop xl+) */}
+          {/* Secondary CTA: Download FDE Jobs Report (Midnight Navy + Ice Blue border) */}
           <div
-            className="hidden xl:inline-flex items-center justify-center p-[1px] bg-[#444444] transition-colors hover:bg-[#666666]"
+            className="hidden xl:inline-flex items-center justify-center p-[1px] bg-[#A8D8FF]/45 transition-colors hover:bg-[#A8D8FF]"
             style={{
               position: 'relative',
               clipPath: 'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)',
@@ -162,8 +169,8 @@ export default function Navbar() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 padding: '9px 18px',
-                backgroundColor: '#0D0D0D',
-                color: '#ffffff',
+                backgroundColor: '#050914',
+                color: '#FFFFFF',
                 fontSize: '0.85rem',
                 fontWeight: 600,
                 textDecoration: 'none',
@@ -174,14 +181,14 @@ export default function Navbar() {
                 cursor: 'pointer',
                 transition: 'background-color 0.2s ease',
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#181818'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#0D0D0D'; }}
+              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#0A1124'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#050914'; }}
             >
               Download FDE Jobs Report
             </a>
           </div>
 
-          {/* Button 2: Apply Now -> (Pink/Purple gradient background, bold white text, 10px chamfered corners, visible sm+) */}
+          {/* Primary CTA: Hot Coral button or Dashboard */}
           {isLoaded && isSignedIn ? (
             <div className="hidden sm:inline-flex items-center gap-2.5">
               <Link
@@ -191,8 +198,8 @@ export default function Navbar() {
                   alignItems: 'center',
                   justifyContent: 'center',
                   padding: '9px 20px',
-                  backgroundColor: '#ffffff',
-                  color: '#000000',
+                  backgroundColor: '#FFFFFF',
+                  color: '#050914',
                   fontSize: '0.85rem',
                   fontWeight: 700,
                   textDecoration: 'none',
@@ -211,7 +218,7 @@ export default function Navbar() {
                       avatarBox: {
                         width: '36px',
                         height: '36px',
-                        border: '2px solid rgba(168, 85, 247, 0.5)',
+                        border: '2px solid #A8D8FF',
                         borderRadius: '50%',
                       },
                     },
@@ -219,17 +226,17 @@ export default function Navbar() {
                 />
               </ClerkLoaded>
               <ClerkLoading>
-                <div style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)' }} />
+                <div style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'rgba(168, 216, 255, 0.2)' }} />
               </ClerkLoading>
             </div>
           ) : (
             <Link
               href="/login"
-              className="hidden sm:inline-flex items-center justify-center cursor-pointer transition-all hover:brightness-110 active:translate-y-0"
+              className="hidden sm:inline-flex items-center justify-center cursor-pointer transition-colors hover:bg-[#E63B48]"
               style={{
                 padding: '9px 22px',
-                background: 'linear-gradient(135deg, #a855f7 0%, #ec4899 100%)',
-                color: '#ffffff',
+                backgroundColor: '#FF4D5A',
+                color: '#FFFFFF',
                 fontSize: '0.875rem',
                 fontWeight: 700,
                 textDecoration: 'none',
@@ -243,7 +250,7 @@ export default function Navbar() {
             </Link>
           )}
 
-          {/* Button 3: Vibrant Pink Circular Phone Icon Button (Always visible on all screens) */}
+          {/* Circular Phone Icon Button (Hot Coral) */}
           <a
             href="tel:+252634718722"
             data-modal-trigger="modal-contact"
@@ -256,9 +263,9 @@ export default function Navbar() {
               height: '40px',
               minHeight: '40px',
               borderRadius: '50%',
-              background: 'linear-gradient(135deg, #ec4899 0%, #f43f5e 100%)',
-              color: '#ffffff',
-              boxShadow: '0 4px 16px rgba(236, 72, 153, 0.45)',
+              backgroundColor: '#FF4D5A',
+              color: '#FFFFFF',
+              boxShadow: '0 4px 16px rgba(255, 77, 90, 0.45)',
               textDecoration: 'none',
               border: 'none',
             }}
@@ -269,7 +276,7 @@ export default function Navbar() {
               height="18"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#ffffff"
+              stroke="#FFFFFF"
               strokeWidth="2.2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -279,27 +286,26 @@ export default function Navbar() {
             </svg>
           </a>
 
-          {/* Mobile Hamburger Button (Visible on screens < lg) */}
+          {/* Mobile Hamburger Button (< lg) */}
           <button
             type="button"
-            onClick={() => setIsOpen(!isOpen)}
-            className="inline-flex lg:hidden items-center justify-center p-2 rounded-full text-white hover:bg-white/10 transition-colors border-0 bg-transparent cursor-pointer"
+            onClick={toggleDrawer}
+            className="inline-flex lg:hidden items-center justify-center p-2 rounded-full text-white hover:bg-[#A8D8FF]/15 transition-colors border-0 bg-transparent cursor-pointer"
             aria-label="Toggle Navigation Menu"
-            aria-expanded={isOpen}
+            aria-expanded={drawerVisible}
           >
             <img
-              src={isOpen ? '/assets/images/6adafc8ee717813214025d60_Cross.svg' : '/assets/images/6adafc8e60841bdf28c2d4f4_Icon.svg'}
+              src={drawerVisible ? '/assets/images/6adafc8ee717813214025d60_Cross.svg' : '/assets/images/6adafc8e60841bdf28c2d4f4_Icon.svg'}
               alt=""
               style={{ width: '24px', height: '24px', display: 'block' }}
             />
           </button>
-
         </div>
       </header>
 
       {/* Mobile Dropdown Drawer */}
       <AnimatePresence>
-        {isOpen && (
+        {drawerVisible && (
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -310,15 +316,15 @@ export default function Navbar() {
               top: '5.2rem',
               left: '50%',
               transform: 'translateX(-50%)',
-              width: '90%',
+              width: '92%',
               maxWidth: '1280px',
               zIndex: 999,
-              backgroundColor: 'rgba(12, 9, 20, 0.98)',
+              backgroundColor: 'rgba(5, 9, 20, 0.98)',
               backdropFilter: 'blur(24px)',
               WebkitBackdropFilter: 'blur(24px)',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
+              border: '1px solid rgba(168, 216, 255, 0.25)',
               borderRadius: '24px',
-              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.9)',
+              boxShadow: '0 20px 50px rgba(5, 9, 20, 0.95)',
               padding: '20px 24px',
             }}
           >
@@ -327,14 +333,14 @@ export default function Navbar() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  onClick={() => setIsOpen(false)}
+                  onClick={closeDrawer}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     padding: '10px 0',
-                    borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
-                    color: item.active ? '#ffffff' : '#9ca3af',
+                    borderBottom: '1px solid rgba(168, 216, 255, 0.12)',
+                    color: item.active ? '#FFFFFF' : 'rgba(255, 255, 255, 0.72)',
                     textDecoration: 'none',
                     fontSize: '1.05rem',
                     fontFamily: 'Space Grotesk, sans-serif',
@@ -343,7 +349,7 @@ export default function Navbar() {
                 >
                   <span>{item.label}</span>
                   {item.active && (
-                    <span style={{ fontSize: '0.75rem', padding: '3px 10px', borderRadius: '9999px', background: 'rgba(168,85,247,0.3)', color: '#fff' }}>
+                    <span style={{ fontSize: '0.75rem', padding: '3px 10px', borderRadius: '9999px', backgroundColor: '#A8D8FF', color: '#050914', fontWeight: 700 }}>
                       Current
                     </span>
                   )}
@@ -354,15 +360,15 @@ export default function Navbar() {
                 <a
                   href={isHome ? '#modal-aim-report' : '/#header'}
                   data-modal-trigger="modal-aim-report"
-                  onClick={() => setIsOpen(false)}
+                  onClick={closeDrawer}
                   style={{
                     textAlign: 'center',
                     textDecoration: 'none',
                     width: '100%',
                     padding: '12px',
-                    backgroundColor: '#0D0D0D',
-                    border: '1px solid #444',
-                    color: '#ffffff',
+                    backgroundColor: '#0A1124',
+                    border: '1px solid rgba(168, 216, 255, 0.4)',
+                    color: '#FFFFFF',
                     fontWeight: 600,
                     clipPath: 'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)',
                   }}
@@ -373,14 +379,14 @@ export default function Navbar() {
                 {isLoaded && isSignedIn ? (
                   <Link
                     href="/dashboard"
-                    onClick={() => setIsOpen(false)}
+                    onClick={closeDrawer}
                     style={{
                       textAlign: 'center',
                       textDecoration: 'none',
                       width: '100%',
                       padding: '12px',
-                      backgroundColor: '#ffffff',
-                      color: '#000000',
+                      backgroundColor: '#FFFFFF',
+                      color: '#050914',
                       fontWeight: 700,
                       clipPath: 'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)',
                     }}
@@ -390,14 +396,14 @@ export default function Navbar() {
                 ) : (
                   <Link
                     href="/login"
-                    onClick={() => setIsOpen(false)}
+                    onClick={closeDrawer}
                     style={{
                       textAlign: 'center',
                       textDecoration: 'none',
                       width: '100%',
                       padding: '12px',
-                      background: 'linear-gradient(135deg, #a855f7 0%, #ec4899 100%)',
-                      color: '#ffffff',
+                      backgroundColor: '#FF4D5A',
+                      color: '#FFFFFF',
                       fontWeight: 700,
                       clipPath: 'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)',
                     }}
@@ -408,7 +414,7 @@ export default function Navbar() {
 
                 <a
                   href="tel:+252634718722"
-                  onClick={() => setIsOpen(false)}
+                  onClick={closeDrawer}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -416,14 +422,14 @@ export default function Navbar() {
                     gap: '10px',
                     padding: '12px',
                     borderRadius: '12px',
-                    background: 'linear-gradient(135deg, #ec4899 0%, #f43f5e 100%)',
-                    color: '#ffffff',
+                    backgroundColor: '#FF4D5A',
+                    color: '#FFFFFF',
                     fontWeight: 700,
                     textDecoration: 'none',
                     fontFamily: 'Space Grotesk, sans-serif',
                   }}
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
                   <span>Call Us (+252 63 4718722)</span>

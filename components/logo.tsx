@@ -26,7 +26,7 @@ const Logo = ({
 
       <div className="flex flex-col justify-center">
         <span className="text-xl font-bold tracking-tight text-white font-space-grotesk leading-none">
-          UpBit <span className="bg-gradient-to-r from-[#4d65ff] to-[#b23fe0] bg-clip-text text-transparent">Academy</span>
+          UpBit <span className="text-white font-medium">Academy</span>
         </span>
       </div>
     </div>
