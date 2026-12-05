@@ -91,7 +91,7 @@ export default function Navbar() {
         <nav
           role="navigation"
           aria-label="Primary"
-          className="hidden lg:flex items-center gap-3.5 mx-4 bg-transparent border-0 p-0"
+          className="site-desktop-nav hidden lg:flex items-center gap-3.5 mx-4 bg-transparent border-0 p-0"
         >
           {navLinks.map((item) => {
             if (item.active) {
@@ -290,7 +290,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleDrawer}
-            className="inline-flex lg:hidden items-center justify-center p-2 rounded-full text-white hover:bg-[#A8D8FF]/15 transition-colors border-0 bg-transparent cursor-pointer"
+            className="mobile-drawer-btn inline-flex lg:hidden items-center justify-center p-2 rounded-full text-white hover:bg-[#A8D8FF]/15 transition-colors border-0 bg-transparent cursor-pointer shrink-0"
             aria-label="Toggle Navigation Menu"
             aria-expanded={drawerVisible}
           >
@@ -307,10 +307,24 @@ export default function Navbar() {
       <AnimatePresence>
         {drawerVisible && (
           <motion.div
+            key="mobile-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="lg:hidden fixed inset-0 z-[998] bg-[#050914]/60 backdrop-blur-xs"
+            onClick={closeDrawer}
+            aria-hidden="true"
+          />
+        )}
+        {drawerVisible && (
+          <motion.div
+            key="mobile-drawer"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
+            className="lg:hidden"
             style={{
               position: 'fixed',
               top: '5.2rem',
@@ -318,6 +332,8 @@ export default function Navbar() {
               transform: 'translateX(-50%)',
               width: '92%',
               maxWidth: '1280px',
+              maxHeight: 'calc(100vh - 6.25rem)',
+              overflowY: 'auto',
               zIndex: 999,
               backgroundColor: 'rgba(5, 9, 20, 0.98)',
               backdropFilter: 'blur(24px)',
