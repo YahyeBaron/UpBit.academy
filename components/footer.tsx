@@ -47,7 +47,7 @@ export default function Footer() {
             </h3>
 
             <p className="text-white/75 text-sm sm:text-base max-w-2xl mb-8 leading-relaxed">
-              Go from your first web page to production apps and autonomous AI agents. Four phases, four real projects, one portfolio employers can see.
+              Go from your first web page to production apps and autonomous AI agents. Four semesters over 12 months, four real projects, one portfolio employers can see.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
@@ -100,7 +100,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/roadmap" className="text-white hover:text-[#A8D8FF] font-medium transition-colors">
-                  32-Week Roadmap
+                  12-Month Roadmap
                 </Link>
               </li>
               <li>

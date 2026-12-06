@@ -36,9 +36,7 @@ lerna-debug.log*
 # Build cache
 tsconfig.tsbuildinfo
 
-# Large raw assets
 
-# (none)
 
 # Production build output
 dist/

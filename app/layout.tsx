@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `The AI-Native Full-Stack Engineer | ${BRAND.name}`,
     description:
-      'From your first web page to production apps and autonomous AI agents: 4 phases, 4 real projects.',
+      'From your first web page to production apps and autonomous AI agents: 12 months, 4 semesters, 4 real projects.',
     url: BRAND.url,
     siteName: BRAND.name,
     type: 'website',

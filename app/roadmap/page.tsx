@@ -7,7 +7,7 @@ export const revalidate = 0;
 export const metadata: Metadata = {
   title: 'Curriculum Roadmap — The AI-Native Full-Stack Engineer',
   description:
-    'The AI-Native Full-Stack Engineer: 4 phases and 4 projects, from HTML, CSS and JavaScript through React, Next.js, Python, Django and DevOps to AI engineering, MCP tools and autonomous agents.',
+    'The AI-Native Full-Stack Engineer: 12 months, 4 semesters and 4 projects, from HTML, CSS and JavaScript through React, Next.js, Python, Django and DevOps to AI engineering, MCP tools and autonomous agents.',
 };
 
 export default function RoadmapPage() {

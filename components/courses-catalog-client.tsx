@@ -117,7 +117,7 @@ export default function CoursesCatalogClient({
               }`}
             >
               <Compass size={16} />
-              <span>Interactive 32-Week RoadMap</span>
+              <span>Interactive 12-Month RoadMap</span>
               <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-white text-[#050914]">
                 New
               </span>

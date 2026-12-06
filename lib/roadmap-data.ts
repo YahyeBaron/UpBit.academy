@@ -78,7 +78,7 @@ export interface UserEnrollmentRef {
   paymentStatus?: string;
 }
 
-// ─── Canonical BitScholar Academy 32-Week Curriculum Data ───────────
+// ─── Canonical BitScholar Academy 12-Month (4 Semesters) Curriculum Data ───────────
 export const BITSCHOLAR_CURRICULUM_DATA: Record<
   number,
   {
@@ -98,7 +98,7 @@ export const BITSCHOLAR_CURRICULUM_DATA: Record<
     keyTakeaway: string;
   }
 > = {
-  // ── PHASE 1: FOUNDATIONS (Weeks 1–4) ──────────────────────
+  // ── SEMESTER 1: FOUNDATIONS (Months 1–3, Modules 1–4) ──────────────────────
   1: {
     title: 'Python for AI Engineers, Git Flow & Environments',
     tagline: 'Modern virtual environments, typing, async I/O, and disciplined Git branch workflows.',
@@ -263,7 +263,7 @@ risk: EnterpriseRiskAssessment = completion.choices[0].message.parsed`,
     estimatedHours: 12,
     defaultSlug: 'fde-week-4-first-working-ai-tool',
     description:
-      'Synthesize Phase 1 learnings into a complete deployable tool. Connect prompt pipelines, structured validation, and a lightweight web interface, accompanied by a verified client problem statement and architecture outline.',
+      'Synthesize Semester 1 learnings into a complete deployable tool. Connect prompt pipelines, structured validation, and a lightweight web interface, accompanied by a verified client problem statement and architecture outline.',
     concepts: [
       'Rapid full-stack prototyping with FastAPI / Next.js API routes',
       'End-to-end error handling: timeouts, API quotas & degraded fallbacks',
@@ -296,7 +296,7 @@ async def diagnose(req: DiagnosticRequest):
     },
     problemSets: [
       {
-        title: 'Phase 1 Capstone Deliverable',
+        title: 'Semester 1 Capstone Deliverable',
         description: 'Deliver a functional AI diagnostic prototype along with a 2-page problem statement and solution blueprint.',
         type: 'Problem Set',
       },
@@ -309,7 +309,7 @@ async def diagnose(req: DiagnosticRequest):
     keyTakeaway: 'A prototype in a client’s hands reveals ten times more than three weeks of theoretical architecture diagrams.',
   },
 
-  // ── PHASE 2: CORE BUILD (IIT MODULES) (Weeks 5–12) ─────────
+  // ── SEMESTER 2: CORE BUILD (IIT MODULES) (Months 4–6, Modules 5–12) ─────────
   5: {
     title: 'Function Calling & Agent Tool Execution',
     tagline: 'Empower models to execute arbitrary external code, APIs, and computational functions.',
@@ -662,7 +662,7 @@ def sanitize_user_input(text: str) -> str:
     estimatedHours: 14,
     defaultSlug: 'fde-week-12-core-build-milestone',
     description:
-      'Phase 2 capstone milestone. Package your core RAG and agent workflow into a deployable containerized service, accompanied by a comprehensive architectural blueprint, solution design document, and recorded trade-off decisions.',
+      'Semester 2 capstone milestone. Package your core RAG and agent workflow into a deployable containerized service, accompanied by a comprehensive architectural blueprint, solution design document, and recorded trade-off decisions.',
     concepts: [
       'Packaging AI services with Docker and environment specification manifests',
       'Health check probes (readiness / liveness) for vector DB and LLM APIs',
@@ -689,7 +689,7 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]`,
     },
     problemSets: [
       {
-        title: 'Phase 2 Milestone Deliverable',
+        title: 'Semester 2 Milestone Deliverable',
         description: 'Deliver a production-ready deployable AI system with Dockerfile, test suite, and a 4-page Solution Design Document.',
         type: 'Problem Set',
       },
@@ -702,7 +702,7 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]`,
     keyTakeaway: 'True Forward Deployed Engineering pairs clean code with the ability to explain technical trade-offs to business leaders.',
   },
 
-  // ── PHASE 3: DEPLOYMENT DEPTH (Weeks 13–20) ───────────────
+  // ── SEMESTER 3: DEPLOYMENT DEPTH (Months 7–9, Modules 13–20) ───────────────
   13: {
     title: 'Advanced Retrieval: Hybrid Search & Cross-Encoder Reranking',
     tagline: 'Combine dense vector search with BM25 keyword matching and cross-encoder rerankers.',
@@ -1045,7 +1045,7 @@ def audit_agent_defenses(agent_fn):
     estimatedHours: 14,
     defaultSlug: 'fde-week-20-deployment-depth-milestone',
     description:
-      'Phase 3 capstone milestone. Complete the production rollout of your enterprise RAG system. Produce deployment runbooks, monitoring dashboards, disaster recovery procedures, and deliver an executive presentation demonstrating ROI.',
+      'Semester 3 capstone milestone. Complete the production rollout of your enterprise RAG system. Produce deployment runbooks, monitoring dashboards, disaster recovery procedures, and deliver an executive presentation demonstrating ROI.',
     concepts: [
       'Production operations runbooks: Alert thresholds, on-call escalations & failover steps',
       'Synthesizing RAGAS eval trends into executive status dashboards',
@@ -1074,20 +1074,20 @@ def audit_agent_defenses(agent_fn):
     },
     problemSets: [
       {
-        title: 'Phase 3 Milestone Deliverable',
+        title: 'Semester 3 Milestone Deliverable',
         description: 'Deliver the full production-hardened system with automated CI/CD, monitoring runbook, and eval dashboard.',
         type: 'Problem Set',
       },
       {
         title: 'Executive Stakeholder Handover Simulation',
-        description: 'Present the completed Phase 3 deployment to client leadership, demonstrating quantified SLA guarantees.',
+        description: 'Present the completed Semester 3 deployment to client leadership, demonstrating quantified SLA guarantees.',
         type: 'Practice',
       },
     ],
     keyTakeaway: 'A project is only complete when the client’s team can confidently operate, debug, and maintain it without you.',
   },
 
-  // ── PHASE 4: CAPSTONE & MASTERY (Weeks 21–32) ─────────────
+  // ── SEMESTER 4: CAPSTONE & MASTERY (Months 10–12, Modules 21–32) ─────────────
   21: {
     title: 'Model Context Protocol (MCP): Building Custom MCP Servers',
     tagline: 'Implement Anthropic’s open standard protocol for connecting AI agents to enterprise tools.',
@@ -1628,7 +1628,7 @@ A production-grade Forward Deployed Engineering system deploying LangGraph multi
     estimatedHours: 14,
     defaultSlug: 'fde-week-32-live-capstone-defense',
     description:
-      'The culmination of 32 intensive weeks. Present your two complete capstone projects live to the senior evaluation panel. Defend your architecture choices, withstand unexpected live fault injections, and earn your verified BitScholar Academy FDE Certificate.',
+      'The culmination of 12 intensive months. Present your two complete capstone projects live to the senior evaluation panel. Defend your architecture choices, withstand unexpected live fault injections, and earn your verified BitScholar Academy FDE Certificate.',
     concepts: [
       'Delivering a flawless live production demonstration under pressure',
       'Handling real-time live failure injections with calm diagnostic discipline',
@@ -1643,7 +1643,7 @@ A production-grade Forward Deployed Engineering system deploying LangGraph multi
       language: 'python',
       filename: 'graduation_defense.py',
       code: `def verify_capstone_completion():
-    print("🎓 32 Weeks: From a clear problem to a working system.")
+    print("🎓 12 Months: From a clear problem to a working system.")
     print("✅ 2 Full Production Projects")
     print("✅ 5 Published Case Studies")
     print("✅ Live Capstone Defense: PASSED")
@@ -1665,7 +1665,7 @@ A production-grade Forward Deployed Engineering system deploying LangGraph multi
   },
 };
 
-// ─── 4 Official Phases Metadata (Alarms & Accents) ───────────
+// ─── 4 Official Semesters (3 months each) Metadata (Alarms & Accents) ───────────
 export const ROADMAP_PHASES_META: Array<{
   id: PhaseId;
   phaseNumber: number;
@@ -1681,11 +1681,11 @@ export const ROADMAP_PHASES_META: Array<{
   {
     id: 'phase-1',
     phaseNumber: 1,
-    title: 'Phase 1: Foundations',
+    title: 'Semester 1: Foundations',
     subtitle: 'Python, Modern AI Tooling & Problem Framing',
     description:
       'Python, Git, workflows, modern AI tooling; Prompting patterns and APIs; Basic system design paired with understanding business problems, asking better questions, and framing testable AI use cases.',
-    weeksRange: 'Weeks 1–4',
+    weeksRange: 'Months 1–3',
     accentColor: '#10b981', // emerald
     badgeBg: 'bg-emerald-500/10',
     badgeText: 'text-emerald-400',
@@ -1694,11 +1694,11 @@ export const ROADMAP_PHASES_META: Array<{
   {
     id: 'phase-2',
     phaseNumber: 2,
-    title: 'Phase 2: Core Build (IIT Modules)',
+    title: 'Semester 2: Core Build (IIT Modules)',
     subtitle: 'LLM Workflows, Context Engineering & RAG Foundations',
     description:
       'LLM applications and workflows; Context engineering and RAG foundations; Early evaluation, reliability, and application-layer patterns paired with requirement discovery, PRDs, and trade-off communication.',
-    weeksRange: 'Weeks 5–12',
+    weeksRange: 'Months 4–6',
     accentColor: '#3b82f6', // blue
     badgeBg: 'bg-blue-500/10',
     badgeText: 'text-blue-400',
@@ -1707,11 +1707,11 @@ export const ROADMAP_PHASES_META: Array<{
   {
     id: 'phase-3',
     phaseNumber: 3,
-    title: 'Phase 3: Deployment Depth',
+    title: 'Semester 3: Deployment Depth',
     subtitle: 'Advanced Retrieval, Observability & Production Scaling',
     description:
       'Advanced retrieval and RAG; Evaluation, monitoring, and iteration; Scale, reliability, and security failure handling paired with stakeholder alignment, delivery planning, and managing competing constraints.',
-    weeksRange: 'Weeks 13–20',
+    weeksRange: 'Months 7–9',
     accentColor: '#06b6d4', // cyan
     badgeBg: 'bg-cyan-500/10',
     badgeText: 'text-cyan-400',
@@ -1720,11 +1720,11 @@ export const ROADMAP_PHASES_META: Array<{
   {
     id: 'phase-4',
     phaseNumber: 4,
-    title: 'Phase 4: Capstone & Mastery',
+    title: 'Semester 4: Capstone & Mastery',
     subtitle: 'MCP Protocols, Multi-Agent Systems & Custom SLMs',
     description:
       'MCP tools, policies, and production deployment; Multi-agent design; An SLM you train and serve yourself paired with end-to-end engagement simulation, case study writing, and live capstone defense.',
-    weeksRange: 'Weeks 21–32',
+    weeksRange: 'Months 10–12',
     accentColor: '#6366f1', // indigo
     badgeBg: 'bg-indigo-500/10',
     badgeText: 'text-indigo-400',

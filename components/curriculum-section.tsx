@@ -8,7 +8,7 @@ interface TrackItem {
   delivery: string;
 }
 
-interface PhaseData {
+interface SemesterData {
   title: string;
   tag: string;
   items: TrackItem[];
@@ -17,10 +17,10 @@ interface PhaseData {
 
 export const COURSE_TITLE = 'The AI-Native Full-Stack Engineer';
 
-const PHASES: PhaseData[] = [
+const SEMESTERS: SemesterData[] = [
   {
-    title: 'Phase 1: Foundations & Core Web',
-    tag: 'Weeks 1–8',
+    title: 'Semester 1: Foundations & Core Web',
+    tag: 'Months 1–3',
     items: [
       {
         technical: 'HTML, CSS, JavaScript, and TypeScript fundamentals',
@@ -39,8 +39,8 @@ const PHASES: PhaseData[] = [
       'Project 1: a working web app with a React front end and a Node.js API, a clear problem statement, and a short build plan.',
   },
   {
-    title: 'Phase 2: Modern Full-Stack & APIs',
-    tag: 'Weeks 9–16',
+    title: 'Semester 2: Modern Full-Stack & APIs',
+    tag: 'Months 4–6',
     items: [
       {
         technical: 'Next.js with TypeScript and UI animations',
@@ -59,8 +59,8 @@ const PHASES: PhaseData[] = [
       'Project 2: a full-stack Next.js app backed by a database and a Flask API, an API specification, and a record of key design decisions.',
   },
   {
-    title: 'Phase 3: Backend Architecture & DevOps',
-    tag: 'Weeks 17–24',
+    title: 'Semester 3: Backend Architecture & DevOps',
+    tag: 'Months 7–9',
     items: [
       {
         technical: 'Django applications and backend architecture',
@@ -79,8 +79,8 @@ const PHASES: PhaseData[] = [
       'Project 3: a Django service deployed to the cloud through a CI/CD pipeline, deployment-ready documentation, and a system design write-up.',
   },
   {
-    title: 'Phase 4: AI Engineering & Agentic Systems',
-    tag: 'Weeks 25–32',
+    title: 'Semester 4: AI Engineering & Agentic Systems',
+    tag: 'Months 10–12',
     items: [
       {
         technical: 'AI engineering: model APIs, prompting patterns, and RAG',
@@ -126,10 +126,10 @@ export default function CurriculumSection({ rounded = false }: { rounded?: boole
               Curriculum
             </p>
             <h3 className="font-space-grotesk text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight leading-[1.15] text-[#050914]">
-              <span className="text-[#FF4D5A]">32 weeks:</span> {COURSE_TITLE}
+              <span className="text-[#FF4D5A]">12 months:</span> {COURSE_TITLE}
             </h3>
             <p className="text-sm sm:text-base text-[#050914]/75 leading-relaxed max-w-md">
-              The curriculum builds in phases. Each phase returns to the same
+              The curriculum runs in four 3-month semesters. Each semester returns to the same
               delivery questions with more demanding constraints, so nothing
               is learned once and forgotten.
             </p>
@@ -137,7 +137,7 @@ export default function CurriculumSection({ rounded = false }: { rounded?: boole
 
           {/* 2. Right-Hand Column with Preserved White Cards & Ice Blue Borders */}
           <div className="lg:col-span-7 flex flex-col gap-10 lg:gap-16 pb-8">
-            {PHASES.map((phase, idx) => (
+            {SEMESTERS.map((phase, idx) => (
               <motion.div
                 key={phase.title}
                 initial={{ opacity: 0, y: 48, scale: 0.98 }}

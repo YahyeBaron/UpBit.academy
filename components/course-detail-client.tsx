@@ -452,7 +452,7 @@ export default function CourseDetailClientPage({
                     href="/roadmap"
                     className="inline-flex items-center gap-1 text-xs text-[#A8D8FF] hover:text-white font-bold transition-colors"
                   >
-                    <span>View 32-Week Curriculum RoadMap</span>
+                    <span>View 12-Month Curriculum RoadMap</span>
                     <ArrowRight size={12} />
                   </Link>
                 </div>
