@@ -3,6 +3,7 @@
 import React, { useRef, useState } from 'react';
 import { Printer, X, Check, ShieldCheck, Sparkles, Download } from 'lucide-react';
 import Image from 'next/image';
+import { certificateUrl } from '@/lib/brand';
 
 interface CertificateModalProps {
   isOpen: boolean;
@@ -21,7 +22,7 @@ export default function CertificateModal({
   courseTitle = 'Full-Stack Next.js 15 & React 19 Masterclass',
   instructorName = 'Sarah Lin & Yahye Baron',
   completionDate = 'July 30, 2026',
-  certificateId = 'BIT-CERT-NEXT15-99824',
+  certificateId = 'BITSCHOLAR-CERT-NEXT15-99824',
 }: CertificateModalProps) {
   const certRef = useRef<HTMLDivElement>(null);
   const [downloading, setDownloading] = useState(false);
@@ -38,7 +39,7 @@ export default function CertificateModal({
   };
 
   const copyVerifyLink = () => {
-    navigator.clipboard.writeText(`https://upbit.academy/verify/${certificateId}`);
+    navigator.clipboard.writeText(certificateUrl(certificateId));
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -54,7 +55,7 @@ export default function CertificateModal({
         </button>
 
         <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#A8D8FF] bg-[#A8D8FF]/15 border border-[#A8D8FF]/30 rounded-full px-4 py-1.5 w-max mx-auto">
-          <Sparkles size={14} /> Official Verified UpBit Academy Certificate
+          <Sparkles size={14} /> Official Verified BitScholar Academy Certificate
         </div>
 
         <div
@@ -77,7 +78,7 @@ export default function CertificateModal({
                 unoptimized
                 className="object-contain"
               />
-              UpBit Academy — Institute of Technology
+              BitScholar Academy — Institute of Technology
             </div>
             <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white uppercase">
               Certificate of Completion

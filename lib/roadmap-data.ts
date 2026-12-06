@@ -78,8 +78,8 @@ export interface UserEnrollmentRef {
   paymentStatus?: string;
 }
 
-// ─── Canonical UpBit Academy 32-Week Curriculum Data ───────────
-export const UPBIT_CURRICULUM_DATA: Record<
+// ─── Canonical BitScholar Academy 32-Week Curriculum Data ───────────
+export const BITSCHOLAR_CURRICULUM_DATA: Record<
   number,
   {
     title: string;
@@ -777,8 +777,8 @@ class EntityRelation(BaseModel):
 class ExtractedGraph(BaseModel):
     triplets: list[EntityRelation]
 
-# Extracted from text: "UpBit Academy partners with TechCorp to deploy custom SLMs."
-# Triplet: source="UpBit Academy", relation="partners_with", target="TechCorp"`,
+# Extracted from text: "BitScholar Academy partners with TechCorp to deploy custom SLMs."
+# Triplet: source="BitScholar Academy", relation="partners_with", target="TechCorp"`,
     },
     problemSets: [
       {
@@ -1601,7 +1601,7 @@ Client spent 120 engineer-hours/month manually auditing vendor compliance.
       filename: 'README.md',
       code: `# Enterprise Multi-Agent Knowledge System
 
-[![CI Tests](https://github.com/upbit/fde-capstone/actions/workflows/ci.yml/badge.svg)](...)
+[![CI Tests](https://github.com/bitscholar/fde-capstone/actions/workflows/ci.yml/badge.svg)](...)
 [![Evaluations](https://img.shields.io/badge/Faithfulness-94.2%25-brightgreen)](...)
 
 A production-grade Forward Deployed Engineering system deploying LangGraph multi-agent workflows with custom MCP servers.`,
@@ -1628,7 +1628,7 @@ A production-grade Forward Deployed Engineering system deploying LangGraph multi
     estimatedHours: 14,
     defaultSlug: 'fde-week-32-live-capstone-defense',
     description:
-      'The culmination of 32 intensive weeks. Present your two complete capstone projects live to the senior evaluation panel. Defend your architecture choices, withstand unexpected live fault injections, and earn your verified UpBit Academy FDE Certificate.',
+      'The culmination of 32 intensive weeks. Present your two complete capstone projects live to the senior evaluation panel. Defend your architecture choices, withstand unexpected live fault injections, and earn your verified BitScholar Academy FDE Certificate.',
     concepts: [
       'Delivering a flawless live production demonstration under pressure',
       'Handling real-time live failure injections with calm diagnostic discipline',
@@ -1652,7 +1652,7 @@ A production-grade Forward Deployed Engineering system deploying LangGraph multi
     problemSets: [
       {
         title: 'Live Capstone Defense',
-        description: 'Demo both capstone systems live to the UpBit Academy Evaluation Panel and defend all architectural decisions.',
+        description: 'Demo both capstone systems live to the BitScholar Academy Evaluation Panel and defend all architectural decisions.',
         type: 'Problem Set',
       },
       {
@@ -1733,7 +1733,7 @@ export const ROADMAP_PHASES_META: Array<{
 ];
 
 // Backwards-compatible alias for existing imports
-export const CS50_CURRICULUM_DATA = UPBIT_CURRICULUM_DATA;
+export const CS50_CURRICULUM_DATA = BITSCHOLAR_CURRICULUM_DATA;
 
 // ─── Normalizer & View Model Builder ─────────────────────
 export function buildRoadmapViewModel(
@@ -1772,7 +1772,7 @@ export function buildRoadmapViewModel(
   let foundFirstIncomplete = false;
 
   for (let week = 1; week <= 32; week++) {
-    const meta = UPBIT_CURRICULUM_DATA[week];
+    const meta = BITSCHOLAR_CURRICULUM_DATA[week];
     const course = courseByWeek.get(week);
     const slug = course?.slug || meta.defaultSlug;
     const enrollment = enrollmentMap.get(slug);

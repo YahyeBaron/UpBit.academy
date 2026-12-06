@@ -15,7 +15,7 @@ async function main() {
     },
     create: {
       username: 'yahyebaron',
-      email: 'yahyebaron@bitacademy.edu',
+      email: 'yahyebaron@bitscholar.academy',
       passwordHash,
       role: 'ADMIN',
       isActive: true,

@@ -86,7 +86,7 @@ export default async function AdminDashboardOverview() {
         <div>
           <div className="flex items-center gap-2 text-xs font-bold text-[#A8D8FF] mb-2 font-space-grotesk">
             <ShieldCheck size={14} />
-            <span>UpBit Academy — Super Admin Control Center</span>
+            <span>BitScholar Academy — Super Admin Control Center</span>
           </div>
           <h1 className="text-3xl font-black text-white tracking-tight">
             Platform Overview

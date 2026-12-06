@@ -136,7 +136,7 @@ export default async function InstructorProfilePage({
               <div>
                 <h2 className="text-2xl font-bold text-white">Other Faculty &amp; Mentors</h2>
                 <p className="text-xs text-white/65 mt-1">
-                  Explore other specialized courses taught by UpBit Academy instructors
+                  Explore other specialized courses taught by BitScholar Academy instructors
                 </p>
               </div>
               <Link

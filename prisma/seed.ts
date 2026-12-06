@@ -4,7 +4,7 @@ import { INSTRUCTORS, COURSES, MOCK_STUDENT } from '../lib/data';
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('🌱 Starting BIT Academy database seed...');
+  console.log('🌱 Starting BitScholar Academy database seed...');
 
   // 1. Seed Instructors
   for (const instructor of INSTRUCTORS) {
@@ -98,11 +98,11 @@ async function main() {
 
   // 4. Seed YahyeBaron Admin User
   const adminUser = await prisma.user.upsert({
-    where: { email: 'yahyebaron@bitacademy.edu' },
+    where: { email: 'yahyebaron@bitscholar.academy' },
     update: { role: 'ADMIN' },
     create: {
       name: 'YahyeBaron-123',
-      email: 'yahyebaron@bitacademy.edu',
+      email: 'yahyebaron@bitscholar.academy',
       avatar: '/assets/w-rc.jpg',
       role: 'ADMIN',
       joinedDate: 'January 2026',
@@ -192,7 +192,7 @@ async function main() {
     console.log('✅ Notes, Resources, & Discussions seeded');
   }
 
-  console.log('🎉 BIT Academy database seeding complete!');
+  console.log('🎉 BitScholar Academy database seeding complete!');
 }
 
 main()

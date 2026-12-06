@@ -2,16 +2,22 @@ import type { Metadata, Viewport } from 'next';
 import { ClerkProvider } from '@clerk/nextjs';
 import { PostHogProvider } from '@/components/PostHogProvider';
 import SmoothScroll from '@/components/smooth-scroll';
+import { BRAND } from '@/lib/brand';
 import './globals.css';
 
 export const viewport: Viewport = {
-  themeColor: '#141C3A',
+  themeColor: BRAND.themeColor,
 };
 
 export const metadata: Metadata = {
-  title: 'UpBit Academy | Become a Forward Deployed Engineer with IIT Certification',
+  metadataBase: new URL(BRAND.url),
+  applicationName: BRAND.name,
+  title: {
+    default: `${BRAND.name} | Become an AI-Native Full-Stack Engineer`,
+    template: `%s | ${BRAND.name}`,
+  },
   description:
-    "UpBit Academy is the world's first structured platform focused on training Forward Deployed Engineers. Solve real business problems, build client-ready AI systems, and boost your chances of landing top UpBit roles.",
+    "Learn to build modern web apps, backends and AI agents. BitScholar Academy's AI-Native Full-Stack Engineer program takes you from HTML, CSS and JavaScript to React, Next.js, Python, Django, DevOps, MCP tools and autonomous agents, with 4 real projects.",
   manifest: '/site.webmanifest',
   icons: {
     icon: [
@@ -24,11 +30,11 @@ export const metadata: Metadata = {
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
-    title: 'Forward Deployed Engineer (UpBit) Live Course | IIT Certification',
+    title: `The AI-Native Full-Stack Engineer | ${BRAND.name}`,
     description:
-      'Live Forward Deployed Engineering & Applied AI live course with UpBit Lab & 4 phase curriculum with mentorship.',
-    url: 'https://upbit.academy',
-    siteName: 'UpBit Academy',
+      'From your first web page to production apps and autonomous AI agents: 4 phases, 4 real projects.',
+    url: BRAND.url,
+    siteName: BRAND.name,
     type: 'website',
   },
 };

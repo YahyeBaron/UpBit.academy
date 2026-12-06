@@ -31,7 +31,7 @@ function CertificateModalStory() {
         courseTitle="Full-Stack Next.js 15 & React 19 Masterclass"
         instructorName="Sarah Lin & Yahye Baron"
         completionDate="September 2026"
-        certificateId="BIT-CERT-2026-9901"
+        certificateId="BITSCHOLAR-CERT-2026-9901"
       />
     </div>
   );

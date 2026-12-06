@@ -34,7 +34,7 @@ describe('Payment & Promo Domain Rules Test Suite', () => {
       assert.strictEqual(res.isZeroValue, false);
     });
 
-    test('validates static fallback codes (EST2026 / BIT2026)', () => {
+    test('validates static fallback codes (EST2026 / SCHOLAR2026)', () => {
       const res = calculatePromoDiscount({ code: 'EST2026', courseSlug: 'react-mastery', basePrice: 100.00 });
       assert.strictEqual(res.isValid, true);
       assert.strictEqual(res.calculatedDiscount, 20.00);

@@ -21,7 +21,7 @@ async function fetchUserDemo() {
   
   const user = {
     id: "user_9921",
-    name: "UpBit Student",
+    name: "BitScholar Student",
     role: "Developer",
     skills: ["Next.js 15", "React 19", "TypeScript", "Tailwind v4"]
   };
@@ -91,10 +91,10 @@ fetchUserDemo();`,
 </head>
 <body>
   <div class="card">
-    <span class="badge">UpBit Academy Interactive</span>
+    <span class="badge">BitScholar Academy Interactive</span>
     <h3>Next.js 15 LMS</h3>
     <p>Practice writing clean code and dynamic styling right inside your lesson environment.</p>
-    <button onclick="alert('Hello from UpBit Sandbox!')">Click Me</button>
+    <button onclick="alert('Hello from BitScholar Sandbox!')">Click Me</button>
   </div>
 </body>
 </html>`,

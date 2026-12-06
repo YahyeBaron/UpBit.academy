@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
         recipientEmail: 'yahyebaron@gmail.com',
         courseTitle: 'Full-Stack Next.js 15, Three.js Shaders & Cloud Architecture',
         studentName: 'Yahye Baron',
-        verificationCode: 'ETA-CERT-2026-YB99',
+        verificationCode: 'BITSCHOLAR-CERT-2026-YB99',
         certificateId: 'cert_sample_yahye',
       });
       break;

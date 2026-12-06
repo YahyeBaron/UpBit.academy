@@ -1010,7 +1010,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
         isOpen={showCertModal}
         onClose={() => setShowCertModal(false)}
         courseTitle={course.title}
-        instructorName={course.instructors?.[0] || 'BIT Academy'}
+        instructorName={course.instructors?.[0] || 'BitScholar Academy'}
         certificateId={certificateData?.verificationCode || ''}
       />
 

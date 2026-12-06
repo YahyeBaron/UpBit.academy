@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import Logo from './logo';
 import { ArrowUp, Sparkles } from 'lucide-react';
+import { BRAND } from '@/lib/brand';
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -35,18 +36,18 @@ export default function Footer() {
 
           <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#A8D8FF]/35 bg-[#A8D8FF]/10 text-xs font-bold uppercase tracking-widest text-[#A8D8FF] mb-5">
-              <Sparkles size={13} /> The Premier AI Engineering Academy
+              <Sparkles size={13} /> The AI-Native Full-Stack Engineer
             </div>
 
             <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold font-space-grotesk text-white mb-4 tracking-tight">
-              Become One of the World&apos;s First{' '}
+              Become an{' '}
               <span className="text-[#A8D8FF]">
-                Forward Deployed Engineers
+                AI-Native Full-Stack Engineer
               </span>
             </h3>
 
             <p className="text-white/75 text-sm sm:text-base max-w-2xl mb-8 leading-relaxed">
-              The world is hiring and UpBit Academy prepares you for it. Build client-ready AI systems, solve real business problems, and earn industry certification.
+              Go from your first web page to production apps and autonomous AI agents. Four phases, four real projects, one portfolio employers can see.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
@@ -78,11 +79,11 @@ export default function Footer() {
               <Logo variant="full" surface="dark" imageSize={44} />
             </Link>
             <p className="max-w-sm text-white/70 text-sm leading-relaxed">
-              UpBit Academy is the world&apos;s structured pathway training Forward Deployed Engineers (FDE) and Applied AI practitioners.
+              BitScholar Academy trains AI-native full-stack engineers: modern web, backend, DevOps and AI engineering, learned by building real projects.
             </p>
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#A8D8FF] bg-[#A8D8FF]/10 border border-[#A8D8FF]/30 px-3 py-1.5 rounded-full">
               <span className="w-2 h-2 rounded-full bg-[#FF4D5A] animate-pulse" />
-              Admissions Open • Fall 2026 Cohort
+              Admissions Open
             </div>
           </div>
 
@@ -123,17 +124,17 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link href="/courses" className="text-white hover:text-[#A8D8FF] font-medium transition-colors">
-                  Forward Deployed Engineer
+                  AI-Native Full-Stack Engineer
+                </Link>
+              </li>
+              <li>
+                <Link href="/roadmap" className="text-white hover:text-[#A8D8FF] font-medium transition-colors">
+                  Curriculum Roadmap
                 </Link>
               </li>
               <li>
                 <Link href="/courses" className="text-white hover:text-[#A8D8FF] font-medium transition-colors">
-                  Applied AI Solutions
-                </Link>
-              </li>
-              <li>
-                <Link href="/courses" className="text-white hover:text-[#A8D8FF] font-medium transition-colors">
-                  IIT Certification Track
+                  All Courses
                 </Link>
               </li>
               <li>
@@ -173,7 +174,7 @@ export default function Footer() {
 
         {/* ── Bottom Bar ── */}
         <div className="flex flex-col sm:flex-row items-center justify-between pt-8 border-t border-[#A8D8FF]/15 text-xs text-white/70 gap-4">
-          <p>© 2026 UpBit Academy. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
 
           <div className="flex flex-wrap items-center justify-center gap-6">
             <Link href="/" className="footer-bottom-link text-white hover:text-[#A8D8FF] font-medium transition-colors">

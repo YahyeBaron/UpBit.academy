@@ -33,7 +33,7 @@ export default async function CertificateViewPage({
 
   const certificate = certData || {
     id: id || 'cert-demo',
-    verificationCode: id || 'UPBIT-CERT-2026-VERIFIED',
+    verificationCode: id || 'BITSCHOLAR-CERT-2026-VERIFIED',
     issuedAt: new Date(),
     user: { name: 'Verified Learner' },
     course: { title: 'Full Stack Web Development Masterclass', duration: '40 Hours' },
@@ -72,7 +72,7 @@ export default async function CertificateViewPage({
           </div>
 
           <div>
-            <p className="text-xs font-black tracking-widest text-[#A8D8FF] uppercase">UpBit Academy</p>
+            <p className="text-xs font-black tracking-widest text-[#A8D8FF] uppercase">BitScholar Academy</p>
             <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight mt-1">
               Certificate of Completion
             </h1>
@@ -104,7 +104,7 @@ export default async function CertificateViewPage({
             </div>
             <div className="flex flex-col items-center sm:items-end justify-center">
               <div className="flex items-center gap-1 text-[11px] font-bold text-[#A8D8FF]">
-                <ShieldCheck size={14} /> UpBit Verified Credential
+                <ShieldCheck size={14} /> BitScholar Verified Credential
               </div>
             </div>
           </div>

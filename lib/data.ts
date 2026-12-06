@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════
-// BIT Academy — Shared Mock Data
+// BitScholar Academy — Shared Mock Data
 // ═══════════════════════════════════════════
 
 export interface Course {
@@ -77,7 +77,7 @@ export const INSTRUCTORS: Instructor[] = [
     id: 'yahye',
     name: 'Yahye Baron',
     title: 'Full-Stack Engineer & Creative Developer',
-    bio: 'Senior software architect with 8+ years building production SaaS platforms, 3D WebGL experiences, and high-performance Next.js applications. Founded BIT Academy to share real-world engineering patterns.',
+    bio: 'Senior software architect with 8+ years building production SaaS platforms, 3D WebGL experiences, and high-performance Next.js applications. Founded BitScholar Academy to share real-world engineering patterns.',
     avatar: '/assets/pri-next.jpg',
     cover: '/assets/The20Ultimate20Next.png',
     rating: 4.97,

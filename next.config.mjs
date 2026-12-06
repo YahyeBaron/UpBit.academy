@@ -68,8 +68,10 @@ const nextConfig = {
 };
 
 export default withSentryConfig(nextConfig, {
-  org: 'bit-9re',
-  project: 'upbit-academy',
+  // Sentry slugs come from the environment so renaming them in Sentry
+  // never requires a code change.
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
   silent: !process.env.CI,
   widenClientFileUpload: true,
   hideSourceMaps: true,

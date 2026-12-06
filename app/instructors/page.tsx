@@ -18,9 +18,9 @@ import type { Metadata } from 'next';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Instructors & Faculty | UpBit Academy',
+  title: 'Instructors & Faculty',
   description:
-    'Learn from world-class senior Forward Deployed Engineers, AI architects, and practitioners leading UpBit Academy programs.',
+    'Learn from experienced engineers and practitioners who build modern web, backend, and AI systems and lead BitScholar Academy programs.',
 };
 
 export default async function InstructorsDirectoryPage() {
@@ -47,7 +47,7 @@ export default async function InstructorsDirectoryPage() {
           </h1>
 
           <p className="text-white/70 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-            Gain production-tested insights from active Forward Deployed Engineers who build high-scale client solutions, agentic workflows, and robust architectures every day.
+            Learn from working engineers who build full-stack apps, deploy production systems, and create AI agents every day.
           </p>
         </div>
       </section>

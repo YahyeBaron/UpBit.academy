@@ -12,7 +12,7 @@ export default function MarketingLayout({
       {/* Marketing stylesheets scoped strictly to the homepage layout */}
       <link href="/assets/css/webflow.css" rel="stylesheet" type="text/css" />
       <link href="/assets/css/swiper-bundle.min.css" rel="stylesheet" type="text/css" />
-      <link href="/assets/css/upbit-theme.css" rel="stylesheet" type="text/css" />
+      <link href="/assets/css/brand-theme.css" rel="stylesheet" type="text/css" />
 
       {/* Single, unified public marketing navbar */}
       <Navbar />

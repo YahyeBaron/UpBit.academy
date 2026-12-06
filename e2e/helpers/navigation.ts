@@ -2,7 +2,7 @@ import { Page, expect } from '@playwright/test';
 
 export async function goToHome(page: Page) {
   await page.goto('/');
-  await expect(page).toHaveTitle(/BIT Academy|E-Learning/i);
+  await expect(page).toHaveTitle(/BitScholar Academy|E-Learning/i);
 }
 
 export async function goToCourses(page: Page) {

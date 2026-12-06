@@ -6,7 +6,7 @@ import { prisma } from '@/lib/prisma';
 const f = createUploadthing();
 
 // ─────────────────────────────────────────────
-// BIT Academy UploadThing File Router
+// BitScholar Academy UploadThing File Router
 // ─────────────────────────────────────────────
 export const ourFileRouter = {
   // Profile avatar uploader — any authenticated user

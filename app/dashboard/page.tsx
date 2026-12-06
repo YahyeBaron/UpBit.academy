@@ -51,7 +51,7 @@ export default async function StudentDashboardPage() {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#A8D8FF]/15 text-[#A8D8FF] border border-[#A8D8FF]/30 flex items-center gap-1.5 font-space-grotesk">
                   <Sparkles size={13} className="text-[#A8D8FF]" />
-                  {hasEnrollments ? 'Welcome back!' : 'Welcome to UpBit Academy!'}
+                  {hasEnrollments ? 'Welcome back!' : 'Welcome to BitScholar Academy!'}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/10 text-white border border-white/20">
                   Student Member
@@ -66,7 +66,7 @@ export default async function StudentDashboardPage() {
                 {hasEnrollments ? (
                   <>You are on a <strong className="text-[#FF4D5A] font-bold">{streak}-day learning streak</strong>! Complete today&apos;s lesson to maintain your momentum.</>
                 ) : (
-                  <>Start your learning journey today! Explore our industry-leading courses in Forward Deployed Engineering, Applied AI, and production systems.</>
+                  <>Start your learning journey today! Explore our courses in full-stack development, DevOps, and AI engineering.</>
                 )}
               </p>
             </div>

@@ -11,7 +11,7 @@ import bcrypt from 'bcrypt';
 const prisma = new PrismaClient();
 
 const ADMIN_USERNAME = 'yahyebaron';
-const ADMIN_EMAIL = 'admin@bitacademy.edu';
+const ADMIN_EMAIL = 'admin@bitscholar.academy';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'EstAdmin2026!';
 
 async function main() {

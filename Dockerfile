@@ -1,5 +1,5 @@
 # ════════════════════════════════════════════════════════════════
-# UpBit Academy — Multi-Stage Production Dockerfile
+# BitScholar Academy — Multi-Stage Production Dockerfile
 # Base: node:22-alpine | Pattern: deps → builder → runner
 # ════════════════════════════════════════════════════════════════
 

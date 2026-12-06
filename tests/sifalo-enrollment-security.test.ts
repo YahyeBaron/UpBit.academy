@@ -176,7 +176,7 @@ describe('Sifalo Payment & Enrollment Security Audit Verification', () => {
 
   describe('3. Dynamic URL & Course ID Tracking', () => {
     test('return_url and cancel_url properly preserve dynamic courseSlug without fallback', () => {
-      const origin = 'https://bitacademy.edu';
+      const origin = 'https://bitscholar.academy';
       const orderId = 'ORDER-TEST-123';
       const courseSlug = 'full-stack-web-development';
 

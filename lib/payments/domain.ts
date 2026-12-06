@@ -328,7 +328,7 @@ export function calculatePromoDiscount(input: PromoValidationInput): PromoCalcul
   // Fallback static codes for isolated test mode only
   const isTestMode = process.env.NODE_ENV === 'test' || process.env.ALLOW_STATIC_PROMO_FALLBACK === 'true';
   if (isTestMode) {
-    if (cleanCode === 'EST2026' || cleanCode === 'BIT2026') {
+    if (cleanCode === 'EST2026' || cleanCode === 'SCHOLAR2026') {
       const calculatedDiscount = roundMoney(roundedBasePrice * 0.2);
       const finalPrice = roundMoney(roundedBasePrice - calculatedDiscount);
       return {

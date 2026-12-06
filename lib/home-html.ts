@@ -26,7 +26,7 @@ export function getHomePageHtml(courses: Course[]): string {
       const reviews = course.reviews || 980;
       const duration = course.duration || '6h';
       const mentor =
-        (course.instructors && course.instructors[0]) || 'UpBit Mentor';
+        (course.instructors && course.instructors[0]) || 'BitScholar Mentor';
       const title = course.title || 'Course';
       const desc = course.tagline || course.description || '';
       const slug = course.slug || '';

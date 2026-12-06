@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 
 interface TrackItem {
   technical: string;
-  consulting: string;
+  delivery: string;
 }
 
 interface PhaseData {
@@ -15,88 +15,88 @@ interface PhaseData {
   output: string;
 }
 
+export const COURSE_TITLE = 'The AI-Native Full-Stack Engineer';
+
 const PHASES: PhaseData[] = [
   {
-    title: 'Phase 1: Foundations',
-    tag: 'Weeks 1–4',
+    title: 'Phase 1: Foundations & Core Web',
+    tag: 'Weeks 1–8',
     items: [
       {
-        technical: 'Python, Git, workflows, modern AI tooling',
-        consulting: 'Understanding the business problem',
+        technical: 'HTML, CSS, JavaScript, and TypeScript fundamentals',
+        delivery: 'Understanding the user and the problem',
       },
       {
-        technical: 'Prompting patterns and APIs',
-        consulting: 'Asking better questions',
+        technical: 'React components, state, and Node.js servers',
+        delivery: 'Turning a problem into features and user stories',
       },
       {
-        technical: 'Basic system design',
-        consulting: 'Framing a testable AI use case',
+        technical: 'Git, the command line, and AI-assisted coding workflows',
+        delivery: 'Scoping and planning a first build',
       },
     ],
     output:
-      'A first working AI tool, a clear problem statement, and an initial solution outline.',
+      'Project 1: a working web app with a React front end and a Node.js API, a clear problem statement, and a short build plan.',
   },
   {
-    title: 'Phase 2: Core Build (IIT Modules)',
-    tag: 'Weeks 5–12',
+    title: 'Phase 2: Modern Full-Stack & APIs',
+    tag: 'Weeks 9–16',
     items: [
       {
-        technical: 'LLM applications and workflows',
-        consulting: 'Requirement discovery',
+        technical: 'Next.js with TypeScript and UI animations',
+        delivery: 'Requirement discovery and writing PRDs',
       },
       {
-        technical: 'Context engineering and RAG foundations',
-        consulting: 'PRDs and solution design documents',
+        technical: 'REST API design and integration',
+        delivery: 'Data modelling choices and API contracts',
       },
       {
-        technical:
-          'Early evaluation, reliability, and application-layer patterns',
-        consulting: 'Communicating scope, choices, and trade-offs',
+        technical: 'Databases, Python, and Flask services',
+        delivery: 'Communicating scope, choices, and trade-offs',
       },
     ],
     output:
-      'A deployable AI system, an architecture view, and a record of key design decisions.',
+      'Project 2: a full-stack Next.js app backed by a database and a Flask API, an API specification, and a record of key design decisions.',
   },
   {
-    title: 'Phase 3: Deployment Depth',
-    tag: 'Weeks 13–20',
+    title: 'Phase 3: Backend Architecture & DevOps',
+    tag: 'Weeks 17–24',
     items: [
       {
-        technical: 'Advanced retrieval and RAG',
-        consulting: 'Stakeholder alignment',
+        technical: 'Django applications and backend architecture',
+        delivery: 'Architecture reviews and design documents',
       },
       {
-        technical: 'Evaluation, monitoring, and iteration',
-        consulting: 'Delivery planning and iteration cycles',
+        technical: 'DevOps: CI/CD pipelines, containers, and environments',
+        delivery: 'Release planning and iteration cycles',
       },
       {
-        technical: 'Scale, reliability, and security failure handling',
-        consulting:
-          'Managing feedback, scope change, and competing constraints',
+        technical: 'System design, deployment engineering, and monitoring',
+        delivery: 'Handling incidents, feedback, and scope change',
       },
     ],
     output:
-      'A production-oriented system, deployment-ready documentation, and a clear ownership narrative.',
+      'Project 3: a Django service deployed to the cloud through a CI/CD pipeline, deployment-ready documentation, and a system design write-up.',
   },
   {
-    title: 'Phase 4: Capstone & Mastery',
-    tag: 'Weeks 21–32',
+    title: 'Phase 4: AI Engineering & Agentic Systems',
+    tag: 'Weeks 25–32',
     items: [
       {
-        technical: 'MCP tools, policies, and production deployment',
-        consulting: 'End-to-end engagement simulation',
+        technical: 'AI engineering: model APIs, prompting patterns, and RAG',
+        delivery: 'Framing a useful, testable AI use case',
       },
       {
-        technical: 'Multi-agent design',
-        consulting: 'Case study writing',
+        technical: 'MCP (Model Context Protocol) tools and autonomous agents',
+        delivery: 'Measuring AI quality, cost, and risk',
       },
       {
-        technical: 'An SLM you train and serve yourself',
-        consulting: 'Capstone presentation rehearsal',
+        technical: 'LLM applications, workflows, evaluation, and guardrails',
+        delivery: 'Capstone presentation and live demo rehearsal',
       },
     ],
     output:
-      'Two full projects, five written case studies, a portfolio narrative, and a capstone system demoed live to the evaluation panel.',
+      'Project 4: an AI agent that uses MCP tools to complete a real task, deployed and demoed live, plus a portfolio of all four projects with a written case study for each.',
   },
 ];
 
@@ -126,8 +126,7 @@ export default function CurriculumSection({ rounded = false }: { rounded?: boole
               Curriculum
             </p>
             <h3 className="font-space-grotesk text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight leading-[1.15] text-[#050914]">
-              <span className="text-[#FF4D5A]">32 weeks:</span> from a clear
-              problem to a working system
+              <span className="text-[#FF4D5A]">32 weeks:</span> {COURSE_TITLE}
             </h3>
             <p className="text-sm sm:text-base text-[#050914]/75 leading-relaxed max-w-md">
               The curriculum builds in phases. Each phase returns to the same
@@ -170,7 +169,7 @@ export default function CurriculumSection({ rounded = false }: { rounded?: boole
                       Technical Track
                     </div>
                     <div className="font-space-grotesk text-sm sm:text-base font-bold text-[#050914]">
-                      Consulting Track
+                      Product &amp; Delivery Track
                     </div>
                   </div>
 
@@ -219,7 +218,7 @@ export default function CurriculumSection({ rounded = false }: { rounded?: boole
                             </svg>
                           </div>
                           <p className="text-sm text-[#050914]/85 leading-snug m-0">
-                            {item.consulting}
+                            {item.delivery}
                           </p>
                         </div>
                       </Fragment>

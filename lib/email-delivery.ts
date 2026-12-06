@@ -14,7 +14,7 @@ const TOKEN_SECRET =
   process.env.RESEND_API_KEY ||
   process.env.CLERK_SECRET_KEY ||
   process.env.SIFALO_WEBHOOK_SECRET ||
-  'bit-academy-default-secure-email-salt-2026';
+  'bitscholar-academy-default-secure-email-salt-2026';
 
 /**
  * Generates an opaque, cryptographic HMAC token for one-click unsubscribe links.

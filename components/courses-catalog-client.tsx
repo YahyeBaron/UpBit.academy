@@ -81,7 +81,7 @@ export default function CoursesCatalogClient({
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#A8D8FF]/30 bg-[#A8D8FF]/15 text-xs text-[#A8D8FF] font-semibold mb-6">
             <span className="w-2 h-2 rounded-full bg-[#FF4D5A] animate-pulse" />
-            UpBit Academy Full Curriculum &amp; Learning Tracks
+            BitScholar Academy Full Curriculum &amp; Learning Tracks
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold font-space-grotesk text-white tracking-tight mb-4">
@@ -92,7 +92,7 @@ export default function CoursesCatalogClient({
           </h1>
 
           <p className="max-w-2xl mx-auto text-white/75 text-sm sm:text-lg mb-8 leading-relaxed">
-            Explore industry-vetted courses and interactive visual curriculum roadmaps built and taught by real Forward Deployed Engineers.
+            Explore hands-on courses and interactive curriculum roadmaps that take you from web fundamentals to AI engineering.
           </p>
 
           {/* Primary View Switcher */}
@@ -271,7 +271,7 @@ function UnifiedCourseCard({ course }: { course: Course }) {
   const rating = Number(course.rating || 4.95).toFixed(2);
   const reviews = course.reviews || 980;
   const duration = course.duration || '6h';
-  const mentor = (course.instructors && course.instructors[0]) || 'UpBit Mentor';
+  const mentor = (course.instructors && course.instructors[0]) || 'BitScholar Mentor';
 
   return (
     <Link
@@ -288,7 +288,7 @@ function UnifiedCourseCard({ course }: { course: Course }) {
           />
         ) : (
           <div className="w-full h-full bg-[#101B36] flex items-center justify-center text-[#A8D8FF] font-bold">
-            UpBit Academy
+            BitScholar Academy
           </div>
         )}
         <div className="absolute inset-0 bg-[#050914]/55 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">

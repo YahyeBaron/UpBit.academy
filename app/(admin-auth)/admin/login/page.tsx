@@ -49,7 +49,7 @@ export default function AdminLoginPage() {
             <Logo variant="card" imageSize={52} />
           </div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A8D8FF]/15 border border-[#A8D8FF]/30 text-xs font-extrabold text-[#A8D8FF] uppercase tracking-wider">
-            <ShieldCheck size={14} /> UpBit Studio Admin Gateway
+            <ShieldCheck size={14} /> BitScholar Studio Admin Gateway
           </div>
           <h1 className="text-3xl font-black tracking-tight text-white">Administrator Portal</h1>
           <p className="text-xs text-white/70">
@@ -106,7 +106,7 @@ export default function AdminLoginPage() {
             disabled={loading}
             className="w-full py-3.5 px-6 rounded-2xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-extrabold text-sm shadow-xl shadow-[#FF4D5A]/25 transition-all flex items-center justify-center gap-2 disabled:opacity-50 mt-2"
           >
-            {loading ? 'Authenticating...' : 'Sign In to UpBit Studio'}
+            {loading ? 'Authenticating...' : 'Sign In to BitScholar Studio'}
             <ArrowRight size={16} />
           </button>
         </form>

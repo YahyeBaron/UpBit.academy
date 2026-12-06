@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════
-// BIT Academy — Prisma Database Schema
+// BitScholar Academy — Prisma Database Schema
 // ═══════════════════════════════════════════
 
 datasource db {

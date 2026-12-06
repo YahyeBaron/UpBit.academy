@@ -5,9 +5,9 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export const metadata: Metadata = {
-  title: '32-Week Curriculum Roadmap | UpBit Academy',
+  title: 'Curriculum Roadmap — The AI-Native Full-Stack Engineer',
   description:
-    '32 weeks: from a clear problem to a working system. The curriculum builds in phases. Each phase returns to the same delivery questions with more demanding constraints, so nothing is learned once and forgotten.',
+    'The AI-Native Full-Stack Engineer: 4 phases and 4 projects, from HTML, CSS and JavaScript through React, Next.js, Python, Django and DevOps to AI engineering, MCP tools and autonomous agents.',
 };
 
 export default function RoadmapPage() {

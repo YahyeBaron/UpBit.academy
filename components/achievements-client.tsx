@@ -68,7 +68,7 @@ export default function AchievementsClient({ completedCourses }: AchievementsCli
           isOpen={!!selectedCourse}
           onClose={() => setSelectedCourse(null)}
           courseTitle={selectedCourse.title}
-          certificateId={`BIT-CERT-${selectedCourse.id.slice(0, 8).toUpperCase()}-99214`}
+          certificateId={`BITSCHOLAR-CERT-${selectedCourse.id.slice(0, 8).toUpperCase()}-99214`}
         />
       )}
     </>

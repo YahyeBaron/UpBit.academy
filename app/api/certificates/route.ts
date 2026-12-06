@@ -49,7 +49,7 @@ export async function GET(req: NextRequest) {
             studentName: 'Demo Student',
             courseTitle: 'Demo Course',
             courseSlug: 'demo-course',
-            instructors: ['BIT Academy'],
+            instructors: ['BitScholar Academy'],
           },
           isValid: true,
         });
@@ -60,7 +60,7 @@ export async function GET(req: NextRequest) {
           verificationCode: 'CERT-DEMO-LOCAL-ONLY',
           issuedAt: new Date().toISOString(),
           user: { name: 'Demo Student', email: 'student@example.com' },
-          course: { title: 'Demo Course', slug: courseId || 'demo-course', instructors: ['BIT Academy'] },
+          course: { title: 'Demo Course', slug: courseId || 'demo-course', instructors: ['BitScholar Academy'] },
         },
       });
     }
