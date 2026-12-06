@@ -66,7 +66,7 @@ export default function Navbar() {
           boxShadow: scrolled
             ? '0 16px 40px -10px rgba(5, 9, 20, 0.9), 0 0 0 1px rgba(168, 216, 255, 0.12) inset'
             : '0 10px 32px -8px rgba(5, 9, 20, 0.7), 0 0 0 1px rgba(168, 216, 255, 0.08) inset',
-          padding: '7px 12px 7px 20px',
+          padding: '6px 14px 6px 20px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -84,7 +84,7 @@ export default function Navbar() {
             flexShrink: 0,
           }}
         >
-          <Logo variant="full" surface="dark" imageSize={36} mobileImageSize={30} responsiveCompact />
+          <Logo variant="full" surface="dark" imageSize={36} mobileImageSize={28} responsiveCompact />
         </Link>
 
         {/* Navigation Links - Desktop (lg+) */}
@@ -152,42 +152,6 @@ export default function Navbar() {
 
         {/* Right Action Buttons & Phone Icon */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
-          {/* Secondary CTA: Download FDE Jobs Report (Midnight Navy + Ice Blue border) */}
-          <div
-            className="hidden xl:inline-flex items-center justify-center p-[1px] bg-[#A8D8FF]/45 transition-colors hover:bg-[#A8D8FF]"
-            style={{
-              position: 'relative',
-              clipPath: 'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)',
-              WebkitClipPath: 'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)',
-            }}
-          >
-            <a
-              href={isHome ? '#modal-aim-report' : '/#header'}
-              data-modal-trigger="modal-aim-report"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '9px 18px',
-                backgroundColor: '#050914',
-                color: '#FFFFFF',
-                fontSize: '0.85rem',
-                fontWeight: 600,
-                textDecoration: 'none',
-                whiteSpace: 'nowrap',
-                lineHeight: 1,
-                clipPath: 'polygon(9.5px 0, 100% 0, 100% calc(100% - 9.5px), calc(100% - 9.5px) 100%, 0 100%, 0 9.5px)',
-                WebkitClipPath: 'polygon(9.5px 0, 100% 0, 100% calc(100% - 9.5px), calc(100% - 9.5px) 100%, 0 100%, 0 9.5px)',
-                cursor: 'pointer',
-                transition: 'background-color 0.2s ease',
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#0A1124'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#050914'; }}
-            >
-              Download FDE Jobs Report
-            </a>
-          </div>
-
           {/* Primary CTA: Hot Coral button or Dashboard */}
           {isLoaded && isSignedIn ? (
             <div className="hidden sm:inline-flex items-center gap-2.5">
@@ -368,25 +332,6 @@ export default function Navbar() {
               ))}
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '10px' }}>
-                <a
-                  href={isHome ? '#modal-aim-report' : '/#header'}
-                  data-modal-trigger="modal-aim-report"
-                  onClick={closeDrawer}
-                  style={{
-                    textAlign: 'center',
-                    textDecoration: 'none',
-                    width: '100%',
-                    padding: '12px',
-                    backgroundColor: '#0A1124',
-                    border: '1px solid rgba(168, 216, 255, 0.4)',
-                    color: '#FFFFFF',
-                    fontWeight: 600,
-                    clipPath: 'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)',
-                  }}
-                >
-                  Download FDE Jobs Report
-                </a>
-
                 {isLoaded && isSignedIn ? (
                   <Link
                     href="/dashboard"

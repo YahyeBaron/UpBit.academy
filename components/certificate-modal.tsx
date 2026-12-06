@@ -69,11 +69,11 @@ export default function CertificateModal({
           <div className="space-y-2 relative z-10">
             <div className="flex items-center justify-center gap-3 text-[#A8D8FF] font-extrabold tracking-widest text-xs uppercase">
               <Image
-                src="/assets/real-logos/bitscholar-mark-transparent-for-dark.svg"
+                src="/assets/real-logos/bitscholar-mark-sample-dark.png"
                 alt="BitScholar Academy"
-                width={24}
-                height={32}
-                sizes="24px"
+                width={23}
+                height={30}
+                sizes="23px"
                 unoptimized
                 className="object-contain"
               />

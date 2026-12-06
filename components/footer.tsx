@@ -75,7 +75,7 @@ export default function Footer() {
           {/* Brand Info */}
           <div className="sm:col-span-2 space-y-4">
             <Link href="/" className="inline-block no-underline">
-              <Logo variant="full" surface="dark" imageSize={50} />
+              <Logo variant="full" surface="dark" imageSize={44} />
             </Link>
             <p className="max-w-sm text-white/70 text-sm leading-relaxed">
               UpBit Academy is the world&apos;s structured pathway training Forward Deployed Engineers (FDE) and Applied AI practitioners.

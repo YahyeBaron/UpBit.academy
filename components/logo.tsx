@@ -11,7 +11,7 @@ interface LogoProps {
   mobileImageSize?: number;
   variant?: LogoVariant;
   surface?: LogoSurface;
-  /** Shows compact geometric mark below 340px and full horizontal lockup above. */
+  /** Hides the wordmark on ultra-narrow viewports (< 340px) so the emblem still fits cleanly. */
   responsiveCompact?: boolean;
   priority?: boolean;
 }
@@ -22,19 +22,31 @@ interface LogoAssetSpec {
   isSvg?: boolean;
 }
 
-const LOGO_ASSETS: Record<LogoVariant, Record<LogoSurface, LogoAssetSpec>> = {
-  full: {
-    dark: {
-      src: '/assets/real-logos/bitscholar-logo-transparent-for-dark.svg',
-      ratio: 1982 / 530,
-      isSvg: true,
-    },
-    light: {
-      src: '/assets/real-logos/bitscholar-logo-transparent-for-light.svg',
-      ratio: 1982 / 530,
-      isSvg: true,
-    },
+const MARK_SPEC: Record<LogoSurface, LogoAssetSpec> = {
+  dark: {
+    src: '/assets/real-logos/bitscholar-mark-sample-dark.png',
+    ratio: 386 / 512,
   },
+  light: {
+    src: '/assets/real-logos/bitscholar-mark-sample-light.png',
+    ratio: 386 / 512,
+  },
+};
+
+const WORDMARK_SPEC: Record<LogoSurface, LogoAssetSpec> = {
+  dark: {
+    src: '/assets/real-logos/bitscholar-wordmark-dark.svg',
+    ratio: 794 / 199,
+    isSvg: true,
+  },
+  light: {
+    src: '/assets/real-logos/bitscholar-wordmark-light.svg',
+    ratio: 794 / 199,
+    isSvg: true,
+  },
+};
+
+const STANDALONE_ASSETS: Record<Exclude<LogoVariant, 'full'>, Record<LogoSurface, LogoAssetSpec>> = {
   card: {
     dark: {
       src: '/assets/real-logos/bitscholar-logo-card-HQ.png',
@@ -42,33 +54,11 @@ const LOGO_ASSETS: Record<LogoVariant, Record<LogoSurface, LogoAssetSpec>> = {
     },
     light: {
       src: '/assets/real-logos/bitscholar-logo-card-HQ.png',
-      ratio: 3, // self-contained dark navy card safe on light surfaces too
+      ratio: 3,
     },
   },
-  wordmark: {
-    dark: {
-      src: '/assets/real-logos/bitscholar-name-transparent-for-dark.svg',
-      ratio: 902 / 312,
-      isSvg: true,
-    },
-    light: {
-      src: '/assets/real-logos/bitscholar-name-transparent-for-light.svg',
-      ratio: 902 / 312,
-      isSvg: true,
-    },
-  },
-  mark: {
-    dark: {
-      src: '/assets/real-logos/bitscholar-mark-transparent-for-dark.svg',
-      ratio: 412 / 538,
-      isSvg: true,
-    },
-    light: {
-      src: '/assets/real-logos/bitscholar-mark-transparent-for-light.svg',
-      ratio: 412 / 538,
-      isSvg: true,
-    },
-  },
+  wordmark: WORDMARK_SPEC,
+  mark: MARK_SPEC,
   icon: {
     dark: {
       src: '/assets/real-logos/bitscholar-mark-icon-HQ.png',
@@ -76,28 +66,77 @@ const LOGO_ASSETS: Record<LogoVariant, Record<LogoSurface, LogoAssetSpec>> = {
     },
     light: {
       src: '/assets/real-logos/bitscholar-mark-icon-HQ.png',
-      ratio: 1, // self-contained rounded #141C3A card icon
+      ratio: 1,
     },
   },
 };
 
 const Logo = ({
   className = '',
-  imageSize = 36,
+  imageSize = 34,
   mobileImageSize,
   variant = 'full',
   surface = 'dark',
   responsiveCompact = false,
   priority = true,
 }: LogoProps) => {
-  const asset = LOGO_ASSETS[variant][surface];
   const height = imageSize;
-  const width = Math.max(1, Math.round(height * asset.ratio));
-
-  const compactMark = LOGO_ASSETS.mark[surface];
-  const compactWidth = Math.max(1, Math.round(height * compactMark.ratio));
-
   const hasResponsiveHeight = typeof mobileImageSize === 'number' && mobileImageSize !== height;
+
+  if (variant === 'full') {
+    const mark = MARK_SPEC[surface];
+    const wordmark = WORDMARK_SPEC[surface];
+    const markWidth = Math.max(1, Math.round(height * mark.ratio));
+    const wordmarkHeight = Math.max(1, Math.round(height * 0.68));
+    const wordmarkWidth = Math.max(1, Math.round(wordmarkHeight * wordmark.ratio));
+
+    const responsiveVars = hasResponsiveHeight
+      ? ({
+          '--logo-h-mobile': `${mobileImageSize}px`,
+          '--logo-h-desktop': `${height}px`,
+          '--wordmark-h-mobile': `${Math.max(1, Math.round(mobileImageSize * 0.68))}px`,
+          '--wordmark-h-desktop': `${wordmarkHeight}px`,
+        } as CSSProperties)
+      : undefined;
+
+    const markClass = hasResponsiveHeight ? 'logo-responsive-img object-contain shrink-0' : 'object-contain shrink-0';
+    const wordmarkClass = hasResponsiveHeight ? 'logo-wordmark-responsive-img object-contain shrink-0' : 'object-contain shrink-0';
+
+    return (
+      <div
+        className={`inline-flex items-center gap-2 sm:gap-2.5 select-none shrink-0 ${className}`}
+        style={responsiveVars}
+      >
+        <Image
+          src={mark.src}
+          alt="BitScholar Academy"
+          width={markWidth}
+          height={height}
+          sizes={`${markWidth}px`}
+          unoptimized
+          className={markClass}
+          style={hasResponsiveHeight ? { width: 'auto' } : { width: 'auto', height: `${height}px` }}
+          priority={priority}
+        />
+        <span className={responsiveCompact ? 'hidden min-[340px]:inline-flex items-center' : 'inline-flex items-center'}>
+          <Image
+            src={wordmark.src}
+            alt=""
+            width={wordmarkWidth}
+            height={wordmarkHeight}
+            sizes={`${wordmarkWidth}px`}
+            unoptimized
+            className={wordmarkClass}
+            style={hasResponsiveHeight ? { width: 'auto' } : { width: 'auto', height: `${wordmarkHeight}px` }}
+            priority={priority}
+          />
+        </span>
+      </div>
+    );
+  }
+
+  const asset = STANDALONE_ASSETS[variant][surface];
+  const width = Math.max(1, Math.round(height * asset.ratio));
   const responsiveVars = hasResponsiveHeight
     ? ({
         '--logo-h-mobile': `${mobileImageSize}px`,
@@ -112,48 +151,17 @@ const Logo = ({
       className={`inline-flex items-center select-none shrink-0 ${className}`}
       style={responsiveVars}
     >
-      {responsiveCompact && variant !== 'mark' && variant !== 'icon' ? (
-        <>
-          <span className="inline-flex min-[340px]:hidden items-center">
-            <Image
-              src={compactMark.src}
-              alt="BitScholar Academy"
-              width={compactWidth}
-              height={height}
-              sizes={`${compactWidth}px`}
-              unoptimized={Boolean(compactMark.isSvg)}
-              className={sizeClass}
-              style={sizeStyle}
-              priority={priority}
-            />
-          </span>
-          <span className="hidden min-[340px]:inline-flex items-center">
-            <Image
-              src={asset.src}
-              alt="BitScholar Academy"
-              width={width}
-              height={height}
-              sizes={`(max-width: 640px) ${Math.round((mobileImageSize ?? height) * asset.ratio)}px, ${width}px`}
-              unoptimized={Boolean(asset.isSvg)}
-              className={sizeClass}
-              style={sizeStyle}
-              priority={priority}
-            />
-          </span>
-        </>
-      ) : (
-        <Image
-          src={asset.src}
-          alt="BitScholar Academy"
-          width={width}
-          height={height}
-          sizes={`${width}px`}
-          unoptimized={Boolean(asset.isSvg)}
-          className={`${sizeClass} ${variant === 'card' || variant === 'icon' ? 'rounded-xl' : ''}`}
-          style={sizeStyle}
-          priority={priority}
-        />
-      )}
+      <Image
+        src={asset.src}
+        alt="BitScholar Academy"
+        width={width}
+        height={height}
+        sizes={`${width}px`}
+        unoptimized={Boolean(asset.isSvg)}
+        className={`${sizeClass} ${variant === 'card' || variant === 'icon' ? 'rounded-xl' : ''}`}
+        style={sizeStyle}
+        priority={priority}
+      />
     </div>
   );
 };

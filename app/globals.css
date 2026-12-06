@@ -399,7 +399,10 @@ header.site-floating-nav {
 }
 
 .logo-responsive-img {
-  height: var(--logo-h-mobile, 30px) !important;
+  height: var(--logo-h-mobile, 28px) !important;
+}
+.logo-wordmark-responsive-img {
+  height: var(--wordmark-h-mobile, 19px) !important;
 }
 .navbar-phone-btn {
   width: 34px;
@@ -410,7 +413,10 @@ header.site-floating-nav {
 
 @media screen and (min-width: 640px) {
   .logo-responsive-img {
-    height: var(--logo-h-desktop, 36px) !important;
+    height: var(--logo-h-desktop, 34px) !important;
+  }
+  .logo-wordmark-responsive-img {
+    height: var(--wordmark-h-desktop, 23px) !important;
   }
   .navbar-phone-btn {
     width: 38px;

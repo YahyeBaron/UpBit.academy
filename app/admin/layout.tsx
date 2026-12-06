@@ -46,7 +46,7 @@ export default async function AdminLayout({
       <header className="h-16 border-b border-[#A8D8FF]/15 bg-[#050914]/90 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between sticky top-0 z-50">
         <div className="flex items-center gap-4 min-w-0">
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <Logo variant="full" surface="dark" imageSize={34} mobileImageSize={28} responsiveCompact />
+            <Logo variant="full" surface="dark" imageSize={32} mobileImageSize={26} responsiveCompact />
           </Link>
           <div className="hidden sm:block h-4 w-px bg-[#A8D8FF]/20" />
           <div className="hidden sm:flex items-center gap-2">
