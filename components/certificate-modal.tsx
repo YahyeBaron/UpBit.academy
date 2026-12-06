@@ -68,7 +68,15 @@ export default function CertificateModal({
 
           <div className="space-y-2 relative z-10">
             <div className="flex items-center justify-center gap-3 text-[#A8D8FF] font-extrabold tracking-widest text-xs uppercase">
-              <Image src="/assets/images/logo-white.png" alt="Logo" width={28} height={28} className="object-contain" />
+              <Image
+                src="/assets/real-logos/bitscholar-mark-transparent-for-dark.svg"
+                alt="BitScholar Academy"
+                width={24}
+                height={32}
+                sizes="24px"
+                unoptimized
+                className="object-contain"
+              />
               UpBit Academy — Institute of Technology
             </div>
             <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white uppercase">

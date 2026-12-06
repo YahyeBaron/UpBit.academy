@@ -1,17 +1,27 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { ClerkProvider } from '@clerk/nextjs';
 import { PostHogProvider } from '@/components/PostHogProvider';
 import SmoothScroll from '@/components/smooth-scroll';
 import './globals.css';
 
+export const viewport: Viewport = {
+  themeColor: '#141C3A',
+};
+
 export const metadata: Metadata = {
   title: 'UpBit Academy | Become a Forward Deployed Engineer with IIT Certification',
   description:
     "UpBit Academy is the world's first structured platform focused on training Forward Deployed Engineers. Solve real business problems, build client-ready AI systems, and boost your chances of landing top UpBit roles.",
+  manifest: '/site.webmanifest',
   icons: {
-    icon: '/favicon.svg',
-    shortcut: '/favicon.svg',
-    apple: '/favicon.svg',
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
     title: 'Forward Deployed Engineer (UpBit) Live Course | IIT Certification',

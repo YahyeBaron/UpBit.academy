@@ -13,7 +13,7 @@ export default function SignupPage() {
 
       <div className="relative z-10 w-full max-w-md mx-auto px-4 flex flex-col items-center">
         <div className="flex justify-center mb-6">
-          <Logo imageSize={44} />
+          <Logo variant="card" imageSize={56} />
         </div>
 
         <ClerkLoading>

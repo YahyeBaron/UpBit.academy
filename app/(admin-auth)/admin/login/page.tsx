@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Logo from '@/components/logo';
 import { ShieldCheck, Lock, User, ArrowRight, AlertCircle } from 'lucide-react';
 
 export default function AdminLoginPage() {
@@ -44,6 +45,9 @@ export default function AdminLoginPage() {
 
       <div className="w-full max-w-md space-y-6 relative z-10">
         <div className="text-center space-y-2">
+          <div className="flex justify-center mb-3">
+            <Logo variant="card" imageSize={52} />
+          </div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A8D8FF]/15 border border-[#A8D8FF]/30 text-xs font-extrabold text-[#A8D8FF] uppercase tracking-wider">
             <ShieldCheck size={14} /> UpBit Studio Admin Gateway
           </div>

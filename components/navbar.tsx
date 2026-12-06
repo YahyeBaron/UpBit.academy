@@ -66,7 +66,7 @@ export default function Navbar() {
           boxShadow: scrolled
             ? '0 16px 40px -10px rgba(5, 9, 20, 0.9), 0 0 0 1px rgba(168, 216, 255, 0.12) inset'
             : '0 10px 32px -8px rgba(5, 9, 20, 0.7), 0 0 0 1px rgba(168, 216, 255, 0.08) inset',
-          padding: '7px 12px 7px 20px',
+          padding: '8px 14px 8px 24px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -76,7 +76,7 @@ export default function Navbar() {
         {/* Brand Logo */}
         <Link
           href="/"
-          aria-label="UpBit Academy Home"
+          aria-label="BitScholar Academy Home"
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -84,7 +84,7 @@ export default function Navbar() {
             flexShrink: 0,
           }}
         >
-          <Logo imageSize={32} />
+          <Logo variant="full" surface="dark" imageSize={38} responsiveCompact />
         </Link>
 
         {/* Navigation Links - Desktop (lg+) */}

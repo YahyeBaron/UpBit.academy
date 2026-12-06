@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import Logo from '@/components/logo';
 import { prisma } from '@/lib/prisma';
 import { Award, ShieldCheck, CheckCircle2, ArrowLeft } from 'lucide-react';
 
@@ -67,9 +68,7 @@ export default async function CertificateViewPage({
 
         <div className="border border-[#A8D8FF]/20 rounded-2xl p-6 sm:p-12 relative flex flex-col items-center text-center space-y-6">
           <div className="flex items-center gap-2">
-            <div className="w-12 h-12 rounded-2xl bg-[#FF4D5A] flex items-center justify-center shadow-lg shadow-[#FF4D5A]/25">
-              <Award size={24} className="text-white" />
-            </div>
+            <Logo variant="icon" imageSize={52} />
           </div>
 
           <div>
