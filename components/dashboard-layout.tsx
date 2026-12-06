@@ -53,7 +53,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
           <Link href="/" className="flex items-center gap-2">
-            <Logo variant="full" surface="dark" imageSize={34} responsiveCompact />
+            <Logo variant="full" surface="dark" imageSize={34} mobileImageSize={28} responsiveCompact />
           </Link>
           <span className="hidden sm:inline px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#A8D8FF]/15 text-[#A8D8FF] border border-[#A8D8FF]/30 uppercase tracking-wider font-space-grotesk">
             Student Portal

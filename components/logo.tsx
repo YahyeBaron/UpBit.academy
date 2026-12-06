@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
 
 export type LogoVariant = 'full' | 'card' | 'wordmark' | 'mark' | 'icon';
@@ -6,6 +7,8 @@ export type LogoSurface = 'dark' | 'light';
 interface LogoProps {
   className?: string;
   imageSize?: number;
+  /** Optional smaller height (in px) on viewports < 640px for slim mobile headers. */
+  mobileImageSize?: number;
   variant?: LogoVariant;
   surface?: LogoSurface;
   /** Shows compact geometric mark below 340px and full horizontal lockup above. */
@@ -23,12 +26,12 @@ const LOGO_ASSETS: Record<LogoVariant, Record<LogoSurface, LogoAssetSpec>> = {
   full: {
     dark: {
       src: '/assets/real-logos/bitscholar-logo-transparent-for-dark.svg',
-      ratio: 1896 / 530,
+      ratio: 1982 / 530,
       isSvg: true,
     },
     light: {
       src: '/assets/real-logos/bitscholar-logo-transparent-for-light.svg',
-      ratio: 1896 / 530,
+      ratio: 1982 / 530,
       isSvg: true,
     },
   },
@@ -57,12 +60,12 @@ const LOGO_ASSETS: Record<LogoVariant, Record<LogoSurface, LogoAssetSpec>> = {
   mark: {
     dark: {
       src: '/assets/real-logos/bitscholar-mark-transparent-for-dark.svg',
-      ratio: 408 / 536,
+      ratio: 412 / 538,
       isSvg: true,
     },
     light: {
       src: '/assets/real-logos/bitscholar-mark-transparent-for-light.svg',
-      ratio: 408 / 536,
+      ratio: 412 / 538,
       isSvg: true,
     },
   },
@@ -80,7 +83,8 @@ const LOGO_ASSETS: Record<LogoVariant, Record<LogoSurface, LogoAssetSpec>> = {
 
 const Logo = ({
   className = '',
-  imageSize = 38,
+  imageSize = 36,
+  mobileImageSize,
   variant = 'full',
   surface = 'dark',
   responsiveCompact = false,
@@ -93,8 +97,21 @@ const Logo = ({
   const compactMark = LOGO_ASSETS.mark[surface];
   const compactWidth = Math.max(1, Math.round(height * compactMark.ratio));
 
+  const hasResponsiveHeight = typeof mobileImageSize === 'number' && mobileImageSize !== height;
+  const responsiveVars = hasResponsiveHeight
+    ? ({
+        '--logo-h-mobile': `${mobileImageSize}px`,
+        '--logo-h-desktop': `${height}px`,
+      } as CSSProperties)
+    : undefined;
+  const sizeClass = hasResponsiveHeight ? 'logo-responsive-img object-contain shrink-0' : 'object-contain shrink-0';
+  const sizeStyle = hasResponsiveHeight ? { width: 'auto' } : { width: 'auto', height: `${height}px` };
+
   return (
-    <div className={`inline-flex items-center select-none shrink-0 ${className}`}>
+    <div
+      className={`inline-flex items-center select-none shrink-0 ${className}`}
+      style={responsiveVars}
+    >
       {responsiveCompact && variant !== 'mark' && variant !== 'icon' ? (
         <>
           <span className="inline-flex min-[340px]:hidden items-center">
@@ -105,8 +122,8 @@ const Logo = ({
               height={height}
               sizes={`${compactWidth}px`}
               unoptimized={Boolean(compactMark.isSvg)}
-              className="object-contain shrink-0"
-              style={{ width: 'auto', height: `${height}px` }}
+              className={sizeClass}
+              style={sizeStyle}
               priority={priority}
             />
           </span>
@@ -116,10 +133,10 @@ const Logo = ({
               alt="BitScholar Academy"
               width={width}
               height={height}
-              sizes={`(max-width: 640px) ${width}px, ${Math.round(width * 1.25)}px`}
+              sizes={`(max-width: 640px) ${Math.round((mobileImageSize ?? height) * asset.ratio)}px, ${width}px`}
               unoptimized={Boolean(asset.isSvg)}
-              className="object-contain shrink-0"
-              style={{ width: 'auto', height: `${height}px` }}
+              className={sizeClass}
+              style={sizeStyle}
               priority={priority}
             />
           </span>
@@ -132,8 +149,8 @@ const Logo = ({
           height={height}
           sizes={`${width}px`}
           unoptimized={Boolean(asset.isSvg)}
-          className={`object-contain shrink-0 ${variant === 'card' || variant === 'icon' ? 'rounded-xl' : ''}`}
-          style={{ width: 'auto', height: `${height}px` }}
+          className={`${sizeClass} ${variant === 'card' || variant === 'icon' ? 'rounded-xl' : ''}`}
+          style={sizeStyle}
           priority={priority}
         />
       )}

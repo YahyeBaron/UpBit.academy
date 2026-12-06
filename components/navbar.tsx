@@ -66,7 +66,7 @@ export default function Navbar() {
           boxShadow: scrolled
             ? '0 16px 40px -10px rgba(5, 9, 20, 0.9), 0 0 0 1px rgba(168, 216, 255, 0.12) inset'
             : '0 10px 32px -8px rgba(5, 9, 20, 0.7), 0 0 0 1px rgba(168, 216, 255, 0.08) inset',
-          padding: '8px 14px 8px 24px',
+          padding: '7px 12px 7px 20px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -84,7 +84,7 @@ export default function Navbar() {
             flexShrink: 0,
           }}
         >
-          <Logo variant="full" surface="dark" imageSize={38} responsiveCompact />
+          <Logo variant="full" surface="dark" imageSize={36} mobileImageSize={30} responsiveCompact />
         </Link>
 
         {/* Navigation Links - Desktop (lg+) */}
@@ -250,34 +250,30 @@ export default function Navbar() {
             </Link>
           )}
 
-          {/* Circular Phone Icon Button (Hot Coral) */}
+          {/* Circular Phone Icon Button (Subtle Midnight Navy + Ice Blue) */}
           <a
             href="tel:+252634718722"
             data-modal-trigger="modal-contact"
-            aria-label="Call UpBit Academy"
+            aria-label="Call BitScholar Academy"
             title="Call Us: +252 63 4718722"
-            className="inline-flex items-center justify-center cursor-pointer flex-shrink-0 transition-transform duration-200 hover:scale-105"
+            className="navbar-phone-btn inline-flex items-center justify-center cursor-pointer flex-shrink-0 transition-colors duration-200 hover:bg-[#101B36]"
             style={{
-              width: '40px',
-              minWidth: '40px',
-              height: '40px',
-              minHeight: '40px',
               borderRadius: '50%',
-              backgroundColor: '#FF4D5A',
-              color: '#FFFFFF',
-              boxShadow: '0 4px 16px rgba(255, 77, 90, 0.45)',
+              backgroundColor: 'rgba(10, 17, 36, 0.92)',
+              color: '#A8D8FF',
+              border: '1px solid rgba(168, 216, 255, 0.35)',
+              boxShadow: '0 2px 10px rgba(5, 9, 20, 0.45)',
               textDecoration: 'none',
-              border: 'none',
             }}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="18"
-              height="18"
+              width="16"
+              height="16"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#FFFFFF"
-              strokeWidth="2.2"
+              stroke="currentColor"
+              strokeWidth="2.1"
               strokeLinecap="round"
               strokeLinejoin="round"
               style={{ display: 'block' }}
@@ -290,14 +286,14 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleDrawer}
-            className="mobile-drawer-btn inline-flex lg:hidden items-center justify-center p-2 rounded-full text-white hover:bg-[#A8D8FF]/15 transition-colors border-0 bg-transparent cursor-pointer shrink-0"
+            className="mobile-drawer-btn inline-flex lg:hidden items-center justify-center w-[34px] h-[34px] rounded-full text-white hover:bg-[#A8D8FF]/15 transition-colors border-0 bg-transparent cursor-pointer shrink-0"
             aria-label="Toggle Navigation Menu"
             aria-expanded={drawerVisible}
           >
             <img
               src={drawerVisible ? '/assets/images/6adafc8ee717813214025d60_Cross.svg' : '/assets/images/6adafc8e60841bdf28c2d4f4_Icon.svg'}
               alt=""
-              style={{ width: '24px', height: '24px', display: 'block' }}
+              style={{ width: '21px', height: '21px', display: 'block' }}
             />
           </button>
         </div>
@@ -324,15 +320,14 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="lg:hidden"
+            className="lg:hidden top-[4.1rem] sm:top-[5rem]"
             style={{
               position: 'fixed',
-              top: '5.2rem',
               left: '50%',
               transform: 'translateX(-50%)',
-              width: '92%',
+              width: '94%',
               maxWidth: '1280px',
-              maxHeight: 'calc(100vh - 6.25rem)',
+              maxHeight: 'calc(100vh - 5.5rem)',
               overflowY: 'auto',
               zIndex: 999,
               backgroundColor: 'rgba(5, 9, 20, 0.98)',
