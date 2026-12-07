@@ -1,5 +1,9 @@
 import { PrismaClient } from '@prisma/client';
 import { INSTRUCTORS, COURSES, MOCK_STUDENT } from '../lib/data';
+import { assertSafeTestDatabaseUrl } from '../lib/test-db-guard';
+
+// When run by `pnpm test:db:prepare` (NODE_ENV=test), refuse any non-test database.
+assertSafeTestDatabaseUrl(process.env.DATABASE_URL);
 
 const prisma = new PrismaClient();
 

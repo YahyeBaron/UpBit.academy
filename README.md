@@ -316,9 +316,15 @@ docker compose -f docker-compose.enterprise.yml up -d
 
 ## 🧪 Testing & Quality Gates
 
-The platform contains 11 comprehensive test suites verifying security policies, payment math, atomic order states, and progress calculations:
+The platform contains 14 test suites (every `tests/*.test.ts` file) verifying security policies, payment math, atomic order states, and progress calculations.
+
+> **Tests need their own database.** Several suites create orders and enrollments. `pnpm test` never reads `.env`; it reads `TEST_DATABASE_URL` from the environment or `.env.test`, and refuses to start if that is missing or on the same host as `.env`'s database. The Prisma client also refuses to connect in `NODE_ENV=test` to anything except `TEST_DATABASE_URL`.
 
 ```bash
+# One-time: point .env.test at a throwaway Postgres (local, or a separate Neon branch)
+cp .env.test.example .env.test
+pnpm test:db:prepare   # schema + seed data, test database only
+
 # Run all automated test suites
 pnpm test
 

@@ -1,21 +1,17 @@
-import { test, describe } from 'node:test';
+import { test, describe, after } from 'node:test';
 import assert from 'node:assert';
-import { prisma } from '../lib/prisma.ts';
+import { testUserPool } from './helpers/fixtures.ts';
 import {
   createCheckoutQuoteAndOrder,
   finalizeSuccessfulPayment,
   handlePaymentReversal,
   PaymentError,
 } from '../lib/payments/service.ts';
-import { PAYMENT_STATUS, PROMO_USAGE_STATUS } from '../lib/payments/domain.ts';
+import { PAYMENT_STATUS } from '../lib/payments/domain.ts';
 
-async function getTestUserId(): Promise<string> {
-  if (process.env.DATABASE_URL) {
-    const user = await prisma.user.findFirst();
-    if (user) return user.id;
-  }
-  return 'usr_test_1';
-}
+const users = testUserPool('checkout');
+const getTestUserId = () => users.next();
+after(() => users.cleanup());
 
 describe('Phase 4 & 5 — Immutable Checkout Creation & Atomic Payment Engine Tests', () => {
 
