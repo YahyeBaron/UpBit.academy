@@ -517,6 +517,7 @@ export const getAdminCoursesAsync = cache(async (): Promise<Course[]> => {
       waitlistCount: (course as any)._count?.waitlistEntries ?? 0,
       isDeleted: course.isDeleted,
       curriculum: course.curriculum.map((sec) => ({
+        id: sec.id,
         title: sec.title,
         lessons: sec.lessons.map((les) => ({
           id: les.id,
@@ -611,6 +612,7 @@ export const getAdminCourseBySlugAsync = cache(async (slug: string): Promise<Cou
       waitlistCount: (course as any)._count?.waitlistEntries ?? 0,
       isDeleted: course.isDeleted,
       curriculum: course.curriculum.map((sec) => ({
+        id: sec.id,
         title: sec.title,
         lessons: sec.lessons.map((les) => ({
           id: les.id,

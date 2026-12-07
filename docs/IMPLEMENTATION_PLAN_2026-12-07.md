@@ -74,7 +74,7 @@ Tell all admins not to save courses with enrolled students until Phase 2.1 ships
 - `PUT /api/admin/courses/[slug]`: call `syncCurriculum`. If `removed` is non-empty and request lacks `confirmDeleteLessonIds` matching it exactly, return 409 with per-lesson counts of `LessonProgress`, `Note`, `DiscussionThread`, `UploadedFile`.
 - `components/admin/course-editor.tsx`: keep section/lesson `id`s in editor state; on 409 show a confirm dialog listing the counts, then resend with `confirmDeleteLessonIds`.
 - After deleting lessons, recompute `Enrollment.progress` for that course (reuse the shared function from 3.1, or a simple recount now).
-- Schema: give `Lesson` a stable `id @default(cuid())` if not already; add FK `Quiz.lessonId → Lesson` with `onDelete: SetNull` (new migration).
+- Schema: give `Lesson` a stable `id @default(cuid())` if not already; add FK `Quiz.lessonId → Lesson` with `onDelete: SetNull` (new migration). *Deferred to FU-6: the sync deletes a removed lesson's quizzes itself, so no schema change was needed for 2.1.*
 - Remove the 0.3 stop-gap.
 
 **Tests:** save with unchanged curriculum keeps all `LessonProgress`/`Note` rows; reorder keeps them; deleting a lesson without confirmation returns 409 and deletes nothing.
@@ -277,17 +277,27 @@ Rough total: ~12–15 engineering days for PRs 1–17, plus Phase 8.
 - **FU-1: Sifalo suite uses fixed test users.** `tests/sifalo-enrollment-security.test.ts` creates/reuses users with fixed `clerkId`s (`test_sifalo_pending_user`, `test_sifalo_fail_user`) and the course `sifalo-audit-test-course`, and never deletes them. Move it to `testUserPool()` from `tests/helpers/fixtures.ts` and clean up its course/orders in `after()`. The `test_sifalo_*` users already in the **live** database, with their orders and enrollments, are now on the 0.2 cleanup list.
 - **FU-2: Test branch contains a copy of live data.** The Neon test branch (`ep-withered-cloud`) was branched from live and holds real users' emails and orders. Reset it to an empty or anonymised database.
 
-- **FU-3: `scripts/seed-cs50-series.ts` also deletes and recreates curriculum** (`curriculumSection.deleteMany`). Do not run it against a course that has students; switch it to `syncCurriculum` when Phase 2.1 lands.
+- **FU-3: `scripts/seed-cs50-series.ts` also deletes and recreates curriculum** (`curriculumSection.deleteMany`). Do not run it against a course that has students; switch it to `syncCurriculum` (`lib/courses/curriculum-sync.ts`, now available).
+- **FU-4: e2e `/pricing` test targets a page that does not exist.** `e2e/checkout-flow.spec.ts` ("should display pricing plans or course purchase CTA") opens `/pricing`, which has never existed in the app (404), so it fails in all 3 browsers on every branch (confirmed on `main` before and after Phase 1). Either add a pricing page or point the test at the course detail page's purchase CTA.
+- **FU-5: WebKit homepage load times out (tied to N-26).** `e2e/quiz-flow.spec.ts` waits for the homepage `load` event, which takes over 30 s in WebKit because the homepage embeds videos hot-linked from third-party CDNs (`futurense.b-cdn.net`, `vz-55be5fed-26d.b-cdn.net`). Fails the same way on `main` before and after Phase 1. Fix with N-26 (self-host media, lazy-load videos); meanwhile the test could use `waitUntil: 'domcontentloaded'`.
+- **FU-6: Foreign key for `Quiz.lessonId`.** Add `Quiz.lessonId → Lesson` (`onDelete: Cascade` or `SetNull`) as a new migration, after checking live for quizzes whose lesson no longer exists (those would block the constraint).
+- **FU-7: Test branch admin still uses the leaked default password.** The Neon test branch (`ep-withered-cloud`) was copied from live before the live admin password was rotated, so its admin account still has the leaked default password removed in 0.4 (N-5). Set a new password (or drop the account) when the test branch is reset or replaced under FU-2. Don't use the test branch's admin credentials anywhere else in the meantime.
 
 ## Progress
 
+Status as of 2026-12-07.
+
 | Step | Status | Branch / commit |
 |---|---|---|
-| 0.1 Test-database guard (N-2) | ✅ Done. 185/185 tests pass on the Neon test branch. | `fix/test-db-guard` |
-| 0.3 Curriculum 409 guard (N-1 stop-gap) | ✅ Done. An unchanged curriculum skips the rewrite; a changed one returns 409 `CURRICULUM_LOCKED` when the course has any student data. No bypass. | `fix/admin-hardening` |
-| 0.4 No default admin passwords (N-5) | ✅ Code done. Check run; 🧑 rotation still open. | `fix/admin-hardening` |
-| 5.1 Admin login timing (N-6) | ✅ Done. Unknown and known usernames: before 73 ms vs 317 ms, now equal (cost 12). | `fix/admin-hardening` |
-| 0.2 Live test-data cleanup | ⏳ Waiting for confirmation that the Neon DB is production | — |
+| 0.1 Test-database guard (N-2) | ✅ Done. Merged. | PR #1 |
+| 0.3 Curriculum 409 guard (N-1 stop-gap) | ✅ Done. Merged; superseded by 2.1. | PR #2 |
+| 0.4 No default admin passwords (N-5) | ✅ Done. Merged; 🧑 live admin password rotated by the owner. Test branch admin: FU-7. | PR #2 |
+| 5.1 Admin login timing (N-6) | ✅ Done. Merged. Unknown and known usernames: before 73 ms vs 317 ms, now equal (cost 12). | PR #2 |
+| Phase 1: next 15.5.29, audit (C-1) | ✅ Done. Merged. 0 critical / 0 high. | PR #3 |
+| L-3: migration baseline | ✅ Done. Merged; live baselined and synced (`migrate status`: up to date). | PR #4 |
+| 2.1 Curriculum diff (N-1) | ✅ Done. Merged. Lessons are updated in place by ID; deleting lessons with student data returns 409 `LESSON_DELETE_NEEDS_CONFIRMATION` with per-lesson counts. Replaces the 0.3 stop-gap. 🧑 Owner tested on a local production build against the test branch: unchanged save, rename, reorder, delete with no data, delete with confirm (cancel, then confirm). | PR #5 |
+| 0.2 Live test-data cleanup | ⏳ Waiting for the owner to confirm the Neon DB is production. | — |
+| FU-1 – FU-7 | Open. | — |
 
 ## Final verification
 

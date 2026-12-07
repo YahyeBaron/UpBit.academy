@@ -105,6 +105,8 @@ export const CourseUpdateSchema = z.object({
   completionCriteria: z.string().trim().max(1000).optional(),
   curriculum: z.array(CurriculumSectionInputSchema).optional(),
   totalLessons: z.number().int().nonnegative().optional(),
+  // Lessons the admin confirmed deleting even though they have student data (audit N-1).
+  confirmDeleteLessonIds: z.array(z.string().trim().min(1).max(200)).max(500).optional(),
 });
 
 // ─────────────────────────────────────────────────────────────────────────────

@@ -1,14 +1,10 @@
 /**
- * Stop-gap for audit N-1 (Phase 0.3), until the curriculum diff (Phase 2.1) ships.
+ * Curriculum change detection for the admin course editor (audit N-1).
  *
- * `PUT /api/admin/courses/[slug]` rewrites the curriculum by deleting every
- * section and lesson and recreating them. The Lesson cascades then delete all
- * students' LessonProgress, Notes, DiscussionThreads and lesson files.
- *
- * This module lets the route:
- *  1. skip the rewrite entirely when the submitted curriculum is unchanged
- *     (the editor always sends it, even for a title-only edit), and
- *  2. refuse (409) a changed curriculum when the course has any student data.
+ * The editor sends the full curriculum on every save. `isCurriculumUnchanged`
+ * lets the PUT handler skip the curriculum sync (lib/courses/curriculum-sync.ts)
+ * entirely for settings-only saves. `getCourseStudentDataCounts` gives
+ * course-level counts of student data.
  */
 
 export type CurriculumLessonLike = {
