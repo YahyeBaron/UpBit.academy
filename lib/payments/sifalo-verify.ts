@@ -14,7 +14,7 @@
 import { prisma } from '../prisma.ts';
 import { PAYMENT_STATUS } from './domain.ts';
 import { finalizeSuccessfulPayment, handlePaymentFailure, PaymentError } from './service.ts';
-import { isGatewayExplicitFailure, isGatewaySuccess } from './sifalo.ts';
+import { isGatewayExplicitFailure, isGatewayPending, isGatewaySuccess } from './sifalo.ts';
 
 /** Calls Sifalo's verify endpoint; resolves to the parsed JSON, or null on a network/HTTP error. */
 export type SifaloVerifyFn = (body: Record<string, string>) => Promise<any | null>;
@@ -113,6 +113,10 @@ export async function verifySifaloOrderForUser(input: VerifyInput): Promise<Veri
       }
       throw err;
     }
+  }
+
+  if (isGatewayPending(data)) {
+    return fail(200, 'pending', 'Waiting for you to approve the payment on your phone. Check again in a moment.');
   }
 
   if (isGatewayExplicitFailure(data)) {

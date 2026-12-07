@@ -39,6 +39,8 @@ RUN npx prisma generate
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
 ENV NEXT_STANDALONE=true
+# Deploy build: use the image environment, not .env.test (see scripts/build.mjs)
+ENV BUILD_USE_ENV_DB=1
 
 RUN npm run build
 

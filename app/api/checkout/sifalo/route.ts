@@ -12,7 +12,7 @@ import {
   handlePaymentFailure,
   PaymentError,
 } from '@/lib/payments/service';
-import { checkGatewayAmount, mapChannelToGateway, validateSifaloAccount } from '@/lib/payments/sifalo';
+import { checkGatewayAmount, isGatewayPending, mapChannelToGateway, validateSifaloAccount } from '@/lib/payments/sifalo';
 import { verifySifaloOrderForUser, type VerifyResult } from '@/lib/payments/sifalo-verify';
 
 // ─── Sifalo Pay Endpoints ────────────────────────────────────────────────────
@@ -309,6 +309,17 @@ export async function POST(req: NextRequest) {
         success: false,
         error: 'Empty response received from Sifalo Pay gateway.',
       }, { status: 502 });
+    }
+
+    if (!isDirectSuccess && isGatewayPending(sifaloResponseData)) {
+      // 603: awaiting the customer's approval. Keep the order PENDING; the verify page re-checks it.
+      return NextResponse.json({
+        success: false,
+        status: 'pending',
+        orderId,
+        code: sifaloResponseData?.code,
+        error: 'Waiting for you to approve the payment on your phone.',
+      }, { status: 202 });
     }
 
     if (!isDirectSuccess) {

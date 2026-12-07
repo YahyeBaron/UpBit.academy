@@ -14,6 +14,8 @@ import {
   ORDER_ID_PATTERN,
   checkGatewayAmount,
   generateOrderId,
+  isGatewayExplicitFailure,
+  isGatewayPending,
   validateSifaloAccount,
 } from '../lib/payments/sifalo.ts';
 import { testUserPool } from './helpers/fixtures.ts';
@@ -290,5 +292,74 @@ describe('M-7: the payer wallet number is required', () => {
     const src = readFileSync('app/api/checkout/sifalo/route.ts', 'utf8');
     assert.ok(!src.includes('630000000'));
     assert.ok(src.includes('account: accountCheck.account'));
+  });
+});
+
+describe('Pending is not a failure (Sifalo 603, found in live testing 2026-12-07)', () => {
+  // Real response shapes seen on live: 603 while the wallet prompt is open, 600 after a cancel, 604 no balance.
+  const pending = (body: Record<string, string>) => ({ status: 'pending', code: 603, response: 'Transaction is pending', order_id: body.order_id, amount: '29', currency: 'USD' });
+  const cancelled = (body: Record<string, string>) => ({ status: 'failed', code: 600, response: 'payment authorization failed', order_id: body.order_id });
+  const noBalance = (body: Record<string, string>) => ({ status: 'failed', code: 604, response: 'Insufficient Balance', order_id: body.order_id });
+
+  test('603 / status pending is classified as pending, never as an explicit failure', () => {
+    for (const r of [{ code: 603 }, { code: '603' }, { status: 'pending' }, { status: 'Pending', code: 603, response: 'Transaction is pending' }]) {
+      assert.strictEqual(isGatewayPending(r), true, JSON.stringify(r));
+      assert.strictEqual(isGatewayExplicitFailure(r), false, JSON.stringify(r));
+    }
+    for (const r of [{ status: 'failed', code: 600 }, { code: 604 }, { status: 'cancelled' }]) {
+      assert.strictEqual(isGatewayPending(r), false, JSON.stringify(r));
+      assert.strictEqual(isGatewayExplicitFailure(r), true, JSON.stringify(r));
+    }
+    assert.strictEqual(isGatewayPending({ status: 'success', code: 601 }), false);
+  });
+
+  test('a 603 verify leaves the order PENDING and returns pending; it can complete on a later check', async () => {
+    const user = await users.next();
+    const orderId = await pendingOrder(user);
+
+    const first = await verifySifaloOrderForUser({ userId: user, orderId, verify: gateway(pending).verify });
+    assert.strictEqual(first.httpStatus, 200);
+    assert.strictEqual(first.body.status, 'pending');
+    assert.strictEqual(await statusOf(orderId), PAYMENT_STATUS.PENDING);
+    assert.strictEqual(await prisma.paymentEvent.count({ where: { transactionRef: orderId } }), 0, 'no failure event recorded');
+
+    const later = await verifySifaloOrderForUser({ userId: user, orderId, verify: gateway(paid()).verify });
+    assert.strictEqual(later.httpStatus, 200);
+    assert.strictEqual(later.body.status, PAYMENT_STATUS.COMPLETED);
+    assert.strictEqual(await statusOf(orderId), PAYMENT_STATUS.COMPLETED);
+  });
+
+  for (const [label, response] of [['600 cancelled', cancelled], ['604 insufficient balance', noBalance]] as const) {
+    test(`a ${label} after 603 marks the order FAILED`, async () => {
+      const user = await users.next();
+      const orderId = await pendingOrder(user);
+      await verifySifaloOrderForUser({ userId: user, orderId, verify: gateway(pending).verify });
+      const res = await verifySifaloOrderForUser({ userId: user, orderId, verify: gateway(response).verify });
+      assert.strictEqual(res.httpStatus, 400);
+      assert.strictEqual(res.body.status, PAYMENT_STATUS.FAILED);
+      assert.strictEqual(await statusOf(orderId), PAYMENT_STATUS.FAILED);
+    });
+  }
+
+  test('after a cancelled attempt the customer can retry with a new order and pay', async () => {
+    const user = await users.next();
+    const cancelledOrder = await pendingOrder(user);
+    await verifySifaloOrderForUser({ userId: user, orderId: cancelledOrder, verify: gateway(cancelled).verify });
+    assert.strictEqual(await statusOf(cancelledOrder), PAYMENT_STATUS.FAILED);
+
+    const retry = await pendingOrder(user);
+    const stillPending = await verifySifaloOrderForUser({ userId: user, orderId: retry, verify: gateway(pending).verify });
+    assert.strictEqual(stillPending.body.status, 'pending');
+    const ok = await verifySifaloOrderForUser({ userId: user, orderId: retry, verify: gateway(paid()).verify });
+    assert.strictEqual(ok.httpStatus, 200);
+    assert.strictEqual(await statusOf(retry), PAYMENT_STATUS.COMPLETED);
+    assert.strictEqual(await statusOf(cancelledOrder), PAYMENT_STATUS.FAILED);
+    assert.strictEqual(await prisma.enrollment.count({ where: { userId: user, courseId: COURSE, paymentStatus: PAYMENT_STATUS.COMPLETED } }), 1);
+  });
+
+  test('DIRECT_PAY keeps a 603 order PENDING instead of failing it', () => {
+    const src = readFileSync('app/api/checkout/sifalo/route.ts', 'utf8');
+    const pendingAt = src.indexOf('isGatewayPending(sifaloResponseData)');
+    assert.ok(pendingAt > 0 && pendingAt < src.indexOf('if (!isDirectSuccess) {'));
   });
 });

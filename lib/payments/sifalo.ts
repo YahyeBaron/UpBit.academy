@@ -52,8 +52,20 @@ export function isGatewaySuccess(data: any): boolean {
   return data.status === 'success' || code === '601';
 }
 
-export function isGatewayExplicitFailure(data: any): boolean {
+/**
+ * Sifalo 603 "Transaction is pending": the customer has not approved or cancelled yet
+ * (for example the wallet PIN prompt is still open, or the wallet has a previous request
+ * in flight). It is not a failure: the order stays PENDING and can be checked again.
+ */
+export function isGatewayPending(data: any): boolean {
   if (!data || isGatewaySuccess(data)) return false;
+  const status = String(data.status ?? '').toLowerCase();
+  return status === 'pending' || String(data.code ?? '') === '603';
+}
+
+/** A definite rejection (600 failed, 604 insufficient balance, ...). Never true for pending. */
+export function isGatewayExplicitFailure(data: any): boolean {
+  if (!data || isGatewaySuccess(data) || isGatewayPending(data)) return false;
   const status = String(data.status ?? '').toLowerCase();
   const code = String(data.code ?? '');
   return status === 'failed' || status === 'error' || status === 'cancelled' || (code !== '' && code !== '601');
