@@ -29,6 +29,8 @@ export const CHECKOUT_ORDER_STATUS = {
   FAILED: 'FAILED',
   EXPIRED: 'EXPIRED',
   REVERSED: 'REVERSED',
+  /** Test or invalid data taken out of use (plan step 0.2). Terminal: no transition leaves VOID. */
+  VOID: 'VOID',
 } as const;
 
 export type CheckoutOrderStatus = typeof CHECKOUT_ORDER_STATUS[keyof typeof CHECKOUT_ORDER_STATUS];
@@ -44,6 +46,7 @@ export const VALID_PAYMENT_TRANSITIONS: Record<string, readonly string[]> = {
   [PAYMENT_STATUS.FAILED]: [PAYMENT_STATUS.FAILED],
   [PAYMENT_STATUS.REVERSED]: [PAYMENT_STATUS.REVERSED, PAYMENT_STATUS.REFUNDED],
   [PAYMENT_STATUS.REFUNDED]: [PAYMENT_STATUS.REFUNDED],
+  [CHECKOUT_ORDER_STATUS.VOID]: [CHECKOUT_ORDER_STATUS.VOID],
 };
 
 export function isValidPaymentStateTransition(currentStatus: string, nextStatus: string): boolean {
