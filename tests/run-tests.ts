@@ -1,28 +1,28 @@
 import { run } from 'node:test';
 import { spec } from 'node:test/reporters';
+import { readdirSync } from 'node:fs';
 import path from 'node:path';
+import { applyTestDatabaseEnv } from './helpers/test-env.ts';
 
-(process.env as Record<string, string>).NODE_ENV = 'test';
-(process.env as Record<string, string>).ALLOW_STATIC_PROMO_FALLBACK = 'true';
+/**
+ * Test harness. Refuses to run unless a dedicated test database is configured
+ * (audit N-2: the suite used to load `.env` and write to the live database).
+ */
+const db = applyTestDatabaseEnv();
+process.env.ALLOW_STATIC_PROMO_FALLBACK = 'true';
 
 console.log('🚀 Running E-Learning Platform Test Harness...');
+console.log(`   Test database host: ${db.host}`);
 
-const testFiles = [
-  path.resolve(process.cwd(), 'tests/auth-policy.test.ts'),
-  path.resolve(process.cwd(), 'tests/progress-engine.test.ts'),
-  path.resolve(process.cwd(), 'tests/promo-payment.test.ts'),
-  path.resolve(process.cwd(), 'tests/phase3-decimal-orders.test.ts'),
-  path.resolve(process.cwd(), 'tests/phase4-5-atomic-checkout.test.ts'),
-  path.resolve(process.cwd(), 'tests/phase5-9-comprehensive.test.ts'),
-  path.resolve(process.cwd(), 'tests/payment-audit.test.ts'),
-  path.resolve(process.cwd(), 'tests/course-management.test.ts'),
-  path.resolve(process.cwd(), 'tests/email-automation.test.ts'),
-  path.resolve(process.cwd(), 'tests/mux-signing.test.ts'),
-  path.resolve(process.cwd(), 'tests/webhook-and-certificate-audit.test.ts'),
-];
+const testsDir = path.join(process.cwd(), 'tests');
+const testFiles = readdirSync(testsDir)
+  .filter((f) => f.endsWith('.test.ts'))
+  .sort()
+  .map((f) => path.join(testsDir, f));
 
-run({
-  files: testFiles,
-})
+run({ files: testFiles })
+  .on('test:fail', () => {
+    process.exitCode = 1;
+  })
   .compose(spec)
   .pipe(process.stdout);

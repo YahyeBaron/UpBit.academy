@@ -1,6 +1,7 @@
 import { PrismaClient } from '@prisma/client';
 import { queryTimingExtension } from './db-timing.ts';
 import { dbTelemetry } from './db-telemetry.ts';
+import { assertSafeTestDatabaseUrl } from './test-db-guard.ts';
 
 const globalForPrisma = globalThis as unknown as {
   prisma: ReturnType<typeof buildPrismaClient> | undefined;
@@ -19,6 +20,7 @@ const globalForPrisma = globalThis as unknown as {
  *                           for transaction-mode pooling).
  */
 function buildPrismaClient() {
+  assertSafeTestDatabaseUrl(process.env.DATABASE_URL);
   let url = process.env.DATABASE_URL || '';
 
   if (url) {
