@@ -2,14 +2,26 @@
  * Sifalo Pay helpers shared by the checkout route, the verification service and the webhook
  * (plan 4.1: C-2, N-13, M-4, M-7). Pure functions: no database, no network.
  */
-import { randomUUID } from 'node:crypto';
+import { randomBytes } from 'node:crypto';
 
-/** M-4: unguessable order IDs (122 random bits) instead of `Date.now()` + `Math.random()`. */
+/** RFC 4648 base32 alphabet: uppercase letters and 2-7. */
+const BASE32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+const ORDER_ID_RANDOM_CHARS = 12;
+
+/**
+ * M-4: unguessable order IDs instead of the old clock-plus-non-crypto-random IDs.
+ * "ORDER-" + 12 base32 characters from crypto randomness (60 bits): 18 characters, the same
+ * length and character set as the old IDs (ORDER-MXCXSUB3-131), which Sifalo already accepts.
+ * Every lookup is also scoped to the signed-in user (C-2), so an ID alone grants nothing.
+ */
 export function generateOrderId(): string {
-  return `ORDER-${randomUUID().toUpperCase()}`;
+  const bytes = randomBytes(ORDER_ID_RANDOM_CHARS);
+  let id = 'ORDER-';
+  for (const b of bytes) id += BASE32[b & 31]; // 256 is a multiple of 32: unbiased
+  return id;
 }
 
-export const ORDER_ID_PATTERN = /^ORDER-[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}$/;
+export const ORDER_ID_PATTERN = /^ORDER-[A-Z2-7]{12}$/;
 
 export function mapChannelToGateway(channel: string): 'waafi' | 'edahab' | 'pbwallet' {
   const c = (channel || '').toUpperCase();

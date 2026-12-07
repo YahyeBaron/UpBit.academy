@@ -304,7 +304,7 @@ Status as of 2026-12-07.
 | 0.2 Live test-data cleanup | ✅ Done. Applied on live; dry run afterwards: nothing left to change. Revenue $48 → $19. | PR #6 |
 | 0.2 follow-up: demo account + N-1 progress repair | ✅ Done. Applied on live; dry run afterwards: nothing left to change. 3 orders + 3 enrollments VOID, 7 LessonProgress rows restored. | PR #7 |
 | 3.4 Certificate 404 (H-2) | ✅ Done. Merged. Unknown IDs 404; no demo certificate; email no longer loaded. The schema has no revocation field, so "revoked" needs a migration if wanted. | PR #9 |
-| 4.1 Sifalo verification lockdown (C-2, N-13, M-4, M-7) | 🔄 PR open, not merged. Order lookups by order ID + user only; gateway amount and currency required and exact; random order IDs; wallet number required. Live testing (2026-12-07) found Sifalo 603 "pending" being marked FAILED; fixed on the PR: pending stays PENDING. | PR #8 |
+| 4.1 Sifalo verification lockdown (C-2, N-13, M-4, M-7) | ✅ Done. Order lookups by order ID + user only; gateway amount and currency required and exact; random order IDs (ORDER- + 12 crypto-random base32 characters, the 18-character length Sifalo already accepts); wallet number required. Merged on the tests; the owner will watch the next real customer payment in the Sifalo dashboard. Live testing (2026-12-07) found Sifalo 603 "pending" being marked FAILED; fixed on the PR: pending stays PENDING. | PR #8 |
 | FU-1 – FU-8 | Open. FU-1's live rows are cleaned up by 0.2; the test itself still needs fixing. | — |
 
 ## Final verification

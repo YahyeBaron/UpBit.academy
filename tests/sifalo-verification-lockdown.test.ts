@@ -255,10 +255,26 @@ describe('N-13: VERIFY confirms exactly the requested order, with matching amoun
 });
 
 describe('M-4: order IDs are random', () => {
-  test('M-4: generateOrderId is ORDER-<uuid> and does not repeat', () => {
-    const ids = new Set(Array.from({ length: 2000 }, () => generateOrderId()));
-    assert.strictEqual(ids.size, 2000);
-    for (const id of ids) assert.match(id, ORDER_ID_PATTERN);
+  test('M-4: generateOrderId is ORDER- + 12 base32 characters (18 total, like the old IDs) and does not repeat', () => {
+    const ids = Array.from({ length: 20000 }, () => generateOrderId());
+    assert.strictEqual(new Set(ids).size, ids.length);
+    for (const id of ids) {
+      assert.match(id, ORDER_ID_PATTERN);
+      assert.strictEqual(id.length, 'ORDER-MXCXSUB3-131'.length);
+    }
+    // Every base32 character appears at roughly the expected rate (no bias towards a subset).
+    const counts = new Map<string, number>();
+    for (const id of ids) for (const c of id.slice(6)) counts.set(c, (counts.get(c) ?? 0) + 1);
+    assert.strictEqual(counts.size, 32);
+    const expected = (ids.length * 12) / 32;
+    for (const [c, n] of counts) assert.ok(Math.abs(n - expected) < expected * 0.1, `${c}: ${n} vs ~${expected}`);
+  });
+
+  test('M-4: order IDs come from crypto randomness, not Math.random or the clock', () => {
+    const src = readFileSync('lib/payments/sifalo.ts', 'utf8');
+    assert.ok(src.includes("import { randomBytes } from 'node:crypto'"));
+    assert.ok(!src.includes('Math.random'));
+    assert.ok(!src.includes('Date.now'));
   });
 
   test('M-4: createCheckoutQuoteAndOrder stores a random order ID', async () => {
