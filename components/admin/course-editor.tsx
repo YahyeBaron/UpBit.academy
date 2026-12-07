@@ -306,7 +306,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
   };
 
   // Save changes
-  const handleSave = async () => {
+  const handleSave = async (confirmDeleteLessonIds?: string[]) => {
     if (isUploading) {
       setError('Please wait for image upload to complete before saving.');
       return;
@@ -329,12 +329,34 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
           tags: tagArray,
           curriculum,
           totalLessons: curriculum.reduce((acc, s) => acc + s.lessons.length, 0),
+          ...(confirmDeleteLessonIds ? { confirmDeleteLessonIds } : {}),
         }),
       });
 
       const data = await res.json();
+
+      // Removing lessons that have student data needs explicit confirmation (audit N-1).
+      if (res.status === 409 && data.code === 'LESSON_DELETE_NEEDS_CONFIRMATION' && !confirmDeleteLessonIds) {
+        const lines = (data.lessons as Array<{
+          lessonId: string; title: string; lessonProgress: number; notes: number;
+          discussionThreads: number; lessonFiles: number; quizAttempts: number;
+        }>).map(
+          (l) =>
+            `• ${l.title}: ${l.lessonProgress} progress, ${l.notes} notes, ` +
+            `${l.discussionThreads} discussions, ${l.lessonFiles} files, ${l.quizAttempts} quiz attempts`
+        );
+        const ok = window.confirm(
+          `Saving will permanently delete these lessons and their students' data:\n\n${lines.join('\n')}\n\nDelete them?`
+        );
+        if (ok) {
+          return await handleSave(data.lessons.map((l: { lessonId: string }) => l.lessonId));
+        }
+        throw new Error('Save cancelled: no lessons were deleted.');
+      }
       if (!res.ok) throw new Error(data.error || 'Failed to save changes');
 
+      // Pick up server-assigned section IDs and lesson IDs for the next save.
+      if (Array.isArray(data.course?.curriculum)) setCurriculum(data.course.curriculum);
       showToast('Course settings & curriculum saved successfully!');
       router.refresh();
     } catch (err: any) {
@@ -392,7 +414,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
         </div>
 
         <button
-          onClick={handleSave}
+          onClick={() => handleSave()}
           disabled={saving || isUploading}
           className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-bold text-xs shadow-xl shadow-[#A8D8FF]/25 transition-all disabled:opacity-50"
         >

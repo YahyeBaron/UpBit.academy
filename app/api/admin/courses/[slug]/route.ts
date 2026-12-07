@@ -5,11 +5,13 @@ import { requireStaffOrAdmin, requireAdminOnly, handleApiError } from '@/lib/aut
 import { CourseUpdateSchema } from '@/lib/validation-schemas';
 import { getCourseImageUrl } from '@/lib/course-image';
 import { prisma } from '@/lib/prisma';
+import { isCurriculumUnchanged } from '@/lib/courses/curriculum-guard';
 import {
-  getCourseStudentDataCounts,
-  hasStudentData,
-  isCurriculumUnchanged,
-} from '@/lib/courses/curriculum-guard';
+  CurriculumDeleteConflict,
+  CurriculumValidationError,
+  syncCurriculum,
+  type CurriculumSyncResult,
+} from '@/lib/courses/curriculum-sync';
 
 export async function GET(
   req: Request,
@@ -54,36 +56,19 @@ export async function PUT(
         return NextResponse.json({ error: 'Course not found' }, { status: 404 });
       }
 
-      // Audit N-1 stop-gap: the curriculum rewrite below deletes and recreates
-      // every lesson, which cascades to all students' progress, notes,
-      // discussions and lesson files. Skip it when nothing changed, and refuse
-      // a changed curriculum while the course has any student data.
-      let rewriteCurriculum = false;
+      // Audit N-1: the curriculum is diffed (lib/courses/curriculum-sync.ts), never
+      // deleted and recreated. An unchanged curriculum (the editor always sends
+      // it) skips the sync entirely.
+      let syncCurriculumNeeded = false;
       if (parsedData.curriculum && Array.isArray(parsedData.curriculum)) {
         const currentSections = await prisma.curriculumSection.findMany({
           where: { courseId: slug },
           orderBy: { order: 'asc' },
           include: { lessons: { orderBy: { order: 'asc' } } },
         });
-
-        if (!isCurriculumUnchanged(currentSections, parsedData.curriculum)) {
-          const studentData = await getCourseStudentDataCounts(prisma, slug);
-          if (hasStudentData(studentData)) {
-            return NextResponse.json(
-              {
-                error:
-                  'Curriculum changes are blocked for courses with student data: saving would delete ' +
-                  "students' progress, notes, discussions and lesson files. Other course settings can " +
-                  'still be saved if the curriculum is left unchanged.',
-                code: 'CURRICULUM_LOCKED',
-                studentData,
-              },
-              { status: 409 }
-            );
-          }
-          rewriteCurriculum = true;
-        }
+        syncCurriculumNeeded = !isCurriculumUnchanged(currentSections, parsedData.curriculum);
       }
+      let curriculumSync: CurriculumSyncResult | null = null;
 
       const totalLessons = parsedData.curriculum
         ? parsedData.curriculum.reduce((acc, s) => acc + s.lessons.length, 0)
@@ -102,7 +87,9 @@ export async function PUT(
         }
       }
 
-      const updatedCourse = await prisma.$transaction(async (tx) => {
+      let updatedCourse;
+      try {
+      updatedCourse = await prisma.$transaction(async (tx) => {
         const course = await tx.course.update({
           where: { slug },
           data: {
@@ -133,37 +120,32 @@ export async function PUT(
           },
         });
 
-        // Update curriculum sections & lessons if provided
-        if (rewriteCurriculum && parsedData.curriculum) {
-          await tx.curriculumSection.deleteMany({
-            where: { courseId: slug },
+        if (syncCurriculumNeeded && parsedData.curriculum) {
+          curriculumSync = await syncCurriculum(tx, slug, parsedData.curriculum, {
+            confirmDeleteLessonIds: parsedData.confirmDeleteLessonIds,
           });
-
-          for (let i = 0; i < parsedData.curriculum.length; i++) {
-            const sec = parsedData.curriculum[i];
-            await tx.curriculumSection.create({
-              data: {
-                courseId: slug,
-                title: sec.title || `Section ${i + 1}`,
-                order: sec.order ?? i + 1,
-                lessons: {
-                  create: (sec.lessons || []).map((les, j) => ({
-                    id: les.id || `les-${Date.now()}-${i}-${j}`,
-                    title: les.title || `Lesson ${j + 1}`,
-                    duration: les.duration || '10m',
-                    type: les.type || 'video',
-                    preview: les.preview || false,
-                    muxPlaybackId: les.muxPlaybackId || null,
-                    order: les.order ?? j + 1,
-                  })),
-                },
-              },
-            });
-          }
         }
 
         return course;
       }, { maxWait: 15000, timeout: 60000 });
+      } catch (err) {
+        // Nothing was written: the transaction rolled back.
+        if (err instanceof CurriculumDeleteConflict) {
+          return NextResponse.json(
+            {
+              error:
+                'Saving would delete lessons that have student data. Confirm the deletion to proceed.',
+              code: 'LESSON_DELETE_NEEDS_CONFIRMATION',
+              lessons: err.lessons,
+            },
+            { status: 409 }
+          );
+        }
+        if (err instanceof CurriculumValidationError) {
+          return NextResponse.json({ error: err.message }, { status: 400 });
+        }
+        throw err;
+      }
 
       revalidatePath('/courses');
       revalidatePath(`/courses/${slug}`);
@@ -178,7 +160,29 @@ export async function PUT(
         totalHours: Number(updatedCourse.totalHours),
       };
 
-      return NextResponse.json({ course: courseDTO, message: 'Course updated successfully' });
+      const savedSections = await prisma.curriculumSection.findMany({
+        where: { courseId: slug },
+        orderBy: { order: 'asc' },
+        include: { lessons: { orderBy: { order: 'asc' } } },
+      });
+      const curriculum = savedSections.map((sec) => ({
+        id: sec.id,
+        title: sec.title,
+        lessons: sec.lessons.map((les) => ({
+          id: les.id,
+          title: les.title,
+          duration: les.duration,
+          type: les.type,
+          preview: les.preview,
+          muxPlaybackId: les.muxPlaybackId ?? undefined,
+        })),
+      }));
+
+      return NextResponse.json({
+        course: { ...courseDTO, curriculum },
+        curriculumSync,
+        message: 'Course updated successfully',
+      });
     }
 
     return NextResponse.json({

@@ -40,6 +40,8 @@ export interface Course {
 }
 
 export interface CurriculumSection {
+  /** Database ID; present for saved sections so the admin editor can update them in place. */
+  id?: string;
   title: string;
   lessons: Lesson[];
 }
