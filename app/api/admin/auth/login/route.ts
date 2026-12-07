@@ -5,10 +5,12 @@ import crypto from 'crypto';
 import { prisma } from '@/lib/prisma';
 import { checkAdminLoginRateLimit } from '@/lib/rate-limit';
 import { ADMIN_COOKIE_OPTIONS } from '@/lib/admin-auth';
+import { adminHashNeedsRehash, getDummyAdminHash, hashAdminPassword } from '@/lib/admin-password';
 
-// A pre-computed dummy hash to run bcrypt.compare against if user is not found.
-// This prevents timing-attack user enumeration.
-const DUMMY_BCRYPT_HASH = '$2b$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZ012';
+// Audit N-6: unknown usernames are checked against a real hash with the same
+// bcrypt cost as admin hashes, so response time does not reveal which exist.
+// Generated once at module load so the first request is not slower either.
+void getDummyAdminHash();
 
 export async function POST(req: Request) {
   try {
@@ -40,9 +42,10 @@ export async function POST(req: Request) {
 
     const { username, password } = body;
     const cleanUser = String(username).trim();
-    const cleanPass = String(password).trim();
+    // Passwords are used exactly as typed: leading/trailing spaces are part of them.
+    const cleanPass = String(password);
 
-    if (!cleanUser || !cleanPass) {
+    if (!cleanUser || cleanPass.length === 0) {
       return NextResponse.json(
         { error: 'Username and password cannot be empty.' },
         { status: 400 }
@@ -60,7 +63,7 @@ export async function POST(req: Request) {
     });
 
     // Constant-time password check: always call bcrypt.compare even if admin is null
-    const hashToCompare = admin?.passwordHash || DUMMY_BCRYPT_HASH;
+    const hashToCompare = admin?.passwordHash || (await getDummyAdminHash());
     const isValidPassword = await bcrypt.compare(cleanPass, hashToCompare);
 
     if (!admin || !isValidPassword || !admin.isActive) {
@@ -82,10 +85,15 @@ export async function POST(req: Request) {
       },
     });
 
-    // Update last login timestamp
+    // Update last login timestamp; upgrade hashes made with another bcrypt cost
     await prisma.admin.update({
       where: { id: admin.id },
-      data: { lastLoginAt: new Date() },
+      data: {
+        lastLoginAt: new Date(),
+        ...(adminHashNeedsRehash(admin.passwordHash)
+          ? { passwordHash: await hashAdminPassword(cleanPass) }
+          : {}),
+      },
     });
 
     // Set cookie
@@ -107,7 +115,7 @@ export async function POST(req: Request) {
         role: admin.role,
       },
     });
-  } catch (error: any) {
+  } catch {
     console.error('[Admin Login Error]: Authentication exception occurred');
     return NextResponse.json(
       { error: 'Authentication failed. Please try again.' },

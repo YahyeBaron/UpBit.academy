@@ -275,6 +275,18 @@ Rough total: ~12–15 engineering days for PRs 1–17, plus Phase 8.
 - **FU-1: Sifalo suite uses fixed test users.** `tests/sifalo-enrollment-security.test.ts` creates/reuses users with fixed `clerkId`s (`test_sifalo_pending_user`, `test_sifalo_fail_user`) and the course `sifalo-audit-test-course`, and never deletes them. Move it to `testUserPool()` from `tests/helpers/fixtures.ts` and clean up its course/orders in `after()`. Note: two `test_sifalo_*` users (created 2026-09-26) also exist in the **live** database from earlier runs; remove them as part of the 0.2 cleanup.
 - **FU-2: Test branch contains a copy of live data.** The Neon test branch (`ep-withered-cloud`) was branched from live and holds real users' emails and orders. Reset it to an empty or anonymised database.
 
+- **FU-3: `scripts/seed-cs50-series.ts` also deletes and recreates curriculum** (`curriculumSection.deleteMany`). Do not run it against a course that has students; switch it to `syncCurriculum` when Phase 2.1 lands.
+
+## Progress
+
+| Step | Status | Branch / commit |
+|---|---|---|
+| 0.1 Test-database guard (N-2) | ✅ Done. 185/185 tests pass on the Neon test branch. | `fix/test-db-guard` |
+| 0.3 Curriculum 409 guard (N-1 stop-gap) | ✅ Done. An unchanged curriculum skips the rewrite; a changed one returns 409 `CURRICULUM_LOCKED` when the course has any student data. No bypass. | `fix/admin-hardening` |
+| 0.4 No default admin passwords (N-5) | ✅ Code done. 🧑 Password check and rotation still open. | `fix/admin-hardening` |
+| 5.1 Admin login timing (N-6) | ✅ Done. Unknown and known usernames: before 73 ms vs 317 ms, now equal (cost 12). | `fix/admin-hardening` |
+| 0.2 Live test-data cleanup | ⏳ Waiting for confirmation that the Neon DB is production | — |
+
 ## Final verification
 
 When all PRs are merged, re-run the audit method: `tsc --noEmit`, `eslint .` (0 warnings), full `pnpm test` (all 14 suites, test DB), `pnpm audit --prod` (0 critical/high), and spot-check each finding's repro from the audit. Record results in a follow-up audit file.
