@@ -53,9 +53,27 @@ const REASON = 'test-suite data (audit N-2)';
 
 /** Owner decisions. null = not decided yet; --apply refuses until every one is true or false. */
 const DECISIONS: { deleteWaitlistEntry: boolean | null; voidOrderMXCVR46C278: boolean | null } = {
-  deleteWaitlistEntry: null, // the 06:17 UTC waitlist entry on full-stack-short-course
-  voidOrderMXCVR46C278: null, // real (failed) Sifalo attempt on sifalo-fail-cleanup-course, and its payment event
+  deleteWaitlistEntry: true, // the 06:17 UTC waitlist entry on full-stack-short-course (owner, 2026-12-07: delete)
+  voidOrderMXCVR46C278: true, // failed Sifalo attempt on sifalo-fail-cleanup-course, no money taken (owner, 2026-12-07: void)
 };
+
+/** Rows that would still change: 0 once the cleanup has been applied. Queries pinned IDs directly. */
+async function remaining(tx: Tx) {
+  const mockOrderIds = (await tx.checkoutOrder.findMany({ where: { userId: MOCK_STUDENT_ID }, select: { id: true } })).map((o) => o.id);
+  const counts = {
+    orders: await tx.checkoutOrder.count({
+      where: { status: { not: VOID }, OR: [{ id: { in: Object.keys(PINNED.orders) } }, { userId: MOCK_STUDENT_ID }] },
+    }),
+    paymentEvents: await tx.paymentEvent.count({
+      where: { status: { not: VOID }, OR: [{ id: { in: Object.keys(PINNED.paymentEvents) } }, { transactionRef: { in: mockOrderIds } }] },
+    }),
+    enrollment: await tx.enrollment.count({ where: { id: PINNED.mockEnrollment.id, paymentStatus: { not: VOID } } }),
+    waitlist: await tx.courseWaitlist.count({ where: { id: { in: PINNED.waitlist } } }),
+    courses: await tx.course.count({ where: { slug: { in: PINNED.courses }, isDeleted: false } }),
+    users: await tx.user.count({ where: { id: { in: PINNED.users } } }),
+  };
+  return { counts, total: Object.values(counts).reduce((a, b) => a + b, 0) };
+}
 
 // Test run on 2026-12-07 (UTC), inclusive of the whole 07:16 minute.
 const WINDOW_START = new Date('2026-12-07T06:17:00Z');
@@ -318,6 +336,12 @@ async function main() {
     await db.$transaction(
       async (tx) => {
         if (!APPLY) await tx.$executeRawUnsafe('SET TRANSACTION READ ONLY');
+        const rem = await remaining(tx);
+        console.log(`Remaining to change: ${rem.total}`, rem.counts);
+        if (rem.total === 0) {
+          console.log('✔ Already applied: nothing left to change.');
+          return;
+        }
         const found = await discover(tx);
         const before = await revenue(tx);
         const { expectedRevenueAfter } = report(found, before);
