@@ -1,0 +1,280 @@
+# Implementation Plan: System Audit 2026-12-07
+
+| | |
+|---|---|
+| **Source** | [SYSTEM_AUDIT_2026-12-07.md](SYSTEM_AUDIT_2026-12-07.md) (52 open findings) |
+| **Baseline** | `main` @ `fe0ea75` |
+| **Approach** | 9 phases. Each phase is 1 or more PRs. Every PR must pass `pnpm lint && pnpm typecheck && pnpm test && pnpm build` **against a test database** (Phase 0 makes this safe). |
+| **Rule for every fix** | Add a regression test that fails before the fix and passes after it. Name it after the finding ID (for example `N-13: VERIFY ignores newer orders for same course`). |
+
+Legend: 🧑 = manual operator task (cannot be done in code). Effort: XS < 1 h, S < 0.5 day, M 1–2 days.
+
+---
+
+## Phase 0: Stop the damage (today, before any other code change)
+
+Nothing else should run until 0.1 is merged: every later phase runs `pnpm test`.
+
+### 0.1 Test-database guard (N-2) [S]
+
+- `tests/run-tests.ts`: at startup, require `TEST_DATABASE_URL`. Set `process.env.DATABASE_URL` and `DIRECT_URL` from it. Abort with a clear message if:
+  - `TEST_DATABASE_URL` is missing, or
+  - its host contains `neon.tech` (or matches the host in `.env`'s `DATABASE_URL`), unless `ALLOW_REMOTE_TEST_DB=1` is also set.
+- Load env from `.env.test` (new, git-ignored) instead of `.env`. Add `.env.test.example` with a local Postgres URL.
+- Add a `docker-compose.test.yml` (or reuse `docker-compose.yml`) with a throwaway `postgres:16` on port 5433, and a script `pnpm test:db:up` → `prisma migrate deploy` against it.
+- Add the 3 test files that are not in `testFiles` (`audit-remediation`, `roadmap-model`, `sifalo-enrollment-security`) or switch to a glob (`tests/**/*.test.ts`).
+- `tests/phase4-5-atomic-checkout.test.ts`, `tests/payment-audit.test.ts`: replace `prisma.user.findFirst()` with fixtures that create their own user and course (unique `test-<uuid>` IDs) and delete them in `after()`. Add a shared `tests/helpers/fixtures.ts`.
+- `.github/workflows/ci.yml`: the first job runs `pnpm test` with a `localhost` `DATABASE_URL` but has no `postgres` service. Add the service and `prisma migrate deploy` to that job (copy from the second job), and set `TEST_DATABASE_URL`.
+
+**Done when:** `pnpm test` with the normal `.env` aborts before connecting; with `.env.test` it runs all suites green against local Postgres; CI runs them.
+
+### 0.2 🧑 Database backup and test-data cleanup (N-2)
+
+1. Take a Neon branch/snapshot (or `prisma/backup-db.ts`) before anything else.
+2. Confirm whether this Neon DB is production. Record the answer here: ______
+3. Write `scripts/cleanup-test-orders.ts` (dry-run by default, `--apply` to delete) that lists:
+   - the 4 orders named in the audit (`ORDER-MXCXSUB3-131`, `…SZA9-802`, `…T46M-395`, `…T99T-938`);
+   - orders on courses matching `%-cleanup-course`, and the courses themselves;
+   - `PROMO_FREE` / `SIFALO` orders with no matching `PaymentEvent` from a real webhook.
+4. Review the dry-run output by hand, then apply. For user `cms4iykpb000fuls010hdndt0`, decide whether the `ultimate-nextjs-guide` enrollment was real before deleting it.
+
+### 0.3 🧑 Freeze course saving (N-1 workaround)
+
+Tell all admins not to save courses with enrolled students until Phase 2.1 ships. Optionally, as a code stop-gap (XS): in `PUT /api/admin/courses/[slug]`, return 409 when `curriculum` is sent and the course has any `Enrollment`, unless `?force=1`.
+
+### 0.4 Remove default admin passwords (N-5) [XS] + 🧑 rotation
+
+- `prisma/create-admin.ts`, `prisma/seed-admin.ts`: throw if `ADMIN_PASSWORD` is missing or < 16 chars; remove the `console.log` of the password; hash with cost 12.
+- 🧑 For every row in `Admin`, check `bcrypt.compare` against both leaked defaults (`scripts/check-default-admin-passwords.ts`, read-only). Rotate any match, and rotate all admin passwords anyway since they may have been created from these scripts.
+- 🧑 Rotate the PgBouncer passwords in `docker/pgbouncer/userlist.txt` if used anywhere (code part is Phase 7).
+
+---
+
+## Phase 1: Dependency upgrade (C-1) [S]
+
+- Bump `next` to `≥ 15.5.28` (and `eslint-config-next` to match). Run `pnpm audit --prod` and upgrade every package with a critical/high advisory that has a patched version; record anything left with a reason.
+- `next.config.mjs`: trim `images.remotePatterns` to hosts actually used; set `images.dangerouslyAllowSVG: false` and `contentDispositionType: 'attachment'`.
+- Smoke-test: `pnpm build`, `pnpm test:e2e`, manual check of course page, checkout and the learn page.
+
+**Done when:** `pnpm audit --prod` shows 0 critical and 0 high (or each exception is listed in this file).
+
+---
+
+## Phase 2: Data integrity in admin and learning (this week)
+
+### 2.1 Curriculum diff instead of delete-and-recreate (N-1) [M]
+
+- New `lib/courses/curriculum-sync.ts` → `syncCurriculum(tx, courseId, incoming)`:
+  1. Load current sections and lessons.
+  2. Sections/lessons with a known `id` → `update` (title, order, type, duration, preview, muxPlaybackId, sectionId for moves).
+  3. Without an `id` → `create` with a `cuid()` (stop using `les-${Date.now()}`).
+  4. Present in DB but missing from payload → collect as `removed`.
+- `PUT /api/admin/courses/[slug]`: call `syncCurriculum`. If `removed` is non-empty and request lacks `confirmDeleteLessonIds` matching it exactly, return 409 with per-lesson counts of `LessonProgress`, `Note`, `DiscussionThread`, `UploadedFile`.
+- `components/admin/course-editor.tsx`: keep section/lesson `id`s in editor state; on 409 show a confirm dialog listing the counts, then resend with `confirmDeleteLessonIds`.
+- After deleting lessons, recompute `Enrollment.progress` for that course (reuse the shared function from 3.1, or a simple recount now).
+- Schema: give `Lesson` a stable `id @default(cuid())` if not already; add FK `Quiz.lessonId → Lesson` with `onDelete: SetNull` (new migration).
+- Remove the 0.3 stop-gap.
+
+**Tests:** save with unchanged curriculum keeps all `LessonProgress`/`Note` rows; reorder keeps them; deleting a lesson without confirmation returns 409 and deletes nothing.
+
+### 2.2 Stop the per-request user upsert (N-7) and verified-email linking (N-8) [S]
+
+- `lib/db-data.ts` `getCurrentDbUserAsync`: `findUnique({ where: { clerkId } })` first, with a slim `select` (no enrollments+courses unless the caller asks). Create only when missing. Do not overwrite `name`/`avatar` on read.
+- Add `User.nameEditedAt` / `avatarEditedAt` (or `profileSource`) — the Clerk webhook only updates name/avatar when these are null.
+- Email-conflict linking (`lib/db-data.ts:390-414`, `app/api/webhooks/clerk/route.ts:111-128`): link only if the Clerk primary email has `verification.status === 'verified'` **and** the existing row's `clerkId` is null or starts with `manual_`. Otherwise log and return an error.
+- Wrap in `React.cache()` per request.
+
+**Tests:** profile name survives a second request; unverified email does not link; existing real `clerkId` is never replaced.
+
+### 2.3 Sanitizer double-escaping (N-15) [XS]
+
+- `lib/sanitize.ts` `sanitizeText`: trim, strip control chars, enforce length; do **not** HTML-escape. Keep `sanitizeHTML` for actual HTML.
+- One-off migration script to unescape existing `Note.content`, `DiscussionThread`, `DiscussionReply` bodies (`&amp;` → `&`, `&lt;`, `&gt;`, `&quot;`, `&#39;`). Dry-run first.
+
+---
+
+## Phase 3: Content access control (this week)
+
+### 3.1 Server-side completion, one progress/certificate path (H-1, N-10, N-22) [M]
+
+- New `lib/learning/progress.ts`:
+  - `markLessonComplete(userId, courseId, lessonId)` — validates enrollment, lesson belongs to course, and server-side evidence (video: `watchedSeconds ≥ 90%` of Mux duration from stored progress events; quiz lesson: passing `QuizAttempt` exists; text: allowed).
+  - `recalculateEnrollmentProgress(userId, courseId)` — counts completed / total; never decreases on its own.
+  - `issueCertificateIfComplete(...)` — single place that creates `Certificate`.
+- `app/api/progress/route.ts` and `app/api/quiz/[quizId]/submit/route.ts` both call these; delete their own progress/certificate code.
+- Quiz submit: on failure return only `{ score, passed: false }` (no per-question `isCorrect`); return 404 if quiz has no lesson; keep access check mandatory.
+- Quiz attempt limit (L-7): enforce in the same transaction with `SELECT … FOR UPDATE` on enrollment or a unique `(userId, quizId, attemptNumber)` constraint.
+- Learn page (`app/courses/[slug]/learn/page.tsx:641-658`): remove the un-complete toggle.
+
+### 3.2 Mux video protection (N-3) [S] + 🧑
+
+- 🧑 In the Mux dashboard, switch every non-preview asset to a **signed** playback policy; create a signing key; set `MUX_SIGNING_KEY_ID` and `MUX_SIGNING_PRIVATE_KEY` in all environments.
+- `lib/db-data.ts`, `app/api/courses/[slug]/route.ts`, `lib/trpc/routers/courses.ts`: map lessons through a `toPublicLesson()` that drops `muxPlaybackId` unless `lesson.preview`.
+- `lib/mux-server.ts:239-266`: fail closed — throw for non-preview lessons when signing is unavailable.
+- `components/course-detail-client.tsx:267-273`: Preview button picks the first `lesson.preview === true`; hides if none; gets playback config from the playback API (no raw ID to `<MuxPlayer>`).
+- Extend `env-validator` to require signing keys in production.
+
+### 3.3 Hide drafts and deleted courses; search hardening (N-4) [S]
+
+- Add one helper `publicCourseWhere = { isPublished: true, isDeleted: false }` and use it in `getCourseAndInstructorAsync`, `GET /api/courses[/slug]`, tRPC `courses.*`, sitemap, and search fallback. Admins/preview use a separate function.
+- `lib/search/indexer.ts`: index only published, not-deleted courses; remove from index on unpublish/delete (hook into the admin course routes).
+- Validate `level` with the Prisma enum (zod) before building the Meilisearch filter; clamp `limit` 1–50 and `offset` ≥ 0; return 400 on non-numeric.
+
+### 3.4 Certificates (H-2) [XS]
+
+- `app/certificates/[id]/page.tsx`: load by ID; `notFound()` if missing or revoked. Only show "Digitally Verified" for real rows.
+
+### 3.5 Staff-only uploads + working Resources tab (H-3, N-9) [S]
+
+- New `requireStaffOrAdmin()` in `lib/auth-policy.ts` that accepts either an admin session or a Clerk user with instructor/admin role, and an `assertCanManageCourse(actor, courseId)` (admin: any; instructor: own courses — full ownership in Phase 6).
+- Use it in `app/api/uploadthing/core.ts` (course resources) and `app/api/resources/route.ts`.
+- Course editor: send `courseId` on delete, check `res.ok` before removing the row, toast on failure; pass `x-course-id`/`x-lesson-id` headers from the uploader.
+
+---
+
+## Phase 4: Payments (this week → P1)
+
+### 4.1 Sifalo verification lockdown (C-2, N-13, M-4, M-7) [M]
+
+- `app/api/checkout/sifalo/route.ts` GET and `VERIFY`:
+  - Look up **only** by order ID **and** `userId`. Remove `OR: [{}]` and the `courseId`/`providerRef` fallbacks; 404 if not found.
+  - Never fall back to a client-supplied reference for `targetOrderId`.
+  - `finalizeSuccessfulPayment` takes `{ orderId, userId }` and filters by both.
+  - Require gateway `amount` and `currency`; reject on mismatch or absence (Decimal compare).
+- `lib/payments/service.ts:199`: order IDs from `crypto.randomUUID()` (keep a short display ref separately if needed).
+- M-7: require the user's phone number from the checkout form; validate format; never send `630000000`.
+
+### 4.2 Charge-without-enrollment and double purchase (H-4, N-11) [M]
+
+- `createCheckoutQuoteAndOrder`: 409 if a `COMPLETED` enrollment exists.
+- Make "payment confirmed → enrollment" idempotent in one transaction keyed on order ID; if the transaction fails after the gateway charged, mark order `PAID_NOT_ENROLLED` and enqueue a retry (Inngest job) + alert.
+- Nightly reconciliation job: orders `COMPLETED` without enrollment, and gateway-paid orders still `PENDING`.
+
+### 4.3 Promo and rate limits (N-12, M-1, M-3, M-5) [S]
+
+- `lib/rate-limit.ts`: key promo limiter on `userId + ip` only (10 / 10 min); lockout after N invalid codes.
+- M-1: take client IP from the platform header only (`x-vercel-forwarded-for` / `x-real-ip` set by the proxy), not raw `x-forwarded-for`; fail **closed** on limiter errors for auth/payment routes.
+- M-3: `/api/enroll` computes the amount from the DB/quote; ignore client `amountPaid`.
+- M-5: build gateway return URLs from `NEXT_PUBLIC_APP_URL`, never from `Origin`.
+
+### 4.4 Verify page (N-23) [XS]
+
+- Map `processing`/`initiated` etc. to pending; poll VERIFY with backoff (2s → 30s, max ~3 min); send the order ID under the correct parameter.
+
+---
+
+## Phase 5: Auth hardening (P1)
+
+### 5.1 Admin login timing (N-6) [XS]
+
+- Compute the dummy hash at module load with `bcrypt.hash(randomBytes(32).toString('hex'), 12)`. Use cost 12 everywhere; rehash on login if a stored hash has a different cost.
+- Stop `.trim()`ing the password.
+- Test: unknown vs known username timings within ~20%.
+
+---
+
+## Phase 6: Authorization model (P2)
+
+### 6.1 Instructor ownership (M-2) [M]
+
+- `lib/auth-policy.ts:197`: remove the role bypass in `validateOwnership` for notes and discussions (instructors may moderate only threads in courses they own; never edit student notes).
+- Enforce `course.instructorId === actor.instructorId` for instructor course edits, uploads and moderation.
+
+### 6.2 Role enum (N-24) [S]
+
+- Prisma `enum Role { STUDENT INSTRUCTOR ADMIN DELETED }`; migration that upper-cases existing values; update `lib/db-data.ts:351`, `app/admin/users/page.tsx:29`, `lib/validation-schemas.ts:241`, webhook.
+
+---
+
+## Phase 7: Remaining medium items (P2, S each)
+
+| Finding | Change |
+|---|---|
+| N-14 | Waitlist: ignore `email` param for anonymous users; add `checkPublicApiRateLimit`; generic error bodies here and in `GET /api/courses/[slug]`. Log full errors server-side only. |
+| N-16 | User delete → soft-delete/anonymize (`role: DELETED`, scrub PII, keep `CheckoutOrder`, `PromoCodeUsage`, `PaymentEvent`). Change those relations to `onDelete: Restrict`. Fix self-delete check to compare the caller's linked user. |
+| N-17 | Remove `ALLOW_STATIC_FALLBACK=true` from `.env`; `lib/env-validator.ts` fails startup if set in production. |
+| N-18 | Delete `docker/pgbouncer/userlist.txt` from git; generate at container start from secrets with SCRAM-SHA-256; add to `.gitignore`. |
+| M-6 | Dedicated `UNSUBSCRIBE_SECRET` (required, ≥ 32 bytes); remove fallback string. |
+| M-8 | Zod schema for profile update; return a `select`ed DTO. |
+| M-9 | Add CSP (start with `Content-Security-Policy-Report-Only`, allow Clerk, Mux, UploadThing, PostHog, Sentry; switch to enforce after a week of clean reports). |
+| L-4 | `PromoCode` money fields `Float` → `Decimal(10,2)` migration. |
+
+---
+
+## Phase 8: UI, legal, hygiene (P3, S each)
+
+| Finding | Change |
+|---|---|
+| N-19 | Course page `notFound()` for unknown slugs; checkout shows an error instead of static prices. |
+| N-20 | Discount badge computed from `price`/`originalPrice`; hidden when none; free courses say "Enroll for free". |
+| N-21 | Dashboard: real streak/certificate/XP or remove; filter "Completed" by `paymentStatus`; load enrolled courses via enrollments. |
+| N-25 | 🧑 Write Privacy Policy and Terms; add `/privacy` and `/terms` pages; fix footer links. |
+| N-26 | Fix 13 `href="#"` links and the WhatsApp number in `lib/home-template.ts`; self-host videos (Mux or UploadThing); 🧑 confirm rights to logos, fix/remove "Saleforce", reword the marquee claim. |
+| N-27 | Readiness probe requires metrics token; liveness stays public with no details. |
+| N-28 | Double opt-in for subscribe/re-subscribe. |
+| N-29 | `timingSafeEqual` in `/api/db-metrics`; hash email in unsubscribe alerts. |
+| N-30 | `git rm --cached -r scratch`; delete `public/vite.svg`. |
+| L-1 | Remove `/api/email-preview` in production (or require admin session); remove personal name/email from it. |
+| L-2 | Delete `/api/checkout/session`, `/api/webhooks/stripe` and other unused routes listed in audit §4. |
+| L-3 | Baseline migration (`prisma migrate diff` from schema to current DB → `migrate resolve --applied`); README uses `migrate deploy`. |
+| L-6 | Fix 54 lint warnings; remove `eslint.ignoreDuringBuilds`. |
+
+---
+
+## Sequencing and PR map
+
+```
+Phase 0 (0.1 → 0.2, 0.3, 0.4 in parallel)
+   └─ Phase 1 (deps)
+        ├─ Phase 2 (2.1 → 2.2, 2.3)
+        ├─ Phase 3 (3.1 needs 2.1; 3.2, 3.3, 3.4, 3.5 independent)
+        └─ Phase 4 (4.1 → 4.2; 4.3, 4.4 independent)
+              └─ Phase 5 → Phase 6 → Phase 7 → Phase 8
+```
+
+| PR | Contents | Findings | Effort |
+|---|---|---|---|
+| 1 | Test DB guard, fixtures, CI Postgres | N-2 | S |
+| 2 | Admin script hardening (+ optional N-1 409 stop-gap) | N-5, N-1 | XS |
+| 3 | Dependency upgrade | C-1 | S |
+| 4 | Curriculum diff | N-1 | M |
+| 5 | Sifalo lockdown + random order IDs + phone | C-2, N-13, M-4, M-7 | M |
+| 6 | Mux protection | N-3 | S |
+| 7 | Public course filtering + search | N-4 | S |
+| 8 | Certificate 404 | H-2 | XS |
+| 9 | Progress/quiz/certificate unification | H-1, N-10, N-22, L-7 | M |
+| 10 | Staff uploads + Resources tab | H-3, N-9 | S |
+| 11 | Double purchase + reconciliation | H-4, N-11 | M |
+| 12 | User sync + verified linking | N-7, N-8 | S |
+| 13 | Rate limits, IP, enroll amount, return URLs, verify page | M-1, M-3, M-5, N-12, N-23 | S |
+| 14 | Admin login timing | N-6 | XS |
+| 15 | Sanitizer + data migration | N-15 | XS |
+| 16 | Instructor ownership + role enum | M-2, N-24 | M |
+| 17 | Phase 7 items (may split) | N-14, N-16, N-17, N-18, M-6, M-8, M-9, L-4 | M |
+| 18+ | Phase 8 items (one PR per row or small groups) | N-19 – N-30, L-1 – L-3, L-6 | S each |
+
+Rough total: ~12–15 engineering days for PRs 1–17, plus Phase 8.
+
+---
+
+## Manual tasks checklist (🧑)
+
+- [ ] Neon backup taken before any cleanup
+- [ ] Confirmed whether Neon DB is production
+- [ ] Test orders reviewed and cleaned (0.2)
+- [ ] Admins told not to save courses with students (until PR 4)
+- [ ] Admin default-password check run; all admin passwords rotated
+- [ ] PgBouncer passwords rotated (if used)
+- [ ] Mux assets switched to signed playback; signing keys set in every environment
+- [ ] `TEST_DATABASE_URL` / `.env.test` set up on each dev machine
+- [ ] Privacy Policy and Terms text written
+- [ ] Rights to third-party logos/videos confirmed
+
+## Follow-up tickets
+
+- **FU-1: Sifalo suite uses fixed test users.** `tests/sifalo-enrollment-security.test.ts` creates/reuses users with fixed `clerkId`s (`test_sifalo_pending_user`, `test_sifalo_fail_user`) and the course `sifalo-audit-test-course`, and never deletes them. Move it to `testUserPool()` from `tests/helpers/fixtures.ts` and clean up its course/orders in `after()`. Note: two `test_sifalo_*` users (created 2026-09-26) also exist in the **live** database from earlier runs; remove them as part of the 0.2 cleanup.
+- **FU-2: Test branch contains a copy of live data.** The Neon test branch (`ep-withered-cloud`) was branched from live and holds real users' emails and orders. Reset it to an empty or anonymised database.
+
+## Final verification
+
+When all PRs are merged, re-run the audit method: `tsc --noEmit`, `eslint .` (0 warnings), full `pnpm test` (all 14 suites, test DB), `pnpm audit --prod` (0 critical/high), and spot-check each finding's repro from the audit. Record results in a follow-up audit file.
