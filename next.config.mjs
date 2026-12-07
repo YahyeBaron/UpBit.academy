@@ -28,6 +28,12 @@ const nextConfig = {
       { protocol: 'https', hostname: '*.clerk.dev' },
       { protocol: 'https', hostname: 'img.clerk.com' },
     ],
+    // Audit C-1: the Image Optimizer RCE advisories involve SVG/AVIF handling.
+    // Next >= 15.5.28 fixes them; these settings are pinned so the optimizer
+    // never serves SVG and never renders optimized images inline as documents.
+    dangerouslyAllowSVG: false,
+    contentDispositionType: 'attachment',
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   eslint: {
     ignoreDuringBuilds: true,
