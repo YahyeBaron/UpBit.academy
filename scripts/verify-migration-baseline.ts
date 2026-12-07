@@ -57,7 +57,9 @@ if (!liveOrUndefined || !isBlockedTestDbHost(hostOf(liveOrUndefined))) fail('Cou
 const liveUrl: string = liveOrUndefined;
 
 const prismaCli = path.join(root, 'node_modules', 'prisma', 'build', 'index.js');
-const freshEnv = { ...process.env, DATABASE_URL: fresh, DIRECT_URL: fresh };
+// node_modules/.bin on PATH so `prisma db seed` can find ts-node when not run via pnpm.
+const binPath = `${path.join(root, 'node_modules', '.bin')}${path.delimiter}${process.env.PATH ?? ''}`;
+const freshEnv = { ...process.env, PATH: binPath, Path: binPath, DATABASE_URL: fresh, DIRECT_URL: fresh };
 
 function prisma(args: string[], env: NodeJS.ProcessEnv = freshEnv, capture = false) {
   const res = spawnSync(process.execPath, [prismaCli, ...args], {
@@ -99,6 +101,13 @@ async function main() {
 
   step(6, 'seed + full test suite');
   if (prisma(['db', 'seed'], { ...freshEnv, NODE_ENV: 'test', TEST_DATABASE_URL: fresh }).status !== 0) fail('seed failed');
+  // The fresh DB may share a host with TEST_DATABASE_URL, so prove by content that the seed landed here.
+  const check = new PrismaClient({ datasources: { db: { url: fresh } } });
+  const seededCourses = await check.course.count();
+  await check.$disconnect();
+  if (seededCourses === 0) fail('seed did not write to the fresh database');
+  console.log(`   ✔ seeded (${seededCourses} courses)`);
+  // TEST_DATABASE_URL in the environment takes precedence over .env.test (process.loadEnvFile does not override).
   const tests = spawnSync(process.execPath, [path.join(root, 'node_modules', 'tsx', 'dist', 'cli.mjs'), 'tests/run-tests.ts'], {
     env: { ...process.env, TEST_DATABASE_URL: fresh, TEST_DIRECT_URL: fresh },
     encoding: 'utf8',
