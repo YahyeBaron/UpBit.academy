@@ -255,8 +255,8 @@ MUX_ENV_ID=your_mux_env_id
 # Generate Prisma Client
 pnpm prisma generate
 
-# Sync schema with database
-pnpm prisma db push
+# Apply migrations (schema changes go through `prisma migrate dev`, never `db push`)
+pnpm prisma migrate deploy
 
 # Seed core platform courses & instructors
 pnpm db:seed
