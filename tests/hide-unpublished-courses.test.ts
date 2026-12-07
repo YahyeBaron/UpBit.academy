@@ -153,15 +153,27 @@ describe('N-4: course page and GET /api/courses/[slug]', () => {
   });
 
   test('a hidden course never comes back through the static demo data', async () => {
-    // Demo slugs that exist in the database as drafts or deleted courses (read only).
+    // A demo slug the database lacks (CI's empty database): make it a draft, then remove it.
+    const inDb = new Set((await prisma.course.findMany({ where: { slug: { in: COURSES.map((c) => c.slug) } }, select: { slug: true } })).map((c) => c.slug));
+    const absent = COURSES.find((c) => !inDb.has(c.slug));
+    if (absent) {
+      assert.strictEqual((await getCourseForViewerAsync(absent.slug, anonymous)).course?.slug, absent.slug, 'unknown to the DB: demo data outside production');
+      await course(absent.slug, { isPublished: false, isDeleted: false });
+      try {
+        assert.strictEqual((await getCourseForViewerAsync(absent.slug, anonymous)).course, undefined);
+      } finally {
+        await prisma.course.deleteMany({ where: { slug: absent.slug } });
+      }
+    }
+    // Demo slugs that already exist in the database as drafts or deleted courses (read only).
     const hiddenDemo = await prisma.course.findMany({
       where: { slug: { in: COURSES.map((c) => c.slug) }, NOT: publicCourseWhere },
       select: { slug: true },
     });
-    assert.ok(hiddenDemo.length > 0, 'needs a static demo slug that is hidden in the test database');
     for (const { slug } of hiddenDemo) {
       assert.strictEqual((await getCourseForViewerAsync(slug, anonymous)).course, undefined, slug);
     }
+    assert.ok(absent || hiddenDemo.length > 0, 'nothing to check');
   });
 
   test('the course page 404s and the API route uses the viewer-aware lookup', () => {
