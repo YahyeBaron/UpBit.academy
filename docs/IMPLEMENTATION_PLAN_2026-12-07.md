@@ -31,13 +31,17 @@ Nothing else should run until 0.1 is merged: every later phase runs `pnpm test`.
 ### 0.2 🧑 Database backup and test-data cleanup (N-2)
 
 1. Take a Neon branch/snapshot (or `prisma/backup-db.ts`) before anything else.
-2. Confirm whether this Neon DB is production. Record the answer here: ______
+2. Confirm whether this Neon DB is production. Record the answer here: **Yes** (owner, 2026-12-07: the live site uses `ep-square-block`; backup branch `backup-before-baseline` exists).
 3. Write `scripts/cleanup-test-orders.ts` (dry-run by default, `--apply` to delete) that lists:
    - the 4 orders named in the audit (`ORDER-MXCXSUB3-131`, `…SZA9-802`, `…T46M-395`, `…T99T-938`);
    - orders on courses matching `%-cleanup-course`, and the courses themselves;
    - `PROMO_FREE` / `SIFALO` orders with no matching `PaymentEvent` from a real webhook;
    - the Sifalo test-suite users in the live database (from FU-1): `clerkId` `test_sifalo_*`, created 2026-09-26, with their `CheckoutOrder`, `Enrollment`, `PromoCodeUsage` and `PaymentEvent` rows, and the course `sifalo-audit-test-course` if present.
 4. Review the dry-run output by hand, then apply. For user `cms4iykpb000fuls010hdndt0`, decide whether the `ultimate-nextjs-guide` enrollment was real before deleting it.
+
+**Done 2026-12-07 (PR #6).** `cms4iykpb…` turned out to be the seed mock student ("Ahmed Hassan", `@example.com`, no Clerk ID): 114 orders from 8 test runs since 2026-08-16, never a real enrollment. Rows are marked `VOID` instead of deleted (`CHECKOUT_ORDER_STATUS.VOID`, terminal). Applied: 115 orders and 68 payment events VOID, the mock student's enrollment VOID, the 06:17 waitlist entry deleted, 2 test courses soft-deleted, 2 `test_sifalo_*` users deleted. Revenue $48 → $19 (the only real payment). Free/promo enrollments untouched. The general "`PROMO_FREE` with no PaymentEvent" rule was not used: real free-promo enrollments look the same.
+
+**Repair, done 2026-12-07 (PR #7):** the demo account "Enrolled Student" (`cmsd6fsrj…`, no Clerk ID): 3 PENDING orders and 3 PENDING enrollments VOID. N-1 damage on `ultimate-nextjs-guide`: the curriculum was last recreated on 2026-09-08 15:39:26 UTC, deleting LessonProgress; 7 rows restored (all 5 lessons for the student at 100% with a certificate, lesson 1 for two students at 20%). Enrollment progress already matched.
 
 ### 0.3 🧑 Freeze course saving (N-1 workaround)
 
@@ -296,8 +300,9 @@ Status as of 2026-12-07.
 | Phase 1: next 15.5.29, audit (C-1) | ✅ Done. Merged. 0 critical / 0 high. | PR #3 |
 | L-3: migration baseline | ✅ Done. Merged; live baselined and synced (`migrate status`: up to date). | PR #4 |
 | 2.1 Curriculum diff (N-1) | ✅ Done. Merged. Lessons are updated in place by ID; deleting lessons with student data returns 409 `LESSON_DELETE_NEEDS_CONFIRMATION` with per-lesson counts. Replaces the 0.3 stop-gap. 🧑 Owner tested on a local production build against the test branch: unchanged save, rename, reorder, delete with no data, delete with confirm (cancel, then confirm). | PR #5 |
-| 0.2 Live test-data cleanup | ⏳ Waiting for the owner to confirm the Neon DB is production. | — |
-| FU-1 – FU-7 | Open. | — |
+| 0.2 Live test-data cleanup | ✅ Done. Applied on live; dry run afterwards: nothing left to change. Revenue $48 → $19. | PR #6 |
+| 0.2 follow-up: demo account + N-1 progress repair | ✅ Done. Applied on live; dry run afterwards: nothing left to change. 3 orders + 3 enrollments VOID, 7 LessonProgress rows restored. | PR #7 |
+| FU-1 – FU-7 | Open. FU-1's live rows are cleaned up by 0.2; the test itself still needs fixing. | — |
 
 ## Final verification
 
