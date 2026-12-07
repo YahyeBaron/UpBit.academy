@@ -1,7 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import Logo from '@/components/logo';
-import { prisma } from '@/lib/prisma';
+import { notFound } from 'next/navigation';
+import { findPublicCertificate } from '@/lib/certificates/public';
 import { Award, ShieldCheck, CheckCircle2, ArrowLeft } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -13,31 +14,9 @@ export default async function CertificateViewPage({
 }) {
   const { id } = await params;
 
-  let certData: any = null;
-
-  if (process.env.DATABASE_URL) {
-    try {
-      certData = await (prisma as any).certificate.findFirst({
-        where: {
-          OR: [{ id }, { verificationCode: id }],
-        },
-        include: {
-          user: { select: { name: true, email: true } },
-          course: { select: { title: true, slug: true, duration: true, instructorId: true } },
-        },
-      });
-    } catch (e) {
-      console.error('Error fetching certificate:', e);
-    }
-  }
-
-  const certificate = certData || {
-    id: id || 'cert-demo',
-    verificationCode: id || 'BITSCHOLAR-CERT-2026-VERIFIED',
-    issuedAt: new Date(),
-    user: { name: 'Verified Learner' },
-    course: { title: 'Full Stack Web Development Masterclass', duration: '40 Hours' },
-  };
+  // H-2: only real certificates render; anything else is a 404 (no demo fallback).
+  const certificate = await findPublicCertificate(id);
+  if (!certificate) notFound();
 
   const formattedDate = new Date(certificate.issuedAt).toLocaleDateString('en-US', {
     month: 'long',

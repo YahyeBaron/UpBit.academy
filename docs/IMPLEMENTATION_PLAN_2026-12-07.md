@@ -302,6 +302,7 @@ Status as of 2026-12-07.
 | 2.1 Curriculum diff (N-1) | ✅ Done. Merged. Lessons are updated in place by ID; deleting lessons with student data returns 409 `LESSON_DELETE_NEEDS_CONFIRMATION` with per-lesson counts. Replaces the 0.3 stop-gap. 🧑 Owner tested on a local production build against the test branch: unchanged save, rename, reorder, delete with no data, delete with confirm (cancel, then confirm). | PR #5 |
 | 0.2 Live test-data cleanup | ✅ Done. Applied on live; dry run afterwards: nothing left to change. Revenue $48 → $19. | PR #6 |
 | 0.2 follow-up: demo account + N-1 progress repair | ✅ Done. Applied on live; dry run afterwards: nothing left to change. 3 orders + 3 enrollments VOID, 7 LessonProgress rows restored. | PR #7 |
+| 3.4 Certificate 404 (H-2) | 🔄 PR open. Unknown IDs 404; no demo certificate; email no longer loaded. The schema has no revocation field, so "revoked" needs a migration if wanted. | `fix/certificate-404` |
 | FU-1 – FU-7 | Open. FU-1's live rows are cleaned up by 0.2; the test itself still needs fixing. | — |
 
 ## Final verification
