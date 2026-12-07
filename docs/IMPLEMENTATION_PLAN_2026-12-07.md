@@ -35,7 +35,8 @@ Nothing else should run until 0.1 is merged: every later phase runs `pnpm test`.
 3. Write `scripts/cleanup-test-orders.ts` (dry-run by default, `--apply` to delete) that lists:
    - the 4 orders named in the audit (`ORDER-MXCXSUB3-131`, `…SZA9-802`, `…T46M-395`, `…T99T-938`);
    - orders on courses matching `%-cleanup-course`, and the courses themselves;
-   - `PROMO_FREE` / `SIFALO` orders with no matching `PaymentEvent` from a real webhook.
+   - `PROMO_FREE` / `SIFALO` orders with no matching `PaymentEvent` from a real webhook;
+   - the Sifalo test-suite users in the live database (from FU-1): `clerkId` `test_sifalo_*`, created 2026-09-26, with their `CheckoutOrder`, `Enrollment`, `PromoCodeUsage` and `PaymentEvent` rows, and the course `sifalo-audit-test-course` if present.
 4. Review the dry-run output by hand, then apply. For user `cms4iykpb000fuls010hdndt0`, decide whether the `ultimate-nextjs-guide` enrollment was real before deleting it.
 
 ### 0.3 🧑 Freeze course saving (N-1 workaround)
@@ -45,7 +46,8 @@ Tell all admins not to save courses with enrolled students until Phase 2.1 ships
 ### 0.4 Remove default admin passwords (N-5) [XS] + 🧑 rotation
 
 - `prisma/create-admin.ts`, `prisma/seed-admin.ts`: throw if `ADMIN_PASSWORD` is missing or < 16 chars; remove the `console.log` of the password; hash with cost 12.
-- 🧑 For every row in `Admin`, check `bcrypt.compare` against both leaked defaults (`scripts/check-default-admin-passwords.ts`, read-only). Rotate any match, and rotate all admin passwords anyway since they may have been created from these scripts.
+- 🧑 For every row in `Admin`, check `bcrypt.compare` against both leaked defaults (read-only). Rotate any match, and rotate all admin passwords anyway since they may have been created from these scripts. (Check run 2026-12-07; result shared privately.)
+- 🧑 Rename any live `User` whose display name came from the old seed's admin name.
 - 🧑 Rotate the PgBouncer passwords in `docker/pgbouncer/userlist.txt` if used anywhere (code part is Phase 7).
 
 ---
@@ -272,8 +274,20 @@ Rough total: ~12–15 engineering days for PRs 1–17, plus Phase 8.
 
 ## Follow-up tickets
 
-- **FU-1: Sifalo suite uses fixed test users.** `tests/sifalo-enrollment-security.test.ts` creates/reuses users with fixed `clerkId`s (`test_sifalo_pending_user`, `test_sifalo_fail_user`) and the course `sifalo-audit-test-course`, and never deletes them. Move it to `testUserPool()` from `tests/helpers/fixtures.ts` and clean up its course/orders in `after()`. Note: two `test_sifalo_*` users (created 2026-09-26) also exist in the **live** database from earlier runs; remove them as part of the 0.2 cleanup.
+- **FU-1: Sifalo suite uses fixed test users.** `tests/sifalo-enrollment-security.test.ts` creates/reuses users with fixed `clerkId`s (`test_sifalo_pending_user`, `test_sifalo_fail_user`) and the course `sifalo-audit-test-course`, and never deletes them. Move it to `testUserPool()` from `tests/helpers/fixtures.ts` and clean up its course/orders in `after()`. The `test_sifalo_*` users already in the **live** database, with their orders and enrollments, are now on the 0.2 cleanup list.
 - **FU-2: Test branch contains a copy of live data.** The Neon test branch (`ep-withered-cloud`) was branched from live and holds real users' emails and orders. Reset it to an empty or anonymised database.
+
+- **FU-3: `scripts/seed-cs50-series.ts` also deletes and recreates curriculum** (`curriculumSection.deleteMany`). Do not run it against a course that has students; switch it to `syncCurriculum` when Phase 2.1 lands.
+
+## Progress
+
+| Step | Status | Branch / commit |
+|---|---|---|
+| 0.1 Test-database guard (N-2) | ✅ Done. 185/185 tests pass on the Neon test branch. | `fix/test-db-guard` |
+| 0.3 Curriculum 409 guard (N-1 stop-gap) | ✅ Done. An unchanged curriculum skips the rewrite; a changed one returns 409 `CURRICULUM_LOCKED` when the course has any student data. No bypass. | `fix/admin-hardening` |
+| 0.4 No default admin passwords (N-5) | ✅ Code done. Check run; 🧑 rotation still open. | `fix/admin-hardening` |
+| 5.1 Admin login timing (N-6) | ✅ Done. Unknown and known usernames: before 73 ms vs 317 ms, now equal (cost 12). | `fix/admin-hardening` |
+| 0.2 Live test-data cleanup | ⏳ Waiting for confirmation that the Neon DB is production | — |
 
 ## Final verification
 

@@ -105,7 +105,7 @@ async function main() {
     where: { email: 'yahyebaron@bitscholar.academy' },
     update: { role: 'ADMIN' },
     create: {
-      name: 'YahyeBaron-123',
+      name: 'Yahye Baron',
       email: 'yahyebaron@bitscholar.academy',
       avatar: '/assets/w-rc.jpg',
       role: 'ADMIN',

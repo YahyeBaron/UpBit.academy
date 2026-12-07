@@ -5,6 +5,11 @@ import { requireStaffOrAdmin, requireAdminOnly, handleApiError } from '@/lib/aut
 import { CourseUpdateSchema } from '@/lib/validation-schemas';
 import { getCourseImageUrl } from '@/lib/course-image';
 import { prisma } from '@/lib/prisma';
+import {
+  getCourseStudentDataCounts,
+  hasStudentData,
+  isCurriculumUnchanged,
+} from '@/lib/courses/curriculum-guard';
 
 export async function GET(
   req: Request,
@@ -47,6 +52,37 @@ export async function PUT(
 
       if (!existing) {
         return NextResponse.json({ error: 'Course not found' }, { status: 404 });
+      }
+
+      // Audit N-1 stop-gap: the curriculum rewrite below deletes and recreates
+      // every lesson, which cascades to all students' progress, notes,
+      // discussions and lesson files. Skip it when nothing changed, and refuse
+      // a changed curriculum while the course has any student data.
+      let rewriteCurriculum = false;
+      if (parsedData.curriculum && Array.isArray(parsedData.curriculum)) {
+        const currentSections = await prisma.curriculumSection.findMany({
+          where: { courseId: slug },
+          orderBy: { order: 'asc' },
+          include: { lessons: { orderBy: { order: 'asc' } } },
+        });
+
+        if (!isCurriculumUnchanged(currentSections, parsedData.curriculum)) {
+          const studentData = await getCourseStudentDataCounts(prisma, slug);
+          if (hasStudentData(studentData)) {
+            return NextResponse.json(
+              {
+                error:
+                  'Curriculum changes are blocked for courses with student data: saving would delete ' +
+                  "students' progress, notes, discussions and lesson files. Other course settings can " +
+                  'still be saved if the curriculum is left unchanged.',
+                code: 'CURRICULUM_LOCKED',
+                studentData,
+              },
+              { status: 409 }
+            );
+          }
+          rewriteCurriculum = true;
+        }
       }
 
       const totalLessons = parsedData.curriculum
@@ -98,7 +134,7 @@ export async function PUT(
         });
 
         // Update curriculum sections & lessons if provided
-        if (parsedData.curriculum && Array.isArray(parsedData.curriculum)) {
+        if (rewriteCurriculum && parsedData.curriculum) {
           await tx.curriculumSection.deleteMany({
             where: { courseId: slug },
           });

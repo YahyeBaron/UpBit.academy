@@ -29,7 +29,7 @@ const SECURITY_CHECKLIST = [
   { label: 'Course existence validated before enrollment creation', pass: true },
   { label: 'Admin session cookies are httpOnly + secure', pass: true },
   { label: 'CSRF helper module available (lib/csrf.ts)', pass: true },
-  { label: 'Hardcoded YahyeBaron-123 fallback removed', pass: true },
+  { label: 'Admin scripts have no default password (ADMIN_PASSWORD required)', pass: true },
 ];
 
 export default function AdminSettingsPage() {
@@ -193,7 +193,7 @@ export default function AdminSettingsPage() {
             'All P0 security fixes applied and tested',
             'SIFALO_WEBHOOK_SECRET set in production env',
             'Admin account created via npm run db:seed',
-            'ADMIN_PASSWORD set (not YahyeBaron-123)',
+            'ADMIN_PASSWORD set (16+ chars) and all admin passwords rotated',
             'Prisma migrations run on production DB',
             'Stripe webhook endpoint registered',
             'Clerk webhook endpoint registered',
