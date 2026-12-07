@@ -141,3 +141,9 @@ jobs:
         env:
           DATABASE_URL: "postgresql://ci:ci@localhost:5432/ci_db"
           DIRECT_URL: "postgresql://ci:ci@localhost:5432/ci_db"
+
+      - name: Fail on drift between migrations and schema.prisma
+        run: pnpm exec prisma migrate diff --from-url "postgresql://ci:ci@localhost:5432/ci_db" --to-schema-datamodel prisma/schema.prisma --exit-code
+        env:
+          DATABASE_URL: "postgresql://ci:ci@localhost:5432/ci_db"
+          DIRECT_URL: "postgresql://ci:ci@localhost:5432/ci_db"
