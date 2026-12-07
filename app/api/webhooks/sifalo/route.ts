@@ -130,7 +130,14 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    if (existingOrder) {
+    // The signed reference must name a server-created order. The service calls below are
+    // scoped to that order's ID and owner (plan 4.1); there is no enrollment fallback.
+    if (!existingOrder) {
+      captureAlert('Sifalo webhook for unknown order', 'No CheckoutOrder matches the signed reference', { reference, status: normalizedStatus });
+      return NextResponse.json({ received: true, action: 'order_not_found' });
+    }
+
+    {
       // Amount matching after rounding policy
       const expectedAmount = Math.round((Number(existingOrder.finalAmount) + Number.EPSILON) * 100) / 100;
       const actualAmount = Math.round((numAmount + Number.EPSILON) * 100) / 100;
@@ -202,22 +209,24 @@ export async function POST(req: NextRequest) {
     try {
       if (paymentStatus === PAYMENT_STATUS.COMPLETED) {
         finalizeResult = await finalizeSuccessfulPayment({
-          orderIdOrRef: reference,
+          orderId: existingOrder.id,
+          userId: existingOrder.userId,
           provider: channel || 'SIFALO',
           providerRef: reference,
-          providerPayload: { reference, status, amount: numAmount },
-          authoritativeAmount: numAmount,
+          providerPayload: { reference, status, amount: numAmount, currency },
+          payment: { kind: 'gateway', amount: numAmount, currency },
         });
       } else if (paymentStatus === PAYMENT_STATUS.REVERSED) {
         await handlePaymentReversal({
-          orderIdOrRef: reference,
+          orderIdOrRef: existingOrder.id,
           provider: channel || 'SIFALO',
           reason: status,
           providerPayload: { reference, status, amount: numAmount },
         });
       } else if (paymentStatus === PAYMENT_STATUS.FAILED) {
         await handlePaymentFailure({
-          orderIdOrRef: reference,
+          orderId: existingOrder.id,
+          userId: existingOrder.userId,
           provider: channel || 'SIFALO',
           reason: status,
           providerPayload: { reference, status, amount: numAmount },
@@ -244,7 +253,7 @@ export async function POST(req: NextRequest) {
       where: {
         OR: [
           { transactionRef: reference },
-          ...(existingOrder ? [{ orderId: existingOrder.id }] : []),
+          { orderId: existingOrder.id },
         ],
       },
       include: { course: true, user: true },
