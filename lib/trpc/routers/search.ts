@@ -1,22 +1,14 @@
 /**
  * Search tRPC Router — Meilisearch-backed course search
  */
-import { z } from 'zod';
 import { createTRPCRouter, publicProcedure } from '../server';
 import { searchCourses } from '@/lib/search/indexer';
+import { searchInputSchema } from '@/lib/search/params';
 
 export const searchRouter = createTRPCRouter({
   /** Full-text search across course title, description, instructor, tags */
   courses: publicProcedure
-    .input(
-      z.object({
-        q: z.string().default(''),
-        level: z.string().optional(),
-        maxPrice: z.number().nonnegative().optional(),
-        limit: z.number().int().min(1).max(50).default(12),
-        offset: z.number().int().nonnegative().default(0),
-      })
-    )
+    .input(searchInputSchema) // plan 3.3 (N-4): level from the enum; limit 1-50, offset >= 0
     .query(async ({ input }) => {
       return searchCourses({
         query: input.q,

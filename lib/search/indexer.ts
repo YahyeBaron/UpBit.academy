@@ -1,5 +1,7 @@
 import { prisma } from '@/lib/prisma';
 import { getMeilisearchClient, COURSES_INDEX } from './client';
+import { publicCourseWhere, isPublicCourse } from '@/lib/courses/visibility';
+import { searchInputSchema } from './params';
 import type {
   CourseSearchDocument,
   SearchCoursesParams,
@@ -54,17 +56,10 @@ export async function deleteFromIndex(slugs: string[]) {
   return await index.deleteDocuments(slugs);
 }
 
-/**
- * Sync all courses from Postgres/Prisma into Meilisearch
- */
-export async function syncAllCourses() {
-  const courses = await prisma.course.findMany({
-    include: {
-      instructor: true,
-    },
-  });
+type CourseWithInstructor = Awaited<ReturnType<typeof prisma.course.findMany<{ include: { instructor: true } }>>>[number];
 
-  const documents: CourseSearchDocument[] = courses.map((c) => ({
+export function toSearchDocument(c: CourseWithInstructor): CourseSearchDocument {
+  return {
     id: c.slug,
     slug: c.slug,
     title: c.title,
@@ -75,14 +70,74 @@ export async function syncAllCourses() {
     price: Number(c.price),
     tags: c.tags || [],
     thumbnail: c.image,
-  }));
+  };
+}
+
+/** The part of a Meilisearch index this module uses (injectable for tests). */
+export type CourseIndex = {
+  addDocuments(docs: CourseSearchDocument[], options?: { primaryKey?: string }): Promise<unknown>;
+  deleteDocuments(ids: string[]): Promise<unknown>;
+  search(query: string, options: { limit: number; offset: number; filter?: string }): Promise<{
+    hits: CourseSearchDocument[];
+    estimatedTotalHits?: number;
+    processingTimeMs?: number;
+  }>;
+};
+const defaultIndex = (): CourseIndex =>
+  getMeilisearchClient().index<CourseSearchDocument>(COURSES_INDEX) as unknown as CourseIndex;
+
+/**
+ * Plan 3.3 (N-4): after a course is created, edited, published, unpublished, deleted or
+ * restored, put it in the index if it is public and take it out otherwise.
+ * Never throws: an unreachable search server must not fail the admin save.
+ */
+export async function syncCourseInSearchIndex(
+  slug: string,
+  index: () => CourseIndex = defaultIndex
+): Promise<{ action: 'indexed' | 'removed'; ok: boolean; error?: string }> {
+  let action: 'indexed' | 'removed' = 'removed';
+  try {
+    const course = await prisma.course.findUnique({ where: { slug }, include: { instructor: true } });
+    if (course && isPublicCourse(course)) {
+      action = 'indexed';
+      await index().addDocuments([toSearchDocument(course)], { primaryKey: 'id' });
+    } else {
+      await index().deleteDocuments([slug]);
+    }
+    return { action, ok: true };
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : String(err);
+    console.warn(`⚠️ Search index update for ${slug} failed (${action}):`, message);
+    return { action, ok: false, error: message };
+  }
+}
+
+/**
+ * Sync all courses from Postgres/Prisma into Meilisearch: public courses are indexed, and
+ * drafts and deleted courses are removed (including any indexed before plan 3.3).
+ */
+export async function syncAllCourses(index: () => CourseIndex = defaultIndex) {
+  const courses = await prisma.course.findMany({
+    where: publicCourseWhere,
+    include: {
+      instructor: true,
+    },
+  });
+  const hidden = await prisma.course.findMany({
+    where: { NOT: publicCourseWhere },
+    select: { slug: true },
+  });
+
+  const documents: CourseSearchDocument[] = courses.map(toSearchDocument);
 
   try {
-    await configureIndex();
-    const result = await indexCourses(documents);
+    if (index === defaultIndex) await configureIndex();
+    const result = documents.length ? await index().addDocuments(documents, { primaryKey: 'id' }) : undefined;
+    if (hidden.length) await index().deleteDocuments(hidden.map((c) => c.slug));
     return {
       success: true,
       syncedCount: documents.length,
+      removedCount: hidden.length,
       task: result,
     };
   } catch (err: unknown) {
@@ -99,19 +154,31 @@ export async function syncAllCourses() {
 /**
  * Search courses with graceful database fallback if Meilisearch service is unreachable
  */
+export class SearchParamsError extends Error {}
+
 export async function searchCourses(
-  params: SearchCoursesParams
+  params: SearchCoursesParams,
+  getIndex: () => CourseIndex = defaultIndex
 ): Promise<SearchCoursesResponse> {
   const startTime = Date.now();
-  const { query, level, maxPrice, limit = 12, offset = 0 } = params;
+  // Plan 3.3 (N-4): validate again here, whatever the caller did. level comes from the enum, so
+  // it cannot break out of the filter string; limit is clamped to 1-50 and offset to >= 0.
+  const parsed = searchInputSchema.safeParse({
+    q: params.query ?? '',
+    level: params.level || undefined,
+    maxPrice: params.maxPrice,
+    limit: params.limit,
+    offset: params.offset,
+  });
+  if (!parsed.success) throw new SearchParamsError(parsed.error.issues[0]?.message ?? 'Invalid search parameters');
+  const { q: query, level, maxPrice, limit, offset } = parsed.data;
 
   try {
-    const client = getMeilisearchClient();
-    const index = client.index<CourseSearchDocument>(COURSES_INDEX);
+    const index = getIndex();
 
     const filter: string[] = [];
     if (level) {
-      filter.push(`level = "${level}"`);
+      filter.push(`level = ${JSON.stringify(level)}`);
     }
     if (typeof maxPrice === 'number') {
       filter.push(`price <= ${maxPrice}`);
@@ -123,9 +190,19 @@ export async function searchCourses(
       filter: filter.length > 0 ? filter.join(' AND ') : undefined,
     });
 
+    // The index can hold courses hidden since its last sync: serve only hits that are public now.
+    const hitSlugs = searchResults.hits.map((h) => h.slug);
+    const publicSlugs = hitSlugs.length
+      ? new Set(
+          (await prisma.course.findMany({ where: { slug: { in: hitSlugs }, ...publicCourseWhere }, select: { slug: true } })).map((c) => c.slug)
+        )
+      : new Set<string>();
+    const hits = searchResults.hits.filter((h) => publicSlugs.has(h.slug));
+    const dropped = searchResults.hits.length - hits.length;
+
     return {
-      hits: searchResults.hits,
-      totalHits: searchResults.estimatedTotalHits ?? searchResults.hits.length,
+      hits,
+      totalHits: Math.max(0, (searchResults.estimatedTotalHits ?? searchResults.hits.length) - dropped),
       processingTimeMs: searchResults.processingTimeMs ?? (Date.now() - startTime),
       query,
     };
@@ -136,7 +213,7 @@ export async function searchCourses(
       error instanceof Error ? error.message : error
     );
 
-    const whereClause: Record<string, unknown> = {};
+    const whereClause: Record<string, unknown> = { ...publicCourseWhere };
 
     if (query.trim()) {
       whereClause.OR = [
@@ -165,18 +242,7 @@ export async function searchCourses(
       prisma.course.count({ where: whereClause }),
     ]);
 
-    const hits: CourseSearchDocument[] = dbCourses.map((c) => ({
-      id: c.slug,
-      slug: c.slug,
-      title: c.title,
-      description: c.description || c.tagline || '',
-      instructorName: c.instructor?.name || 'Instructor',
-      category: c.category,
-      level: c.level,
-      price: Number(c.price),
-      tags: c.tags || [],
-      thumbnail: c.image,
-    }));
+    const hits: CourseSearchDocument[] = dbCourses.map(toSearchDocument);
 
     return {
       hits,

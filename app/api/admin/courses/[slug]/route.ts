@@ -1,10 +1,11 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { getAdminCourseBySlugAsync } from '@/lib/db-data';
 import { requireStaffOrAdmin, requireAdminOnly, handleApiError } from '@/lib/auth-policy';
 import { CourseUpdateSchema } from '@/lib/validation-schemas';
 import { getCourseImageUrl } from '@/lib/course-image';
 import { prisma } from '@/lib/prisma';
+import { syncCourseInSearchIndex } from '@/lib/search/indexer';
 import { isCurriculumUnchanged } from '@/lib/courses/curriculum-guard';
 import {
   CurriculumDeleteConflict,
@@ -152,6 +153,8 @@ export async function PUT(
       revalidatePath('/admin/courses');
       revalidatePath(`/admin/courses/${slug}/edit`);
       revalidatePath('/admin');
+      // Plan 3.3 (N-4): index the course only while it is public (after the response is sent).
+      after(() => syncCourseInSearchIndex(slug));
 
       const courseDTO = {
         ...updatedCourse,
@@ -220,6 +223,8 @@ export async function DELETE(
       revalidatePath('/courses');
       revalidatePath(`/courses/${slug}`);
       revalidatePath('/admin/courses');
+      // Plan 3.3 (N-4): index the course only while it is public (after the response is sent).
+      after(() => syncCourseInSearchIndex(slug));
     }
 
     return NextResponse.json({ message: `Course ${slug} archived successfully (soft-deleted)` });
@@ -255,6 +260,8 @@ export async function POST(
         revalidatePath('/courses');
         revalidatePath(`/courses/${slug}`);
         revalidatePath('/admin/courses');
+        // Plan 3.3 (N-4): index the course only while it is public (after the response is sent).
+        after(() => syncCourseInSearchIndex(slug));
       }
       return NextResponse.json({
         message: `Course ${slug} restored successfully (${publishOnRestore ? 'published' : 'saved as draft'})`,

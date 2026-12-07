@@ -37,7 +37,7 @@ export async function POST(
       const courses: any = await prisma.$queryRaw`
         SELECT "slug", "title", "isPublished", "isComingSoon", "releaseDate"
         FROM "Course"
-        WHERE "slug" = ${slug} AND "isDeleted" = false
+        WHERE "slug" = ${slug} AND "isDeleted" = false AND "isPublished" = true -- plan 3.3 (N-4)
         LIMIT 1
       `;
       const course = courses?.[0];

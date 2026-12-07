@@ -5,6 +5,7 @@
 import { z } from 'zod';
 import { TRPCError } from '@trpc/server';
 import { createTRPCRouter, publicProcedure, protectedProcedure } from '../server';
+import { COURSE_LEVELS, publicCourseWhere } from '@/lib/courses/visibility';
 
 export const coursesRouter = createTRPCRouter({
   /** List all published courses — optionally filtered by category/level */
@@ -13,7 +14,7 @@ export const coursesRouter = createTRPCRouter({
       z
         .object({
           category: z.string().optional(),
-          level: z.string().optional(),
+          level: z.enum(COURSE_LEVELS).optional(),
           limit: z.number().int().min(1).max(100).default(20),
           cursor: z.string().optional(), // last course slug for cursor pagination
         })
@@ -26,8 +27,7 @@ export const coursesRouter = createTRPCRouter({
       const limit = input?.limit ?? 20;
       const courses = await ctx.prisma.course.findMany({
         where: {
-          isPublished: true,
-          isDeleted: false,
+          ...publicCourseWhere,
           ...(input?.category ? { category: input.category } : {}),
           ...(input?.level ? { level: input.level } : {}),
           ...(input?.cursor ? { slug: { gt: input.cursor } } : {}),
@@ -63,7 +63,7 @@ export const coursesRouter = createTRPCRouter({
       if (!process.env.DATABASE_URL) return null;
 
       const course = await ctx.prisma.course.findUnique({
-        where: { slug: input.slug, isPublished: true, isDeleted: false },
+        where: { slug: input.slug, ...publicCourseWhere },
         include: {
           instructor: true,
           curriculum: {

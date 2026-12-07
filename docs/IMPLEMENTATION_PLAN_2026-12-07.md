@@ -287,6 +287,8 @@ Rough total: ~12–15 engineering days for PRs 1–17, plus Phase 8.
 - **FU-6: Foreign key for `Quiz.lessonId`.** Add `Quiz.lessonId → Lesson` (`onDelete: Cascade` or `SetNull`) as a new migration, after checking live for quizzes whose lesson no longer exists (those would block the constraint).
 - **FU-7: Test branch admin still uses the leaked default password.** The Neon test branch (`ep-withered-cloud`) was copied from live before the live admin password was rotated, so its admin account still has the leaked default password removed in 0.4 (N-5). Set a new password (or drop the account) when the test branch is reset or replaced under FU-2. Don't use the test branch's admin credentials anywhere else in the meantime.
 - **FU-8: Require currency on Sifalo webhooks.** `app/api/webhooks/sifalo/route.ts` defaults a missing `currency` to `USD` in its zod schema, so a webhook without a currency is treated as USD. Make it required (reject with 400) to match the verify path, which already requires the gateway to report amount and currency (N-13). Check first what a real signed Sifalo webhook sends: none has been received on live yet.
+- **FU-9: Dashboards hide courses that were unpublished after purchase.** `app/dashboard/page.tsx` and `app/dashboard/my-courses/page.tsx` build the enrolled list from `getCoursesAsync()` (public courses only), so students of an unpublished course do not see it there, although the course page and the learn page still open for them (3.3). Live on 2026-12-07: `ultimate-nextjs-guide` is unpublished with 6 completed enrollments. Build the list from the user's completed enrollments instead.
+- **FU-10: Waitlist status reveals who is on a waitlist.** `GET /api/courses/[slug]/waitlist?email=…` tells anyone whether that email is on the waitlist. Answer only for the signed-in user's own email.
 
 ## Progress
 
@@ -305,7 +307,8 @@ Status as of 2026-12-07.
 | 0.2 follow-up: demo account + N-1 progress repair | ✅ Done. Applied on live; dry run afterwards: nothing left to change. 3 orders + 3 enrollments VOID, 7 LessonProgress rows restored. | PR #7 |
 | 3.4 Certificate 404 (H-2) | ✅ Done. Merged. Unknown IDs 404; no demo certificate; email no longer loaded. The schema has no revocation field, so "revoked" needs a migration if wanted. | PR #9 |
 | 4.1 Sifalo verification lockdown (C-2, N-13, M-4, M-7) | ✅ Done. Order lookups by order ID + user only; gateway amount and currency required and exact; random order IDs (ORDER- + 12 crypto-random base32 characters, the 18-character length Sifalo already accepts); wallet number required. Merged on the tests; the owner will watch the next real customer payment in the Sifalo dashboard. Live testing (2026-12-07) found Sifalo 603 "pending" being marked FAILED; fixed on the PR: pending stays PENDING. | PR #8 |
-| FU-1 – FU-8 | Open. FU-1's live rows are cleaned up by 0.2; the test itself still needs fixing. | — |
+| 3.3 Hide drafts and deleted courses; search hardening (N-4) | 🔄 PR open. One `publicCourseWhere` for course page, `/api/courses[/slug]`, tRPC, search index and fallback, enroll, promo and waitlist; drafts stay visible to staff and enrolled students, deleted courses to nobody; index updated on every admin save; `level` from the enum, `limit` 1–50, `offset` ≥ 0, 400 on non-numeric. The app has no sitemap. | `fix/hide-unpublished-courses` |
+| FU-1 – FU-10 | Open. FU-1's live rows are cleaned up by 0.2; the test itself still needs fixing. | — |
 
 ## Final verification
 

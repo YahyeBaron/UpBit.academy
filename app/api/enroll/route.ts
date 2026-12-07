@@ -12,6 +12,7 @@ import {
 import { logger } from '@/lib/logger';
 
 import { checkEnrollment } from '@/lib/payments/service';
+import { publicCourseWhere } from '@/lib/courses/visibility';
 
 // ─────────────────────────────────────────────
 // GET /api/enroll?courseId=x
@@ -90,7 +91,7 @@ export async function POST(req: NextRequest) {
 
     // Verify course exists and is published
     const course = await prisma.course.findUnique({
-      where: { slug: courseId, isDeleted: false, isPublished: true },
+      where: { slug: courseId, ...publicCourseWhere },
       select: { slug: true, price: true, isComingSoon: true, releaseDate: true },
     });
 
