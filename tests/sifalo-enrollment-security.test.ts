@@ -152,7 +152,8 @@ describe('Sifalo Payment & Enrollment Security Audit Verification', () => {
 
       // Simulate Sifalo payment failure
       const failResult = await handlePaymentFailure({
-        orderIdOrRef: quote.orderId,
+        orderId: quote.orderId,
+        userId: user.id,
         provider: 'SIFALO',
         reason: 'INSUFFICIENT_FUNDS',
       });

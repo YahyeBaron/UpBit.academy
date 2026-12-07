@@ -8,13 +8,17 @@ import {
   isValidPaymentStateTransition,
   type PromoCalculationResult,
 } from './domain.ts';
+import { checkGatewayAmount, generateOrderId } from './sifalo.ts';
 
 export class PaymentError extends Error {
   statusCode: number;
-  constructor(message: string, statusCode = 400) {
+  /** Machine-readable reason, e.g. ORDER_NOT_FOUND, GATEWAY_MISMATCH. */
+  code?: string;
+  constructor(message: string, statusCode = 400, code?: string) {
     super(message);
     this.name = 'PaymentError';
     this.statusCode = statusCode;
+    this.code = code;
   }
 }
 
@@ -196,7 +200,7 @@ export async function createCheckoutQuoteAndOrder(input: CreateQuoteInput): Prom
     : null;
 
   // 4. Create immutable CheckoutOrder in database before external gateway call
-  const orderId = `ORDER-${Date.now().toString(36).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`;
+  const orderId = generateOrderId(); // M-4: random, not time-based
 
   if (process.env.DATABASE_URL) {
     const createdOrder = await prisma.checkoutOrder.create({
@@ -254,9 +258,11 @@ export async function createCheckoutQuoteAndOrder(input: CreateQuoteInput): Prom
     // If zero-value order, finalize payment and enrollment immediately
     if (promoResult.isZeroValue) {
       await finalizeSuccessfulPayment({
-        orderIdOrRef: createdOrder.id,
+        orderId: createdOrder.id,
+        userId,
         provider: 'PROMO_FREE',
         providerRef: orderId,
+        payment: { kind: 'zero-value' },
       });
     }
   }
@@ -277,12 +283,24 @@ export async function createCheckoutQuoteAndOrder(input: CreateQuoteInput): Prom
   };
 }
 
+/**
+ * What proves the order was paid:
+ *  - gateway: the amount and currency the payment gateway reported; both must equal the order's.
+ *  - zero-value: no payment; only allowed when the order's final amount is 0.
+ */
+export type PaymentProof =
+  | { kind: 'gateway'; amount: unknown; currency: unknown }
+  | { kind: 'zero-value' };
+
 export interface FinalizePaymentInput {
-  orderIdOrRef: string;
+  /** The CheckoutOrder ID. No providerRef/courseId fallbacks (N-13). */
+  orderId: string;
+  /** The order's owner: the lookup filters by both (C-2, N-13). */
+  userId: string;
   provider: string;
   providerRef?: string;
   providerPayload?: any;
-  authoritativeAmount?: number;
+  payment: PaymentProof;
 }
 
 export interface FinalizePaymentResult {
@@ -299,50 +317,31 @@ export interface FinalizePaymentResult {
  * Performs atomic promo redemption, usage locking, single increment, order marking, and enrollment.
  */
 export async function finalizeSuccessfulPayment(input: FinalizePaymentInput): Promise<FinalizePaymentResult> {
-  const { orderIdOrRef, provider, providerRef, providerPayload } = input;
+  const { orderId, userId, provider, providerRef, providerPayload, payment } = input;
+  if (!orderId || !userId) {
+    throw new PaymentError('orderId and userId are required to finalize a payment.', 400, 'ORDER_NOT_FOUND');
+  }
 
   if (!process.env.DATABASE_URL) {
     return {
       success: true,
       idempotent: true,
-      orderId: orderIdOrRef,
+      orderId,
       status: PAYMENT_STATUS.COMPLETED,
-      amountPaid: input.authoritativeAmount || 0,
+      amountPaid: 0,
     };
   }
 
   return await prisma.$transaction(
     async (tx) => {
-    // 1. Find matching CheckoutOrder
+    // 1. The order, by ID and owner only (C-2, N-13)
     const order = await tx.checkoutOrder.findFirst({
-      where: {
-        OR: [
-          { id: orderIdOrRef },
-          { providerRef: orderIdOrRef },
-          ...(providerRef ? [{ providerRef }] : []),
-        ],
-      },
+      where: { id: orderId, userId },
       include: { promoCode: true, user: true, course: true },
     });
 
     if (!order) {
-      // Fallback if no pre-created order exists
-      const refToUse = providerRef || orderIdOrRef;
-      const enrollment = await tx.enrollment.findFirst({
-        where: { transactionRef: refToUse },
-      });
-
-      if (!enrollment) {
-        throw new PaymentError(`CheckoutOrder or Enrollment not found for reference ${refToUse}`, 404);
-      }
-
-      return {
-        success: true,
-        idempotent: true,
-        orderId: refToUse,
-        status: enrollment.paymentStatus,
-        amountPaid: roundMoney(enrollment.amountPaid),
-      };
+      throw new PaymentError('Order not found.', 404, 'ORDER_NOT_FOUND');
     }
 
     const refToUse = providerRef || order.providerRef || order.id;
@@ -361,6 +360,16 @@ export async function finalizeSuccessfulPayment(input: FinalizePaymentInput): Pr
     // 2b. State Transition Validation: Prevent illegal transitions (e.g. REVERSED -> COMPLETED)
     if (!isValidPaymentStateTransition(order.status, PAYMENT_STATUS.COMPLETED)) {
       throw new PaymentError(`Invalid payment status transition from ${order.status} to COMPLETED for order ${order.id}`, 400);
+    }
+
+    // 2c. Proof of payment (C-2, N-13): the gateway amount and currency must match the order.
+    if (payment.kind === 'zero-value') {
+      if (Number(order.finalAmount) !== 0) {
+        throw new PaymentError('Order is not zero-value.', 400, 'GATEWAY_MISMATCH');
+      }
+    } else {
+      const check = checkGatewayAmount(order, payment.amount, payment.currency);
+      if (!check.ok) throw new PaymentError(check.reason, 400, 'GATEWAY_MISMATCH');
     }
 
     // 3. Promo Code Redemption & Usage Lock (if order used a promo code)
@@ -635,7 +644,9 @@ export async function handlePaymentReversal(input: ReversalInput) {
 }
 
 export interface FailureInput {
-  orderIdOrRef: string;
+  /** The CheckoutOrder ID; only the owner's order can be marked failed (C-2). */
+  orderId: string;
+  userId: string;
   provider?: string;
   reason?: string;
   providerPayload?: any;
@@ -646,21 +657,19 @@ export interface FailureInput {
  * Transitions CheckoutOrder to FAILED, updates Enrollment status, and releases any active promo reservations.
  */
 export async function handlePaymentFailure(input: FailureInput) {
-  const { orderIdOrRef, provider, reason, providerPayload } = input;
+  const { orderId, userId, provider, reason, providerPayload } = input;
 
   if (!process.env.DATABASE_URL) {
     return { success: true };
+  }
+  if (!orderId || !userId) {
+    return { success: false, error: 'Order not found' };
   }
 
   return await prisma.$transaction(
     async (tx) => {
     const order = await tx.checkoutOrder.findFirst({
-      where: {
-        OR: [
-          { id: orderIdOrRef },
-          { providerRef: orderIdOrRef },
-        ],
-      },
+      where: { id: orderId, userId },
     });
 
     if (!order) {

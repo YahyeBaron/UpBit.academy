@@ -97,9 +97,10 @@ describe('Phase 4 & 5 — Immutable Checkout Creation & Atomic Payment Engine Te
       });
 
       const res = await finalizeSuccessfulPayment({
-        orderIdOrRef: order.orderId,
+        orderId: order.orderId,
+        userId,
         provider: 'SIFALO',
-        authoritativeAmount: order.finalAmount,
+        payment: { kind: 'gateway', amount: order.finalAmount, currency: order.currency },
       });
 
       assert.strictEqual(res.success, true);

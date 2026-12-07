@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
 import { requireAuthUser, AuthError } from '@/lib/auth-policy';
 import { checkCheckoutRateLimit, checkPromoRateLimit } from '@/lib/rate-limit';
 import { getSifaloAuthHeaders } from '@/lib/sifalo-config';
@@ -13,27 +12,46 @@ import {
   handlePaymentFailure,
   PaymentError,
 } from '@/lib/payments/service';
+import { checkGatewayAmount, isGatewayPending, mapChannelToGateway, validateSifaloAccount } from '@/lib/payments/sifalo';
+import { verifySifaloOrderForUser, type VerifyResult } from '@/lib/payments/sifalo-verify';
 
 // ─── Sifalo Pay Endpoints ────────────────────────────────────────────────────
 const SIFALO_GATEWAY_URL = 'https://api.sifalopay.com/gateway/';
 const SIFALO_VERIFY_URL  = 'https://api.sifalopay.com/gateway/verify.php';
 
-function mapChannelToGateway(channel: string): 'waafi' | 'edahab' | 'pbwallet' {
-  const c = (channel || '').toUpperCase();
-  if (c === 'EDAHAB') return 'edahab';
-  if (c === 'PBWALLET') return 'pbwallet';
-  return 'waafi';
+/** Asks Sifalo about an order; null on a network or HTTP error. */
+async function callSifaloVerify(body: Record<string, string>): Promise<any | null> {
+  try {
+    const res = await fetch(SIFALO_VERIFY_URL, {
+      method: 'POST',
+      headers: getSifaloAuthHeaders(),
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) return null;
+    return await res.json().catch(() => null);
+  } catch (err) {
+    captureException(err, { endpoint: 'Sifalo verify call' });
+    return null;
+  }
 }
 
-function formatSifaloAccount(account: string): string {
-  let clean = (account || '').replace(/[^\d]/g, '');
-  if (clean.startsWith('252')) {
-    clean = clean.slice(3);
-  }
-  if (clean.startsWith('0')) {
-    clean = clean.slice(1);
-  }
-  return clean;
+/** Sends the purchase receipt the first time an order is completed by verification. */
+function sendVerifiedReceipt(email: string | null | undefined, result: VerifyResult) {
+  if (!result.newlyCompleted || !email || !result.body.sid) return;
+  inngest.send({
+    name: 'email/send',
+    data: {
+      type: 'receipt',
+      to: email,
+      data: {
+        courseTitle: result.body.courseTitle || result.body.courseSlug,
+        amountPaid: result.body.amount ?? 0,
+        transactionRef: result.body.sid,
+        provider: result.body.channel || 'Sifalo Pay',
+      },
+      idempotencyKey: `receipt/${result.body.sid}`,
+    },
+  }).catch(() => null);
 }
 
 // ─── GET: Verify transaction by sid or order_id ───────────────────────────────
@@ -47,99 +65,23 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'Rate limit exceeded.' }, { status: 429 });
     }
 
+    // C-2: the order ID is required; the lookup is scoped to the signed-in user.
     const { searchParams } = new URL(req.url);
-    const sid        = searchParams.get('sid');
-    const orderId    = searchParams.get('order_id') || searchParams.get('orderId');
+    const result = await verifySifaloOrderForUser({
+      userId: dbUser.id,
+      orderId: searchParams.get('order_id') || searchParams.get('orderId'),
+      sid: searchParams.get('sid'),
+      verify: callSifaloVerify,
+    });
+    sendVerifiedReceipt(dbUser.email, result);
+    return NextResponse.json(result.body, { status: result.httpStatus });
 
-    if (!sid && !orderId) {
-      return NextResponse.json({ success: false, error: 'Missing sid or order_id.' }, { status: 400 });
+  } catch (err: any) {
+    if (err instanceof AuthError || err?.name === 'AuthError') {
+      return NextResponse.json({ success: false, error: err.message }, { status: err.statusCode || 401 });
     }
-
-    if (process.env.DATABASE_URL && (sid || orderId)) {
-      try {
-        const existingOrder = await prisma.checkoutOrder.findFirst({
-          where: {
-            userId: dbUser.id,
-            OR: [
-              sid ? { providerRef: sid } : {},
-              orderId ? { providerRef: orderId } : {},
-              orderId ? { id: orderId } : {},
-            ],
-            status: PAYMENT_STATUS.COMPLETED,
-          },
-        });
-        if (existingOrder) {
-          return NextResponse.json({
-            success: true,
-            status: 'success',
-            code: 601,
-            sid: existingOrder.providerRef || existingOrder.id,
-            orderId: existingOrder.id,
-          });
-        }
-      } catch (err) {
-        captureException(err, { endpoint: 'GET /api/checkout/sifalo' });
-      }
-    }
-
-    try {
-      const verifyBody: Record<string, string> = {};
-      if (sid) verifyBody.sid = sid;
-      if (orderId) verifyBody.order_id = orderId;
-
-      const res = await fetch(SIFALO_VERIFY_URL, {
-        method: 'POST',
-        headers: getSifaloAuthHeaders(),
-        body: JSON.stringify(verifyBody),
-      });
-
-      if (res.ok) {
-        const data = await res.json().catch(() => null);
-        const codeStr = String(data?.code || '');
-        const isSuccess = data?.status === 'success' || codeStr === '601' || data?.code === 601;
-
-        const refToUse = data?.sid || sid || orderId || `EST-${Date.now()}`;
-
-        if (isSuccess && process.env.DATABASE_URL) {
-          await finalizeSuccessfulPayment({
-            orderIdOrRef: orderId || refToUse,
-            provider: data?.payment_type || 'SIFALO_PAY',
-            providerRef: refToUse,
-            providerPayload: data,
-          }).catch(console.warn);
-        } else if (!isSuccess && (data?.status === 'failed' || (codeStr && codeStr !== '601'))) {
-          // Explicit failure returned by gateway — mark order failed and clean up state
-          if (process.env.DATABASE_URL && (orderId || sid)) {
-            await handlePaymentFailure({
-              orderIdOrRef: orderId || sid!,
-              provider: 'SIFALO_PAY',
-              reason: data?.response || 'Payment rejected by gateway',
-              providerPayload: data,
-            }).catch(console.warn);
-          }
-        }
-
-        return NextResponse.json({
-          success: isSuccess,
-          status: data?.status || (isSuccess ? 'success' : 'failed'),
-          code: data?.code || (isSuccess ? 601 : 0),
-          sid: data?.sid || sid,
-          amount: data?.amount,
-          paymentType: data?.payment_type,
-          error: !isSuccess ? (data?.response || 'Payment unconfirmed') : undefined,
-        });
-      }
-    } catch (err) {
-      captureException(err, { endpoint: 'GET /api/checkout/sifalo verify call' });
-    }
-
-    return NextResponse.json({ success: false, status: 'pending' });
-
-  } catch (authErr: any) {
-    if (authErr instanceof AuthError || authErr?.name === 'AuthError') {
-      return NextResponse.json({ success: false, error: authErr.message }, { status: authErr.statusCode || 401 });
-    }
-    return NextResponse.json({ success: false, error: 'Unauthorized access.' }, { status: 401 });
+    captureException(err, { endpoint: 'GET /api/checkout/sifalo' });
+    return NextResponse.json({ success: false, error: 'Payment verification failed. Please try again.' }, { status: 500 });
   }
 }
 
@@ -174,167 +116,28 @@ export async function POST(req: NextRequest) {
     const courseSlug = body.courseSlug || body.course;
     const effectiveOrderId = passedOrderId || passedOrderIdSnake;
 
-    // ── Action: VERIFY (Never create new orders during verification!) ─────────
+    // ── Action: VERIFY (never creates orders; C-2, N-13) ─────────────────────
     if (action === 'VERIFY') {
-      const orderRef = effectiveOrderId || sid;
-      if (!orderRef && !courseSlug) {
-        return NextResponse.json({ success: false, error: 'orderId or courseSlug required for verification.' }, { status: 400 });
-      }
-
-      // 1. Find existing CheckoutOrder in database
-      let existingOrder: any = null;
-      if (process.env.DATABASE_URL) {
-        existingOrder = await prisma.checkoutOrder.findFirst({
-          where: {
-            userId: dbUser.id,
-            OR: [
-              ...(orderRef ? [{ id: orderRef }, { providerRef: orderRef }] : []),
-              ...(courseSlug ? [{ courseId: courseSlug }] : []),
-            ],
-          },
-          orderBy: { createdAt: 'desc' },
-          include: { course: true },
-        });
-      }
-
-      // Idempotency: If already completed in DB, return success immediately
-      if (existingOrder && existingOrder.status === PAYMENT_STATUS.COMPLETED) {
-        return NextResponse.json({
-          success: true,
-          status: PAYMENT_STATUS.COMPLETED,
-          sid: existingOrder.providerRef || existingOrder.id,
-          orderId: existingOrder.id,
-          amount: existingOrder.finalAmount,
-          channel: existingOrder.provider,
-          courseTitle: existingOrder.course?.title || '',
-          courseSlug: existingOrder.courseId,
-          message: 'Payment previously verified and completed!',
-        });
-      }
-
-      // If already explicitly marked FAILED
-      if (existingOrder && existingOrder.status === PAYMENT_STATUS.FAILED) {
-        return NextResponse.json({
-          success: false,
-          status: PAYMENT_STATUS.FAILED,
-          error: 'This payment attempt has failed. Please start a new checkout.',
-        }, { status: 400 });
-      }
-
-      // 2. Gateway verification call to Sifalo
-      const gatewayOrderId = existingOrder?.providerRef || existingOrder?.id || orderRef;
-      const verifyBody: Record<string, string> = {};
-      if (sid) verifyBody.sid = sid;
-      if (gatewayOrderId) verifyBody.order_id = gatewayOrderId;
-
-      let verifiedData: any = null;
-      let isVerified = false;
-
-      try {
-        const verifyRes = await fetch(SIFALO_VERIFY_URL, {
-          method: 'POST',
-          headers: getSifaloAuthHeaders(),
-          body: JSON.stringify(verifyBody),
-        });
-
-        if (verifyRes.ok) {
-          verifiedData = await verifyRes.json().catch(() => null);
-          const codeStr = String(verifiedData?.code || '');
-          isVerified = verifiedData?.status === 'success' || codeStr === '601' || verifiedData?.code === 601;
-
-          // Gateway Amount & Currency Verification
-          if (isVerified && existingOrder && verifiedData?.amount !== undefined && verifiedData?.amount !== null) {
-            const returnedAmount = Math.round((Number(verifiedData.amount) + Number.EPSILON) * 100) / 100;
-            const expectedAmount = Math.round((Number(existingOrder.finalAmount) + Number.EPSILON) * 100) / 100;
-            if (returnedAmount !== expectedAmount) {
-              isVerified = false;
-            }
-          }
-          if (isVerified && verifiedData?.currency && String(verifiedData.currency).toUpperCase() !== 'USD') {
-            isVerified = false;
-          }
-        }
-      } catch (err) {
-        captureException(err, { endpoint: 'POST /api/checkout/sifalo VERIFY action' });
-      }
-
-      const refToUse = verifiedData?.sid || sid || gatewayOrderId;
-
-      if (isVerified) {
-        const targetOrderId = existingOrder?.id || gatewayOrderId;
-        const finalizeResult = await finalizeSuccessfulPayment({
-          orderIdOrRef: targetOrderId,
-          provider: verifiedData?.payment_type || channel || 'SIFALO_PAY',
-          providerRef: refToUse,
-          providerPayload: verifiedData,
-          authoritativeAmount: existingOrder ? Number(existingOrder.finalAmount) : Number(verifiedData?.amount || 0),
-        });
-
-        if (!finalizeResult.idempotent && dbUser.email) {
-          inngest.send({
-            name: 'email/send',
-            data: {
-              type: 'receipt',
-              to: dbUser.email,
-              data: {
-                courseTitle: existingOrder?.course?.title || courseSlug,
-                amountPaid: existingOrder ? Number(existingOrder.finalAmount) : Number(verifiedData?.amount || 0),
-                transactionRef: refToUse,
-                provider: verifiedData?.payment_type || channel || 'Sifalo Pay',
-              },
-              idempotencyKey: `receipt/${refToUse}`,
-            },
-          }).catch(() => null);
-        }
-
-        return NextResponse.json({
-          success: true,
-          status: PAYMENT_STATUS.COMPLETED,
-          sid: refToUse,
-          orderId: targetOrderId,
-          amount: existingOrder ? existingOrder.finalAmount : verifiedData?.amount,
-          channel: verifiedData?.payment_type || channel || 'Sifalo Pay',
-          courseTitle: existingOrder?.course?.title || '',
-          courseSlug: existingOrder?.courseId || courseSlug,
-          message: 'Payment verified successfully!',
-        });
-      }
-
-      // Explicit failure detection — clean up state and release promo reservations
-      const isExplicitFailure = verifiedData && (
-        verifiedData.status === 'failed' ||
-        verifiedData.status === 'error' ||
-        verifiedData.status === 'cancelled' ||
-        (verifiedData.code && String(verifiedData.code) !== '601')
-      );
-
-      if (isExplicitFailure) {
-        if (existingOrder) {
-          await handlePaymentFailure({
-            orderIdOrRef: existingOrder.id,
-            provider: 'SIFALO',
-            reason: verifiedData?.response || verifiedData?.status || 'Payment verification failed',
-            providerPayload: verifiedData,
-          }).catch(console.warn);
-        }
-
-        return NextResponse.json({
-          success: false,
-          status: PAYMENT_STATUS.FAILED,
-          error: verifiedData?.response || 'Payment was rejected or cancelled. Please try again.',
-        }, { status: 400 });
-      }
-
-      return NextResponse.json({
-        success: false,
-        status: verifiedData?.status || 'pending',
-        error: 'Payment verification pending or unconfirmed.',
+      const result = await verifySifaloOrderForUser({
+        userId: dbUser.id,
+        orderId: effectiveOrderId,
+        sid,
+        verify: callSifaloVerify,
       });
+      sendVerifiedReceipt(dbUser.email, result);
+      return NextResponse.json(result.body, { status: result.httpStatus });
     }
 
     // ── Pre-gateway actions (DIRECT_PAY, HOSTED_CHECKOUT) require courseSlug ──
     if (!courseSlug) {
       return NextResponse.json({ success: false, error: 'Course slug is required.' }, { status: 400 });
+    }
+
+    // M-7: a paid DIRECT_PAY needs the payer's wallet number; never a placeholder.
+    const accountCheck = validateSifaloAccount(accountNumber);
+    const isFreeChannel = String(channel || '').toUpperCase() === 'PROMO_FREE';
+    if (action === 'DIRECT_PAY' && !accountCheck.ok && (!isFreeChannel || accountNumber)) {
+      return NextResponse.json({ success: false, error: accountCheck.error }, { status: 400 });
     }
 
     if (promoCode) {
@@ -368,9 +171,11 @@ export async function POST(req: NextRequest) {
     // ── Phase 4: Support Zero-Value Orders Explicitly ─────────────────────────
     if (quote.isZeroValue) {
       await finalizeSuccessfulPayment({
-        orderIdOrRef: orderId,
+        orderId,
+        userId: dbUser.id,
         provider: 'PROMO_FREE',
         providerRef: orderId,
+        payment: { kind: 'zero-value' },
       });
 
       if (dbUser.email) {
@@ -462,10 +267,14 @@ export async function POST(req: NextRequest) {
 
     // ── Action: DIRECT_PAY ───────────────────────────────────────────────────
     const gateway = mapChannelToGateway(channel);
-    const cleanAccount = formatSifaloAccount(accountNumber);
+    if (!accountCheck.ok) {
+      // A non-free order on the PROMO_FREE channel without a wallet number: close it.
+      await handlePaymentFailure({ orderId, userId: dbUser.id, provider: `${channel} (${gateway})`, reason: 'Missing wallet number' }).catch(console.warn);
+      return NextResponse.json({ success: false, error: accountCheck.error }, { status: 400 });
+    }
 
     const directPayload = {
-      account: cleanAccount || '630000000',
+      account: accountCheck.account,
       gateway: gateway,
       amount: String(quote.finalAmount),
       currency: 'USD',
@@ -502,12 +311,24 @@ export async function POST(req: NextRequest) {
       }, { status: 502 });
     }
 
+    if (!isDirectSuccess && isGatewayPending(sifaloResponseData)) {
+      // 603: awaiting the customer's approval. Keep the order PENDING; the verify page re-checks it.
+      return NextResponse.json({
+        success: false,
+        status: 'pending',
+        orderId,
+        code: sifaloResponseData?.code,
+        error: 'Waiting for you to approve the payment on your phone.',
+      }, { status: 202 });
+    }
+
     if (!isDirectSuccess) {
       const errorMsg = sifaloResponseData?.response || `Payment request rejected (Code: ${sifaloResponseData?.code || 'Unknown'}).`;
 
       // Clean up state immediately: mark order FAILED and release promo reservations
       await handlePaymentFailure({
-        orderIdOrRef: orderId,
+        orderId,
+        userId: dbUser.id,
         provider: `${channel} (${gateway})`,
         reason: errorMsg,
         providerPayload: sifaloResponseData,
@@ -520,35 +341,24 @@ export async function POST(req: NextRequest) {
       }, { status: 400 });
     }
 
-    // Amount & Currency Validation for DIRECT_PAY
-    if (sifaloResponseData?.amount !== undefined && sifaloResponseData?.amount !== null) {
-      const returnedAmount = Math.round((Number(sifaloResponseData.amount) + Number.EPSILON) * 100) / 100;
-      const expectedAmount = Math.round((Number(quote.finalAmount) + Number.EPSILON) * 100) / 100;
-      if (returnedAmount !== expectedAmount) {
-        await handlePaymentFailure({
-          orderIdOrRef: orderId,
-          provider: `${channel} (${gateway})`,
-          reason: 'Amount mismatch with gateway',
-          providerPayload: sifaloResponseData,
-        }).catch(console.warn);
-
-        return NextResponse.json({
-          success: false,
-          error: 'Payment gateway amount mismatch.',
-        }, { status: 400 });
-      }
-    }
-    if (sifaloResponseData?.currency && String(sifaloResponseData.currency).toUpperCase() !== 'USD') {
+    // Amount & currency must be reported by the gateway and match the order (C-2, N-13)
+    const amountCheck = checkGatewayAmount(
+      { finalAmount: quote.finalAmount, currency: quote.currency },
+      sifaloResponseData?.amount,
+      sifaloResponseData?.currency
+    );
+    if (!amountCheck.ok) {
       await handlePaymentFailure({
-        orderIdOrRef: orderId,
+        orderId,
+        userId: dbUser.id,
         provider: `${channel} (${gateway})`,
-        reason: 'Currency mismatch with gateway',
+        reason: amountCheck.reason,
         providerPayload: sifaloResponseData,
       }).catch(console.warn);
 
       return NextResponse.json({
         success: false,
-        error: 'Payment gateway currency mismatch.',
+        error: 'Payment gateway amount or currency mismatch.',
       }, { status: 400 });
     }
 
@@ -556,10 +366,12 @@ export async function POST(req: NextRequest) {
 
     // Phase 5: Atomic single-transaction payment completion
     const finalizeResult = await finalizeSuccessfulPayment({
-      orderIdOrRef: orderId,
+      orderId,
+      userId: dbUser.id,
       provider: `${channel} (${gateway})`,
       providerRef: sidResult,
       providerPayload: sifaloResponseData,
+      payment: { kind: 'gateway', amount: sifaloResponseData?.amount, currency: sifaloResponseData?.currency },
     });
 
     if (!finalizeResult.idempotent && dbUser.email) {

@@ -98,7 +98,8 @@ describe('Payment & Promo-Code Audit Security & Logic Verification', () => {
   describe('4. Failed Payment State Transitions', () => {
     test('handlePaymentFailure handles non-existing order gracefully', async () => {
       const res = await handlePaymentFailure({
-        orderIdOrRef: 'NON_EXISTENT_ORDER_999',
+        orderId: 'NON_EXISTENT_ORDER_999',
+        userId: 'NON_EXISTENT_USER_999',
         provider: 'SIFALO',
         reason: 'FAILED',
       });
