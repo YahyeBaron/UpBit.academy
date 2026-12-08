@@ -1,169 +1,138 @@
-import type { CSSProperties } from 'react';
 import Image from 'next/image';
 
-export type LogoVariant = 'full' | 'card' | 'wordmark' | 'mark' | 'icon';
-export type LogoSurface = 'dark' | 'light';
+/**
+ * The BitScholar Academy logo, from the official brand kit (public/brand) only.
+ * Never redraw, retype, recolour or stretch it: this component only picks a file and sizes
+ * it with its own aspect ratio.
+ *
+ * Brand rules enforced here:
+ * - Clear space: at least half the icon's height on every side (padding, below).
+ * - Minimum size: full logos (horizontal, stacked, wordmark) at least 140px wide; the icon at
+ *   least 24px.
+ * - Tone: "for-dark-bg" on navy/dark surfaces (the whole site today), "for-light-bg" on light
+ *   ones, "one-colour-navy" on coral, "one-colour-white" for watermarks.
+ */
 
-interface LogoProps {
+export type LogoKind = 'horizontal' | 'stacked' | 'icon' | 'wordmark';
+export type LogoTone = 'for-dark-bg' | 'for-light-bg' | 'one-colour-navy' | 'one-colour-white';
+
+interface KindSpec {
+  /** viewBox width / height of the kit's SVG */
+  ratio: number;
+  /** Extra padding (fraction of the rendered height) so clear space = half the icon height. */
+  pad: number;
+  /** Smallest allowed rendered width in px. */
+  minWidth: number;
+  file: (tone: LogoTone) => string;
+}
+
+// All kit files share one drawing: the icon is 380 units tall and every file already has
+// 30 units of margin (the icon file 40). Clear space 190 units => 160 (150) units to add.
+const SPECS: Record<LogoKind, KindSpec> = {
+  horizontal: {
+    ratio: 1521 / 440,
+    pad: 160 / 440,
+    minWidth: 140,
+    file: (t) => `/brand/01-Logo-Horizontal/svg/bitscholar-logo-horizontal-${t}.svg`,
+  },
+  stacked: {
+    ratio: 1102 / 792,
+    pad: 160 / 792,
+    minWidth: 140,
+    file: (t) => `/brand/02-Logo-Stacked/svg/bitscholar-logo-stacked-${t}.svg`,
+  },
+  wordmark: {
+    ratio: 1102 / 342,
+    pad: 160 / 342,
+    minWidth: 140,
+    file: (t) => `/brand/04-Name-Only/svg/bitscholar-wordmark-${t}.svg`,
+  },
+  icon: {
+    ratio: 1,
+    pad: 150 / 460,
+    minWidth: 24,
+    file: (t) => `/brand/03-Icon/svg/bitscholar-icon-${t}.svg`,
+  },
+};
+
+export interface LogoProps {
+  kind?: LogoKind;
+  tone?: LogoTone;
+  /** Rendered height in px (the width follows the file's aspect ratio). */
+  height?: number;
+  /** Rendered width in px; used when height is not given. */
+  width?: number;
   className?: string;
-  imageSize?: number;
-  /** Optional smaller height (in px) on viewports < 640px for slim mobile headers. */
-  mobileImageSize?: number;
-  variant?: LogoVariant;
-  surface?: LogoSurface;
-  /** Hides the wordmark on ultra-narrow viewports (< 340px) so the emblem still fits cleanly. */
-  responsiveCompact?: boolean;
+  alt?: string;
   priority?: boolean;
 }
 
-interface LogoAssetSpec {
-  src: string;
-  ratio: number;
-  isSvg?: boolean;
+/** Rendered size of a logo after applying the brand minimums. */
+export function logoSize(kind: LogoKind, size: { height?: number; width?: number }) {
+  const spec = SPECS[kind];
+  let width = size.width ?? (size.height ?? 40) * spec.ratio;
+  width = Math.max(width, spec.minWidth);
+  const height = width / spec.ratio;
+  return {
+    width: Math.round(width),
+    height: Math.round(height),
+    padding: Math.ceil(height * spec.pad),
+    src: (tone: LogoTone) => spec.file(tone),
+  };
 }
 
-const MARK_SPEC: Record<LogoSurface, LogoAssetSpec> = {
-  dark: {
-    src: '/assets/real-logos/bitscholar-mark-sample-dark.png',
-    ratio: 386 / 512,
-  },
-  light: {
-    src: '/assets/real-logos/bitscholar-mark-sample-light.png',
-    ratio: 386 / 512,
-  },
-};
-
-const WORDMARK_SPEC: Record<LogoSurface, LogoAssetSpec> = {
-  dark: {
-    src: '/assets/real-logos/bitscholar-wordmark-dark.svg',
-    ratio: 794 / 199,
-    isSvg: true,
-  },
-  light: {
-    src: '/assets/real-logos/bitscholar-wordmark-light.svg',
-    ratio: 794 / 199,
-    isSvg: true,
-  },
-};
-
-const STANDALONE_ASSETS: Record<Exclude<LogoVariant, 'full'>, Record<LogoSurface, LogoAssetSpec>> = {
-  card: {
-    dark: {
-      src: '/assets/real-logos/bitscholar-logo-card-HQ.png',
-      ratio: 3, // 6000x2000
-    },
-    light: {
-      src: '/assets/real-logos/bitscholar-logo-card-HQ.png',
-      ratio: 3,
-    },
-  },
-  wordmark: WORDMARK_SPEC,
-  mark: MARK_SPEC,
-  icon: {
-    dark: {
-      src: '/assets/real-logos/bitscholar-mark-icon-HQ.png',
-      ratio: 1, // 4096x4096
-    },
-    light: {
-      src: '/assets/real-logos/bitscholar-mark-icon-HQ.png',
-      ratio: 1,
-    },
-  },
-};
-
 const Logo = ({
+  kind = 'horizontal',
+  tone = 'for-dark-bg',
+  height,
+  width,
   className = '',
-  imageSize = 34,
-  mobileImageSize,
-  variant = 'full',
-  surface = 'dark',
-  responsiveCompact = false,
-  priority = true,
+  alt = 'BitScholar Academy',
+  priority = false,
 }: LogoProps) => {
-  const height = imageSize;
-  const hasResponsiveHeight = typeof mobileImageSize === 'number' && mobileImageSize !== height;
-
-  if (variant === 'full') {
-    const mark = MARK_SPEC[surface];
-    const wordmark = WORDMARK_SPEC[surface];
-    const markWidth = Math.max(1, Math.round(height * mark.ratio));
-    const wordmarkHeight = Math.max(1, Math.round(height * 0.68));
-    const wordmarkWidth = Math.max(1, Math.round(wordmarkHeight * wordmark.ratio));
-
-    const responsiveVars = hasResponsiveHeight
-      ? ({
-          '--logo-h-mobile': `${mobileImageSize}px`,
-          '--logo-h-desktop': `${height}px`,
-          '--wordmark-h-mobile': `${Math.max(1, Math.round(mobileImageSize * 0.68))}px`,
-          '--wordmark-h-desktop': `${wordmarkHeight}px`,
-        } as CSSProperties)
-      : undefined;
-
-    const markClass = hasResponsiveHeight ? 'logo-responsive-img object-contain shrink-0' : 'object-contain shrink-0';
-    const wordmarkClass = hasResponsiveHeight ? 'logo-wordmark-responsive-img object-contain shrink-0' : 'object-contain shrink-0';
-
-    return (
-      <div
-        className={`inline-flex items-center gap-2 sm:gap-2.5 select-none shrink-0 ${className}`}
-        style={responsiveVars}
-      >
-        <Image
-          src={mark.src}
-          alt="BitScholar Academy"
-          width={markWidth}
-          height={height}
-          sizes={`${markWidth}px`}
-          unoptimized
-          className={markClass}
-          style={hasResponsiveHeight ? { width: 'auto' } : { width: 'auto', height: `${height}px` }}
-          priority={priority}
-        />
-        <span className={responsiveCompact ? 'hidden min-[340px]:inline-flex items-center' : 'inline-flex items-center'}>
-          <Image
-            src={wordmark.src}
-            alt=""
-            width={wordmarkWidth}
-            height={wordmarkHeight}
-            sizes={`${wordmarkWidth}px`}
-            unoptimized
-            className={wordmarkClass}
-            style={hasResponsiveHeight ? { width: 'auto' } : { width: 'auto', height: `${wordmarkHeight}px` }}
-            priority={priority}
-          />
-        </span>
-      </div>
-    );
-  }
-
-  const asset = STANDALONE_ASSETS[variant][surface];
-  const width = Math.max(1, Math.round(height * asset.ratio));
-  const responsiveVars = hasResponsiveHeight
-    ? ({
-        '--logo-h-mobile': `${mobileImageSize}px`,
-        '--logo-h-desktop': `${height}px`,
-      } as CSSProperties)
-    : undefined;
-  const sizeClass = hasResponsiveHeight ? 'logo-responsive-img object-contain shrink-0' : 'object-contain shrink-0';
-  const sizeStyle = hasResponsiveHeight ? { width: 'auto' } : { width: 'auto', height: `${height}px` };
-
+  const size = logoSize(kind, { height, width });
+  // A bare `hidden` from the caller (e.g. "hidden sm:inline-flex") must not compete with our own
+  // display class: Tailwind orders inline-flex after hidden, so inline-flex would win.
+  const display = /(^|\s)hidden(\s|$)/.test(className) ? '' : 'inline-flex ';
   return (
-    <div
-      className={`inline-flex items-center select-none shrink-0 ${className}`}
-      style={responsiveVars}
+    <span
+      className={`${display}shrink-0 select-none ${className}`}
+      style={{ padding: size.padding }}
     >
       <Image
-        src={asset.src}
-        alt="BitScholar Academy"
-        width={width}
-        height={height}
-        sizes={`${width}px`}
-        unoptimized={Boolean(asset.isSvg)}
-        className={`${sizeClass} ${variant === 'card' || variant === 'icon' ? 'rounded-xl' : ''}`}
-        style={sizeStyle}
+        src={size.src(tone)}
+        alt={alt}
+        width={size.width}
+        height={size.height}
+        unoptimized
         priority={priority}
+        draggable={false}
+        style={{ width: size.width, height: size.height, maxWidth: 'none' }}
       />
-    </div>
+    </span>
   );
 };
+
+/**
+ * Header logo: the full horizontal logo from 640px up, the icon (32px) below 640px.
+ */
+export function HeaderLogo({
+  tone = 'for-dark-bg',
+  height = 42,
+  iconSize = 32,
+  className = '',
+}: {
+  tone?: LogoTone;
+  height?: number;
+  iconSize?: number;
+  className?: string;
+}) {
+  return (
+    <span className={`inline-flex items-center ${className}`}>
+      <Logo kind="horizontal" tone={tone} height={height} priority className="hidden sm:inline-flex" />
+      <Logo kind="icon" tone={tone} height={iconSize} priority className="sm:hidden" />
+    </span>
+  );
+}
 
 export default Logo;

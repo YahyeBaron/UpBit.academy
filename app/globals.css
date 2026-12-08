@@ -1,12 +1,35 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap');
 @import "tailwindcss";
 
-/* ─── Canonical 4-Color Design System ───────────────────────────────────────
-   1. Midnight Navy : #050914 (base), #0A1124 (surface), #101B36 (elevated)
-   2. Ice Blue      : #A8D8FF (highlights, borders, active cues, secondary ink)
-   3. Hot Coral     : #FF4D5A (primary buttons, CTAs, interactive highlights)
-   4. White         : #FFFFFF (primary ink on dark/coral, preserved light bands)
+/* ─── BitScholar Academy design tokens (brand kit, public/brand) ─────────────
+   Use these tokens, never raw hex:
+     Tailwind utilities: bg-brand-coral, text-brand-mist, border-panel, bg-page/80 …
+     Plain CSS / inline styles: var(--color-brand-coral) …
+   Brand palette:   Coral #FF4D5A (accent) · Navy #141C3A (brand) · Slate #2A3358
+                    (secondary text) · Mist #E3E6F5 (light text on navy) · White
+   Website surfaces: page #050914 · panel #0A1124 · raised panel #101B36
+   Ice blue #A8D8FF is the site's existing highlight colour; it is not part of the
+   brand kit palette and is kept as its own token (--color-ice).
+   Fonts: Montserrat (headings, font-heading) · Inter (body, font-sans), loaded
+   with next/font in app/layout.tsx.
+   For emails, canvas and other places without CSS, use BRAND.colors (lib/brand.ts).
    ─────────────────────────────────────────────────────────────────────────── */
+@theme static {
+  --color-brand-coral: #FF4D5A;
+  --color-brand-coral-hover: #E63B48;
+  --color-brand-navy: #141C3A;
+  --color-brand-slate: #2A3358;
+  --color-brand-mist: #E3E6F5;
+  --color-brand-white: #FFFFFF;
+  --color-page: #050914;
+  --color-panel: #0A1124;
+  --color-panel-raised: #101B36;
+  --color-ice: #A8D8FF;
+
+  --font-sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: var(--font-montserrat), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-montserrat), system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
 :root {
   --layer-content: 0;
   --layer-sticky: 20;
@@ -20,32 +43,34 @@
   --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  --navy-950: #050914;
-  --navy-900: #0A1124;
-  --navy-800: #101B36;
-  --ice-blue: #A8D8FF;
-  --hot-coral: #FF4D5A;
-  --hot-coral-hover: #E63B48;
-  --pure-white: #FFFFFF;
+  --navy-950: var(--color-page);
+  --navy-900: var(--color-panel);
+  --navy-800: var(--color-panel-raised);
+  --ice-blue: var(--color-ice);
+  --hot-coral: var(--color-brand-coral);
+  --hot-coral-hover: var(--color-brand-coral-hover);
+  --pure-white: var(--color-brand-white);
 
-  --bg-base: #050914;
-  --bg-lift: #0A1124;
+  --bg-base: var(--color-page);
+  --bg-lift: var(--color-panel);
   --bg-card: rgba(10, 17, 36, 0.85);
 
-  --accent-1: #A8D8FF;
-  --accent-2: #FF4D5A;
-  --accent-3: #FFFFFF;
-  --accent-grad: #FF4D5A;
+  --accent-1: var(--color-ice);
+  --accent-2: var(--color-brand-coral);
+  --accent-3: var(--color-brand-white);
+  --accent-grad: var(--color-brand-coral);
 
-  --text-1: #FFFFFF;
+  --text-1: var(--color-brand-white);
   --text-2: rgba(255, 255, 255, 0.78);
   --text-3: rgba(168, 216, 255, 0.65);
 
   --section-py: clamp(72px, 9vw, 128px);
 }
 
-@theme {
-  --font-display: "Space Grotesk", system-ui, sans-serif;
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
 }
 
 @keyframes marquee {
@@ -167,26 +192,26 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0A1124;
+  background: var(--color-panel);
   border-left: 1px solid rgba(168, 216, 255, 0.16);
 }
 
 ::-webkit-scrollbar-thumb {
   background: rgba(168, 216, 255, 0.72);
   border-radius: 999px;
-  border: 2px solid #0A1124;
+  border: 2px solid var(--color-panel);
   min-height: 44px;
 }
 
 ::-webkit-scrollbar-thumb:hover,
 ::-webkit-scrollbar-thumb:active {
-  background: #FF4D5A;
+  background: var(--color-brand-coral);
 }
 
 @supports not selector(::-webkit-scrollbar) {
   html {
     scrollbar-width: auto;
-    scrollbar-color: #A8D8FF #0A1124;
+    scrollbar-color: var(--color-ice) var(--color-panel);
   }
 }
 
@@ -205,8 +230,8 @@ body {
 
 .button.is-chamfer.is-grad,
 .is-grad {
-  background: #FF4D5A !important;
-  color: #FFFFFF !important;
+  background: var(--color-brand-coral) !important;
+  color: var(--color-brand-white) !important;
   border: none;
   box-shadow: 0 8px 24px rgba(255, 77, 90, 0.35);
   transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
@@ -214,13 +239,13 @@ body {
 
 .button.is-chamfer.is-grad:hover,
 .is-grad:hover {
-  background: #E63B48 !important;
+  background: var(--color-brand-coral-hover) !important;
   transform: translateY(-1px);
   box-shadow: 0 12px 28px rgba(255, 77, 90, 0.45);
 }
 
-.font-space-grotesk {
-  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+.font-heading {
+  font-family: var(--font-heading);
 }
 
 /* ─── Scoped Shared Utilities (inside @layer components so Tailwind utilities win) ─── */
@@ -252,7 +277,7 @@ body {
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #A8D8FF;
+    color: var(--color-ice);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     margin-bottom: 1rem;
@@ -268,7 +293,7 @@ body {
 }
 
   .gradient-text {
-    color: #A8D8FF;
+    color: var(--color-ice);
   }
 
   .btn-primary {
@@ -279,15 +304,15 @@ body {
     border-radius: 999px;
     font-weight: 700;
     font-size: 0.9rem;
-    color: #FFFFFF;
-    background-color: #FF4D5A;
+    color: var(--color-brand-white);
+    background-color: var(--color-brand-coral);
     box-shadow: 0 8px 28px rgba(255, 77, 90, 0.35);
     transition: background-color 0.25s var(--ease-fluid), transform 0.25s var(--ease-fluid), box-shadow 0.25s var(--ease-fluid);
     text-decoration: none;
     white-space: nowrap;
   }
   .btn-primary:hover {
-    background-color: #E63B48;
+    background-color: var(--color-brand-coral-hover);
     box-shadow: 0 12px 36px rgba(255, 77, 90, 0.5);
     transform: translateY(-2px);
   }
@@ -310,7 +335,7 @@ body {
   margin-top: 0 !important;
   padding-top: 0 !important;
   width: 100% !important;
-  background-color: #050914;
+  background-color: var(--color-page);
 }
 
 .section_header .background-img {

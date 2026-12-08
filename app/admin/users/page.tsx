@@ -29,8 +29,8 @@ interface User {
 const ROLES = ['student', 'INSTRUCTOR', 'ADMIN'];
 const ROLE_COLORS: Record<string, string> = {
   student: 'bg-white/20/10 text-white/75 border-white/25/20',
-  INSTRUCTOR: 'bg-[#A8D8FF]/10 text-[#A8D8FF] border-[#A8D8FF]/20',
-  ADMIN: 'bg-[#FF4D5A]/10 text-[#FF4D5A] border-[#FF4D5A]/20',
+  INSTRUCTOR: 'bg-ice/10 text-ice border-ice/20',
+  ADMIN: 'bg-brand-coral/10 text-brand-coral border-brand-coral/20',
 };
 
 export default function AdminUsersPage() {
@@ -118,8 +118,8 @@ export default function AdminUsersPage() {
         <div
           className={`fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-2xl border transition-all ${
             toast.type === 'success'
-              ? 'bg-[#0A1124] border-[#A8D8FF]/30 text-[#A8D8FF]'
-              : 'bg-[#0A1124] border-[#FF4D5A]/30 text-[#FF4D5A]'
+              ? 'bg-panel border-ice/30 text-ice'
+              : 'bg-panel border-brand-coral/30 text-brand-coral'
           }`}
         >
           {toast.type === 'success' ? <Check size={16} /> : null}
@@ -131,7 +131,7 @@ export default function AdminUsersPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-white flex items-center gap-2">
-            <Users size={22} className="text-[#A8D8FF]" /> User Management
+            <Users size={22} className="text-ice" /> User Management
           </h1>
           <p className="text-sm text-white/60 mt-1">
             {total.toLocaleString()} registered users — manage roles, view activity, or delete accounts
@@ -154,13 +154,13 @@ export default function AdminUsersPage() {
             placeholder="Search by name or email…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF]/50 transition-all"
+            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-ice/50 transition-all"
           />
         </div>
         <select
           value={roleFilter}
           onChange={(e) => setRoleFilter(e.target.value)}
-          className="px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm focus:outline-none focus:border-[#A8D8FF]/50 cursor-pointer"
+          className="px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50 cursor-pointer"
         >
           <option value="">All Roles</option>
           <option value="student">Students</option>
@@ -221,7 +221,7 @@ export default function AdminUsersPage() {
                     </td>
                     <td className="px-4 py-4 text-center">
                       <span className="flex items-center justify-center gap-1 text-sm font-bold text-white">
-                        <BookOpen size={13} className="text-[#A8D8FF]" />
+                        <BookOpen size={13} className="text-ice" />
                         {user._count.enrollments}
                       </span>
                     </td>
@@ -247,7 +247,7 @@ export default function AdminUsersPage() {
                             Change Role
                             <ChevronDown size={11} />
                           </button>
-                          <div className="absolute right-0 top-full mt-1 w-44 rounded-xl border border-white/10 bg-[#050914] shadow-2xl z-20 opacity-0 invisible group-hover/role:opacity-100 group-hover/role:visible transition-all overflow-hidden p-1">
+                          <div className="absolute right-0 top-full mt-1 w-44 rounded-xl border border-white/10 bg-page shadow-2xl z-20 opacity-0 invisible group-hover/role:opacity-100 group-hover/role:visible transition-all overflow-hidden p-1">
                             <div className="px-3 py-1.5 text-[10px] font-bold text-white/60 uppercase tracking-wider">
                               Assign Role
                             </div>
@@ -256,7 +256,7 @@ export default function AdminUsersPage() {
                                 key={role}
                                 onClick={() => updateRole(user.id, role)}
                                 className={`w-full flex items-center gap-2 px-3 py-2 text-xs font-bold rounded-lg hover:bg-white/5 transition-colors text-left cursor-pointer ${
-                                  user.role === role ? 'text-[#A8D8FF] bg-[#A8D8FF]/10' : 'text-white/75'
+                                  user.role === role ? 'text-ice bg-ice/10' : 'text-white/75'
                                 }`}
                               >
                                 {user.role === role && <Check size={12} />}
@@ -271,7 +271,7 @@ export default function AdminUsersPage() {
                         <button
                           onClick={() => setUserToDelete(user)}
                           title="Delete User Permanently"
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FF4D5A]/15 hover:bg-[#FF4D5A] border border-[#FF4D5A]/30 hover:border-[#FF4D5A] text-[#FF4D5A] hover:text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-coral/15 hover:bg-brand-coral border border-brand-coral/30 hover:border-brand-coral text-brand-coral hover:text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
                         >
                           <Trash2 size={13} />
                           <span>Delete</span>
@@ -289,7 +289,7 @@ export default function AdminUsersPage() {
       {/* Delete User Confirmation Modal */}
       {userToDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-md rounded-2xl border border-[#FF4D5A]/30 bg-[#0A1124] p-6 shadow-2xl space-y-5">
+          <div className="relative w-full max-w-md rounded-2xl border border-brand-coral/30 bg-panel p-6 shadow-2xl space-y-5">
             <button
               onClick={() => !deleting && setUserToDelete(null)}
               className="absolute top-4 right-4 text-white/60 hover:text-white transition-colors"
@@ -297,13 +297,13 @@ export default function AdminUsersPage() {
               <X size={18} />
             </button>
 
-            <div className="flex items-center gap-3 text-[#FF4D5A]">
-              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-[#FF4D5A]/15 border border-[#FF4D5A]/30">
+            <div className="flex items-center gap-3 text-brand-coral">
+              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-brand-coral/15 border border-brand-coral/30">
                 <AlertTriangle size={20} />
               </div>
               <div>
                 <h3 className="text-lg font-black text-white">Delete User Account</h3>
-                <p className="text-xs text-[#FF4D5A]/80">Permanent destructive action</p>
+                <p className="text-xs text-brand-coral/80">Permanent destructive action</p>
               </div>
             </div>
 
@@ -344,7 +344,7 @@ export default function AdminUsersPage() {
                 type="button"
                 disabled={deleting}
                 onClick={confirmDeleteUser}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF4D5A] hover:bg-[#FF4D5A] text-white text-xs font-black shadow-lg shadow-[#FF4D5A]/30 transition-all disabled:opacity-50 cursor-pointer"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral text-white text-xs font-black shadow-lg shadow-brand-coral/30 transition-all disabled:opacity-50 cursor-pointer"
               >
                 {deleting ? (
                   <>

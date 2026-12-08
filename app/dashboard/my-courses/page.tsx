@@ -35,28 +35,28 @@ export default async function MyCoursesPage() {
               return (
                 <div
                   key={course.slug}
-                  className="rounded-2xl border border-[#A8D8FF]/20 bg-[#0A1124] overflow-hidden flex flex-col hover:border-[#A8D8FF]/50 transition-all p-6 space-y-4"
+                  className="rounded-2xl border border-ice/20 bg-panel overflow-hidden flex flex-col hover:border-ice/50 transition-all p-6 space-y-4"
                 >
-                  <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-[#050914]">
+                  <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-page">
                     <Image src={getCourseImageUrl(course.image)} alt={course.title} fill className="object-cover" />
                   </div>
 
                   <div className="space-y-2 flex-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#A8D8FF] px-2 py-0.5 rounded bg-[#A8D8FF]/15 border border-[#A8D8FF]/30">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-ice px-2 py-0.5 rounded bg-ice/15 border border-ice/30">
                       {course.category}
                     </span>
                     <h3 className="text-xl font-bold text-white">{course.title}</h3>
                     <p className="text-xs text-white/70 line-clamp-2">{course.description}</p>
                   </div>
 
-                  <div className="space-y-2 pt-2 border-t border-[#A8D8FF]/15">
+                  <div className="space-y-2 pt-2 border-t border-ice/15">
                     <div className="flex items-center justify-between text-xs">
                       <span className="text-white/70">Completion Progress</span>
-                      <span className="font-bold text-[#A8D8FF]">{progressPct}%</span>
+                      <span className="font-bold text-ice">{progressPct}%</span>
                     </div>
-                    <div className="h-2 w-full bg-[#050914] rounded-full overflow-hidden border border-[#A8D8FF]/15">
+                    <div className="h-2 w-full bg-page rounded-full overflow-hidden border border-ice/15">
                       <div
-                        className="h-full bg-[#A8D8FF] rounded-full"
+                        className="h-full bg-ice rounded-full"
                         style={{ width: `${progressPct}%` }}
                       />
                     </div>
@@ -64,7 +64,7 @@ export default async function MyCoursesPage() {
 
                   <Link
                     href={`/courses/${course.slug}/learn`}
-                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#FF4D5A] text-white font-bold text-sm hover:bg-[#E63B48] transition-colors"
+                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-brand-coral text-white font-bold text-sm hover:bg-brand-coral-hover transition-colors"
                   >
                     <PlayCircle size={18} />
                     Go to Course Player
@@ -74,8 +74,8 @@ export default async function MyCoursesPage() {
             })}
           </div>
         ) : (
-          <div className="rounded-3xl border border-dashed border-[#A8D8FF]/25 bg-[#0A1124] p-10 sm:p-16 text-center space-y-5">
-            <div className="w-16 h-16 rounded-2xl bg-[#A8D8FF]/15 border border-[#A8D8FF]/30 flex items-center justify-center mx-auto text-[#A8D8FF]">
+          <div className="rounded-3xl border border-dashed border-ice/25 bg-panel p-10 sm:p-16 text-center space-y-5">
+            <div className="w-16 h-16 rounded-2xl bg-ice/15 border border-ice/30 flex items-center justify-center mx-auto text-ice">
               <BookOpen size={32} />
             </div>
             <div className="space-y-2 max-w-md mx-auto">
@@ -86,7 +86,7 @@ export default async function MyCoursesPage() {
             </div>
             <Link
               href="/courses"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-bold text-sm transition-all shadow-lg shadow-[#FF4D5A]/25"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-sm transition-all shadow-lg shadow-brand-coral/25"
             >
               <Search size={16} />
               Browse Courses

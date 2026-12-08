@@ -2,22 +2,9 @@
   "name": "BitScholar Academy",
   "short_name": "BitScholar",
   "icons": [
-    {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "/icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "/brand/05-App-Icon/png/bitscholar-app-icon-navy-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/05-App-Icon/png/bitscholar-app-icon-navy-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/brand/05-App-Icon/png/bitscholar-app-icon-navy-square-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "theme_color": "#141C3A",
   "background_color": "#141C3A",

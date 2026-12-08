@@ -27,8 +27,8 @@ export default async function InstructorsDirectoryPage() {
   const instructors = await getInstructorsAsync();
 
   return (
-    <div className="min-h-screen bg-[#050914] text-white selection:bg-[#A8D8FF] selection:text-[#050914] flex flex-col font-sans">
-      <section className="relative pt-32 sm:pt-36 pb-16 sm:pb-20 overflow-hidden bg-[#050914] border-b border-[#A8D8FF]/15">
+    <div className="min-h-screen bg-page text-white selection:bg-ice selection:text-page flex flex-col font-sans">
+      <section className="relative pt-32 sm:pt-36 pb-16 sm:pb-20 overflow-hidden bg-page border-b border-ice/15">
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
@@ -37,13 +37,13 @@ export default async function InstructorsDirectoryPage() {
         />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#A8D8FF]/15 border border-[#A8D8FF]/30 text-[#A8D8FF] text-xs font-bold uppercase tracking-wider">
-            <Sparkles size={13} className="text-[#FF4D5A]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ice/15 border border-ice/30 text-ice text-xs font-bold uppercase tracking-wider">
+            <Sparkles size={13} className="text-brand-coral" />
             World-Class Mentors &amp; AI Practitioners
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-space-grotesk text-white tracking-tight">
-            Meet Our <span className="text-[#A8D8FF]">Faculty</span>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-heading text-white tracking-tight">
+            Meet Our <span className="text-ice">Faculty</span>
           </h1>
 
           <p className="text-white/70 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
@@ -54,8 +54,8 @@ export default async function InstructorsDirectoryPage() {
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {instructors.length === 0 ? (
-          <div className="p-16 rounded-3xl border border-[#A8D8FF]/20 bg-[#0A1124] text-center space-y-4 max-w-md mx-auto">
-            <GraduationCap size={44} className="mx-auto text-[#A8D8FF]/60" />
+          <div className="p-16 rounded-3xl border border-ice/20 bg-panel text-center space-y-4 max-w-md mx-auto">
+            <GraduationCap size={44} className="mx-auto text-ice/60" />
             <h2 className="text-lg font-bold text-white">No Instructors Listed Yet</h2>
             <p className="text-xs text-white/70">
               Instructor profiles will appear here once registered in the admin portal.
@@ -66,11 +66,11 @@ export default async function InstructorsDirectoryPage() {
             {instructors.map((instructor) => (
               <div
                 key={instructor.id}
-                className="rounded-3xl border border-[#A8D8FF]/20 bg-[#0A1124] hover:border-[#A8D8FF]/50 transition-all duration-300 p-6 flex flex-col justify-between space-y-6 shadow-2xl group relative overflow-hidden"
+                className="rounded-3xl border border-ice/20 bg-panel hover:border-ice/50 transition-all duration-300 p-6 flex flex-col justify-between space-y-6 shadow-2xl group relative overflow-hidden"
               >
                 <div className="space-y-5">
                   <div className="flex items-start gap-4">
-                    <div className="relative w-20 h-20 rounded-2xl overflow-hidden border-2 border-[#A8D8FF]/30 shrink-0 bg-[#050914] shadow-xl group-hover:border-[#A8D8FF] transition-colors">
+                    <div className="relative w-20 h-20 rounded-2xl overflow-hidden border-2 border-ice/30 shrink-0 bg-page shadow-xl group-hover:border-ice transition-colors">
                       <Image
                         src={instructor.avatar || '/assets/pri-next.jpg'}
                         alt={instructor.name}
@@ -80,15 +80,15 @@ export default async function InstructorsDirectoryPage() {
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <h2 className="font-extrabold text-white text-lg group-hover:text-[#A8D8FF] transition-colors truncate">
+                      <h2 className="font-extrabold text-white text-lg group-hover:text-ice transition-colors truncate">
                         {instructor.name}
                       </h2>
-                      <p className="text-xs text-[#A8D8FF] font-semibold line-clamp-2 mt-0.5">
+                      <p className="text-xs text-ice font-semibold line-clamp-2 mt-0.5">
                         {instructor.title}
                       </p>
 
                       <div className="flex items-center gap-1.5 mt-2">
-                        <Star size={13} className="text-[#FF4D5A] fill-[#FF4D5A]" />
+                        <Star size={13} className="text-brand-coral fill-brand-coral" />
                         <span className="text-xs font-bold text-white">{instructor.rating || 5.0}</span>
                         <span className="text-[11px] text-white/60">
                           ({(instructor.reviews || 0).toLocaleString()} reviews)
@@ -105,29 +105,29 @@ export default async function InstructorsDirectoryPage() {
                     {(instructor.expertise || []).slice(0, 4).map((skill, idx) => (
                       <span
                         key={idx}
-                        className="px-2.5 py-1 rounded-lg bg-[#050914] border border-[#A8D8FF]/20 text-[11px] text-white/85 font-medium"
+                        className="px-2.5 py-1 rounded-lg bg-page border border-ice/20 text-[11px] text-white/85 font-medium"
                       >
                         {skill}
                       </span>
                     ))}
                     {(instructor.expertise || []).length > 4 && (
-                      <span className="px-2 py-1 rounded-lg bg-[#050914] text-[10px] text-[#A8D8FF]/70 font-mono">
+                      <span className="px-2 py-1 rounded-lg bg-page text-[10px] text-ice/70 font-mono">
                         +{(instructor.expertise || []).length - 4}
                       </span>
                     )}
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[#A8D8FF]/15 space-y-4">
+                <div className="pt-4 border-t border-ice/15 space-y-4">
                   <div className="flex items-center justify-between text-xs text-white/70">
                     <div className="flex items-center gap-1.5">
-                      <BookOpen size={13} className="text-[#A8D8FF]" />
+                      <BookOpen size={13} className="text-ice" />
                       <span className="font-bold text-white font-mono">{instructor.courses || 0}</span>
                       <span>courses</span>
                     </div>
 
                     <div className="flex items-center gap-1.5">
-                      <Users size={13} className="text-[#A8D8FF]" />
+                      <Users size={13} className="text-ice" />
                       <span className="font-bold text-white font-mono">
                         {(instructor.students || 0).toLocaleString()}
                       </span>
@@ -151,7 +151,7 @@ export default async function InstructorsDirectoryPage() {
                           href={instructor.social.twitter}
                           target="_blank"
                           rel="noreferrer"
-                          className="hover:text-[#A8D8FF] transition-colors"
+                          className="hover:text-ice transition-colors"
                           title="Twitter"
                         >
                           <Twitter size={13} />
@@ -162,7 +162,7 @@ export default async function InstructorsDirectoryPage() {
                           href={instructor.social.linkedin}
                           target="_blank"
                           rel="noreferrer"
-                          className="hover:text-[#A8D8FF] transition-colors"
+                          className="hover:text-ice transition-colors"
                           title="LinkedIn"
                         >
                           <Linkedin size={13} />
@@ -173,7 +173,7 @@ export default async function InstructorsDirectoryPage() {
 
                   <Link
                     href={`/instructors/${instructor.id}`}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white text-xs font-bold shadow-lg shadow-[#FF4D5A]/20 transition-all group/btn"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white text-xs font-bold shadow-lg shadow-brand-coral/20 transition-all group/btn"
                   >
                     <span>View Profile &amp; Courses</span>
                     <ArrowRight size={14} className="group-hover/btn:translate-x-0.5 transition-transform" />

@@ -370,13 +370,13 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
     <div className="space-y-6 font-sans pb-16">
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed top-4 right-4 z-[100] flex items-center gap-2 px-4 py-3 rounded-xl bg-[#A8D8FF]/20 border border-[#A8D8FF]/30 text-[#A8D8FF] text-xs font-bold shadow-xl backdrop-blur-md animate-in fade-in">
+        <div className="fixed top-4 right-4 z-[100] flex items-center gap-2 px-4 py-3 rounded-xl bg-ice/20 border border-ice/30 text-ice text-xs font-bold shadow-xl backdrop-blur-md animate-in fade-in">
           <Check size={14} /> {toast}
         </div>
       )}
 
       {error && (
-        <div className="p-4 rounded-xl bg-[#FF4D5A]/10 border border-[#FF4D5A]/30 text-[#FF4D5A] text-xs flex items-center gap-2">
+        <div className="p-4 rounded-xl bg-brand-coral/10 border border-brand-coral/30 text-brand-coral text-xs flex items-center gap-2">
           <AlertCircle size={16} /> {error}
         </div>
       )}
@@ -385,16 +385,16 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl border border-white/10 bg-white/[0.02] shadow-xl">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#A8D8FF]/10 border border-[#A8D8FF]/20 text-[#A8D8FF] font-bold text-[10px] uppercase">
+            <span className="inline-block px-2.5 py-0.5 rounded-md bg-ice/10 border border-ice/20 text-ice font-bold text-[10px] uppercase">
               {formData.category}
             </span>
             <span
               className={`inline-block px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase border ${
                 !formData.isPublished
-                  ? 'bg-[#A8D8FF]/10 text-[#A8D8FF] border-[#A8D8FF]/20'
+                  ? 'bg-ice/10 text-ice border-ice/20'
                   : formData.isComingSoon
-                  ? 'bg-[#A8D8FF]/10 text-[#A8D8FF] border-[#A8D8FF]/20'
-                  : 'bg-[#A8D8FF]/10 text-[#A8D8FF] border-[#A8D8FF]/20'
+                  ? 'bg-ice/10 text-ice border-ice/20'
+                  : 'bg-ice/10 text-ice border-ice/20'
               }`}
             >
               {!formData.isPublished
@@ -404,7 +404,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                 : '● Live Published'}
             </span>
             {formData.hasCertificate && (
-              <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#A8D8FF]/10 border border-[#A8D8FF]/20 text-[#A8D8FF] font-bold text-[10px] uppercase">
+              <span className="inline-block px-2.5 py-0.5 rounded-md bg-ice/10 border border-ice/20 text-ice font-bold text-[10px] uppercase">
                 Certificate
               </span>
             )}
@@ -416,7 +416,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
         <button
           onClick={() => handleSave()}
           disabled={saving || isUploading}
-          className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-bold text-xs shadow-xl shadow-[#A8D8FF]/25 transition-all disabled:opacity-50"
+          className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs shadow-xl shadow-ice/25 transition-all disabled:opacity-50"
         >
           <Save size={15} /> {saving ? 'Saving Studio…' : 'Save Changes'}
         </button>
@@ -428,7 +428,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
           onClick={() => setActiveTab('curriculum')}
           className={`flex items-center gap-2 text-xs font-bold py-3 px-4 border-b-2 transition-all whitespace-nowrap ${
             activeTab === 'curriculum'
-              ? 'border-[#A8D8FF] text-[#A8D8FF]'
+              ? 'border-ice text-ice'
               : 'border-transparent text-white/60 hover:text-white'
           }`}
         >
@@ -439,7 +439,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
           onClick={() => setActiveTab('resources')}
           className={`flex items-center gap-2 text-xs font-bold py-3 px-4 border-b-2 transition-all whitespace-nowrap ${
             activeTab === 'resources'
-              ? 'border-[#A8D8FF] text-[#A8D8FF]'
+              ? 'border-ice text-ice'
               : 'border-transparent text-white/60 hover:text-white'
           }`}
         >
@@ -450,7 +450,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
           onClick={() => setActiveTab('quizzes')}
           className={`flex items-center gap-2 text-xs font-bold py-3 px-4 border-b-2 transition-all whitespace-nowrap ${
             activeTab === 'quizzes'
-              ? 'border-[#A8D8FF] text-[#A8D8FF]'
+              ? 'border-ice text-ice'
               : 'border-transparent text-white/60 hover:text-white'
           }`}
         >
@@ -461,7 +461,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
           onClick={() => setActiveTab('info')}
           className={`flex items-center gap-2 text-xs font-bold py-3 px-4 border-b-2 transition-all whitespace-nowrap ${
             activeTab === 'info'
-              ? 'border-[#A8D8FF] text-[#A8D8FF]'
+              ? 'border-ice text-ice'
               : 'border-transparent text-white/60 hover:text-white'
           }`}
         >
@@ -476,7 +476,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
             <h2 className="text-sm font-bold text-white/75">Modules & Curriculum Sections</h2>
             <button
               onClick={addSection}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-bold text-xs transition-colors"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs transition-colors"
             >
               <Plus size={14} /> Add Curriculum Section
             </button>
@@ -488,14 +488,14 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                 {/* Section Header */}
                 <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/10">
                   <div className="flex-1 flex items-center gap-2">
-                    <span className="font-mono text-xs text-[#A8D8FF] font-bold bg-[#A8D8FF]/10 px-2.5 py-1 rounded-md">
+                    <span className="font-mono text-xs text-ice font-bold bg-ice/10 px-2.5 py-1 rounded-md">
                       M{sIdx + 1}
                     </span>
                     <input
                       type="text"
                       value={section.title}
                       onChange={(e) => updateSectionTitle(sIdx, e.target.value)}
-                      className="flex-1 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-white focus:outline-none focus:border-[#A8D8FF] transition-colors"
+                      className="flex-1 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-white focus:outline-none focus:border-ice transition-colors"
                     />
                   </div>
 
@@ -508,7 +508,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                     </button>
                     <button
                       onClick={() => deleteSection(sIdx)}
-                      className="p-1.5 rounded-lg hover:bg-[#FF4D5A]/10 text-white/50 hover:text-[#FF4D5A] transition-colors"
+                      className="p-1.5 rounded-lg hover:bg-brand-coral/10 text-white/50 hover:text-brand-coral transition-colors"
                       title="Delete Section"
                     >
                       <Trash2 size={14} />
@@ -527,7 +527,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                             type="text"
                             value={lesson.title}
                             onChange={(e) => updateLesson(sIdx, lIdx, 'title', e.target.value)}
-                            className="flex-1 px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-white focus:outline-none focus:border-[#A8D8FF] transition-colors"
+                            className="flex-1 px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-white focus:outline-none focus:border-ice transition-colors"
                           />
                         </div>
 
@@ -544,7 +544,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                           <select
                             value={lesson.type}
                             onChange={(e) => updateLesson(sIdx, lIdx, 'type', e.target.value)}
-                            className="px-2.5 py-1 rounded-lg bg-[#050914] border border-white/10 text-[11px] font-semibold text-white/75"
+                            className="px-2.5 py-1 rounded-lg bg-page border border-white/10 text-[11px] font-semibold text-white/75"
                           >
                             <option value="video">Video</option>
                             <option value="quiz">Quiz</option>
@@ -556,7 +556,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                             onClick={() => updateLesson(sIdx, lIdx, 'preview', !lesson.preview)}
                             className={`px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-colors ${
                               lesson.preview
-                                ? 'bg-[#A8D8FF]/20 text-[#A8D8FF] border-[#A8D8FF]/30'
+                                ? 'bg-ice/20 text-ice border-ice/30'
                                 : 'bg-white/5 text-white/50 border-white/10'
                             }`}
                           >
@@ -565,7 +565,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
 
                           <button
                             onClick={() => deleteLesson(sIdx, lIdx)}
-                            className="p-1 rounded hover:text-[#FF4D5A] text-white/50 transition-colors"
+                            className="p-1 rounded hover:text-brand-coral text-white/50 transition-colors"
                           >
                             <Trash2 size={13} />
                           </button>
@@ -575,14 +575,14 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                       {/* Mux Playback ID Input */}
                       {lesson.type === 'video' && (
                         <div className="flex items-center gap-2 text-xs pt-1 border-t border-white/5">
-                          <Play size={12} className="text-[#A8D8FF] shrink-0" />
+                          <Play size={12} className="text-ice shrink-0" />
                           <span className="text-[10px] text-white/60 font-mono shrink-0">Mux Playback ID:</span>
                           <input
                             type="text"
                             value={lesson.muxPlaybackId || ''}
                             onChange={(e) => updateLesson(sIdx, lIdx, 'muxPlaybackId', e.target.value)}
                             placeholder="iybZvocdgFrKRGg81D01oZhOC2vAdl02QZxPOspT00sY68"
-                            className="flex-1 px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 text-[11px] font-mono text-[#A8D8FF] focus:outline-none focus:border-[#A8D8FF]"
+                            className="flex-1 px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 text-[11px] font-mono text-ice focus:outline-none focus:border-ice"
                           />
                         </div>
                       )}
@@ -600,7 +600,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
         <div className="space-y-6">
           <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] space-y-4">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Download size={16} className="text-[#A8D8FF]" /> Lesson Resource Uploader
+              <Download size={16} className="text-ice" /> Lesson Resource Uploader
             </h3>
             <p className="text-xs text-white/60">
               Select a lesson to attach downloadable resources (PDF slides, starter code ZIPs, cheat sheets).
@@ -611,7 +611,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
               <select
                 value={selectedLessonForResource}
                 onChange={(e) => setSelectedLessonForResource(e.target.value)}
-                className="w-full sm:w-96 px-3 py-2 rounded-xl bg-[#050914] border border-white/10 text-xs font-semibold text-white focus:outline-none focus:border-[#A8D8FF]"
+                className="w-full sm:w-96 px-3 py-2 rounded-xl bg-page border border-white/10 text-xs font-semibold text-white focus:outline-none focus:border-ice"
               >
                 {allLessons.map((l) => (
                   <option key={l.id} value={l.id}>
@@ -644,7 +644,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                   fetchResources();
                 }}
                 onUploadError={(err) => showToast(`Upload failed: ${err.message}`)}
-                className="ut-label:text-white/60 ut-allowed-content:text-white/50 ut-upload-icon:text-[#A8D8FF] border-white/10 bg-white/5 rounded-xl min-h-[140px]"
+                className="ut-label:text-white/60 ut-allowed-content:text-white/50 ut-upload-icon:text-ice border-white/10 bg-white/5 rounded-xl min-h-[140px]"
               />
             </div>
           </div>
@@ -665,7 +665,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                     className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 text-xs"
                   >
                     <div className="flex items-center gap-3">
-                      <File size={16} className="text-[#A8D8FF] shrink-0" />
+                      <File size={16} className="text-ice shrink-0" />
                       <div>
                         <span className="font-bold text-white block">{res.name}</span>
                         <span className="text-[10px] text-white/50 font-mono">
@@ -679,13 +679,13 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                         href={res.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="px-3 py-1.5 rounded-lg bg-[#FF4D5A]/20 text-[#A8D8FF] hover:bg-[#FF4D5A]/40 text-xs font-semibold transition-colors"
+                        className="px-3 py-1.5 rounded-lg bg-brand-coral/20 text-ice hover:bg-brand-coral/40 text-xs font-semibold transition-colors"
                       >
                         Preview
                       </a>
                       <button
                         onClick={() => deleteResource(res.id)}
-                        className="p-1.5 rounded-lg hover:bg-[#FF4D5A]/10 text-white/50 hover:text-[#FF4D5A] transition-colors"
+                        className="p-1.5 rounded-lg hover:bg-brand-coral/10 text-white/50 hover:text-brand-coral transition-colors"
                       >
                         <Trash2 size={14} />
                       </button>
@@ -705,7 +705,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
         <div className="space-y-6">
           <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] space-y-4">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <HelpCircle size={16} className="text-[#A8D8FF]" /> Lesson Quiz Builder
+              <HelpCircle size={16} className="text-ice" /> Lesson Quiz Builder
             </h3>
             <p className="text-xs text-white/60">
               Create interactive multiple-choice quizzes attached to any lesson in this course.
@@ -716,7 +716,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
               <select
                 value={selectedLessonForQuiz}
                 onChange={(e) => setSelectedLessonForQuiz(e.target.value)}
-                className="w-full sm:w-96 px-3 py-2 rounded-xl bg-[#050914] border border-white/10 text-xs font-semibold text-white focus:outline-none focus:border-[#A8D8FF]"
+                className="w-full sm:w-96 px-3 py-2 rounded-xl bg-page border border-white/10 text-xs font-semibold text-white focus:outline-none focus:border-ice"
               >
                 {allLessons.map((l) => (
                   <option key={l.id} value={l.id}>
@@ -749,7 +749,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                     type="number"
                     value={activeQuiz.passingScore}
                     onChange={(e) => setActiveQuiz({ ...activeQuiz, passingScore: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-[#A8D8FF]"
+                    className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-ice"
                   />
                 </div>
               </div>
@@ -787,7 +787,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                         questions: [...activeQuiz.questions, newQ],
                       });
                     }}
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-bold text-xs transition-colors"
+                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs transition-colors"
                   >
                     <Plus size={13} /> Add Question
                   </button>
@@ -797,7 +797,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                   <div key={qIdx} className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-4">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2 flex-1">
-                        <span className="font-mono text-xs text-[#A8D8FF] font-bold bg-[#A8D8FF]/10 px-2 py-1 rounded">
+                        <span className="font-mono text-xs text-ice font-bold bg-ice/10 px-2 py-1 rounded">
                           Q{qIdx + 1}
                         </span>
                         <input
@@ -808,7 +808,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                             updated[qIdx].question = e.target.value;
                             setActiveQuiz({ ...activeQuiz, questions: updated });
                           }}
-                          className="flex-1 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold text-white focus:outline-none focus:border-[#A8D8FF]"
+                          className="flex-1 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold text-white focus:outline-none focus:border-ice"
                         />
                       </div>
 
@@ -817,7 +817,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                           const updated = activeQuiz.questions.filter((_, idx) => idx !== qIdx);
                           setActiveQuiz({ ...activeQuiz, questions: updated });
                         }}
-                        className="p-1 rounded hover:text-[#FF4D5A] text-white/50 transition-colors"
+                        className="p-1 rounded hover:text-brand-coral text-white/50 transition-colors"
                       >
                         <Trash2 size={14} />
                       </button>
@@ -840,7 +840,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                               }));
                               setActiveQuiz({ ...activeQuiz, questions: updated });
                             }}
-                            className="w-4 h-4 rounded text-[#A8D8FF] focus:ring-[#A8D8FF] bg-white/10 border-white/20"
+                            className="w-4 h-4 rounded text-ice focus:ring-ice bg-white/10 border-white/20"
                             title="Mark as correct answer"
                           />
                           <input
@@ -852,7 +852,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                               setActiveQuiz({ ...activeQuiz, questions: updated });
                             }}
                             className={`flex-1 px-3 py-1 rounded-lg bg-white/5 border text-xs text-white focus:outline-none ${
-                              c.isCorrect ? 'border-[#A8D8FF]/50 text-[#A8D8FF]' : 'border-white/10'
+                              c.isCorrect ? 'border-ice/50 text-ice' : 'border-white/10'
                             }`}
                           />
                           <button
@@ -861,7 +861,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                               updated[qIdx].choices = updated[qIdx].choices.filter((_, idx) => idx !== cIdx);
                               setActiveQuiz({ ...activeQuiz, questions: updated });
                             }}
-                            className="p-1 text-white/50 hover:text-[#FF4D5A] transition-colors"
+                            className="p-1 text-white/50 hover:text-brand-coral transition-colors"
                           >
                             <X size={13} />
                           </button>
@@ -877,7 +877,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                           });
                           setActiveQuiz({ ...activeQuiz, questions: updated });
                         }}
-                        className="text-[11px] font-bold text-[#A8D8FF] hover:text-[#A8D8FF] mt-1 inline-block"
+                        className="text-[11px] font-bold text-ice hover:text-ice mt-1 inline-block"
                       >
                         + Add Choice Option
                       </button>
@@ -891,7 +891,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                 <button
                   onClick={saveQuiz}
                   disabled={savingQuiz}
-                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-bold text-xs shadow-lg shadow-[#A8D8FF]/20 transition-all disabled:opacity-50"
+                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs shadow-lg shadow-ice/20 transition-all disabled:opacity-50"
                 >
                   <Save size={14} /> {savingQuiz ? 'Saving Quiz…' : 'Save Quiz'}
                 </button>

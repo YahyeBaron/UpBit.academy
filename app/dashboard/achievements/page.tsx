@@ -38,7 +38,7 @@ export default async function AchievementsPage() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold text-white">All Badges</h2>
-            <span className="text-xs text-[#A8D8FF] font-bold">{unlockedCount} / {ALL_BADGES.length} Unlocked</span>
+            <span className="text-xs text-ice font-bold">{unlockedCount} / {ALL_BADGES.length} Unlocked</span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
             {ALL_BADGES.map((badge) => {
@@ -48,18 +48,18 @@ export default async function AchievementsPage() {
                   key={badge.key}
                   className={`p-5 rounded-2xl border text-center transition-all group relative ${
                     earned
-                      ? 'border-[#A8D8FF]/45 bg-[#A8D8FF]/15 text-white shadow-xl'
-                      : 'border-[#A8D8FF]/10 bg-[#0A1124] opacity-50 text-white/60'
+                      ? 'border-ice/45 bg-ice/15 text-white shadow-xl'
+                      : 'border-ice/10 bg-panel opacity-50 text-white/60'
                   }`}
                 >
                   <div className="text-4xl mb-3">
-                    {earned ? badge.icon : <Lock size={28} className="mx-auto text-[#A8D8FF]/50" />}
+                    {earned ? badge.icon : <Lock size={28} className="mx-auto text-ice/50" />}
                   </div>
                   <div className="text-xs font-bold">{badge.name}</div>
-                  <div className="text-[10px] mt-1 text-[#A8D8FF]/75">
+                  <div className="text-[10px] mt-1 text-ice/75">
                     {earned ? 'Unlocked' : 'Locked'}
                   </div>
-                  <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-36 bg-[#050914] border border-[#A8D8FF]/25 rounded-lg px-2 py-1.5 text-[10px] text-white/85 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
+                  <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-36 bg-page border border-ice/25 rounded-lg px-2 py-1.5 text-[10px] text-white/85 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
                     {badge.description}
                   </div>
                 </div>

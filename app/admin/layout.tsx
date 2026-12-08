@@ -17,7 +17,7 @@ import {
   GraduationCap,
 } from 'lucide-react';
 
-import Logo from '@/components/logo';
+import { HeaderLogo } from '@/components/logo';
 import DbKeepAlive from '@/components/admin/db-keep-alive';
 
 export default async function AdminLayout({
@@ -39,18 +39,18 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen bg-[#050914] text-white flex flex-col font-sans selection:bg-[#A8D8FF] selection:text-[#050914]">
+    <div className="min-h-screen bg-page text-white flex flex-col font-sans selection:bg-ice selection:text-page">
       <DbKeepAlive />
 
       {/* ── Admin Top Navigation Bar ── */}
-      <header className="h-16 border-b border-[#A8D8FF]/15 bg-[#050914]/90 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between sticky top-0 z-50">
+      <header className="min-h-16 border-b border-ice/15 bg-page/90 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between sticky top-0 z-50">
         <div className="flex items-center gap-4 min-w-0">
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <Logo variant="full" surface="dark" imageSize={32} mobileImageSize={26} responsiveCompact />
+            <HeaderLogo tone="for-dark-bg" height={41} />
           </Link>
-          <div className="hidden sm:block h-4 w-px bg-[#A8D8FF]/20" />
+          <div className="hidden sm:block h-4 w-px bg-ice/20" />
           <div className="hidden sm:flex items-center gap-2">
-            <span className="flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider bg-[#A8D8FF]/15 border border-[#A8D8FF]/30 text-[#A8D8FF] px-2.5 py-1 rounded-full font-space-grotesk">
+            <span className="flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider bg-ice/15 border border-ice/30 text-ice px-2.5 py-1 rounded-full font-heading">
               <ShieldCheck size={11} /> Admin Control Panel
             </span>
           </div>
@@ -60,70 +60,70 @@ export default async function AdminLayout({
         <div className="flex items-center gap-3 shrink-0">
           <Link
             href="/admin/courses/new"
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-bold text-xs shadow-lg shadow-[#FF4D5A]/20 transition-all"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs shadow-lg shadow-brand-coral/20 transition-all"
           >
             <PlusCircle size={14} /> <span className="hidden sm:inline">Create Course</span>
           </Link>
-          <div className="h-4 w-px bg-[#A8D8FF]/20" />
+          <div className="h-4 w-px bg-ice/20" />
           <AdminLogoutBtn adminName={activeAdminName} />
         </div>
       </header>
 
       {/* ── Sub Navigation Bar ── */}
-      <div className="border-b border-[#A8D8FF]/15 bg-[#0A1124] px-4 sm:px-8 flex items-center gap-1 overflow-x-auto text-xs font-bold text-white/70">
+      <div className="border-b border-ice/15 bg-panel px-4 sm:px-8 flex items-center gap-1 overflow-x-auto text-xs font-bold text-white/70">
         <Link
           href="/admin"
-          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-[#A8D8FF] transition-all whitespace-nowrap"
+          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-ice transition-all whitespace-nowrap"
         >
-          <LayoutDashboard size={14} className="text-[#A8D8FF]" /> Overview
+          <LayoutDashboard size={14} className="text-ice" /> Overview
         </Link>
         <Link
           href="/admin/courses"
-          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-[#A8D8FF] transition-all whitespace-nowrap"
+          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-ice transition-all whitespace-nowrap"
         >
-          <BookOpen size={14} className="text-[#A8D8FF]" /> Courses &amp; Studio
+          <BookOpen size={14} className="text-ice" /> Courses &amp; Studio
         </Link>
         <Link
           href="/admin/instructors"
-          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-[#A8D8FF] transition-all whitespace-nowrap"
+          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-ice transition-all whitespace-nowrap"
         >
-          <GraduationCap size={14} className="text-[#A8D8FF]" /> Faculty &amp; Instructors
+          <GraduationCap size={14} className="text-ice" /> Faculty &amp; Instructors
         </Link>
         <Link
           href="/admin/users"
-          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-[#A8D8FF] transition-all whitespace-nowrap"
+          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-ice transition-all whitespace-nowrap"
         >
-          <Users size={14} className="text-[#A8D8FF]" /> User Management
+          <Users size={14} className="text-ice" /> User Management
         </Link>
         <Link
           href="/admin/enrollments"
-          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-[#A8D8FF] transition-all whitespace-nowrap"
+          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-ice transition-all whitespace-nowrap"
         >
-          <CreditCard size={14} className="text-[#A8D8FF]" /> Sales &amp; Enrollments
+          <CreditCard size={14} className="text-ice" /> Sales &amp; Enrollments
         </Link>
         <Link
           href="/admin/promo-codes"
-          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-[#A8D8FF] transition-all whitespace-nowrap"
+          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-ice transition-all whitespace-nowrap"
         >
-          <Tag size={14} className="text-[#A8D8FF]" /> Promo Codes
+          <Tag size={14} className="text-ice" /> Promo Codes
         </Link>
         <Link
           href="/admin/quizzes"
-          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-[#A8D8FF] transition-all whitespace-nowrap"
+          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-ice transition-all whitespace-nowrap"
         >
-          <HelpCircle size={14} className="text-[#A8D8FF]" /> Quizzes Hub
+          <HelpCircle size={14} className="text-ice" /> Quizzes Hub
         </Link>
         <Link
           href="/admin/analytics"
-          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-[#A8D8FF] transition-all whitespace-nowrap"
+          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-ice transition-all whitespace-nowrap"
         >
-          <BarChart3 size={14} className="text-[#A8D8FF]" /> Analytics
+          <BarChart3 size={14} className="text-ice" /> Analytics
         </Link>
         <Link
           href="/admin/settings"
-          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-[#A8D8FF] transition-all whitespace-nowrap"
+          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-ice transition-all whitespace-nowrap"
         >
-          <Settings size={14} className="text-[#A8D8FF]" /> Settings
+          <Settings size={14} className="text-ice" /> Settings
         </Link>
       </div>
 

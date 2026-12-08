@@ -145,7 +145,7 @@ export default function AdminPromoCodesPage() {
       {/* Toast */}
       {toast && (
         <div className={`fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-2xl border ${
-          toast.type === 'success' ? 'bg-[#0A1124] border-[#A8D8FF]/30 text-[#A8D8FF]' : 'bg-[#0A1124] border-[#FF4D5A]/30 text-[#FF4D5A]'
+          toast.type === 'success' ? 'bg-panel border-ice/30 text-ice' : 'bg-panel border-brand-coral/30 text-brand-coral'
         }`}>
           {toast.type === 'success' ? <Check size={16} /> : <X size={16} />}
           {toast.msg}
@@ -156,7 +156,7 @@ export default function AdminPromoCodesPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-white flex items-center gap-2">
-            <Tag size={22} className="text-[#A8D8FF]" /> Promo Codes & Discounts
+            <Tag size={22} className="text-ice" /> Promo Codes & Discounts
           </h1>
           <p className="text-sm text-white/60 mt-1">
             {codes.filter((c) => c.isActive).length} active codes · Create and manage discount codes
@@ -168,7 +168,7 @@ export default function AdminPromoCodesPage() {
           </button>
           <button
             onClick={() => { setShowCreate(true); setForm((f) => ({ ...f, expiresAt: defaultExpiry() })); }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white text-xs font-bold shadow-lg shadow-[#A8D8FF]/20 transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white text-xs font-bold shadow-lg shadow-ice/20 transition-all"
           >
             <Plus size={14} /> Create Code
           </button>
@@ -178,7 +178,7 @@ export default function AdminPromoCodesPage() {
       {/* Create Modal */}
       {showCreate && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#050914] border border-white/10 rounded-2xl p-6 w-full max-w-lg shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="bg-page border border-white/10 rounded-2xl p-6 w-full max-w-lg shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-lg font-black text-white">Create Promo Code</h3>
               <button onClick={() => setShowCreate(false)} className="text-white/60 hover:text-white"><X size={20} /></button>
@@ -190,7 +190,7 @@ export default function AdminPromoCodesPage() {
                   type="text" required
                   value={form.code}
                   onChange={(e) => setForm((f) => ({ ...f, code: e.target.value.toUpperCase() }))}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm font-mono focus:outline-none focus:border-[#A8D8FF]/50 uppercase"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm font-mono focus:outline-none focus:border-ice/50 uppercase"
                   placeholder="SUMMER25"
                 />
               </div>
@@ -201,7 +201,7 @@ export default function AdminPromoCodesPage() {
                   <select
                     value={form.discountType}
                     onChange={(e) => setForm((f) => ({ ...f, discountType: e.target.value as any }))}
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#050914] border border-white/10 text-white text-sm focus:outline-none focus:border-[#A8D8FF]/50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-page border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50"
                   >
                     <option value="PERCENTAGE">Percentage (%)</option>
                     <option value="FIXED_AMOUNT">Fixed Dollar ($)</option>
@@ -216,7 +216,7 @@ export default function AdminPromoCodesPage() {
                         type="number" min="1" max="100" required
                         value={form.discount}
                         onChange={(e) => setForm((f) => ({ ...f, discount: e.target.value }))}
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-[#A8D8FF]/50"
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50"
                       />
                     </>
                   ) : (
@@ -226,7 +226,7 @@ export default function AdminPromoCodesPage() {
                         type="number" min="1" step="0.01" required
                         value={form.discountAmount}
                         onChange={(e) => setForm((f) => ({ ...f, discountAmount: e.target.value }))}
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-[#A8D8FF]/50"
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50"
                         placeholder="10.00"
                       />
                     </>
@@ -241,7 +241,7 @@ export default function AdminPromoCodesPage() {
                     type="number" min="0" step="0.01"
                     value={form.minOrderAmount}
                     onChange={(e) => setForm((f) => ({ ...f, minOrderAmount: e.target.value }))}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-[#A8D8FF]/50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50"
                     placeholder="None"
                   />
                 </div>
@@ -251,7 +251,7 @@ export default function AdminPromoCodesPage() {
                     type="number" min="0" step="0.01"
                     value={form.maxDiscountAmount}
                     onChange={(e) => setForm((f) => ({ ...f, maxDiscountAmount: e.target.value }))}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-[#A8D8FF]/50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50"
                     placeholder="None"
                   />
                 </div>
@@ -264,7 +264,7 @@ export default function AdminPromoCodesPage() {
                     type="date" required
                     value={form.expiresAt}
                     onChange={(e) => setForm((f) => ({ ...f, expiresAt: e.target.value }))}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-[#A8D8FF]/50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50"
                   />
                 </div>
                 <div>
@@ -273,7 +273,7 @@ export default function AdminPromoCodesPage() {
                     type="number" min="1"
                     value={form.maxUses}
                     onChange={(e) => setForm((f) => ({ ...f, maxUses: e.target.value }))}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-[#A8D8FF]/50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50"
                     placeholder="Unlimited"
                   />
                 </div>
@@ -285,14 +285,14 @@ export default function AdminPromoCodesPage() {
                   type="text"
                   value={form.description}
                   onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-[#A8D8FF]/50"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50"
                   placeholder="Summer 2026 promotion"
                 />
               </div>
 
               <div className="flex gap-3 pt-2">
                 <button type="button" onClick={() => setShowCreate(false)} className="flex-1 py-2.5 rounded-xl border border-white/10 text-white/75 text-sm font-bold hover:bg-white/5 transition-all">Cancel</button>
-                <button type="submit" disabled={submitting} className="flex-1 py-2.5 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white text-sm font-bold transition-all disabled:opacity-50">
+                <button type="submit" disabled={submitting} className="flex-1 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white text-sm font-bold transition-all disabled:opacity-50">
                   {submitting ? 'Creating…' : 'Create Code'}
                 </button>
               </div>
@@ -310,7 +310,7 @@ export default function AdminPromoCodesPage() {
         <div className="flex flex-col items-center justify-center py-20 text-white/50">
           <Tag size={40} className="mb-3 opacity-30" />
           <p className="font-bold">No promo codes yet</p>
-          <button onClick={() => setShowCreate(true)} className="mt-3 text-sm text-[#A8D8FF] hover:underline">Create your first code →</button>
+          <button onClick={() => setShowCreate(true)} className="mt-3 text-sm text-ice hover:underline">Create your first code →</button>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -320,19 +320,19 @@ export default function AdminPromoCodesPage() {
             const displayDiscount = code.discountType === 'FIXED_AMOUNT' ? `$${code.discountAmount ?? code.discount}` : `${code.discount}%`;
 
             return (
-              <div key={code.id} className={`p-5 rounded-2xl border bg-white/[0.02] space-y-4 transition-all ${code.isActive && !isExpired ? 'border-[#A8D8FF]/20' : 'border-white/5 opacity-60'}`}>
+              <div key={code.id} className={`p-5 rounded-2xl border bg-white/[0.02] space-y-4 transition-all ${code.isActive && !isExpired ? 'border-ice/20' : 'border-white/5 opacity-60'}`}>
                 {/* Code header */}
                 <div className="flex items-start justify-between">
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="font-mono text-lg font-black text-white tracking-widest">{code.code}</span>
-                      <button onClick={() => copyCode(code.code)} className="text-white/50 hover:text-[#A8D8FF] transition-colors">
+                      <button onClick={() => copyCode(code.code)} className="text-white/50 hover:text-ice transition-colors">
                         <Copy size={14} />
                       </button>
                     </div>
                     <p className="text-xs text-white/60 mt-0.5">{code.description || 'No description'}</p>
                   </div>
-                  <div className="text-2xl font-black text-[#A8D8FF]">{displayDiscount}</div>
+                  <div className="text-2xl font-black text-ice">{displayDiscount}</div>
                 </div>
 
                 {/* Additional constraints badge */}
@@ -351,7 +351,7 @@ export default function AdminPromoCodesPage() {
                       <span>{code.maxUses} max</span>
                     </div>
                     <div className="h-1.5 rounded-full bg-white/5 overflow-hidden">
-                      <div className="h-full bg-[#FF4D5A] hover:bg-[#E63B48] rounded-full" style={{ width: `${usagePercent}%` }} />
+                      <div className="h-full bg-brand-coral hover:bg-brand-coral-hover rounded-full" style={{ width: `${usagePercent}%` }} />
                     </div>
                   </div>
                 )}
@@ -363,7 +363,7 @@ export default function AdminPromoCodesPage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-[11px] text-white/50">Expires</p>
-                    <p className={`text-xs font-bold ${isExpired ? 'text-[#FF4D5A]' : 'text-white/75'}`}>
+                    <p className={`text-xs font-bold ${isExpired ? 'text-brand-coral' : 'text-white/75'}`}>
                       {new Date(code.expiresAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                       {isExpired && ' (Expired)'}
                     </p>
@@ -371,7 +371,7 @@ export default function AdminPromoCodesPage() {
                   <button
                     onClick={() => toggleActive(code.id, code.isActive)}
                     className={`flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg border transition-all ${
-                      code.isActive ? 'bg-[#A8D8FF]/10 border-[#A8D8FF]/20 text-[#A8D8FF] hover:bg-[#E63B48]/20' : 'bg-white/5 border-white/10 text-white/60 hover:bg-white/10'
+                      code.isActive ? 'bg-ice/10 border-ice/20 text-ice hover:bg-brand-coral-hover/20' : 'bg-white/5 border-white/10 text-white/60 hover:bg-white/10'
                     }`}
                   >
                     {code.isActive ? <ToggleRight size={14} /> : <ToggleLeft size={14} />}

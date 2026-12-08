@@ -88,7 +88,7 @@ export default function NewCourseAuthoringPage() {
         >
           <ArrowLeft size={14} /> Back to Courses
         </Link>
-        <span className="text-xs font-bold text-[#A8D8FF] bg-[#A8D8FF]/10 border border-[#A8D8FF]/20 px-3 py-1 rounded-full flex items-center gap-1">
+        <span className="text-xs font-bold text-ice bg-ice/10 border border-ice/20 px-3 py-1 rounded-full flex items-center gap-1">
           <Sparkles size={13} /> Step 1: Core Setup & Settings
         </span>
       </div>
@@ -101,7 +101,7 @@ export default function NewCourseAuthoringPage() {
       </div>
 
       {error && (
-        <div className="p-4 rounded-xl bg-[#FF4D5A]/10 border border-[#FF4D5A]/30 text-[#FF4D5A] text-xs flex items-center gap-2">
+        <div className="p-4 rounded-xl bg-brand-coral/10 border border-brand-coral/30 text-brand-coral text-xs flex items-center gap-2">
           <AlertCircle size={16} /> {error}
         </div>
       )}
@@ -121,7 +121,7 @@ export default function NewCourseAuthoringPage() {
           <button
             type="submit"
             disabled={saving || isUploading}
-            className="flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-bold text-xs shadow-xl shadow-[#A8D8FF]/25 transition-all disabled:opacity-50"
+            className="flex items-center gap-2 px-8 py-3.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs shadow-xl shadow-ice/25 transition-all disabled:opacity-50"
           >
             <Save size={15} /> {saving ? 'Creating Course…' : 'Create Course & Open Studio →'}
           </button>

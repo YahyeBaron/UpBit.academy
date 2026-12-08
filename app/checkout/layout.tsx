@@ -4,7 +4,7 @@ import Footer from '@/components/footer';
 
 export default function CheckoutLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#050914] text-white font-sans flex flex-col">
+    <div className="min-h-screen bg-page text-white font-sans flex flex-col">
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />

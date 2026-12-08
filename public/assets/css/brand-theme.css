@@ -31,7 +31,7 @@ body {
 }
 
 .navbrand-title {
-  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-family: var(--font-heading), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   font-weight: 700 !important;
   font-size: 1.5rem !important;
   color: #ffffff !important;
@@ -92,7 +92,7 @@ body {
 }
 
 .footer_logo-link .footer-brand-title {
-  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-family: var(--font-heading), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   font-weight: 700 !important;
   font-size: 1.75rem !important;
   color: #ffffff !important;
@@ -130,7 +130,7 @@ body {
 }
 .section_courses .section-label {
   display: inline-block;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-heading), sans-serif;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.15em;
@@ -139,7 +139,7 @@ body {
   margin-bottom: 1rem;
 }
 .section_courses .section-heading {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-heading), sans-serif;
   font-size: clamp(1.75rem, 4vw, 2.75rem);
   font-weight: 700;
   color: #FFFFFF;
@@ -147,7 +147,7 @@ body {
   line-height: 1.15;
 }
 .section_courses .section-subheading {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans), sans-serif;
   font-size: 1.0625rem;
   color: rgba(255, 255, 255, 0.72);
   margin: 0 0 3rem;
@@ -221,7 +221,7 @@ body {
   background: #FF4D5A;
   border: 1px solid #FF4D5A;
   color: #FFFFFF;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-heading), sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   padding: 8px 18px;
@@ -234,7 +234,7 @@ body {
   background: rgba(5, 9, 20, 0.88);
   border: 1px solid rgba(168, 216, 255, 0.35);
   color: #FFFFFF;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-heading), sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
   padding: 4px 12px;
@@ -280,7 +280,7 @@ body {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-heading), sans-serif;
   font-size: 0.8125rem;
   font-weight: 600;
   color: #FFFFFF;
@@ -291,12 +291,12 @@ body {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans), sans-serif;
   font-size: 0.8rem;
   color: rgba(168, 216, 255, 0.78);
 }
 .course-card__title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-heading), sans-serif;
   font-size: 1.125rem;
   font-weight: 700;
   color: #FFFFFF;
@@ -304,7 +304,7 @@ body {
   margin: 0 0 0.5rem;
 }
 .course-card__desc {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans), sans-serif;
   font-size: 0.875rem;
   color: rgba(255, 255, 255, 0.7);
   line-height: 1.6;
@@ -329,7 +329,7 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans), sans-serif;
   font-size: 0.8125rem;
   color: rgba(255, 255, 255, 0.72);
 }
@@ -349,7 +349,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-heading), sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   color: #A8D8FF;
