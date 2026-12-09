@@ -33,7 +33,7 @@ export const strictNonNegativeNumberSchema = z.preprocess((val) => {
 export const LessonInputSchema = z.object({
   id: z.string().optional(),
   title: z.string().trim().min(1, 'Lesson title is required').max(200),
-  duration: z.string().trim().default('10m'),
+  duration: z.string().trim().default(''),
   type: z.enum(['video', 'quiz', 'project']).default('video'),
   preview: strictBooleanSchema.default(false),
   muxPlaybackId: z.string().trim().nullable().optional(),

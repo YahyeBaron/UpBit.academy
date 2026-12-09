@@ -54,7 +54,7 @@ export function normalizeCurriculum(sections: CurriculumSectionLike[]): Normaliz
     lessons: byOrder(sec.lessons ?? []).map((les, j) => ({
       id: les.id || null,
       title: t(les.title) || `Lesson ${j + 1}`,
-      duration: t(les.duration) || '10m',
+      duration: t(les.duration),
       type: les.type || 'video',
       preview: les.preview || false,
       muxPlaybackId: t(les.muxPlaybackId) || null,

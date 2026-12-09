@@ -6,6 +6,7 @@ import { CourseUpdateSchema } from '@/lib/validation-schemas';
 import { getCourseImageUrl } from '@/lib/course-image';
 import { prisma } from '@/lib/prisma';
 import { isCurriculumUnchanged } from '@/lib/courses/curriculum-guard';
+import { fillVideoDurations } from '@/lib/courses/lesson-durations';
 import {
   CurriculumDeleteConflict,
   CurriculumValidationError,
@@ -66,6 +67,11 @@ export async function PUT(
           orderBy: { order: 'asc' },
           include: { lessons: { orderBy: { order: 'asc' } } },
         });
+        // Durations come from the video (read from Mux for new or changed videos), never typed.
+        await fillVideoDurations(
+          parsedData.curriculum,
+          new Map(currentSections.flatMap((s) => s.lessons.map((l) => [l.id, l] as const)))
+        );
         syncCurriculumNeeded = !isCurriculumUnchanged(currentSections, parsedData.curriculum);
       }
       let curriculumSync: CurriculumSyncResult | null = null;

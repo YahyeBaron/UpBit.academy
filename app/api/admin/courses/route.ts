@@ -5,6 +5,7 @@ import { requireStaffOrAdmin, handleApiError } from '@/lib/auth-policy';
 import { CourseCreateSchema } from '@/lib/validation-schemas';
 import { getCourseImageUrl } from '@/lib/course-image';
 import { prisma } from '@/lib/prisma';
+import { fillVideoDurations } from '@/lib/courses/lesson-durations';
 
 export async function GET() {
   try {
@@ -71,6 +72,9 @@ export async function POST(req: Request) {
         }
       }
 
+      // Durations come from the video (read from Mux), never typed.
+      if (parsedData.curriculum) await fillVideoDurations(parsedData.curriculum);
+
       const totalLessons = parsedData.curriculum
         ? parsedData.curriculum.reduce((acc, s) => acc + s.lessons.length, 0)
         : 1;
@@ -116,7 +120,7 @@ export async function POST(req: Request) {
                     create: (sec.lessons || []).map((les, j) => ({
                       id: les.id || `les-${Date.now()}-${i}-${j}`,
                       title: les.title || `Lesson ${j + 1}`,
-                      duration: les.duration || '10:00',
+                      duration: les.duration || '',
                       type: les.type || 'video',
                       preview: les.preview ?? false,
                       muxPlaybackId: les.muxPlaybackId || null,
