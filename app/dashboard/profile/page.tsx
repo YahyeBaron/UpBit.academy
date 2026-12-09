@@ -77,7 +77,7 @@ export default function ProfileSettingsPage() {
           <p className="text-sm text-white/70 mt-1">Manage your account profile picture and personal information.</p>
         </div>
 
-        <form onSubmit={handleSave} className="rounded-2xl border border-sky/20 bg-panel p-6 backdrop-blur-md space-y-8">
+        <form onSubmit={handleSave} className="rounded-container border border-sky/20 bg-panel p-6 backdrop-blur-md space-y-8">
           <div className="space-y-4 pb-6 border-b border-sky/15">
             <label className="block text-xs font-semibold text-sky uppercase tracking-wider">
               Profile Photo
@@ -85,7 +85,7 @@ export default function ProfileSettingsPage() {
 
             <div className="flex flex-col sm:flex-row items-center gap-6">
               <div className="relative">
-                <div className="relative w-24 h-24 rounded-full overflow-hidden border-2 border-sky/60 shadow-xl bg-page">
+                <div className="relative w-24 h-24 rounded-full overflow-hidden border-2 border-sky/60 bg-page">
                   <Image src={avatar} alt={name} fill className="object-cover" />
                   {isUploading && (
                     <div className="absolute inset-0 bg-page/75 flex items-center justify-center">
@@ -109,14 +109,14 @@ export default function ProfileSettingsPage() {
                     setIsUploading(false);
                     console.error('Upload error:', err);
                   }}
-                  className="ut-button:bg-brand-coral ut-button:hover:bg-brand-coral-hover ut-button:rounded-xl ut-button:font-bold ut-button:text-xs ut-button:px-4 ut-button:py-2 ut-allowed-content:text-white/60 ut-allowed-content:text-[11px]"
+                  className="ut-button:bg-brand-coral ut-button:hover:bg-brand-coral-hover ut-button:rounded-xl ut-button:font-bold ut-button:text-xs ut-button:px-4 ut-button:py-2 ut-allowed-content:text-white/60 ut-allowed-content:text-label tracking-normal"
                 />
-                <p className="text-[11px] text-white/60">JPG, PNG, GIF or WEBP. Max 4MB.</p>
+                <p className="text-label tracking-normal text-white/60">JPG, PNG, GIF or WEBP. Max 4MB.</p>
               </div>
             </div>
 
             <div className="pt-2">
-              <span className="text-[11px] text-white/70 block mb-2 font-medium">Or select a preset avatar:</span>
+              <span className="text-label tracking-normal text-white/70 block mb-2 font-medium">Or select a preset avatar:</span>
               <div className="flex flex-wrap items-center gap-3">
                 {PRESET_AVATARS.map((url, idx) => (
                   <button
@@ -160,14 +160,14 @@ export default function ProfileSettingsPage() {
                 disabled
                 className="w-full px-4 py-3 rounded-xl bg-page border border-sky/15 text-white/60 text-sm cursor-not-allowed opacity-75"
               />
-              <span className="text-[10px] text-white/55 mt-1 block">Your email is managed by your sign-in account.</span>
+              <span className="text-label tracking-normal text-white/55 mt-1 block">Your email is managed by your sign-in account.</span>
             </div>
           </div>
 
           <div className="pt-4 border-t border-sky/15 flex flex-wrap items-center justify-between gap-4">
             <button
               type="submit"
-              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-sm transition-all shadow-lg shadow-brand-coral/25"
+              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-sm transition-all"
             >
               <Save size={16} />
               Save changes

@@ -144,7 +144,7 @@ export default function AdminPromoCodesPage() {
 
       {/* Toast */}
       {toast && (
-        <div className={`fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-2xl border ${
+        <div className={`fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-popover border ${
           toast.type === 'success' ? 'bg-panel border-sky/30 text-sky' : 'bg-panel border-brand-coral/30 text-brand-coral'
         }`}>
           {toast.type === 'success' ? <Check size={16} /> : <X size={16} />}
@@ -168,7 +168,7 @@ export default function AdminPromoCodesPage() {
           </button>
           <button
             onClick={() => { setShowCreate(true); setForm((f) => ({ ...f, expiresAt: defaultExpiry() })); }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-xs font-bold shadow-lg shadow-sky/20 transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-xs font-bold transition-all"
           >
             <Plus size={14} /> Create Code
           </button>
@@ -178,7 +178,7 @@ export default function AdminPromoCodesPage() {
       {/* Create Modal */}
       {showCreate && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-page border border-white/10 rounded-2xl p-6 w-full max-w-lg shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="bg-page border border-white/10 rounded-container p-6 w-full max-w-lg shadow-modal max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-lg font-black text-white">Create promo code</h3>
               <button onClick={() => setShowCreate(false)} className="text-white/60 hover:text-white"><X size={20} /></button>
@@ -320,7 +320,7 @@ export default function AdminPromoCodesPage() {
             const displayDiscount = code.discountType === 'FIXED_AMOUNT' ? `$${code.discountAmount ?? code.discount}` : `${code.discount}%`;
 
             return (
-              <div key={code.id} className={`p-5 rounded-2xl border bg-white/[0.02] space-y-4 transition-all ${code.isActive && !isExpired ? 'border-sky/20' : 'border-white/5 opacity-60'}`}>
+              <div key={code.id} className={`p-5 rounded-container border bg-white/[0.02] space-y-4 transition-all ${code.isActive && !isExpired ? 'border-sky/20' : 'border-white/5 opacity-60'}`}>
                 {/* Code header */}
                 <div className="flex items-start justify-between">
                   <div>
@@ -337,7 +337,7 @@ export default function AdminPromoCodesPage() {
 
                 {/* Additional constraints badge */}
                 {(code.minOrderAmount || code.maxDiscountAmount) && (
-                  <div className="flex flex-wrap gap-1 text-[11px] text-white/60">
+                  <div className="flex flex-wrap gap-1 text-label tracking-normal text-white/60">
                     {code.minOrderAmount && <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10">Min order: ${code.minOrderAmount}</span>}
                     {code.maxDiscountAmount && <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10">Max cap: ${code.maxDiscountAmount}</span>}
                   </div>
@@ -362,7 +362,7 @@ export default function AdminPromoCodesPage() {
                 {/* Expiry & status */}
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-[11px] text-white/50">Expires</p>
+                    <p className="text-label tracking-normal text-white/50">Expires</p>
                     <p className={`text-xs font-bold ${isExpired ? 'text-brand-coral' : 'text-white/75'}`}>
                       {new Date(code.expiresAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                       {isExpired && ' (Expired)'}

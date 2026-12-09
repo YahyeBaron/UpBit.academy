@@ -110,7 +110,7 @@ export default async function AdminDashboardOverview() {
 
       {/* ── KPI Metric Cards ── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl border border-sky/20 bg-panel space-y-3 relative overflow-hidden group hover:border-sky/50 transition-all">
+        <div className="p-5 rounded-container border border-sky/20 bg-panel space-y-3 relative overflow-hidden group hover:border-sky/50 transition-all">
           <div className="flex items-center justify-between relative">
             <span className="text-xs font-bold text-white/70 uppercase tracking-wider">Total Courses</span>
             <div className="p-2 rounded-xl bg-sky/15 text-sky border border-sky/30">
@@ -118,12 +118,12 @@ export default async function AdminDashboardOverview() {
             </div>
           </div>
           <p className="text-3xl font-black text-white relative">{stats.totalCourses}</p>
-          <Link href="/admin/courses" className="text-[11px] text-sky font-semibold flex items-center gap-1 relative hover:text-white">
+          <Link href="/admin/courses" className="text-label tracking-normal text-sky font-semibold flex items-center gap-1 relative hover:text-white">
             <ArrowUpRight size={12} /> Manage courses
           </Link>
         </div>
 
-        <div className="p-5 rounded-2xl border border-sky/20 bg-panel space-y-3 relative overflow-hidden group hover:border-sky/50 transition-all">
+        <div className="p-5 rounded-container border border-sky/20 bg-panel space-y-3 relative overflow-hidden group hover:border-sky/50 transition-all">
           <div className="flex items-center justify-between relative">
             <span className="text-xs font-bold text-white/70 uppercase tracking-wider">Total Users</span>
             <div className="p-2 rounded-xl bg-sky/15 text-sky border border-sky/30">
@@ -131,12 +131,12 @@ export default async function AdminDashboardOverview() {
             </div>
           </div>
           <p className="text-3xl font-black text-white relative">{stats.totalUsers.toLocaleString()}</p>
-          <Link href="/admin/users" className="text-[11px] text-sky font-semibold flex items-center gap-1 relative hover:text-white">
+          <Link href="/admin/users" className="text-label tracking-normal text-sky font-semibold flex items-center gap-1 relative hover:text-white">
             <ArrowUpRight size={12} /> Manage users
           </Link>
         </div>
 
-        <div className="p-5 rounded-2xl border border-sky/20 bg-panel space-y-3 relative overflow-hidden group hover:border-sky/50 transition-all">
+        <div className="p-5 rounded-container border border-sky/20 bg-panel space-y-3 relative overflow-hidden group hover:border-sky/50 transition-all">
           <div className="flex items-center justify-between relative">
             <span className="text-xs font-bold text-white/70 uppercase tracking-wider">Enrollments</span>
             <div className="p-2 rounded-xl bg-sky/15 text-sky border border-sky/30">
@@ -144,12 +144,12 @@ export default async function AdminDashboardOverview() {
             </div>
           </div>
           <p className="text-3xl font-black text-white relative">{stats.totalEnrollments.toLocaleString()}</p>
-          <Link href="/admin/enrollments" className="text-[11px] text-sky font-semibold flex items-center gap-1 relative hover:text-white">
+          <Link href="/admin/enrollments" className="text-label tracking-normal text-sky font-semibold flex items-center gap-1 relative hover:text-white">
             <ArrowUpRight size={12} /> View sales
           </Link>
         </div>
 
-        <div className="p-5 rounded-2xl border border-sky/20 bg-panel space-y-3 relative overflow-hidden group hover:border-sky/50 transition-all">
+        <div className="p-5 rounded-container border border-sky/20 bg-panel space-y-3 relative overflow-hidden group hover:border-sky/50 transition-all">
           <div className="flex items-center justify-between relative">
             <span className="text-xs font-bold text-white/70 uppercase tracking-wider">Platform Revenue</span>
             <div className="p-2 rounded-xl bg-brand-coral/15 text-brand-coral border border-brand-coral/30">
@@ -157,7 +157,7 @@ export default async function AdminDashboardOverview() {
             </div>
           </div>
           <p className="text-3xl font-black text-sky relative">${stats.totalRevenue.toLocaleString()}</p>
-          <Link href="/admin/analytics" className="text-[11px] text-brand-coral font-semibold flex items-center gap-1 relative hover:text-white">
+          <Link href="/admin/analytics" className="text-label tracking-normal text-brand-coral font-semibold flex items-center gap-1 relative hover:text-white">
             <TrendingUp size={12} /> View analytics
           </Link>
         </div>
@@ -173,9 +173,9 @@ export default async function AdminDashboardOverview() {
             <Link
               key={item.href}
               href={item.href}
-              className="p-5 rounded-2xl border border-sky/20 bg-panel hover:border-sky/50 hover:bg-panel-raised transition-all group relative overflow-hidden"
+              className="p-5 rounded-container border border-sky/20 bg-panel hover:border-sky/50 hover:bg-panel-raised transition-all group relative overflow-hidden"
             >
-              <div className={`inline-flex p-2.5 rounded-xl ${item.accent} shadow-lg mb-3`}>
+              <div className={`inline-flex p-2.5 rounded-xl ${item.accent} mb-3`}>
                 <item.icon size={18} />
               </div>
               <p className="font-extrabold text-white text-sm">{item.label}</p>
@@ -187,7 +187,7 @@ export default async function AdminDashboardOverview() {
 
       {/* ── Recent Sales Activity ── */}
       {stats.recentEnrollments.length > 0 && (
-        <div className="rounded-2xl border border-sky/20 bg-panel p-6 space-y-4 shadow-xl">
+        <div className="rounded-container border border-sky/20 bg-panel p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
               <CreditCard size={18} className="text-sky" /> Recent Sales
@@ -213,7 +213,7 @@ export default async function AdminDashboardOverview() {
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <span className="text-xs font-bold text-sky">${Number(enr.amountPaid || 0)}</span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky/15 border border-sky/30 text-sky">
+                  <span className="text-label tracking-normal font-bold px-2 py-0.5 rounded-full bg-sky/15 border border-sky/30 text-sky">
                     PAID
                   </span>
                 </div>
@@ -228,22 +228,22 @@ export default async function AdminDashboardOverview() {
         <div className="p-4 rounded-xl border border-sky/20 bg-panel text-center">
           <p className="text-xs text-white/70 mb-1">Active Promo Codes</p>
           <p className="text-2xl font-black text-sky">{stats.activePromoCodes}</p>
-          <Link href="/admin/promo-codes" className="text-[10px] text-sky hover:underline">Manage →</Link>
+          <Link href="/admin/promo-codes" className="text-label tracking-normal text-sky hover:underline">Manage →</Link>
         </div>
         <div className="p-4 rounded-xl border border-sky/20 bg-panel text-center">
           <p className="text-xs text-white/70 mb-1">Pending payments</p>
           <p className="text-2xl font-black text-brand-coral">{stats.pendingPayments}</p>
-          <Link href="/admin/enrollments?status=PENDING" className="text-[10px] text-brand-coral hover:underline">Review →</Link>
+          <Link href="/admin/enrollments?status=PENDING" className="text-label tracking-normal text-brand-coral hover:underline">Review →</Link>
         </div>
         <div className="p-4 rounded-xl border border-sky/20 bg-panel text-center">
           <p className="text-xs text-white/70 mb-1">Quizzes hub</p>
           <p className="text-2xl font-black text-sky">—</p>
-          <Link href="/admin/quizzes" className="text-[10px] text-sky hover:underline">Setup →</Link>
+          <Link href="/admin/quizzes" className="text-label tracking-normal text-sky hover:underline">Setup →</Link>
         </div>
         <div className="p-4 rounded-xl border border-sky/20 bg-panel text-center">
           <p className="text-xs text-white/70 mb-1">System settings</p>
           <p className="text-2xl font-black text-white">●</p>
-          <Link href="/admin/settings" className="text-[10px] text-sky hover:underline">Configure →</Link>
+          <Link href="/admin/settings" className="text-label tracking-normal text-sky hover:underline">Configure →</Link>
         </div>
       </div>
     </div>

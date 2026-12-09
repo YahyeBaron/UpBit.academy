@@ -371,7 +371,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
     <div className="space-y-6 font-sans pb-16">
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed top-4 right-4 z-[100] flex items-center gap-2 px-4 py-3 rounded-xl bg-sky/20 border border-sky/30 text-sky text-xs font-bold shadow-xl backdrop-blur-md animate-in fade-in">
+        <div className="fixed top-4 right-4 z-[100] flex items-center gap-2 px-4 py-3 rounded-xl bg-sky/20 border border-sky/30 text-sky text-xs font-bold backdrop-blur-md animate-in fade-in">
           <Check size={14} /> {toast}
         </div>
       )}
@@ -383,14 +383,14 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
       )}
 
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl border border-white/10 bg-white/[0.02] shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-container border border-white/10 bg-white/[0.02]">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="inline-block px-2.5 py-0.5 rounded-md bg-sky/10 border border-sky/20 text-sky font-bold text-[10px] uppercase">
+            <span className="inline-block px-2.5 py-0.5 rounded-md bg-sky/10 border border-sky/20 text-sky font-bold text-label uppercase">
               {formData.category}
             </span>
             <span
-              className={`inline-block px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase border ${
+              className={`inline-block px-2.5 py-0.5 rounded-md text-label font-bold uppercase border ${
                 !formData.isPublished
                   ? 'bg-sky/10 text-sky border-sky/20'
                   : formData.isComingSoon
@@ -405,7 +405,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                 : '● Live Published'}
             </span>
             {formData.hasCertificate && (
-              <span className="inline-block px-2.5 py-0.5 rounded-md bg-sky/10 border border-sky/20 text-sky font-bold text-[10px] uppercase">
+              <span className="inline-block px-2.5 py-0.5 rounded-md bg-sky/10 border border-sky/20 text-sky font-bold text-label uppercase">
                 Certificate
               </span>
             )}
@@ -417,7 +417,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
         <button
           onClick={() => handleSave()}
           disabled={saving || isUploading}
-          className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-xl shadow-sky/25 transition-all disabled:opacity-50"
+          className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs transition-all disabled:opacity-50"
         >
           <Save size={15} /> {saving ? 'Saving Studio…' : 'Save Changes'}
         </button>
@@ -485,7 +485,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
 
           <div className="space-y-6">
             {curriculum.map((section, sIdx) => (
-              <div key={sIdx} className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 space-y-4 shadow-xl">
+              <div key={sIdx} className="rounded-container border border-white/10 bg-white/[0.02] p-5 space-y-4">
                 {/* Section Header */}
                 <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/10">
                   <div className="flex-1 flex items-center gap-2">
@@ -548,7 +548,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                           <select
                             value={lesson.type}
                             onChange={(e) => updateLesson(sIdx, lIdx, 'type', e.target.value)}
-                            className="px-2.5 py-1 rounded-lg bg-page border border-white/10 text-[11px] font-semibold text-white/75"
+                            className="px-2.5 py-1 rounded-lg bg-page border border-white/10 text-label tracking-normal font-semibold text-white/75"
                           >
                             <option value="video">Video</option>
                             <option value="quiz">Quiz</option>
@@ -558,7 +558,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                           <button
                             type="button"
                             onClick={() => updateLesson(sIdx, lIdx, 'preview', !lesson.preview)}
-                            className={`px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-colors ${
+                            className={`px-2.5 py-1 rounded-lg text-label tracking-normal font-bold border transition-colors ${
                               lesson.preview
                                 ? 'bg-sky/20 text-sky border-sky/30'
                                 : 'bg-white/5 text-white/50 border-white/10'
@@ -580,13 +580,13 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                       {lesson.type === 'video' && (
                         <div className="flex items-center gap-2 text-xs pt-1 border-t border-white/5">
                           <Play size={12} className="text-sky shrink-0" />
-                          <span className="text-[10px] text-white/60 font-mono shrink-0">Mux Playback ID:</span>
+                          <span className="text-label tracking-normal text-white/60 font-mono shrink-0">Mux Playback ID:</span>
                           <input
                             type="text"
                             value={lesson.muxPlaybackId || ''}
                             onChange={(e) => updateLesson(sIdx, lIdx, 'muxPlaybackId', e.target.value)}
                             placeholder="iybZvocdgFrKRGg81D01oZhOC2vAdl02QZxPOspT00sY68"
-                            className="flex-1 px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 text-[11px] font-mono text-sky focus:border-sky"
+                            className="flex-1 px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 text-label tracking-normal font-mono text-sky focus:border-sky"
                           />
                         </div>
                       )}
@@ -602,7 +602,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
       {/* TAB 2: RESOURCES MANAGER */}
       {activeTab === 'resources' && (
         <div className="space-y-6">
-          <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] space-y-4">
+          <div className="p-5 rounded-container border border-white/10 bg-white/[0.02] space-y-4">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
               <Download size={16} className="text-sky" /> Lesson Resource Uploader
             </h3>
@@ -654,7 +654,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
           </div>
 
           {/* Uploaded Files Table */}
-          <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] space-y-4">
+          <div className="p-5 rounded-container border border-white/10 bg-white/[0.02] space-y-4">
             <h4 className="text-xs font-bold text-white/75 uppercase tracking-wider">
               Uploaded Files ({resources.length})
             </h4>
@@ -672,7 +672,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                       <File size={16} className="text-sky shrink-0" />
                       <div>
                         <span className="font-bold text-white block">{res.name}</span>
-                        <span className="text-[10px] text-white/50 font-mono">
+                        <span className="text-label tracking-normal text-white/50 font-mono">
                           {(res.size / (1024 * 1024)).toFixed(2)} MB • Lesson ID: {res.lessonId || 'Course level'}
                         </span>
                       </div>
@@ -707,7 +707,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
       {/* TAB 3: QUIZ BUILDER */}
       {activeTab === 'quizzes' && (
         <div className="space-y-6">
-          <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] space-y-4">
+          <div className="p-5 rounded-container border border-white/10 bg-white/[0.02] space-y-4">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
               <HelpCircle size={16} className="text-sky" /> Lesson Quiz Builder
             </h3>
@@ -734,7 +734,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
           {loadingQuiz ? (
             <p className="text-xs text-white/50">Loading quiz editor…</p>
           ) : activeQuiz ? (
-            <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.02] space-y-6 shadow-xl">
+            <div className="p-6 rounded-container border border-white/10 bg-white/[0.02] space-y-6">
               {/* Quiz General Options */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
@@ -829,7 +829,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
 
                     {/* Choices List */}
                     <div className="space-y-2 pl-6">
-                      <label className="block text-[11px] font-bold text-white/60 uppercase">Answer Choices:</label>
+                      <label className="block text-label font-bold text-white/60 uppercase">Answer Choices:</label>
                       {q.choices.map((c, cIdx) => (
                         <div key={cIdx} className="flex items-center gap-2">
                           <input
@@ -881,7 +881,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                           });
                           setActiveQuiz({ ...activeQuiz, questions: updated });
                         }}
-                        className="text-[11px] font-bold text-sky hover:text-sky mt-1 inline-block"
+                        className="text-label tracking-normal font-bold text-sky hover:text-sky mt-1 inline-block"
                       >
                         + Add Choice Option
                       </button>
@@ -895,7 +895,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                 <button
                   onClick={saveQuiz}
                   disabled={savingQuiz}
-                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-lg shadow-sky/20 transition-all disabled:opacity-50"
+                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs transition-all disabled:opacity-50"
                 >
                   <Save size={14} /> {savingQuiz ? 'Saving Quiz…' : 'Save Quiz'}
                 </button>

@@ -35,14 +35,14 @@ export default async function MyCoursesPage() {
               return (
                 <div
                   key={course.slug}
-                  className="rounded-2xl border border-sky/20 bg-panel overflow-hidden flex flex-col hover:border-sky/50 transition-all p-6 space-y-4"
+                  className="rounded-container border border-sky/20 bg-panel overflow-hidden flex flex-col hover:border-sky/50 transition-all p-6 space-y-4"
                 >
                   <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-page">
                     <Image src={getCourseImageUrl(course.image)} alt={course.title} fill className="object-cover" />
                   </div>
 
                   <div className="space-y-2 flex-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-sky px-2 py-0.5 rounded bg-sky/15 border border-sky/30">
+                    <span className="text-label font-bold uppercase tracking-wider text-sky px-2 py-0.5 rounded bg-sky/15 border border-sky/30">
                       {course.category}
                     </span>
                     <h3 className="text-xl font-bold text-white">{course.title}</h3>
@@ -74,8 +74,8 @@ export default async function MyCoursesPage() {
             })}
           </div>
         ) : (
-          <div className="brand-pattern rounded-3xl border border-dashed border-sky/25 bg-panel p-10 sm:p-16 text-center space-y-5">
-            <div className="w-16 h-16 rounded-2xl bg-sky/15 border border-sky/30 flex items-center justify-center mx-auto text-sky">
+          <div className="brand-pattern rounded-container border border-dashed border-sky/25 bg-panel p-10 sm:p-16 text-center space-y-5">
+            <div className="w-16 h-16 rounded-container bg-sky/15 border border-sky/30 flex items-center justify-center mx-auto text-sky">
               <BookOpen size={32} />
             </div>
             <div className="space-y-2 max-w-md mx-auto">
@@ -86,7 +86,7 @@ export default async function MyCoursesPage() {
             </div>
             <Link
               href="/courses"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-sm transition-all shadow-lg shadow-brand-coral/25"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-sm transition-all"
             >
               <Search size={16} />
               Browse courses

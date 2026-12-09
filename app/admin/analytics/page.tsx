@@ -82,7 +82,7 @@ export default function AdminAnalyticsPage() {
               { label: 'Total Revenue', value: `$${(stats?.totalRevenue || 0).toLocaleString()}`, icon: DollarSign, color: 'text-sky', bg: 'bg-sky/10 border-sky/20' },
               { label: 'Recent Sales', value: stats?.recentEnrollments?.length || 0, icon: TrendingUp, color: 'text-sky', bg: 'bg-sky/10 border-sky/20' },
             ].map(({ label, value, icon: Icon, color, bg }) => (
-              <div key={label} className="p-5 rounded-2xl border border-white/10 bg-white/[0.03] space-y-3">
+              <div key={label} className="p-5 rounded-container border border-white/10 bg-white/[0.03] space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-white/60 uppercase tracking-wider">{label}</span>
                   <div className={`p-2 rounded-xl border ${bg}`}>
@@ -96,7 +96,7 @@ export default function AdminAnalyticsPage() {
 
           {/* Payment Provider Breakdown */}
           {providers.length > 0 && (
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+            <div className="rounded-container border border-white/10 bg-white/[0.02] p-6">
               <h2 className="text-lg font-extrabold text-white mb-5 flex items-center gap-2">
                 <DollarSign size={18} className="text-sky" /> Revenue by Payment Provider
               </h2>
@@ -133,7 +133,7 @@ export default function AdminAnalyticsPage() {
 
           {/* Recent Enrollments Table */}
           {stats?.recentEnrollments && stats.recentEnrollments.length > 0 && (
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+            <div className="rounded-container border border-white/10 bg-white/[0.02] p-6">
               <div className="flex items-center justify-between mb-5">
                 <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
                   <TrendingUp size={18} className="text-sky" /> Recent Completed Sales

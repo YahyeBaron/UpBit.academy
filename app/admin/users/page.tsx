@@ -116,7 +116,7 @@ export default function AdminUsersPage() {
       {/* Toast */}
       {toast && (
         <div
-          className={`fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-2xl border transition-all ${
+          className={`fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-popover border transition-all ${
             toast.type === 'success'
               ? 'bg-panel border-sky/30 text-sky'
               : 'bg-panel border-brand-coral/30 text-brand-coral'
@@ -170,7 +170,7 @@ export default function AdminUsersPage() {
       </div>
 
       {/* Users Table */}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden">
+      <div className="rounded-container border border-white/10 bg-white/[0.02] overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center py-20 text-white/60 text-sm">
             <RefreshCw size={16} className="animate-spin mr-2" /> Loading users…
@@ -212,7 +212,7 @@ export default function AdminUsersPage() {
                     </td>
                     <td className="px-4 py-4">
                       <span
-                        className={`inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border ${
+                        className={`inline-flex items-center gap-1 text-label font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border ${
                           ROLE_COLORS[user.role] || ROLE_COLORS.student
                         }`}
                       >
@@ -247,8 +247,8 @@ export default function AdminUsersPage() {
                             Change role
                             <ChevronDown size={11} />
                           </button>
-                          <div className="absolute right-0 top-full mt-1 w-44 rounded-xl border border-white/10 bg-page shadow-2xl z-20 opacity-0 invisible group-hover/role:opacity-100 group-hover/role:visible transition-all overflow-hidden p-1">
-                            <div className="px-3 py-1.5 text-[10px] font-bold text-white/60 uppercase tracking-wider">
+                          <div className="absolute right-0 top-full mt-1 w-44 rounded-xl border border-white/10 bg-page shadow-menu z-20 opacity-0 invisible group-hover/role:opacity-100 group-hover/role:visible transition-all overflow-hidden p-1">
+                            <div className="px-3 py-1.5 text-label font-bold text-white/60 uppercase tracking-wider">
                               Assign Role
                             </div>
                             {ROLES.map((role) => (
@@ -271,7 +271,7 @@ export default function AdminUsersPage() {
                         <button
                           onClick={() => setUserToDelete(user)}
                           title="Delete User Permanently"
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-coral/15 hover:bg-brand-coral border border-brand-coral/30 hover:border-brand-coral text-brand-coral hover:text-brand-navy text-xs font-bold transition-all shadow-sm cursor-pointer"
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-coral/15 hover:bg-brand-coral border border-brand-coral/30 hover:border-brand-coral text-brand-coral hover:text-brand-navy text-xs font-bold transition-all cursor-pointer"
                         >
                           <Trash2 size={13} />
                           <span>Delete</span>
@@ -289,7 +289,7 @@ export default function AdminUsersPage() {
       {/* Delete User Confirmation Modal */}
       {userToDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-md rounded-2xl border border-brand-coral/30 bg-panel p-6 shadow-2xl space-y-5">
+          <div className="relative w-full max-w-md rounded-container border border-brand-coral/30 bg-panel p-6 shadow-modal space-y-5">
             <button
               onClick={() => !deleting && setUserToDelete(null)}
               className="absolute top-4 right-4 text-white/60 hover:text-white transition-colors"
@@ -317,10 +317,10 @@ export default function AdminUsersPage() {
                 <p className="font-bold text-white truncate">{userToDelete.name}</p>
                 <p className="text-xs text-white/60 truncate">{userToDelete.email}</p>
                 <div className="flex items-center gap-2 mt-1">
-                  <span className="text-[10px] uppercase font-bold text-white/60 bg-white/5 px-2 py-0.5 rounded">
+                  <span className="text-label uppercase font-bold text-white/60 bg-white/5 px-2 py-0.5 rounded">
                     Role: {userToDelete.role}
                   </span>
-                  <span className="text-[10px] text-white/60">
+                  <span className="text-label tracking-normal text-white/60">
                     {userToDelete._count.enrollments} courses enrolled
                   </span>
                 </div>
@@ -344,7 +344,7 @@ export default function AdminUsersPage() {
                 type="button"
                 disabled={deleting}
                 onClick={confirmDeleteUser}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral text-brand-navy text-xs font-black shadow-lg shadow-brand-coral/30 transition-all disabled:opacity-50 cursor-pointer"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral text-brand-navy text-xs font-black transition-all disabled:opacity-50 cursor-pointer"
               >
                 {deleting ? (
                   <>

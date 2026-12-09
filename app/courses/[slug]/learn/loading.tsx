@@ -18,7 +18,7 @@ export default function LearnPlayerSkeleton() {
 
       <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
         <div className="flex-1 flex flex-col space-y-4 p-4">
-          <div className="aspect-video w-full rounded-2xl bg-panel border border-sky/15 flex items-center justify-center">
+          <div className="aspect-video w-full rounded-container bg-panel border border-sky/15 flex items-center justify-center">
             <div className="w-12 h-12 rounded-full bg-sky/20" />
           </div>
 

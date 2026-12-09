@@ -194,7 +194,7 @@ export default function AdminInstructorsPage() {
       {/* Toast Notification */}
       {toast && (
         <div
-          className={`fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-2xl border ${
+          className={`fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-popover border ${
             toast.type === 'success'
               ? 'bg-panel border-sky/30 text-sky'
               : 'bg-panel border-brand-coral/30 text-brand-coral'
@@ -209,7 +209,7 @@ export default function AdminInstructorsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full bg-sky/10 border border-sky/20 text-sky font-bold text-[10px] uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-sky/10 border border-sky/20 text-sky font-bold text-label uppercase tracking-wider">
               Faculty & Mentors
             </span>
           </div>
@@ -232,7 +232,7 @@ export default function AdminInstructorsPage() {
 
           <button
             onClick={openCreateModal}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-xl shadow-sky/20 transition-all"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs transition-all"
           >
             <Plus size={15} /> Add New Instructor
           </button>
@@ -240,7 +240,7 @@ export default function AdminInstructorsPage() {
       </div>
 
       {/* Search & Stats Bar */}
-      <div className="flex flex-col sm:flex-row gap-3 items-center justify-between p-4 rounded-2xl border border-white/10 bg-white/[0.02]">
+      <div className="flex flex-col sm:flex-row gap-3 items-center justify-between p-4 rounded-container border border-white/10 bg-white/[0.02]">
         <div className="relative w-full sm:w-80">
           <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/50" />
           <input
@@ -272,7 +272,7 @@ export default function AdminInstructorsPage() {
           <RefreshCw size={16} className="animate-spin text-sky" /> Loading instructors…
         </div>
       ) : filtered.length === 0 ? (
-        <div className="p-12 rounded-2xl border border-white/10 bg-white/[0.01] text-center space-y-3">
+        <div className="p-12 rounded-container border border-white/10 bg-white/[0.01] text-center space-y-3">
           <GraduationCap size={36} className="mx-auto text-white/50" />
           <p className="text-sm font-bold text-white/75">No instructors found</p>
           <p className="text-xs text-white/50">
@@ -284,12 +284,12 @@ export default function AdminInstructorsPage() {
           {filtered.map((inst) => (
             <div
               key={inst.id}
-              className="rounded-2xl border border-white/10 bg-white/[0.02] hover:border-sky/30 hover:bg-white/[0.03] transition-all p-6 flex flex-col justify-between space-y-4 shadow-xl group relative overflow-hidden"
+              className="rounded-container border border-white/10 bg-white/[0.02] hover:border-sky/30 hover:bg-white/[0.03] transition-all p-6 flex flex-col justify-between space-y-4 group relative overflow-hidden"
             >
               <div className="space-y-4">
                 {/* Header Profile */}
                 <div className="flex items-start gap-4">
-                  <div className="relative w-14 h-14 rounded-2xl overflow-hidden border-2 border-white/15 shrink-0 bg-page shadow-md">
+                  <div className="relative w-14 h-14 rounded-container overflow-hidden border-2 border-white/15 shrink-0 bg-page">
                     <Image src={inst.avatar || '/assets/pri-next.jpg'} alt={inst.name} fill className="object-cover" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -297,7 +297,7 @@ export default function AdminInstructorsPage() {
                       <h3 className="font-extrabold text-white text-base truncate group-hover:text-sky transition-colors">
                         {inst.name}
                       </h3>
-                      <span className="text-[10px] font-mono text-white/50 uppercase px-2 py-0.5 rounded bg-white/5">
+                      <span className="text-label font-mono text-white/50 uppercase px-2 py-0.5 rounded bg-white/5">
                         /{inst.id}
                       </span>
                     </div>
@@ -313,13 +313,13 @@ export default function AdminInstructorsPage() {
                   {(inst.expertise || []).slice(0, 4).map((tag, idx) => (
                     <span
                       key={idx}
-                      className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] text-white/75 font-medium"
+                      className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-label tracking-normal text-white/75 font-medium"
                     >
                       {tag}
                     </span>
                   ))}
                   {(inst.expertise || []).length > 4 && (
-                    <span className="text-[10px] text-white/50 font-mono">
+                    <span className="text-label tracking-normal text-white/50 font-mono">
                       +{(inst.expertise || []).length - 4}
                     </span>
                   )}
@@ -379,7 +379,7 @@ export default function AdminInstructorsPage() {
       {/* ── Create / Edit Modal ── */}
       {modalOpen && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
-          <div className="bg-panel border border-white/15 rounded-3xl p-6 sm:p-8 w-full max-w-lg shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
+          <div className="bg-panel border border-white/15 rounded-container p-6 sm:p-8 w-full max-w-lg shadow-modal space-y-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-sky/10 text-sky border border-sky/20">
@@ -489,7 +489,7 @@ export default function AdminInstructorsPage() {
               </div>
 
               <div className="pt-2 border-t border-white/10 space-y-3">
-                <p className="text-[11px] font-bold text-white/60 uppercase tracking-wider">
+                <p className="text-label font-bold text-white/60 uppercase tracking-wider">
                   Social & Profile Links (Optional)
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -528,7 +528,7 @@ export default function AdminInstructorsPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-lg shadow-sky/20 transition-all disabled:opacity-50 flex items-center gap-1.5"
+                  className="px-6 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs transition-all disabled:opacity-50 flex items-center gap-1.5"
                 >
                   {submitting ? 'Saving…' : editingInstructor ? 'Update Instructor' : 'Create Instructor'}
                 </button>

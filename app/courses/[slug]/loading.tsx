@@ -39,14 +39,14 @@ export default function CourseDetailSkeleton() {
               <div className="h-8 w-48 rounded bg-white/10" />
               <div className="space-y-3">
                 {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="h-14 rounded-2xl bg-panel border border-sky/15" />
+                  <div key={i} className="h-14 rounded-container bg-panel border border-sky/15" />
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-1 rounded-3xl bg-panel border border-sky/15 p-6 space-y-6">
-            <div className="aspect-video w-full rounded-2xl bg-white/10" />
+          <div className="lg:col-span-1 rounded-container bg-panel border border-sky/15 p-6 space-y-6">
+            <div className="aspect-video w-full rounded-container bg-white/10" />
             <div className="h-10 w-32 rounded bg-white/10" />
             <div className="h-12 w-full rounded-xl bg-brand-coral/30" />
             <div className="space-y-3 pt-4 border-t border-sky/15">

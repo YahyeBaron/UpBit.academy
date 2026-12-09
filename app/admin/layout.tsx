@@ -50,7 +50,7 @@ export default async function AdminLayout({
           </Link>
           <div className="hidden sm:block h-4 w-px bg-sky/20" />
           <div className="hidden sm:flex items-center gap-2">
-            <span className="flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider bg-sky/15 border border-sky/30 text-sky px-2.5 py-1 rounded-full font-heading">
+            <span className="flex items-center gap-1 text-label font-extrabold uppercase tracking-wider bg-sky/15 border border-sky/30 text-sky px-2.5 py-1 rounded-full font-heading">
               <ShieldCheck size={11} /> Admin Control Panel
             </span>
           </div>
@@ -60,7 +60,7 @@ export default async function AdminLayout({
         <div className="flex items-center gap-3 shrink-0">
           <Link
             href="/admin/courses/new"
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-lg shadow-brand-coral/20 transition-all"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs transition-all"
           >
             <PlusCircle size={14} /> <span className="hidden sm:inline">Create course</span>
           </Link>

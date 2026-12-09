@@ -55,7 +55,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           <Link href="/" className="flex items-center gap-2">
             <HeaderLogo tone="for-dark-bg" />
           </Link>
-          <span className="hidden sm:inline px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky/15 text-sky border border-sky/30 uppercase tracking-wider font-heading">
+          <span className="hidden sm:inline px-2.5 py-0.5 rounded-full text-label font-bold bg-sky/15 text-sky border border-sky/30 uppercase tracking-wider font-heading">
             Student Portal
           </span>
         </div>
@@ -66,14 +66,14 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-1 md:gap-1.5 px-2 md:px-3 py-1.5 rounded-xl bg-brand-coral/15 border border-brand-coral/35 text-brand-coral text-xs font-bold font-heading">
             <Flame size={15} className="shrink-0" />
             <span className="hidden sm:inline">{MOCK_STUDENT.streak} Day Streak!</span>
-            <span className="sm:hidden text-[11px]">{MOCK_STUDENT.streak}d</span>
+            <span className="sm:hidden text-label tracking-normal">{MOCK_STUDENT.streak}d</span>
           </div>
 
           {/* XP */}
           <div className="flex items-center gap-1 md:gap-1.5 px-2 md:px-3 py-1.5 rounded-xl bg-sky/15 border border-sky/30 text-sky text-xs font-bold font-heading">
             <Zap size={15} className="shrink-0" />
             <span className="hidden sm:inline">{MOCK_STUDENT.totalPoints} XP</span>
-            <span className="sm:hidden text-[11px]">{MOCK_STUDENT.totalPoints}</span>
+            <span className="sm:hidden text-label tracking-normal">{MOCK_STUDENT.totalPoints}</span>
           </div>
 
           {/* Avatar */}
@@ -105,7 +105,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             )}
             <div className="hidden lg:block text-left">
               <p className="text-xs font-bold text-white font-heading">{displayName}</p>
-              <p className="text-[10px] text-sky/70">{MOCK_STUDENT.level}</p>
+              <p className="text-label tracking-normal text-sky/70">{MOCK_STUDENT.level}</p>
             </div>
           </div>
         </div>
@@ -149,7 +149,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         {/* Sidebar — md+ only */}
         <aside className="w-64 border-r border-sky/15 bg-panel p-6 flex-col justify-between hidden md:flex shrink-0">
           <div className="space-y-1">
-            <p className="text-[10px] font-bold text-sky/70 uppercase tracking-wider mb-4 px-3 font-heading">
+            <p className="text-label font-bold text-sky/70 uppercase tracking-wider mb-4 px-3 font-heading">
               Navigation
             </p>
             {navItems.map((item) => {
@@ -161,7 +161,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                   href={item.href}
                   className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold font-heading transition-all ${
                     isActive
-                      ? 'bg-brand-coral text-brand-navy shadow-lg shadow-brand-coral/25 border border-brand-coral'
+                      ? 'bg-brand-coral text-brand-navy border border-brand-coral'
                       : 'text-white/80 hover:text-white hover:bg-sky/10'
                   }`}
                 >

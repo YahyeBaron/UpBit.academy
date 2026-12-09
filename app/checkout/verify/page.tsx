@@ -122,7 +122,7 @@ function VerifyContent() {
     <section className="flex items-center justify-center min-h-[85vh] px-4 pt-24 pb-12 bg-page">
       {/* ── LOADING ── */}
       {state === 'loading' && (
-        <div className="max-w-sm w-full text-center space-y-4 p-8 rounded-3xl border border-sky/25 bg-panel">
+        <div className="max-w-sm w-full text-center space-y-4 p-8 rounded-container border border-sky/25 bg-panel">
           <div className="w-16 h-16 rounded-full bg-sky/15 border border-sky/30 flex items-center justify-center mx-auto animate-pulse">
             <Loader2 size={28} className="animate-spin text-sky" />
           </div>
@@ -138,8 +138,8 @@ function VerifyContent() {
 
       {/* ── SUCCESS ── */}
       {state === 'success' && receipt && (
-        <div className="max-w-md w-full space-y-6 p-8 rounded-3xl border border-sky/35 bg-panel text-center shadow-2xl">
-          <div className="w-20 h-20 rounded-full bg-sky/15 border border-sky/40 flex items-center justify-center mx-auto shadow-xl">
+        <div className="max-w-md w-full space-y-6 p-8 rounded-container border border-sky/35 bg-panel text-center">
+          <div className="w-20 h-20 rounded-full bg-sky/15 border border-sky/40 flex items-center justify-center mx-auto">
             <CheckCircle size={40} className="text-sky" />
           </div>
 
@@ -153,7 +153,7 @@ function VerifyContent() {
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-page border border-sky/20 text-left space-y-2 font-mono text-xs">
+          <div className="p-4 rounded-container bg-page border border-sky/20 text-left space-y-2 font-mono text-xs">
             <div className="flex justify-between text-white/65">
               <span>Transaction ID:</span>
               <span className="text-sky">{receipt.sid}</span>
@@ -184,7 +184,7 @@ function VerifyContent() {
             {receipt.courseSlug && (
               <Link
                 href={`/courses/${receipt.courseSlug}/learn`}
-                className="flex items-center justify-center gap-2 py-4 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-extrabold text-sm transition-all shadow-xl shadow-brand-coral/25"
+                className="flex items-center justify-center gap-2 py-4 px-6 rounded-container bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-extrabold text-sm transition-all"
               >
                 Start Learning Now <ArrowRight size={18} />
               </Link>
@@ -198,7 +198,7 @@ function VerifyContent() {
 
       {/* ── PENDING ── */}
       {state === 'pending' && (
-        <div className="max-w-sm w-full text-center space-y-5 p-8 rounded-3xl border border-sky/30 bg-panel">
+        <div className="max-w-sm w-full text-center space-y-5 p-8 rounded-container border border-sky/30 bg-panel">
           <div className="w-16 h-16 rounded-full bg-sky/15 border border-sky/30 flex items-center justify-center mx-auto">
             <Loader2 size={28} className="text-sky animate-spin" />
           </div>
@@ -213,7 +213,7 @@ function VerifyContent() {
             <button
               type="button"
               onClick={() => void verifyPayment(true)}
-              className="flex items-center justify-center gap-2 w-full py-3 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-sm font-bold transition-colors"
+              className="flex items-center justify-center gap-2 w-full py-3 px-6 rounded-container bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-sm font-bold transition-colors"
             >
               <Loader2 size={16} className="animate-spin" /> Retry Verification
             </button>
@@ -229,7 +229,7 @@ function VerifyContent() {
 
       {/* ── ERROR ── */}
       {state === 'error' && (
-        <div className="max-w-sm w-full text-center space-y-5 p-8 rounded-3xl border border-brand-coral/35 bg-panel">
+        <div className="max-w-sm w-full text-center space-y-5 p-8 rounded-container border border-brand-coral/35 bg-panel">
           <div className="w-16 h-16 rounded-full bg-brand-coral/15 border border-brand-coral/35 flex items-center justify-center mx-auto">
             <AlertCircle size={28} className="text-brand-coral" />
           </div>
@@ -239,7 +239,7 @@ function VerifyContent() {
             <button
               type="button"
               onClick={() => void verifyPayment(true)}
-              className="w-full py-3 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-sm font-bold transition-colors"
+              className="w-full py-3 px-6 rounded-container bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-sm font-bold transition-colors"
             >
               Retry
             </button>
