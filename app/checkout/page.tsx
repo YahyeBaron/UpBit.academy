@@ -233,7 +233,7 @@ function CheckoutContent() {
             <BookOpen size={28} className="text-ice" />
           </div>
           <div>
-            <h2 className="text-2xl font-black text-white">No Course Selected</h2>
+            <h2 className="text-2xl font-black text-white">No course selected</h2>
             <p className="text-sm text-white/70 mt-2">
               {courseNotFound
                 ? `The requested course "${courseSlugParam}" could not be found.`
@@ -243,12 +243,12 @@ function CheckoutContent() {
           <div className="flex flex-col gap-3">
             <Link
               href="/courses"
-              className="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-white font-black text-sm transition-all shadow-xl shadow-brand-coral/25"
+              className="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-black text-sm transition-all shadow-xl shadow-brand-coral/25"
             >
               Browse Course Catalog <ArrowRight size={18} />
             </Link>
             <Link href="/dashboard" className="text-xs text-ice/80 hover:text-white transition-colors">
-              Go to Dashboard
+              Go to dashboard
             </Link>
           </div>
         </div>
@@ -275,7 +275,7 @@ function CheckoutContent() {
             <CheckCircle size={32} className="text-ice" />
           </div>
           <div>
-            <h2 className="text-2xl font-black text-white">Already Enrolled!</h2>
+            <h2 className="text-2xl font-black text-white">Already enrolled!</h2>
             <p className="text-sm text-white/75 mt-2">
               You already have full access to <strong className="text-white">{selectedCourse.title}</strong>. No need to pay again.
             </p>
@@ -283,12 +283,12 @@ function CheckoutContent() {
           <div className="flex flex-col gap-3">
             <Link
               href={`/courses/${selectedCourse.slug}/learn`}
-              className="flex items-center justify-center gap-2 py-3 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-white font-black text-sm transition-all shadow-xl shadow-brand-coral/25"
+              className="flex items-center justify-center gap-2 py-3 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-black text-sm transition-all shadow-xl shadow-brand-coral/25"
             >
               <PlayCircle size={18} /> Continue Learning
             </Link>
             <Link href="/dashboard" className="text-xs text-ice/80 hover:text-white transition-colors">
-              Go to Dashboard
+              Go to dashboard
             </Link>
           </div>
         </div>
@@ -308,7 +308,7 @@ function CheckoutContent() {
             <Lock size={10} /> SSL 256-Bit Encrypted Checkout
           </span>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            Complete Your Enrollment
+            Complete your enrollment
           </h1>
           <p className="text-xs text-white/70 mt-1.5">Review your order, then proceed to finalize enrollment.</p>
         </div>
@@ -334,9 +334,9 @@ function CheckoutContent() {
             </div>
             <Link
               href={`/login?redirect_url=${encodeURIComponent(typeof window !== 'undefined' ? window.location.pathname + window.location.search : `/checkout?course=${selectedCourse.slug}`)}`}
-              className="px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs text-center shrink-0 transition-all shadow-md shadow-brand-coral/25"
+              className="px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs text-center shrink-0 transition-all shadow-md shadow-brand-coral/25"
             >
-              Sign In / Sign Up
+              Sign in / sign up
             </Link>
           </div>
         )}
@@ -439,7 +439,7 @@ function CheckoutContent() {
                     type="button"
                     onClick={applyCoupon}
                     disabled={validatingCoupon || !coupon.trim()}
-                    className="px-4 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover disabled:opacity-50 text-white text-xs font-bold transition-all shadow-md shadow-brand-coral/20 shrink-0"
+                    className="px-4 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover disabled:opacity-50 text-brand-navy text-xs font-bold transition-all shadow-md shadow-brand-coral/20 shrink-0"
                   >
                     {validatingCoupon ? <Loader2 size={13} className="animate-spin" /> : 'Apply'}
                   </button>
@@ -505,7 +505,7 @@ function CheckoutContent() {
               id="checkout-order-btn"
               onClick={handleOrder}
               disabled={isLoading || priceLoading}
-              className="w-full py-4 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-white font-extrabold text-sm transition-all shadow-xl shadow-brand-coral/25 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="w-full py-4 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-extrabold text-sm transition-all shadow-xl shadow-brand-coral/25 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               {isLoading ? (
                 <>

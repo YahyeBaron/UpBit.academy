@@ -15,7 +15,7 @@ export default async function AdminCoursesCatalogPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-white tracking-tight">Course Management Studio</h1>
+          <h1 className="text-3xl font-black text-white tracking-tight">Course management studio</h1>
           <p className="text-sm text-white/60 mt-1">
             Create new courses, toggle publication state, attach curriculum modules, configure certificates, and manage pricing.
           </p>
@@ -30,7 +30,7 @@ export default async function AdminCoursesCatalogPage() {
           </Link>
           <Link
             href="/admin/courses/new"
-            className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs shadow-xl shadow-ice/25 transition-all"
+            className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-xl shadow-ice/25 transition-all"
           >
             <PlusCircle size={15} /> Create Course
           </Link>
@@ -176,7 +176,7 @@ export default async function AdminCoursesCatalogPage() {
                       <div className="flex items-center justify-end gap-2">
                         <Link
                           href={`/admin/courses/${course.slug}/edit`}
-                          className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs transition-colors"
+                          className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs transition-colors"
                         >
                           <Edit3 size={13} /> Edit
                         </Link>

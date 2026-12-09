@@ -172,7 +172,7 @@ export default function CourseDetailClientPage({
               <p className="text-xs text-white/70">Like this preview? Enroll now to get access to all {course.totalLessons} lessons!</p>
               <Link
                 href={`/checkout?course=${course.slug}`}
-                className="px-5 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs transition-colors"
+                className="px-5 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs transition-colors"
               >
                 Enroll Now — ${course.price}
               </Link>
@@ -286,7 +286,7 @@ export default function CourseDetailClientPage({
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-page/45 flex flex-col items-center justify-center gap-2 group-hover:bg-page/60 transition-colors">
-                    <div className="w-14 h-14 rounded-full bg-brand-coral flex items-center justify-center text-white shadow-xl shadow-brand-coral/45 group-hover:scale-110 transition-transform">
+                    <div className="w-14 h-14 rounded-full bg-brand-coral flex items-center justify-center text-brand-navy shadow-xl shadow-brand-coral/45 group-hover:scale-110 transition-transform">
                       <PlayCircle size={32} className="ml-0.5" />
                     </div>
                     <span className="text-xs font-bold text-white tracking-wider uppercase bg-page/80 px-3 py-1 rounded-full border border-ice/30 backdrop-blur-md">
@@ -307,10 +307,10 @@ export default function CourseDetailClientPage({
 
                     <Link
                       href={`/courses/${course.slug}/learn`}
-                      className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-white font-black text-base transition-all duration-300 shadow-xl shadow-brand-coral/25"
+                      className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-black text-base transition-all duration-300 shadow-xl shadow-brand-coral/25"
                     >
                       <PlayCircle size={20} />
-                      Continue Learning
+                      Continue learning
                       <ArrowRight size={18} />
                     </Link>
                   </div>
@@ -337,7 +337,7 @@ export default function CourseDetailClientPage({
                           <CheckCircle size={22} />
                         </div>
                         <div>
-                          <h4 className="text-white font-bold text-sm">You&apos;re On The Waitlist!</h4>
+                          <h4 className="text-white font-bold text-sm">You&apos;re on the waitlist!</h4>
                           <p className="text-ice text-xs mt-1">
                             {waitlistMessage || 'We will notify you with priority early-bird access the moment enrollment opens.'}
                           </p>
@@ -365,7 +365,7 @@ export default function CourseDetailClientPage({
                         <button
                           type="submit"
                           disabled={waitlistLoading}
-                          className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-white font-black text-sm transition-all duration-300 shadow-xl shadow-brand-coral/25 disabled:opacity-50"
+                          className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-black text-sm transition-all duration-300 shadow-xl shadow-brand-coral/25 disabled:opacity-50"
                         >
                           {waitlistLoading ? (
                             <span>Adding to list...</span>
@@ -404,7 +404,7 @@ export default function CourseDetailClientPage({
                     <div className="space-y-3">
                       <Link
                         href={`/checkout?course=${course.slug}`}
-                        className="is-chamfer w-full flex items-center justify-center gap-2 py-4 px-7 bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-base transition-colors"
+                        className="is-chamfer w-full flex items-center justify-center gap-2 py-4 px-7 bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-base transition-colors"
                       >
                         Enroll Now — ${course.price}
                         <ArrowRight size={18} />
@@ -415,7 +415,7 @@ export default function CourseDetailClientPage({
                         className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-2xl border border-ice/25 bg-page text-white/85 font-semibold text-sm hover:border-ice hover:text-white transition-colors"
                       >
                         <PlayCircle size={16} className="text-ice" />
-                        Launch Interactive Player
+                        Launch interactive player
                       </Link>
                     </div>
                   </>
@@ -455,7 +455,7 @@ export default function CourseDetailClientPage({
                     href="/roadmap"
                     className="inline-flex items-center gap-1 text-xs text-ice hover:text-white font-bold transition-colors"
                   >
-                    <span>View 12-Month Curriculum RoadMap</span>
+                    <span>View 12-month curriculum roadmap</span>
                     <ArrowRight size={12} />
                   </Link>
                 </div>
@@ -490,7 +490,7 @@ export default function CourseDetailClientPage({
                 <Award size={20} />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-white">Accreditation &amp; Completion Requirements</h3>
+                <h3 className="text-lg font-bold text-white">Accreditation &amp; completion requirements</h3>
                 <p className="text-xs text-white/65">
                   {course.hasCertificate
                     ? 'Upon satisfying completion requirements, you receive a cryptographically verified digital certificate.'
@@ -512,7 +512,7 @@ export default function CourseDetailClientPage({
         <div className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-2xl font-bold text-white">Course Curriculum</h2>
+              <h2 className="text-2xl font-bold text-white">Course curriculum</h2>
               <p className="text-xs text-white/65 mt-1">Click any lesson with a preview tag to watch video samples</p>
             </div>
             <span className="text-xs text-ice font-mono">

@@ -16,7 +16,7 @@ export const BRAND = {
   supportEmail: `support@${DEFAULT_DOMAIN}`,
   infoEmail: `info@${DEFAULT_DOMAIN}`,
   noReplyEmail: `noreply@${DEFAULT_DOMAIN}`,
-  certificatePrefix: 'BITSCHOLAR-CERT',
+  certificatePrefix: 'BSA-CERT',
   /**
    * Brand colours for places CSS variables can't reach (emails, iframes, video
    * player attributes). In the app UI use the CSS tokens in app/globals.css
@@ -28,27 +28,31 @@ export const BRAND = {
     slate: '#2A3358',
     mist: '#E3E6F5',
     white: '#FFFFFF',
+    /** Website page background ("night" in the kit). */
     page: '#050914',
+    /** Panels ("night-raised" in the kit). */
     panel: '#0A1124',
-    ice: '#A8D8FF',
+    /** Light blue accent ("sky" in the kit). */
+    sky: '#A8D8FF',
   },
   themeColor: '#141C3A',
-  /** Official brand kit files (public/brand). Never redraw or recolour them. */
+  /** Official brand kit files (public/brand, kit v2). Never redraw or recolour them. */
   logos: {
-    horizontalForDark: '/brand/01-Logo-Horizontal/svg/bitscholar-logo-horizontal-for-dark-bg.svg',
-    horizontalForLight: '/brand/01-Logo-Horizontal/svg/bitscholar-logo-horizontal-for-light-bg.svg',
-    horizontalNavy: '/brand/01-Logo-Horizontal/svg/bitscholar-logo-horizontal-one-colour-navy.svg',
-    stackedForDark: '/brand/02-Logo-Stacked/svg/bitscholar-logo-stacked-for-dark-bg.svg',
-    stackedForLight: '/brand/02-Logo-Stacked/svg/bitscholar-logo-stacked-for-light-bg.svg',
-    iconForDark: '/brand/03-Icon/svg/bitscholar-icon-for-dark-bg.svg',
-    iconForLight: '/brand/03-Icon/svg/bitscholar-icon-for-light-bg.svg',
-    iconWhite: '/brand/03-Icon/svg/bitscholar-icon-one-colour-white.svg',
-    wordmarkForDark: '/brand/04-Name-Only/svg/bitscholar-wordmark-for-dark-bg.svg',
-    wordmarkForLight: '/brand/04-Name-Only/svg/bitscholar-wordmark-for-light-bg.svg',
+    horizontalForDark: '/brand/01-Logo-Full-Horizontal/svg/bitscholar-academy-logo-full-horizontal-for-dark-bg.svg',
+    horizontalForLight: '/brand/01-Logo-Full-Horizontal/svg/bitscholar-academy-logo-full-horizontal-for-light-bg.svg',
+    stackedForDark: '/brand/02-Logo-Full-Stacked/svg/bitscholar-academy-logo-full-stacked-for-dark-bg.svg',
+    stackedForLight: '/brand/02-Logo-Full-Stacked/svg/bitscholar-academy-logo-full-stacked-for-light-bg.svg',
+    iconForDark: '/brand/03-Icon/svg/bitscholar-academy-icon-for-dark-bg.svg',
+    iconForLight: '/brand/03-Icon/svg/bitscholar-academy-icon-for-light-bg.svg',
+    nameForDark: '/brand/04-Name-Only/svg/bitscholar-academy-name-only-for-dark-bg.svg',
     /** Emails: PNG (SVG is not supported by most mail clients), shown at 200px wide. */
-    emailHorizontalPng: '/brand/01-Logo-Horizontal/png/bitscholar-logo-horizontal-for-light-bg-1000w.png',
-    /** Open Graph / Twitter card fallback for pages without their own image. */
-    shareImage: '/brand/07-Social-Media/share-image-1200x630.png',
+    emailHorizontalPng: '/brand/01-Logo-Full-Horizontal/png-transparent/bitscholar-academy-logo-full-horizontal-for-light-bg-1000w.png',
+    /** Video watermark (white, 60% opacity built in). */
+    videoWatermark: '/brand/09-Social-Media/Video-Watermark/watermark-white-60pct-150.png',
+    /** Decorative background tile (low contrast, never behind the logo). */
+    patternNavyTile: '/brand/13-Pattern/pattern-navy-tile.svg',
+    /** Open Graph / Twitter card fallback for pages without their own image (site root, from 08-Favicon-Website). */
+    shareImage: '/og-image-1200x630.png',
   },
 } as const;
 

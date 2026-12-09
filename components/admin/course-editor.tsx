@@ -416,7 +416,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
         <button
           onClick={() => handleSave()}
           disabled={saving || isUploading}
-          className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs shadow-xl shadow-ice/25 transition-all disabled:opacity-50"
+          className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-xl shadow-ice/25 transition-all disabled:opacity-50"
         >
           <Save size={15} /> {saving ? 'Saving Studio…' : 'Save Changes'}
         </button>
@@ -473,10 +473,10 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
       {activeTab === 'curriculum' && (
         <div className="space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-white/75">Modules & Curriculum Sections</h2>
+            <h2 className="text-sm font-bold text-white/75">Modules & curriculum sections</h2>
             <button
               onClick={addSection}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs transition-colors"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs transition-colors"
             >
               <Plus size={14} /> Add Curriculum Section
             </button>
@@ -787,7 +787,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                         questions: [...activeQuiz.questions, newQ],
                       });
                     }}
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs transition-colors"
+                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs transition-colors"
                   >
                     <Plus size={13} /> Add Question
                   </button>
@@ -891,7 +891,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                 <button
                   onClick={saveQuiz}
                   disabled={savingQuiz}
-                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs shadow-lg shadow-ice/20 transition-all disabled:opacity-50"
+                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-lg shadow-ice/20 transition-all disabled:opacity-50"
                 >
                   <Save size={14} /> {savingQuiz ? 'Saving Quiz…' : 'Save Quiz'}
                 </button>

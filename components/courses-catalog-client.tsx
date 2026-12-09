@@ -101,7 +101,7 @@ export default function CoursesCatalogClient({
               onClick={() => handleTabChange('catalog')}
               className={`flex items-center gap-2 px-5 sm:px-6 py-3 rounded-2xl text-xs sm:text-sm font-bold font-heading transition-all cursor-pointer ${
                 mainTab === 'catalog'
-                  ? 'bg-brand-coral text-white shadow-xl shadow-brand-coral/25 border border-brand-coral'
+                  ? 'bg-brand-coral text-brand-navy shadow-xl shadow-brand-coral/25 border border-brand-coral'
                   : 'bg-panel text-white/75 hover:text-white hover:border-ice/50 border border-ice/20'
               }`}
             >
@@ -112,7 +112,7 @@ export default function CoursesCatalogClient({
               onClick={() => handleTabChange('roadmap')}
               className={`flex items-center gap-2 px-5 sm:px-6 py-3 rounded-2xl text-xs sm:text-sm font-bold font-heading transition-all cursor-pointer ${
                 mainTab === 'roadmap'
-                  ? 'bg-brand-coral text-white shadow-xl shadow-brand-coral/25 border border-brand-coral'
+                  ? 'bg-brand-coral text-brand-navy shadow-xl shadow-brand-coral/25 border border-brand-coral'
                   : 'bg-panel text-white/75 hover:text-white hover:border-ice/50 border border-ice/20'
               }`}
             >
@@ -171,7 +171,7 @@ export default function CoursesCatalogClient({
                       onClick={() => setSelectedCategory(cat.id)}
                       className={`px-4 py-2 rounded-xl text-xs font-bold font-heading transition-all duration-200 cursor-pointer ${
                         isActive
-                          ? 'bg-brand-coral text-white shadow-lg shadow-brand-coral/25'
+                          ? 'bg-brand-coral text-brand-navy shadow-lg shadow-brand-coral/25'
                           : 'bg-panel text-white/75 hover:text-white border border-ice/20'
                       }`}
                     >
@@ -207,14 +207,14 @@ export default function CoursesCatalogClient({
                 <div className="flex items-center bg-panel border border-ice/25 rounded-xl p-1">
                   <button
                     onClick={() => setViewMode('grid')}
-                    className={`p-1.5 rounded-lg transition-colors cursor-pointer ${viewMode === 'grid' ? 'bg-brand-coral text-white' : 'text-white/65 hover:text-white'}`}
+                    className={`p-1.5 rounded-lg transition-colors cursor-pointer ${viewMode === 'grid' ? 'bg-brand-coral text-brand-navy' : 'text-white/65 hover:text-white'}`}
                     aria-label="Grid view"
                   >
                     <LayoutGrid size={16} />
                   </button>
                   <button
                     onClick={() => setViewMode('list')}
-                    className={`p-1.5 rounded-lg transition-colors cursor-pointer ${viewMode === 'list' ? 'bg-brand-coral text-white' : 'text-white/65 hover:text-white'}`}
+                    className={`p-1.5 rounded-lg transition-colors cursor-pointer ${viewMode === 'list' ? 'bg-brand-coral text-brand-navy' : 'text-white/65 hover:text-white'}`}
                     aria-label="List view"
                   >
                     <List size={16} />
@@ -230,7 +230,7 @@ export default function CoursesCatalogClient({
             </div>
 
             {filteredCourses.length === 0 ? (
-              <div className="text-center py-20 bg-panel rounded-3xl border border-ice/20 px-4">
+              <div className="brand-pattern text-center py-20 bg-panel rounded-3xl border border-ice/20 px-4">
                 <Filter size={48} className="mx-auto text-ice/50 mb-4" />
                 <h3 className="text-xl font-bold font-heading text-white mb-2">No courses match your criteria</h3>
                 <p className="text-white/65 text-xs mb-6">Try clearing your filters or searching for something else.</p>
@@ -240,9 +240,9 @@ export default function CoursesCatalogClient({
                     setSelectedCategory('all');
                     setSelectedLevel('all');
                   }}
-                  className="is-chamfer px-6 py-2.5 bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-sm cursor-pointer transition-colors"
+                  className="is-chamfer px-6 py-2.5 bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-sm cursor-pointer transition-colors"
                 >
-                  Reset Filters
+                  Reset filters
                 </button>
               </div>
             ) : viewMode === 'grid' ? (
@@ -292,8 +292,8 @@ function UnifiedCourseCard({ course }: { course: Course }) {
           </div>
         )}
         <div className="absolute inset-0 bg-page/55 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-          <span className="px-4 py-2 rounded-full bg-brand-coral text-white font-heading text-xs font-bold">
-            &#9654; View Course
+          <span className="px-4 py-2 rounded-full bg-brand-coral text-brand-navy font-heading text-xs font-bold">
+            &#9654; View course
           </span>
         </div>
         <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-page/90 border border-ice/40 text-ice font-heading text-xs font-bold">
@@ -322,13 +322,13 @@ function UnifiedCourseCard({ course }: { course: Course }) {
 
         <div className="mt-auto pt-3.5 border-t border-ice/15 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs text-white/75 min-w-0">
-            <div className="w-7 h-7 rounded-full bg-brand-coral text-white flex items-center justify-center shrink-0">
+            <div className="w-7 h-7 rounded-full bg-brand-coral text-brand-navy flex items-center justify-center shrink-0">
               <GraduationCap size={14} />
             </div>
             <span className="truncate">{mentor}</span>
           </div>
           <span className="text-xs font-bold text-ice group-hover:text-brand-coral transition-colors shrink-0">
-            View Course &rarr;
+            View course &rarr;
           </span>
         </div>
       </div>

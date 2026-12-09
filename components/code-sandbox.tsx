@@ -94,7 +94,7 @@ fetchUserDemo();`,
     <span class="badge">BitScholar Academy Interactive</span>
     <h3>Next.js 15 LMS</h3>
     <p>Practice writing clean code and dynamic styling right inside your lesson environment.</p>
-    <button onclick="alert('Hello from BitScholar Sandbox!')">Click Me</button>
+    <button onclick="alert('Hello from BitScholar Sandbox!')">Click me</button>
   </div>
 </body>
 </html>`,
@@ -288,7 +288,7 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
           <button
             onClick={runCode}
             disabled={executing}
-            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs shadow-lg shadow-brand-coral/25 transition-all disabled:opacity-50"
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-lg shadow-brand-coral/25 transition-all disabled:opacity-50"
           >
             <Play size={13} fill="currentColor" /> {executing ? 'Running…' : 'Run Code'}
           </button>
@@ -331,7 +331,7 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
               onClick={() => { setLogs([]); setError(null); }}
               className="text-[10px] text-white/55 hover:text-white"
             >
-              Clear Output
+              Clear output
             </button>
           </div>
 

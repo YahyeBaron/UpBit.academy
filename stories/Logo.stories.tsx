@@ -21,6 +21,7 @@ export const HorizontalOnLight: Story = {
 };
 export const Stacked: Story = { args: { kind: 'stacked', tone: 'for-dark-bg', width: 160 } };
 export const Icon: Story = { args: { kind: 'icon', tone: 'for-dark-bg', height: 64 } };
-export const Wordmark: Story = { args: { kind: 'wordmark', tone: 'for-dark-bg', width: 160 } };
-/** Below the 140px minimum: the component renders it at 140px. */
-export const MinimumSize: Story = { args: { kind: 'horizontal', tone: 'for-dark-bg', width: 80 } };
+export const NameOnly: Story = { args: { kind: 'name', tone: 'for-dark-bg', width: 160 } };
+export const NameShort: Story = { args: { kind: 'name-short', tone: 'for-dark-bg', width: 120 } };
+/** Below the 120px minimum: the component renders the logo at its minimum size. */
+export const MinimumSize: Story = { args: { kind: 'horizontal', tone: 'for-dark-bg', width: 60 } };

@@ -58,3 +58,6 @@ storybook-static/
 .sentryclirc
 .turbo/
 *.pem
+
+# Full brand kit source (social, print, merch, app-store files): local only, never deployed
+/public/BitScholar-Academy-Brand-Kit latest Version/

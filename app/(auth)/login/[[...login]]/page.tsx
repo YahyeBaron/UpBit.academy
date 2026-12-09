@@ -39,7 +39,7 @@ export default function LoginPage() {
                 dividerText: 'text-ice/70 text-xs',
                 formFieldLabel: 'text-white/80 text-xs font-semibold uppercase tracking-wider',
                 formFieldInput: 'bg-page border border-ice/25 text-white focus:border-ice rounded-xl',
-                formButtonPrimary: 'bg-brand-coral hover:bg-brand-coral-hover text-white font-bold rounded-xl shadow-lg shadow-brand-coral/25',
+                formButtonPrimary: 'bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold rounded-xl shadow-lg shadow-brand-coral/25',
                 footerActionLink: 'text-ice hover:text-white font-semibold',
                 identityPreviewText: 'text-white',
                 formHeaderTitle: 'text-white font-heading',

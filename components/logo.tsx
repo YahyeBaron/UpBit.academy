@@ -1,82 +1,102 @@
 import Image from 'next/image';
 
 /**
- * The BitScholar Academy logo, from the official brand kit (public/brand) only.
- * Never redraw, retype, recolour or stretch it: this component only picks a file and sizes
- * it with its own aspect ratio.
+ * The BitScholar Academy logo, from the official brand kit (public/brand, kit v2 "01" logo) only.
+ * Never redraw, retype, recolour or stretch it: this component only picks a file and sizes it
+ * with its own aspect ratio.
  *
- * Brand rules enforced here:
- * - Clear space: at least half the icon's height on every side (padding, below).
- * - Minimum size: full logos (horizontal, stacked, wordmark) at least 140px wide; the icon at
- *   least 24px.
- * - Tone: "for-dark-bg" on navy/dark surfaces (the whole site today), "for-light-bg" on light
- *   ones, "one-colour-navy" on coral, "one-colour-white" for watermarks.
+ * Brand rules enforced here (BitScholar-Academy-Brand-Guidelines.pdf, page 5):
+ * - Clear space: on every side at least the size of the logo's coral square.
+ * - Minimum size: horizontal logo 120px wide, stacked logo 80px, icon 24px (measured on the
+ *   drawn logo, not the file's empty margin).
+ * - Tone: "for-dark-bg" on navy/dark surfaces, "for-light-bg" on light ones,
+ *   "one-colour-navy" on coral, "one-colour-white" on photos/video.
  */
 
-export type LogoKind = 'horizontal' | 'stacked' | 'icon' | 'wordmark';
-export type LogoTone = 'for-dark-bg' | 'for-light-bg' | 'one-colour-navy' | 'one-colour-white';
+export type LogoKind = 'horizontal' | 'stacked' | 'icon' | 'name' | 'name-short';
+export type LogoTone = 'for-dark-bg' | 'for-light-bg' | 'one-colour-navy' | 'one-colour-white' | 'one-colour-black';
 
-interface KindSpec {
-  /** viewBox width / height of the kit's SVG */
-  ratio: number;
-  /** Extra padding (fraction of the rendered height) so clear space = half the icon height. */
-  pad: number;
-  /** Smallest allowed rendered width in px. */
-  minWidth: number;
+export interface KindSpec {
+  /** The kit SVG's viewBox width and height. */
+  viewBox: [number, number];
+  /** Width of what is actually drawn inside the viewBox. */
+  drawnWidth: number;
+  /** Smallest empty margin the file already has on any side. */
+  builtInMargin: number;
+  /** Minimum drawn width in px. */
+  minDrawnWidth: number;
   file: (tone: LogoTone) => string;
 }
 
-// All kit files share one drawing: the icon is 380 units tall and every file already has
-// 30 units of margin (the icon file 40). Clear space 190 units => 160 (150) units to add.
-const SPECS: Record<LogoKind, KindSpec> = {
+/**
+ * The coral square is 96 units in every kit file (the names share the same scale), so the clear
+ * space is 96 units. Measured with getBBox on the kit SVGs.
+ */
+export const CORAL_SQUARE = 96;
+
+export const LOGO_SPECS: Record<LogoKind, KindSpec> = {
   horizontal: {
-    ratio: 1521 / 440,
-    pad: 160 / 440,
-    minWidth: 140,
-    file: (t) => `/brand/01-Logo-Horizontal/svg/bitscholar-logo-horizontal-${t}.svg`,
+    viewBox: [3081.9, 931.2],
+    drawnWidth: 2751.7,
+    builtInMargin: 165.1,
+    minDrawnWidth: 120,
+    file: (t) => `/brand/01-Logo-Full-Horizontal/svg/bitscholar-academy-logo-full-horizontal-${t}.svg`,
   },
   stacked: {
-    ratio: 1102 / 792,
-    pad: 160 / 792,
-    minWidth: 140,
-    file: (t) => `/brand/02-Logo-Stacked/svg/bitscholar-logo-stacked-${t}.svg`,
-  },
-  wordmark: {
-    ratio: 1102 / 342,
-    pad: 160 / 342,
-    minWidth: 140,
-    file: (t) => `/brand/04-Name-Only/svg/bitscholar-wordmark-${t}.svg`,
+    viewBox: [1711.4, 1487.4],
+    drawnWidth: 1528.1,
+    builtInMargin: 90.2,
+    minDrawnWidth: 80,
+    file: (t) => `/brand/02-Logo-Full-Stacked/svg/bitscholar-academy-logo-full-stacked-${t}.svg`,
   },
   icon: {
-    ratio: 1,
-    pad: 150 / 460,
-    minWidth: 24,
-    file: (t) => `/brand/03-Icon/svg/bitscholar-icon-${t}.svg`,
+    viewBox: [720.2, 720.2],
+    drawnWidth: 643,
+    builtInMargin: 38.6,
+    minDrawnWidth: 24,
+    file: (t) => `/brand/03-Icon/svg/bitscholar-academy-icon-${t}.svg`,
+  },
+  name: {
+    viewBox: [2154.5, 706.8],
+    drawnWidth: 1923.7,
+    builtInMargin: 109.7,
+    minDrawnWidth: 120,
+    file: (t) => `/brand/04-Name-Only/svg/bitscholar-academy-name-only-${t}.svg`,
+  },
+  'name-short': {
+    viewBox: [2116.0, 464.4],
+    drawnWidth: 1923.7,
+    builtInMargin: 90.5,
+    minDrawnWidth: 80,
+    file: (t) => `/brand/05-Name-Short/svg/bitscholar-academy-name-short-${t}.svg`,
   },
 };
 
 export interface LogoProps {
   kind?: LogoKind;
   tone?: LogoTone;
-  /** Rendered height in px (the width follows the file's aspect ratio). */
+  /** Rendered height of the file in px (the width follows the file's aspect ratio). */
   height?: number;
-  /** Rendered width in px; used when height is not given. */
+  /** Rendered width of the file in px; used when height is not given. */
   width?: number;
   className?: string;
   alt?: string;
   priority?: boolean;
 }
 
-/** Rendered size of a logo after applying the brand minimums. */
+/** Rendered size of a logo file after applying the brand minimums, plus the clear-space padding. */
 export function logoSize(kind: LogoKind, size: { height?: number; width?: number }) {
-  const spec = SPECS[kind];
-  let width = size.width ?? (size.height ?? 40) * spec.ratio;
-  width = Math.max(width, spec.minWidth);
-  const height = width / spec.ratio;
+  const spec = LOGO_SPECS[kind];
+  const [vbW, vbH] = spec.viewBox;
+  let width = size.width ?? (size.height ?? 40) * (vbW / vbH);
+  const minFileWidth = spec.minDrawnWidth * (vbW / spec.drawnWidth);
+  width = Math.max(width, minFileWidth);
+  const height = width * (vbH / vbW);
+  const extraUnits = Math.max(0, CORAL_SQUARE - spec.builtInMargin);
   return {
     width: Math.round(width),
     height: Math.round(height),
-    padding: Math.ceil(height * spec.pad),
+    padding: Math.ceil(height * (extraUnits / vbH)),
     src: (tone: LogoTone) => spec.file(tone),
   };
 }
@@ -97,7 +117,7 @@ const Logo = ({
   return (
     <span
       className={`${display}shrink-0 select-none ${className}`}
-      style={{ padding: size.padding }}
+      style={size.padding ? { padding: size.padding } : undefined}
     >
       <Image
         src={size.src(tone)}
@@ -118,7 +138,7 @@ const Logo = ({
  */
 export function HeaderLogo({
   tone = 'for-dark-bg',
-  height = 42,
+  height = 44,
   iconSize = 32,
   className = '',
 }: {

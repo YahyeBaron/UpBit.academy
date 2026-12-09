@@ -220,7 +220,7 @@ body {
   gap: 8px;
   background: #FF4D5A;
   border: 1px solid #FF4D5A;
-  color: #FFFFFF;
+  color: var(--color-brand-navy);
   font-family: var(--font-heading), sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
@@ -338,7 +338,7 @@ body {
   height: 28px;
   border-radius: 50%;
   background: #FF4D5A;
-  color: #FFFFFF;
+  color: var(--color-brand-navy);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -710,7 +710,7 @@ section,
   --btn-fill: #FF4D5A;
   --btn-fill-image: none;
   background-color: #FF4D5A !important;
-  color: #FFFFFF !important;
+  color: var(--color-brand-navy) !important;
 }
 .button.is-chamfer.is-grad::after {
   top: 0; right: 0; bottom: 0; left: 0;
@@ -723,7 +723,7 @@ section,
 .button.is-chamfer.is-grad:focus-visible {
   --btn-edge: transparent;
   --btn-fill: #E63B48;
-  color: #FFFFFF !important;
+  color: var(--color-brand-navy) !important;
   outline: none;
 }
 .button.is-chamfer.is-grad:hover::after,
@@ -1250,7 +1250,7 @@ body {
 }
 .circle_icon-wrap-curr {
   background-color: #FF4D5A !important;
-  color: #FFFFFF !important;
+  color: var(--color-brand-navy) !important;
 }
 .circle_icon-wrap-curr.yellow {
   background-color: #050914 !important;
@@ -1315,7 +1315,7 @@ body {
 .number-wrap.gradient {
   background: #FF4D5A !important;
   background-image: none !important;
-  color: #FFFFFF !important;
+  color: var(--color-brand-navy) !important;
 }
 .process_step_line-fill,
 .line1,
@@ -1337,7 +1337,7 @@ body {
 .circle_icon-wrap {
   background: #FF4D5A !important;
   background-image: none !important;
-  color: #FFFFFF !important;
+  color: var(--color-brand-navy) !important;
 }
 
 /* Charts, Report Tabs & Lab Slider */
@@ -1351,9 +1351,9 @@ body {
 .banner-form-top,
 .banner-form-top.fde,
 .btn-animate-chars {
-  background: #FF4D5A !important;
+  background: var(--color-brand-coral) !important;
   background-image: none !important;
-  color: #FFFFFF !important;
+  color: var(--color-brand-navy) !important;
 }
 .button.is-form-submit:hover,
 .button-otp:hover {
@@ -1557,4 +1557,15 @@ body {
 }
 #footer a.footer-cta-secondary {
   color: #050914 !important;
+}
+
+/* ─── Brand kit v2: coral fills carry NAVY text (never white on coral) ──────────
+   The coral rules above set navy text at the source. Two leftovers from the
+   Webflow export: the form error box, and forced capitals on form buttons
+   (buttons are sentence case). */
+.form_message-error.w-form-fail {
+  color: var(--color-brand-navy) !important;
+}
+.button.is-form-submit {
+  text-transform: none !important;
 }

@@ -94,7 +94,7 @@ export default function NewCourseAuthoringPage() {
       </div>
 
       <div className="space-y-1">
-        <h1 className="text-3xl font-black text-white tracking-tight">Create New Course</h1>
+        <h1 className="text-3xl font-black text-white tracking-tight">Create new course</h1>
         <p className="text-sm text-white/60">
           Set up basic course metadata, publication status, accreditation, pricing, and cover image.
         </p>
@@ -121,7 +121,7 @@ export default function NewCourseAuthoringPage() {
           <button
             type="submit"
             disabled={saving || isUploading}
-            className="flex items-center gap-2 px-8 py-3.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs shadow-xl shadow-ice/25 transition-all disabled:opacity-50"
+            className="flex items-center gap-2 px-8 py-3.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-xl shadow-ice/25 transition-all disabled:opacity-50"
           >
             <Save size={15} /> {saving ? 'Creating Course…' : 'Create Course & Open Studio →'}
           </button>

@@ -22,7 +22,7 @@ export default async function MyCoursesPage() {
     <DashboardLayout>
       <div className="max-w-7xl mx-auto space-y-8">
         <div>
-          <h1 className="text-3xl font-extrabold text-white">My Courses</h1>
+          <h1 className="text-3xl font-extrabold text-white">My courses</h1>
           <p className="text-sm text-white/70 mt-1">Manage and access all your enrolled courses.</p>
         </div>
 
@@ -51,7 +51,7 @@ export default async function MyCoursesPage() {
 
                   <div className="space-y-2 pt-2 border-t border-ice/15">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-white/70">Completion Progress</span>
+                      <span className="text-white/70">Completion progress</span>
                       <span className="font-bold text-ice">{progressPct}%</span>
                     </div>
                     <div className="h-2 w-full bg-page rounded-full overflow-hidden border border-ice/15">
@@ -64,32 +64,32 @@ export default async function MyCoursesPage() {
 
                   <Link
                     href={`/courses/${course.slug}/learn`}
-                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-brand-coral text-white font-bold text-sm hover:bg-brand-coral-hover transition-colors"
+                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-brand-coral text-brand-navy font-bold text-sm hover:bg-brand-coral-hover transition-colors"
                   >
                     <PlayCircle size={18} />
-                    Go to Course Player
+                    Go to course player
                   </Link>
                 </div>
               );
             })}
           </div>
         ) : (
-          <div className="rounded-3xl border border-dashed border-ice/25 bg-panel p-10 sm:p-16 text-center space-y-5">
+          <div className="brand-pattern rounded-3xl border border-dashed border-ice/25 bg-panel p-10 sm:p-16 text-center space-y-5">
             <div className="w-16 h-16 rounded-2xl bg-ice/15 border border-ice/30 flex items-center justify-center mx-auto text-ice">
               <BookOpen size={32} />
             </div>
             <div className="space-y-2 max-w-md mx-auto">
-              <h3 className="text-2xl font-bold text-white">No Courses Yet</h3>
+              <h3 className="text-2xl font-bold text-white">No courses yet</h3>
               <p className="text-sm text-white/70 leading-relaxed">
                 You haven&apos;t enrolled in any courses. Browse the catalog to start your learning journey.
               </p>
             </div>
             <Link
               href="/courses"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-sm transition-all shadow-lg shadow-brand-coral/25"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-sm transition-all shadow-lg shadow-brand-coral/25"
             >
               <Search size={16} />
-              Browse Courses
+              Browse courses
             </Link>
           </div>
         )}

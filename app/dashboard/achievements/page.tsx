@@ -29,7 +29,7 @@ export default async function AchievementsPage() {
     <DashboardLayout>
       <div className="max-w-7xl mx-auto space-y-8">
         <div>
-          <h1 className="text-3xl font-extrabold text-white">Achievements &amp; Badges</h1>
+          <h1 className="text-3xl font-extrabold text-white">Achievements &amp; badges</h1>
           <p className="text-sm text-white/70 mt-1">Track your unlocked accomplishments and download certificates.</p>
         </div>
 
@@ -37,7 +37,7 @@ export default async function AchievementsPage() {
 
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-white">All Badges</h2>
+            <h2 className="text-lg font-bold text-white">All badges</h2>
             <span className="text-xs text-ice font-bold">{unlockedCount} / {ALL_BADGES.length} Unlocked</span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">

@@ -1,13 +1,15 @@
-import Logo from '@/components/logo';
+import Image from 'next/image';
+import { BRAND } from '@/lib/brand';
 
 /**
- * Brand watermark over course video (brand kit 03-Icon, one-colour white, low opacity).
- * Sits above the player in its corner and never blocks clicks. Not shown in native fullscreen.
+ * Brand watermark over course video: the kit's ready-made watermark
+ * (09-Social-Media/Video-Watermark, white icon at 60% opacity, clear space built in).
+ * Sits in the player's top-right corner and never blocks clicks. Not shown in native fullscreen.
  */
 export default function VideoWatermark() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute right-0 top-0 z-10 opacity-35">
-      <Logo kind="icon" tone="one-colour-white" height={28} alt="" />
+    <div aria-hidden="true" className="pointer-events-none absolute right-2 top-2 z-10">
+      <Image src={BRAND.logos.videoWatermark} alt="" width={48} height={48} unoptimized draggable={false} />
     </div>
   );
 }

@@ -244,7 +244,7 @@ export default function AdminUsersPage() {
                             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/75 text-xs font-bold hover:bg-white/10 transition-all disabled:opacity-50 cursor-pointer"
                           >
                             <UserCog size={12} />
-                            Change Role
+                            Change role
                             <ChevronDown size={11} />
                           </button>
                           <div className="absolute right-0 top-full mt-1 w-44 rounded-xl border border-white/10 bg-page shadow-2xl z-20 opacity-0 invisible group-hover/role:opacity-100 group-hover/role:visible transition-all overflow-hidden p-1">
@@ -271,7 +271,7 @@ export default function AdminUsersPage() {
                         <button
                           onClick={() => setUserToDelete(user)}
                           title="Delete User Permanently"
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-coral/15 hover:bg-brand-coral border border-brand-coral/30 hover:border-brand-coral text-brand-coral hover:text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-coral/15 hover:bg-brand-coral border border-brand-coral/30 hover:border-brand-coral text-brand-coral hover:text-brand-navy text-xs font-bold transition-all shadow-sm cursor-pointer"
                         >
                           <Trash2 size={13} />
                           <span>Delete</span>
@@ -302,7 +302,7 @@ export default function AdminUsersPage() {
                 <AlertTriangle size={20} />
               </div>
               <div>
-                <h3 className="text-lg font-black text-white">Delete User Account</h3>
+                <h3 className="text-lg font-black text-white">Delete user account</h3>
                 <p className="text-xs text-brand-coral/80">Permanent destructive action</p>
               </div>
             </div>
@@ -344,7 +344,7 @@ export default function AdminUsersPage() {
                 type="button"
                 disabled={deleting}
                 onClick={confirmDeleteUser}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral text-white text-xs font-black shadow-lg shadow-brand-coral/30 transition-all disabled:opacity-50 cursor-pointer"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral text-brand-navy text-xs font-black shadow-lg shadow-brand-coral/30 transition-all disabled:opacity-50 cursor-pointer"
               >
                 {deleting ? (
                   <>

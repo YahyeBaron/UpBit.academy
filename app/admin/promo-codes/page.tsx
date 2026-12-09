@@ -168,7 +168,7 @@ export default function AdminPromoCodesPage() {
           </button>
           <button
             onClick={() => { setShowCreate(true); setForm((f) => ({ ...f, expiresAt: defaultExpiry() })); }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white text-xs font-bold shadow-lg shadow-ice/20 transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-xs font-bold shadow-lg shadow-ice/20 transition-all"
           >
             <Plus size={14} /> Create Code
           </button>
@@ -180,7 +180,7 @@ export default function AdminPromoCodesPage() {
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-page border border-white/10 rounded-2xl p-6 w-full max-w-lg shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-5">
-              <h3 className="text-lg font-black text-white">Create Promo Code</h3>
+              <h3 className="text-lg font-black text-white">Create promo code</h3>
               <button onClick={() => setShowCreate(false)} className="text-white/60 hover:text-white"><X size={20} /></button>
             </div>
             <form onSubmit={handleCreate} className="space-y-4">
@@ -292,7 +292,7 @@ export default function AdminPromoCodesPage() {
 
               <div className="flex gap-3 pt-2">
                 <button type="button" onClick={() => setShowCreate(false)} className="flex-1 py-2.5 rounded-xl border border-white/10 text-white/75 text-sm font-bold hover:bg-white/5 transition-all">Cancel</button>
-                <button type="submit" disabled={submitting} className="flex-1 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white text-sm font-bold transition-all disabled:opacity-50">
+                <button type="submit" disabled={submitting} className="flex-1 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-sm font-bold transition-all disabled:opacity-50">
                   {submitting ? 'Creating…' : 'Create Code'}
                 </button>
               </div>

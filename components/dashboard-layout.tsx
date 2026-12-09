@@ -53,7 +53,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
           <Link href="/" className="flex items-center gap-2">
-            <HeaderLogo tone="for-dark-bg" height={41} />
+            <HeaderLogo tone="for-dark-bg" />
           </Link>
           <span className="hidden sm:inline px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-ice/15 text-ice border border-ice/30 uppercase tracking-wider font-heading">
             Student Portal
@@ -124,7 +124,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold font-heading transition-all ${
                   isActive
-                    ? 'bg-brand-coral text-white font-bold'
+                    ? 'bg-brand-coral text-brand-navy font-bold'
                     : 'text-white/80 hover:text-white hover:bg-ice/10'
                 }`}
               >
@@ -137,7 +137,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             <SignOutButton>
               <button className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-coral hover:bg-brand-coral/15 transition-colors">
                 <LogOut size={17} />
-                Sign Out
+                Sign out
               </button>
             </SignOutButton>
           </div>
@@ -161,7 +161,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                   href={item.href}
                   className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold font-heading transition-all ${
                     isActive
-                      ? 'bg-brand-coral text-white shadow-lg shadow-brand-coral/25 border border-brand-coral'
+                      ? 'bg-brand-coral text-brand-navy shadow-lg shadow-brand-coral/25 border border-brand-coral'
                       : 'text-white/80 hover:text-white hover:bg-ice/10'
                   }`}
                 >
@@ -176,7 +176,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             <SignOutButton>
               <button className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-white/75 hover:text-brand-coral hover:bg-brand-coral/10 transition-colors">
                 <LogOut size={18} />
-                Sign Out
+                Sign out
               </button>
             </SignOutButton>
           </div>

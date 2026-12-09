@@ -53,17 +53,17 @@ export default function Footer() {
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/login"
-                className="footer-cta-primary is-chamfer inline-flex items-center gap-2 px-9 py-3.5 text-base font-bold text-white bg-brand-coral hover:bg-brand-coral-hover transition-colors"
+                className="footer-cta-primary is-chamfer inline-flex items-center gap-2 px-9 py-3.5 text-base font-bold text-brand-navy bg-brand-coral hover:bg-brand-coral-hover transition-colors"
                 style={{ textDecoration: 'none' }}
               >
-                Apply Now &rarr;
+                Apply now &rarr;
               </Link>
               <Link
                 href="/courses"
                 className="footer-cta-secondary is-chamfer inline-flex items-center gap-2 px-8 py-3.5 text-base font-semibold text-page bg-white hover:bg-ice transition-colors"
                 style={{ textDecoration: 'none' }}
               >
-                Browse Curriculum
+                Browse curriculum
               </Link>
             </div>
           </div>
@@ -76,7 +76,7 @@ export default function Footer() {
           {/* Brand Info */}
           <div className="sm:col-span-2 space-y-4">
             <Link href="/" className="inline-block no-underline">
-              <Logo kind="wordmark" tone="for-dark-bg" width={160} />
+              <Logo kind="name" tone="for-dark-bg" width={160} />
             </Link>
             <p className="max-w-sm text-white/70 text-sm leading-relaxed">
               BitScholar Academy trains AI-native full-stack engineers: modern web, backend, DevOps and AI engineering, learned by building real projects.

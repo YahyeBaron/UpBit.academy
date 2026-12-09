@@ -179,7 +179,7 @@ export default function CurriculumSection({ rounded = false }: { rounded?: boole
                     {phase.items.map((item, itemIdx) => (
                       <Fragment key={itemIdx}>
                         <div className="flex items-start gap-3">
-                          <div className="w-5 h-5 rounded-full bg-brand-coral text-white flex items-center justify-center shrink-0 mt-0.5 p-1">
+                          <div className="w-5 h-5 rounded-full bg-brand-coral text-brand-navy flex items-center justify-center shrink-0 mt-0.5 p-1">
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
                               width="100%"

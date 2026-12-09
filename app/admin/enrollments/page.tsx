@@ -143,7 +143,7 @@ export default function AdminEnrollmentsPage() {
           </button>
           <button
             onClick={() => setShowManual(true)}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white text-xs font-bold shadow-lg shadow-ice/20 transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-xs font-bold shadow-lg shadow-ice/20 transition-all"
           >
             <Plus size={14} /> Manual Enroll
           </button>
@@ -198,7 +198,7 @@ export default function AdminEnrollmentsPage() {
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-page border border-white/10 rounded-2xl p-6 w-full max-w-md shadow-2xl">
             <div className="flex items-center justify-between mb-5">
-              <h3 className="text-lg font-black text-white">Manual Enrollment</h3>
+              <h3 className="text-lg font-black text-white">Manual enrollment</h3>
               <button onClick={() => setShowManual(false)} className="text-white/60 hover:text-white"><X size={20} /></button>
             </div>
             <form onSubmit={handleManualEnroll} className="space-y-4">
@@ -257,7 +257,7 @@ export default function AdminEnrollmentsPage() {
               </div>
               <div className="flex gap-3 pt-2">
                 <button type="button" onClick={() => setShowManual(false)} className="flex-1 py-2.5 rounded-xl border border-white/10 text-white/75 text-sm font-bold hover:bg-white/5 transition-all">Cancel</button>
-                <button type="submit" disabled={submitting} className="flex-1 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white text-sm font-bold transition-all disabled:opacity-50">
+                <button type="submit" disabled={submitting} className="flex-1 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-sm font-bold transition-all disabled:opacity-50">
                   {submitting ? 'Enrolling…' : 'Enroll Student'}
                 </button>
               </div>

@@ -132,7 +132,7 @@ export default function QuizPlayer({
         <button
           onClick={handleSubmit}
           disabled={submitting}
-          className="w-full py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-sm shadow-lg shadow-brand-coral/25 transition-all disabled:opacity-50"
+          className="w-full py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-sm shadow-lg shadow-brand-coral/25 transition-all disabled:opacity-50"
         >
           {submitting ? 'Grading...' : 'Submit Answers'}
         </button>

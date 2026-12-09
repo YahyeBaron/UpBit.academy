@@ -191,16 +191,16 @@ export default function CoursePlayerPage() {
       <div className="min-h-screen bg-page flex items-center justify-center p-4">
         <div className="max-w-md w-full text-center space-y-4 p-8 rounded-2xl bg-white/5 border border-white/10">
           <AlertCircle className="w-12 h-12 text-ice mx-auto" />
-          <h2 className="text-xl font-bold text-white">Access Denied</h2>
+          <h2 className="text-xl font-bold text-white">Access denied</h2>
           <p className="text-sm text-white/60">
             You need an active enrollment to access this course. Please enroll or sign in.
           </p>
           <div className="flex flex-col gap-2">
-            <Link href={`/courses/${slug}`} className="px-5 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white text-sm font-bold transition-colors">
-              Enroll in Course
+            <Link href={`/courses/${slug}`} className="px-5 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-sm font-bold transition-colors">
+              Enroll in course
             </Link>
             <Link href="/dashboard" className="text-xs text-white/60 hover:text-white transition-colors">
-              Back to Dashboard
+              Back to dashboard
             </Link>
           </div>
         </div>
@@ -226,15 +226,15 @@ export default function CoursePlayerPage() {
           <div className="flex flex-col gap-3 pt-2">
             <Link
               href={`/courses/${slug}`}
-              className="w-full py-3 px-5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white text-sm font-bold transition-all shadow-lg shadow-ice/25"
+              className="w-full py-3 px-5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-sm font-bold transition-all shadow-lg shadow-ice/25"
             >
-              Join Priority Waitlist
+              Join priority waitlist
             </Link>
             <Link
               href="/courses"
               className="text-xs text-white/60 hover:text-white transition-colors"
             >
-              Browse Available Courses
+              Browse available courses
             </Link>
           </div>
         </div>
@@ -247,13 +247,13 @@ export default function CoursePlayerPage() {
       <div className="min-h-screen bg-page flex items-center justify-center p-4">
         <div className="max-w-md w-full text-center space-y-4 p-8 rounded-2xl bg-white/5 border border-brand-coral/20">
           <AlertCircle className="w-12 h-12 text-brand-coral mx-auto" />
-          <h2 className="text-xl font-bold text-white">Something Went Wrong</h2>
+          <h2 className="text-xl font-bold text-white">Something went wrong</h2>
           <p className="text-sm text-white/60">{errorMessage || 'An unexpected error occurred.'}</p>
           <button
             onClick={() => window.location.reload()}
             className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold transition-colors"
           >
-            Try Again
+            Try again
           </button>
         </div>
       </div>
@@ -917,7 +917,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
 
       {/* ── Auto-Advance Banner ───────────────────── */}
       {autoAdvanceCountdown !== null && nextLesson && (
-        <div className="fixed bottom-6 right-6 z-[90] flex items-center gap-3 px-5 py-3 rounded-2xl bg-brand-coral/90 border border-ice/40 text-white text-xs font-bold shadow-2xl backdrop-blur-md">
+        <div className="fixed bottom-6 right-6 z-[90] flex items-center gap-3 px-5 py-3 rounded-2xl bg-brand-coral/90 border border-ice/40 text-brand-navy text-xs font-bold shadow-2xl backdrop-blur-md">
           <span>Next: {nextLesson.title}</span>
           <span className="px-2 py-0.5 rounded-lg bg-white/20 font-mono">{autoAdvanceCountdown}s</span>
           <button onClick={() => { clearInterval(autoAdvanceTimerRef.current!); setAutoAdvanceCountdown(null); }} className="ml-1 p-1 rounded hover:bg-white/20">
@@ -935,7 +935,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
             </button>
             <div className="text-5xl sm:text-6xl">🏆</div>
             <div>
-              <h2 className="text-2xl font-extrabold text-white">Course Complete!</h2>
+              <h2 className="text-2xl font-extrabold text-white">Course complete!</h2>
               <p className="text-xs sm:text-sm text-white/60 mt-1">
                 You have completed all {allLessons.length} lessons of{' '}
                 <span className="text-white font-bold">{course.title}</span>. Congratulations!
@@ -963,7 +963,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                     <div className="pt-1 flex flex-col gap-2">
                       <Link
                         href={`/courses/${course.nextCourseSlug}`}
-                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs shadow-lg shadow-ice/25 transition-all group"
+                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-lg shadow-ice/25 transition-all group"
                       >
                         <span>Continue to Next Week {(course.seriesOrder !== undefined ? course.seriesOrder + 1 : '')}</span>
                         <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
@@ -985,7 +985,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                       href="/roadmap"
                       className="text-[11px] inline-block text-ice hover:underline pt-1"
                     >
-                      Explore Complete Track RoadMap
+                      Explore complete track roadmap
                     </Link>
                   </div>
                 )}
@@ -995,12 +995,12 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
             <div className="flex flex-col gap-2.5 pt-1">
               <button
                 onClick={handleIssueCertificate}
-                className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-sm transition-all shadow-lg shadow-ice/20"
+                className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-sm transition-all shadow-lg shadow-ice/20"
               >
                 <Trophy size={16} /> Get Certificate
               </button>
               <Link href="/dashboard" className="text-xs text-white/60 hover:text-white transition-colors">
-                Back to Dashboard
+                Back to dashboard
               </Link>
             </div>
           </div>
@@ -1111,7 +1111,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                 playbackId={activeLesson.muxPlaybackId}
                 tokens={playbackTokens || undefined}
                 metadata={{ video_title: activeLesson.title, video_id: activeLesson.id }}
-                accentColor={BRAND.colors.ice}
+                accentColor={BRAND.colors.sky}
                 className="w-full h-full object-cover"
                 onCanPlay={handlePlayerReady}
                 onLoadedData={handlePlayerReady}
@@ -1134,7 +1134,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                 <p className="text-sm text-white/75">{playerError}</p>
                 <button
                   onClick={() => { setPlayerState('idle'); setPlayerError(null); }}
-                  className="px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white text-xs font-bold"
+                  className="px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-xs font-bold"
                 >
                   Retry
                 </button>
@@ -1155,7 +1155,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                 </div>
                 <button
                   onClick={() => markComplete(activeLesson.id)}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-coral/80 hover:bg-brand-coral border border-ice/30 text-white text-xs font-bold transition-colors"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-coral/80 hover:bg-brand-coral border border-ice/30 text-brand-navy text-xs font-bold transition-colors"
                 >
                   <Check size={14} />
                   {completedIds.includes(activeLesson.id) ? (nextLesson ? 'Next Lesson →' : 'All Done!') : 'Mark Complete & Continue'}
@@ -1186,7 +1186,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                 <div className="w-16 h-16 rounded-2xl bg-ice/20 border border-ice/30 flex items-center justify-center">
                   <Rocket className="text-ice" size={32} />
                 </div>
-                <h3 className="text-xl font-bold text-white">Project Submission</h3>
+                <h3 className="text-xl font-bold text-white">Project submission</h3>
                 <p className="text-sm text-white/60 text-center max-w-xs">
                   Upload your project files for review. Accepted: ZIP archives, PDFs, and images.
                 </p>
@@ -1222,7 +1222,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 completedIds.includes(activeLesson.id)
                   ? 'bg-ice/20 text-ice border border-ice/40'
-                  : 'bg-brand-coral text-white hover:bg-brand-coral-hover'
+                  : 'bg-brand-coral text-brand-navy hover:bg-brand-coral-hover'
               }`}
             >
               <CheckCircle size={14} />
@@ -1244,7 +1244,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                 disabled={!nextLesson}
                 onClick={() => nextLesson && goToLesson(nextLesson)}
                 aria-label={nextLesson ? `Go to next lesson: ${nextLesson.title}` : 'No next lesson'}
-                className="flex items-center gap-1 px-3 py-2 rounded-xl bg-brand-coral text-white text-xs font-bold hover:bg-brand-coral-hover disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                className="flex items-center gap-1 px-3 py-2 rounded-xl bg-brand-coral text-brand-navy text-xs font-bold hover:bg-brand-coral-hover disabled:opacity-30 disabled:cursor-not-allowed transition-all"
               >
                 Next Lesson <ChevronRight size={14} />
               </button>
@@ -1309,7 +1309,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-sm font-bold text-white">Interactive Lesson Sandbox</h3>
+                    <h3 className="text-sm font-bold text-white">Interactive lesson sandbox</h3>
                     <p className="text-xs text-white/60">Write, test, and execute JavaScript and HTML code in real time.</p>
                   </div>
                 </div>
@@ -1339,7 +1339,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                       id="btn-save-note"
                       onClick={saveNote}
                       disabled={noteSaving || !noteInput.trim()}
-                      className="px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover disabled:opacity-40 text-white text-xs font-bold transition-colors"
+                      className="px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover disabled:opacity-40 text-brand-navy text-xs font-bold transition-colors"
                     >
                       {noteSaving ? 'Saving…' : 'Save Note'}
                     </button>
@@ -1348,7 +1348,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
 
                 {notes.length > 0 && (
                   <div className="space-y-3 pt-4 border-t border-white/10">
-                    <h4 className="text-xs font-bold text-white/60 uppercase tracking-wider">Saved Notes</h4>
+                    <h4 className="text-xs font-bold text-white/60 uppercase tracking-wider">Saved notes</h4>
                     {notes.map((note) => (
                       <div key={note.id} className="p-3.5 rounded-xl bg-white/5 border border-white/5 text-xs text-white/75 group">
                         <div className="flex items-center justify-between mb-1.5">
@@ -1392,7 +1392,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                               <button
                                 onClick={() => saveEditNote(note.id)}
                                 disabled={noteUpdating || !editingNoteContent.trim()}
-                                className="px-3 py-1.5 rounded-lg bg-brand-coral hover:bg-brand-coral-hover disabled:opacity-40 text-white text-[11px] font-bold"
+                                className="px-3 py-1.5 rounded-lg bg-brand-coral hover:bg-brand-coral-hover disabled:opacity-40 text-brand-navy text-[11px] font-bold"
                               >
                                 {noteUpdating ? 'Saving…' : 'Save'}
                               </button>
@@ -1450,7 +1450,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                       <p className="font-bold text-white/90">{res.name}</p>
                       <p className="text-[10px] text-white/50 mt-0.5">{formatFileSize(res.size)} · {res.type?.split('/')[1]?.toUpperCase() || 'FILE'}</p>
                     </div>
-                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-coral/80 hover:bg-brand-coral text-white font-bold transition-colors">
+                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-coral/80 hover:bg-brand-coral text-brand-navy font-bold transition-colors">
                       <Download size={13} /> Download
                     </div>
                   </a>
@@ -1511,7 +1511,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                       id="btn-post-thread"
                       type="submit"
                       disabled={postingThread || !newThreadTitle.trim() || !newThreadContent.trim()}
-                      className="px-4 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover disabled:opacity-40 text-white font-bold text-xs flex items-center gap-1.5 transition-colors shrink-0 self-end"
+                      className="px-4 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover disabled:opacity-40 text-brand-navy font-bold text-xs flex items-center gap-1.5 transition-colors shrink-0 self-end"
                     >
                       {postingThread ? <Loader2 size={12} className="animate-spin" /> : <Send size={12} />}
                       Post
@@ -1559,7 +1559,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
           aria-label="Course curriculum sidebar"
         >
           <div className="p-4 border-b border-white/10 bg-black/40 sticky top-0 z-10">
-            <h2 className="font-bold text-white text-sm">Course Curriculum</h2>
+            <h2 className="font-bold text-white text-sm">Course curriculum</h2>
             <div className="flex items-center gap-2 mt-2">
               <div className="flex-1 h-1.5 bg-white/10 rounded-full overflow-hidden" role="progressbar" aria-valuenow={displayProgress}>
                 <div
@@ -1832,7 +1832,7 @@ function ThreadCard({
               <button
                 type="submit"
                 disabled={posting || !replyContent.trim()}
-                className="px-3 py-2 rounded-lg bg-brand-coral hover:bg-brand-coral-hover disabled:opacity-40 text-white text-xs font-bold"
+                className="px-3 py-2 rounded-lg bg-brand-coral hover:bg-brand-coral-hover disabled:opacity-40 text-brand-navy text-xs font-bold"
               >
                 {posting ? <Loader2 size={12} className="animate-spin" /> : <Send size={12} />}
               </button>
@@ -1960,7 +1960,7 @@ function StudentQuizPlayer({
           className={`flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs transition-all ${
             isCompleted
               ? 'bg-ice/20 text-ice border border-ice/40'
-              : 'bg-brand-coral hover:bg-brand-coral-hover text-white'
+              : 'bg-brand-coral hover:bg-brand-coral-hover text-brand-navy'
           }`}
         >
           <CheckCircle size={16} />
@@ -2047,7 +2047,7 @@ function StudentQuizPlayer({
             id="btn-submit-quiz"
             type="submit"
             disabled={submitting}
-            className="px-6 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs shadow-xl shadow-ice/20 transition-all disabled:opacity-50"
+            className="px-6 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-xl shadow-ice/20 transition-all disabled:opacity-50"
           >
             {submitting ? 'Submitting & Grading…' : 'Submit Quiz Answers'}
           </button>

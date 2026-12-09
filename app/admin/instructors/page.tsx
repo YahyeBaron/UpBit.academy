@@ -232,7 +232,7 @@ export default function AdminInstructorsPage() {
 
           <button
             onClick={openCreateModal}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs shadow-xl shadow-ice/20 transition-all"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-xl shadow-ice/20 transition-all"
           >
             <Plus size={15} /> Add New Instructor
           </button>
@@ -528,7 +528,7 @@ export default function AdminInstructorsPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs shadow-lg shadow-ice/20 transition-all disabled:opacity-50 flex items-center gap-1.5"
+                  className="px-6 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-lg shadow-ice/20 transition-all disabled:opacity-50 flex items-center gap-1.5"
                 >
                   {submitting ? 'Saving…' : editingInstructor ? 'Update Instructor' : 'Create Instructor'}
                 </button>

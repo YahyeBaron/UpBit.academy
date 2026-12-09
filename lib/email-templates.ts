@@ -131,7 +131,7 @@ function wrapEmailLayout({
           <tr>
             <td style="padding: 32px 32px 20px 32px; text-align: left; border-bottom: 1px solid ${C.mist};">
               <a href="${appUrl}" style="text-decoration: none; display: inline-block;">
-                <img src="${appUrl}${BRAND.logos.emailHorizontalPng}" width="200" height="58" alt="${BRAND.name}" style="display: block; width: 200px; height: auto; border: 0; outline: none; text-decoration: none;">
+                <img src="${appUrl}${BRAND.logos.emailHorizontalPng}" width="200" height="61" alt="${BRAND.name}" style="display: block; width: 200px; height: auto; border: 0; outline: none; text-decoration: none;">
               </a>
             </td>
           </tr>
@@ -147,7 +147,7 @@ function wrapEmailLayout({
               </div>
               ` : ''}
 
-              <h1 style="color: ${C.navy}; font-size: 22px; font-weight: 800; margin: 0 0 20px 0; text-align: center; line-height: 1.3;">
+              <h1 style="color: ${C.navy}; font-family: 'Space Grotesk', Arial, Helvetica, sans-serif; font-size: 22px; font-weight: 800; margin: 0 0 20px 0; text-align: center; line-height: 1.3;">
                 ${escapedTitle}
               </h1>
 
@@ -204,7 +204,7 @@ export function renderWelcomeEmail(params: {
 
     <div style="background-color: ${C.mist}; border-left: 4px solid ${C.coral}; border-radius: 8px; padding: 20px; margin: 24px 0;">
       <h3 style="color: ${C.navy}; margin: 0 0 10px 0; font-size: 16px; font-weight: 700;">
-        Included in Your Academy Access:
+        Included in your academy access:
       </h3>
       <ul style="color: ${C.slate}; margin: 0; padding-left: 20px; line-height: 1.8;">
         <li>Interactive Learning Roadmaps & Progress Tracking</li>
@@ -214,8 +214,8 @@ export function renderWelcomeEmail(params: {
     </div>
 
     <div style="text-align: center; margin: 32px 0 16px 0;">
-      <a href="${appUrl}/courses" style="display: inline-block; background-color: ${C.coral}; color: ${C.white}; font-weight: 700; text-decoration: none; padding: 12px 32px; border-radius: 9999px; font-size: 14px; box-shadow: 0 4px 14px ${CORAL_LINE};">
-        Explore Learning Tracks &rarr;
+      <a href="${appUrl}/courses" style="display: inline-block; background-color: ${C.coral}; color: ${C.navy}; font-weight: 700; text-decoration: none; padding: 12px 32px; border-radius: 9999px; font-size: 14px; box-shadow: 0 4px 14px ${CORAL_LINE};">
+        Explore learning tracks &rarr;
       </a>
     </div>
   `;
@@ -241,7 +241,7 @@ ${params.unsubscribeUrl ? `Unsubscribe: ${params.unsubscribeUrl}` : ''}
     badgeColor: C.navy,
     badgeBg: CORAL_TINT,
     badgeBorder: CORAL_LINE,
-    title: 'Welcome to the Academy',
+    title: 'Welcome to BitScholar Academy',
     contentHtml,
     footerUnsubscribeUrl: params.unsubscribeUrl,
   });
@@ -282,23 +282,23 @@ export function renderEnrollmentReceiptEmail(params: {
           <td style="text-align: right; font-weight: 600; color: ${C.navy};">${safeTitle}</td>
         </tr>
         <tr>
-          <td style="color: ${C.slate};">Transaction Reference</td>
+          <td style="color: ${C.slate};">Transaction reference</td>
           <td style="text-align: right; font-family: monospace; font-size: 13px; color: ${C.navy};">${safeRef}</td>
         </tr>
         <tr>
-          <td style="color: ${C.slate};">Payment Method</td>
+          <td style="color: ${C.slate};">Payment method</td>
           <td style="text-align: right; color: ${C.navy};">${safeProvider}</td>
         </tr>
         <tr style="border-top: 1px solid ${C.mist};">
-          <td style="color: ${C.navy}; font-weight: 700; padding-top: 12px;">Total Paid</td>
+          <td style="color: ${C.navy}; font-weight: 700; padding-top: 12px;">Total paid</td>
           <td style="text-align: right; color: ${C.navy}; font-weight: 800; font-size: 16px; padding-top: 12px;">$${safeAmount} USD</td>
         </tr>
       </table>
     </div>
 
     <div style="text-align: center; margin: 32px 0 16px 0;">
-      <a href="${courseTargetUrl}" style="display: inline-block; background-color: ${C.coral}; color: ${C.white}; font-weight: 700; text-decoration: none; padding: 12px 32px; border-radius: 9999px; font-size: 14px; box-shadow: 0 4px 14px ${CORAL_LINE};">
-        Start Learning Now &rarr;
+      <a href="${courseTargetUrl}" style="display: inline-block; background-color: ${C.coral}; color: ${C.navy}; font-weight: 700; text-decoration: none; padding: 12px 32px; border-radius: 9999px; font-size: 14px; box-shadow: 0 4px 14px ${CORAL_LINE};">
+        Start learning now &rarr;
       </a>
     </div>
   `;
@@ -323,7 +323,7 @@ Dashboard: ${appUrl}/dashboard
     badgeColor: C.navy,
     badgeBg: CORAL_TINT,
     badgeBorder: CORAL_LINE,
-    title: 'Your Enrollment is Confirmed',
+    title: 'Your enrollment is confirmed',
     contentHtml,
   });
 
@@ -356,7 +356,7 @@ export function renderCertificateIssuedEmail(params: {
 
     <div style="background-color: ${C.mist}; border: 1px solid ${CORAL_LINE}; border-radius: 12px; padding: 20px; margin: 24px 0; text-align: center;">
       <p style="color: ${C.navy}; font-weight: 700; font-size: 14px; margin: 0 0 6px 0; text-transform: uppercase; letter-spacing: 0.05em;">
-        Official Verification Code
+        Official verification code
       </p>
       <div style="font-family: monospace; font-size: 16px; color: ${C.navy}; background-color: ${C.mist}; padding: 8px 16px; border-radius: 6px; display: inline-block; margin-bottom: 12px;">
         ${safeCode}
@@ -367,8 +367,8 @@ export function renderCertificateIssuedEmail(params: {
     </div>
 
     <div style="text-align: center; margin: 32px 0 16px 0;">
-      <a href="${certificateUrl}" style="display: inline-block; background-color: ${C.coral}; color: ${C.white}; font-weight: 700; text-decoration: none; padding: 12px 32px; border-radius: 9999px; font-size: 14px; box-shadow: 0 4px 14px ${CORAL_LINE};">
-        View & Share Certificate &rarr;
+      <a href="${certificateUrl}" style="display: inline-block; background-color: ${C.coral}; color: ${C.navy}; font-weight: 700; text-decoration: none; padding: 12px 32px; border-radius: 9999px; font-size: 14px; box-shadow: 0 4px 14px ${CORAL_LINE};">
+        View and share certificate &rarr;
       </a>
     </div>
   `;
@@ -377,7 +377,7 @@ export function renderCertificateIssuedEmail(params: {
 
 Congratulations ${safeName}! You have successfully completed all coursework, exercises, and milestones for ${params.courseTitle}.
 
-Official Verification Code: ${params.verificationCode}
+Official verification code: ${params.verificationCode}
 Public Verification URL: ${certificateUrl}
 
 View your certificate: ${certificateUrl}
@@ -389,7 +389,7 @@ View your certificate: ${certificateUrl}
     badgeColor: C.navy,
     badgeBg: CORAL_TINT,
     badgeBorder: CORAL_LINE,
-    title: 'Course Completed',
+    title: 'Course completed',
     contentHtml,
   });
 

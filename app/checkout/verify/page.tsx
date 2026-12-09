@@ -126,7 +126,7 @@ function VerifyContent() {
           <div className="w-16 h-16 rounded-full bg-ice/15 border border-ice/30 flex items-center justify-center mx-auto animate-pulse">
             <Loader2 size={28} className="animate-spin text-ice" />
           </div>
-          <h2 className="text-xl font-black text-white">Verifying Payment…</h2>
+          <h2 className="text-xl font-black text-white">Verifying payment…</h2>
           <p className="text-xs text-white/70">Please wait while we confirm your transaction with Sifalo Pay.</p>
           <div className="flex flex-wrap items-center justify-center gap-1.5">
             {['Order Reference:', sid || orderId].map((t, i) => (
@@ -147,7 +147,7 @@ function VerifyContent() {
             <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-ice/15 text-ice border border-ice/30">
               ✓ Payment Confirmed
             </span>
-            <h2 className="text-2xl font-black text-white">You&apos;re Enrolled!</h2>
+            <h2 className="text-2xl font-black text-white">You&apos;re enrolled!</h2>
             <p className="text-sm text-white/75">
               Your Sifalo Pay transaction was successful. You now have full lifetime access.
             </p>
@@ -184,7 +184,7 @@ function VerifyContent() {
             {receipt.courseSlug && (
               <Link
                 href={`/courses/${receipt.courseSlug}/learn`}
-                className="flex items-center justify-center gap-2 py-4 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-white font-extrabold text-sm transition-all shadow-xl shadow-brand-coral/25"
+                className="flex items-center justify-center gap-2 py-4 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-extrabold text-sm transition-all shadow-xl shadow-brand-coral/25"
               >
                 Start Learning Now <ArrowRight size={18} />
               </Link>
@@ -202,7 +202,7 @@ function VerifyContent() {
           <div className="w-16 h-16 rounded-full bg-ice/15 border border-ice/30 flex items-center justify-center mx-auto">
             <Loader2 size={28} className="text-ice animate-spin" />
           </div>
-          <h2 className="text-xl font-black text-white">Payment Pending</h2>
+          <h2 className="text-xl font-black text-white">Payment pending</h2>
           <p className="text-sm text-white/75 leading-relaxed">
             Your payment is still being processed by Sifalo Pay. This can take a few minutes.
           </p>
@@ -213,7 +213,7 @@ function VerifyContent() {
             <button
               type="button"
               onClick={() => void verifyPayment(true)}
-              className="flex items-center justify-center gap-2 w-full py-3 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-white text-sm font-bold transition-colors"
+              className="flex items-center justify-center gap-2 w-full py-3 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-sm font-bold transition-colors"
             >
               <Loader2 size={16} className="animate-spin" /> Retry Verification
             </button>
@@ -221,7 +221,7 @@ function VerifyContent() {
               ← Back to Checkout
             </Link>
             <Link href="/dashboard" className="text-xs text-white/60 hover:text-white transition-colors">
-              Go to Dashboard
+              Go to dashboard
             </Link>
           </div>
         </div>
@@ -233,13 +233,13 @@ function VerifyContent() {
           <div className="w-16 h-16 rounded-full bg-brand-coral/15 border border-brand-coral/35 flex items-center justify-center mx-auto">
             <AlertCircle size={28} className="text-brand-coral" />
           </div>
-          <h2 className="text-xl font-black text-white">Verification Failed</h2>
+          <h2 className="text-xl font-black text-white">Verification failed</h2>
           <p className="text-sm text-white/75 leading-relaxed">{errorMsg}</p>
           <div className="flex flex-col gap-3">
             <button
               type="button"
               onClick={() => void verifyPayment(true)}
-              className="w-full py-3 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-white text-sm font-bold transition-colors"
+              className="w-full py-3 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-sm font-bold transition-colors"
             >
               Retry
             </button>

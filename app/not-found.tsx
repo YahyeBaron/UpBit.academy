@@ -18,17 +18,17 @@ export default function NotFound() {
       <div className="flex flex-wrap gap-4 justify-center">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-sm transition-all shadow-lg shadow-brand-coral/25"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-sm transition-all shadow-lg shadow-brand-coral/25"
         >
           <Home size={16} />
-          Return Home
+          Return home
         </Link>
         <Link
           href="/courses"
           className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-panel hover:bg-panel-raised border border-ice/30 text-white font-bold text-sm transition-all"
         >
           <ArrowLeft size={16} />
-          Browse Courses
+          Browse courses
         </Link>
       </div>
     </div>

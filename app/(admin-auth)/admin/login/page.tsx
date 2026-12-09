@@ -51,7 +51,7 @@ export default function AdminLoginPage() {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ice/15 border border-ice/30 text-xs font-extrabold text-ice uppercase tracking-wider">
             <ShieldCheck size={14} /> BitScholar Studio Admin Gateway
           </div>
-          <h1 className="text-3xl font-black tracking-tight text-white">Administrator Portal</h1>
+          <h1 className="text-3xl font-black tracking-tight text-white">Administrator portal</h1>
           <p className="text-xs text-white/70">
             Sign in with authorized database credentials to manage courses and platform content.
           </p>
@@ -60,7 +60,7 @@ export default function AdminLoginPage() {
         <div className="p-3.5 rounded-2xl bg-ice/10 border border-ice/25 text-xs text-ice flex items-start gap-2.5">
           <Lock size={16} className="shrink-0 text-ice mt-0.5" />
           <div>
-            <strong className="block font-bold text-white">Registration Restricted</strong>
+            <strong className="block font-bold text-white">Registration restricted</strong>
             New admin registration is strictly disabled. Only existing accounts in the database are allowed access.
           </div>
         </div>
@@ -104,16 +104,16 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-white font-extrabold text-sm shadow-xl shadow-brand-coral/25 transition-all flex items-center justify-center gap-2 disabled:opacity-50 mt-2"
+            className="w-full py-3.5 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-extrabold text-sm shadow-xl shadow-brand-coral/25 transition-all flex items-center justify-center gap-2 disabled:opacity-50 mt-2"
           >
-            {loading ? 'Authenticating...' : 'Sign In to BitScholar Studio'}
+            {loading ? 'Authenticating...' : 'Sign in to BitScholar Studio'}
             <ArrowRight size={16} />
           </button>
         </form>
 
         <div className="text-center">
           <Link href="/dashboard" className="text-xs text-ice/75 hover:text-white font-semibold transition-colors">
-            ← Return to Student Learner Dashboard
+            ← Return to student dashboard
           </Link>
         </div>
       </div>

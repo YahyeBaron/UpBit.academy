@@ -46,10 +46,10 @@ export default function AchievementsClient({ completedCourses }: AchievementsCli
                   </div>
                   <button
                     onClick={() => setSelectedCourse({ title, id: enrollment.courseId })}
-                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white text-xs font-bold transition-all shadow-lg shadow-brand-coral/25"
+                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-xs font-bold transition-all shadow-lg shadow-brand-coral/25"
                   >
                     <Download size={14} />
-                    Download PDF Certificate
+                    Download PDF certificate
                   </button>
                 </div>
               );

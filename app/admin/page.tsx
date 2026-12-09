@@ -71,10 +71,10 @@ export default async function AdminDashboardOverview() {
   }
 
   const quickLinks = [
-    { href: '/admin/courses/new', icon: PlusCircle, label: 'Create Course', desc: 'Add new course to catalog', accent: 'bg-brand-coral text-white' },
+    { href: '/admin/courses/new', icon: PlusCircle, label: 'Create Course', desc: 'Add new course to catalog', accent: 'bg-brand-coral text-brand-navy' },
     { href: '/admin/users', icon: Users, label: 'Manage Users', desc: 'View & update user roles', accent: 'bg-ice text-page' },
     { href: '/admin/enrollments', icon: CreditCard, label: 'Enrollments', desc: 'Grant or revoke access', accent: 'bg-ice text-page' },
-    { href: '/admin/promo-codes', icon: Tag, label: 'Promo Codes', desc: 'Create discount codes', accent: 'bg-brand-coral text-white' },
+    { href: '/admin/promo-codes', icon: Tag, label: 'Promo Codes', desc: 'Create discount codes', accent: 'bg-brand-coral text-brand-navy' },
     { href: '/admin/analytics', icon: BarChart3, label: 'Analytics', desc: 'Revenue & engagement data', accent: 'bg-ice text-page' },
     { href: '/admin/settings', icon: Settings, label: 'Settings', desc: 'Platform configuration', accent: 'bg-white text-page' },
   ];
@@ -89,7 +89,7 @@ export default async function AdminDashboardOverview() {
             <span>BitScholar Academy — Super Admin Control Center</span>
           </div>
           <h1 className="text-3xl font-black text-white tracking-tight">
-            Platform Overview
+            Platform overview
           </h1>
           <p className="text-sm text-white/70 mt-1">
             Full A-to-Z control: courses, users, payments, quizzes, analytics &amp; settings.
@@ -231,17 +231,17 @@ export default async function AdminDashboardOverview() {
           <Link href="/admin/promo-codes" className="text-[10px] text-ice hover:underline">Manage →</Link>
         </div>
         <div className="p-4 rounded-xl border border-ice/20 bg-panel text-center">
-          <p className="text-xs text-white/70 mb-1">Pending Payments</p>
+          <p className="text-xs text-white/70 mb-1">Pending payments</p>
           <p className="text-2xl font-black text-brand-coral">{stats.pendingPayments}</p>
           <Link href="/admin/enrollments?status=PENDING" className="text-[10px] text-brand-coral hover:underline">Review →</Link>
         </div>
         <div className="p-4 rounded-xl border border-ice/20 bg-panel text-center">
-          <p className="text-xs text-white/70 mb-1">Quizzes Hub</p>
+          <p className="text-xs text-white/70 mb-1">Quizzes hub</p>
           <p className="text-2xl font-black text-ice">—</p>
           <Link href="/admin/quizzes" className="text-[10px] text-ice hover:underline">Setup →</Link>
         </div>
         <div className="p-4 rounded-xl border border-ice/20 bg-panel text-center">
-          <p className="text-xs text-white/70 mb-1">System Settings</p>
+          <p className="text-xs text-white/70 mb-1">System settings</p>
           <p className="text-2xl font-black text-white">●</p>
           <Link href="/admin/settings" className="text-[10px] text-ice hover:underline">Configure →</Link>
         </div>

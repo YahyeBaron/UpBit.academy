@@ -117,9 +117,9 @@ export default async function InstructorProfilePage({
                   <span className="text-xl font-black text-white">${course.price}</span>
                   <Link
                     href={`/courses/${course.slug}`}
-                    className="flex items-center gap-1 px-4 py-2 rounded-xl bg-brand-coral text-white text-xs font-bold hover:bg-brand-coral-hover transition-colors"
+                    className="flex items-center gap-1 px-4 py-2 rounded-xl bg-brand-coral text-brand-navy text-xs font-bold hover:bg-brand-coral-hover transition-colors"
                   >
-                    View Course
+                    View course
                     <ArrowRight size={14} />
                   </Link>
                 </div>
@@ -134,7 +134,7 @@ export default async function InstructorProfilePage({
           <div className="border-t border-ice/15 pt-12">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
               <div>
-                <h2 className="text-2xl font-bold text-white">Other Faculty &amp; Mentors</h2>
+                <h2 className="text-2xl font-bold text-white">Other faculty &amp; mentors</h2>
                 <p className="text-xs text-white/65 mt-1">
                   Explore other specialized courses taught by BitScholar Academy instructors
                 </p>

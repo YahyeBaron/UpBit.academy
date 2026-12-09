@@ -76,7 +76,7 @@ export default async function AdminQuizzesPage() {
                   href={`/admin/courses/${course.slug}/edit`}
                   className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-coral/20 border border-ice/30 text-ice hover:bg-brand-coral/40 text-xs font-bold transition-all"
                 >
-                  <Edit3 size={14} /> Open Quiz Builder <ArrowRight size={14} />
+                  <Edit3 size={14} /> Open quiz builder <ArrowRight size={14} />
                 </Link>
               </div>
             );

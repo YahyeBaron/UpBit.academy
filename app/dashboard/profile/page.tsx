@@ -73,7 +73,7 @@ export default function ProfileSettingsPage() {
     <DashboardLayout>
       <div className="max-w-3xl mx-auto space-y-8">
         <div>
-          <h1 className="text-3xl font-extrabold text-white">Profile Settings</h1>
+          <h1 className="text-3xl font-extrabold text-white">Profile settings</h1>
           <p className="text-sm text-white/70 mt-1">Manage your account profile picture and personal information.</p>
         </div>
 
@@ -167,10 +167,10 @@ export default function ProfileSettingsPage() {
           <div className="pt-4 border-t border-ice/15 flex flex-wrap items-center justify-between gap-4">
             <button
               type="submit"
-              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-sm transition-all shadow-lg shadow-brand-coral/25"
+              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-sm transition-all shadow-lg shadow-brand-coral/25"
             >
               <Save size={16} />
-              Save Changes
+              Save changes
             </button>
 
             {saved && (

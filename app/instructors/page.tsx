@@ -56,7 +56,7 @@ export default async function InstructorsDirectoryPage() {
         {instructors.length === 0 ? (
           <div className="p-16 rounded-3xl border border-ice/20 bg-panel text-center space-y-4 max-w-md mx-auto">
             <GraduationCap size={44} className="mx-auto text-ice/60" />
-            <h2 className="text-lg font-bold text-white">No Instructors Listed Yet</h2>
+            <h2 className="text-lg font-bold text-white">No instructors listed yet</h2>
             <p className="text-xs text-white/70">
               Instructor profiles will appear here once registered in the admin portal.
             </p>
@@ -173,9 +173,9 @@ export default async function InstructorsDirectoryPage() {
 
                   <Link
                     href={`/instructors/${instructor.id}`}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white text-xs font-bold shadow-lg shadow-brand-coral/20 transition-all group/btn"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-xs font-bold shadow-lg shadow-brand-coral/20 transition-all group/btn"
                   >
-                    <span>View Profile &amp; Courses</span>
+                    <span>View profile &amp; courses</span>
                     <ArrowRight size={14} className="group-hover/btn:translate-x-0.5 transition-transform" />
                   </Link>
                 </div>

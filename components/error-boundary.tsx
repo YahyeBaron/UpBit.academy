@@ -50,16 +50,16 @@ export class ErrorBoundary extends Component<Props, State> {
             <button
               type="button"
               onClick={this.handleReset}
-              className="bg-brand-coral hover:bg-brand-coral-hover text-white text-xs font-semibold px-4 py-2 rounded-xl transition cursor-pointer"
+              className="bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-xs font-semibold px-4 py-2 rounded-xl transition cursor-pointer"
             >
-              Try Again
+              Try again
             </button>
             <button
               type="button"
               onClick={() => window.location.reload()}
               className="border border-ice/25 text-white/80 hover:bg-panel-raised text-xs px-4 py-2 rounded-xl transition cursor-pointer"
             >
-              Reload Page
+              Reload page
             </button>
           </div>
         </div>

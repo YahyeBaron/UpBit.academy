@@ -1,33 +1,39 @@
 @import "tailwindcss";
 
-/* ─── BitScholar Academy design tokens (brand kit, public/brand) ─────────────
+/* Brand kit colour variables (--bs-navy, --bs-coral, ...), imported as shipped in the kit. */
+@import "../public/brand/14-Colours/colours.css";
+
+/* ─── BitScholar Academy design tokens (brand kit v2, public/brand) ──────────
    Use these tokens, never raw hex:
-     Tailwind utilities: bg-brand-coral, text-brand-mist, border-panel, bg-page/80 …
+     Tailwind utilities: bg-brand-coral, text-brand-navy, border-panel, bg-page/80 …
      Plain CSS / inline styles: var(--color-brand-coral) …
-   Brand palette:   Coral #FF4D5A (accent) · Navy #141C3A (brand) · Slate #2A3358
-                    (secondary text) · Mist #E3E6F5 (light text on navy) · White
-   Website surfaces: page #050914 · panel #0A1124 · raised panel #101B36
-   Ice blue #A8D8FF is the site's existing highlight colour; it is not part of the
-   brand kit palette and is kept as its own token (--color-ice).
-   Fonts: Montserrat (headings, font-heading) · Inter (body, font-sans), loaded
-   with next/font in app/layout.tsx.
+   Every colour comes from the kit's 14-Colours/colours.css:
+     Navy #141C3A (brand) · Coral #FF4D5A (accent, ~10% of a screen at most) ·
+     Slate #2A3358 (secondary text) · Mist #E3E6F5 (light text/panels) · White
+     Website surfaces: page #050914 (kit "night") · panel #0A1124 ("night-raised")
+     Light blue #A8D8FF (kit "sky") keeps its utility name: text-ice, bg-ice …
+   Primary buttons: coral fill with NAVY text (never white on coral).
+   Fonts: Space Grotesk (headings, labels, numbers: font-heading) · Inter (body,
+   font-sans), loaded with next/font in app/layout.tsx.
    For emails, canvas and other places without CSS, use BRAND.colors (lib/brand.ts).
    ─────────────────────────────────────────────────────────────────────────── */
 @theme static {
-  --color-brand-coral: #FF4D5A;
-  --color-brand-coral-hover: #E63B48;
-  --color-brand-navy: #141C3A;
-  --color-brand-slate: #2A3358;
-  --color-brand-mist: #E3E6F5;
-  --color-brand-white: #FFFFFF;
-  --color-page: #050914;
-  --color-panel: #0A1124;
-  --color-panel-raised: #101B36;
-  --color-ice: #A8D8FF;
+  --color-brand-coral: var(--bs-coral);
+  /* Hover shade of coral for buttons (coral mixed 10% towards black). */
+  --color-brand-coral-hover: color-mix(in oklab, var(--bs-coral) 90%, black);
+  --color-brand-navy: var(--bs-navy);
+  --color-brand-slate: var(--bs-slate);
+  --color-brand-mist: var(--bs-mist);
+  --color-brand-white: var(--bs-white);
+  --color-page: var(--bs-night);
+  --color-panel: var(--bs-night-raised);
+  /* Raised panel: night-raised lifted slightly towards slate. */
+  --color-panel-raised: color-mix(in oklab, var(--bs-night-raised) 80%, var(--bs-slate));
+  --color-ice: var(--bs-sky);
 
   --font-sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-heading: var(--font-montserrat), system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: var(--font-montserrat), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: var(--font-space-grotesk), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 :root {
@@ -231,7 +237,7 @@ body {
 .button.is-chamfer.is-grad,
 .is-grad {
   background: var(--color-brand-coral) !important;
-  color: var(--color-brand-white) !important;
+  color: var(--color-brand-navy) !important;
   border: none;
   box-shadow: 0 8px 24px rgba(255, 77, 90, 0.35);
   transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
@@ -469,4 +475,38 @@ header.site-floating-nav {
     align-self: flex-start !important;
     z-index: 20 !important;
   }
+}
+
+/* Printing a certificate from the popup: print only the certificate, on A4 landscape. */
+@media print {
+  body:has(.certificate-print-area) * {
+    visibility: hidden;
+  }
+  .certificate-print-area,
+  .certificate-print-area * {
+    visibility: visible;
+  }
+  .certificate-print-area {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+  }
+}
+
+/* Decorative "01" pattern from the brand kit (13-Pattern) for empty states and hero panels.
+   Low contrast; never use it behind the logo itself. */
+.brand-pattern {
+  position: relative;
+  isolation: isolate;
+}
+.brand-pattern::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: url('/brand/13-Pattern/pattern-navy-tile.svg');
+  background-size: 240px 240px;
+  opacity: 0.22;
+  pointer-events: none;
 }

@@ -46,7 +46,7 @@ export default async function AdminLayout({
       <header className="min-h-16 border-b border-ice/15 bg-page/90 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between sticky top-0 z-50">
         <div className="flex items-center gap-4 min-w-0">
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <HeaderLogo tone="for-dark-bg" height={41} />
+            <HeaderLogo tone="for-dark-bg" />
           </Link>
           <div className="hidden sm:block h-4 w-px bg-ice/20" />
           <div className="hidden sm:flex items-center gap-2">
@@ -60,9 +60,9 @@ export default async function AdminLayout({
         <div className="flex items-center gap-3 shrink-0">
           <Link
             href="/admin/courses/new"
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-xs shadow-lg shadow-brand-coral/20 transition-all"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-lg shadow-brand-coral/20 transition-all"
           >
-            <PlusCircle size={14} /> <span className="hidden sm:inline">Create Course</span>
+            <PlusCircle size={14} /> <span className="hidden sm:inline">Create course</span>
           </Link>
           <div className="h-4 w-px bg-ice/20" />
           <AdminLogoutBtn adminName={activeAdminName} />

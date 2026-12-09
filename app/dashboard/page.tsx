@@ -76,19 +76,19 @@ export default async function StudentDashboardPage() {
               {hasEnrollments ? (
                 <Link
                   href={`/courses/${enrolledCourses[0]?.slug}/learn`}
-                  className="is-chamfer inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-sm transition-colors"
+                  className="is-chamfer inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-sm transition-colors"
                 >
                   <PlayCircle size={18} />
-                  Resume Learning
+                  Resume learning
                   <ArrowRight size={16} />
                 </Link>
               ) : (
                 <Link
                   href="/courses"
-                  className="is-chamfer inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-sm transition-colors"
+                  className="is-chamfer inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-sm transition-colors"
                 >
                   <BookOpen size={18} />
-                  Explore Courses
+                  Explore courses
                   <ArrowRight size={16} />
                 </Link>
               )}
@@ -127,7 +127,7 @@ export default async function StudentDashboardPage() {
             <div className="space-y-5">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-2xl font-bold text-white tracking-tight">My Enrolled Courses</h2>
+                  <h2 className="text-2xl font-bold text-white tracking-tight">My enrolled courses</h2>
                   <p className="text-xs text-white/65">Manage your active learning modules</p>
                 </div>
                 <Link href="/courses" className="text-xs text-ice hover:text-white font-semibold transition-colors">
@@ -186,7 +186,7 @@ export default async function StudentDashboardPage() {
                                 href={`/courses/${course.slug}/learn`}
                                 className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-coral hover:text-white transition-colors"
                               >
-                                Start Learning
+                                Start learning
                                 <ArrowRight size={14} />
                               </Link>
                             </div>
@@ -202,17 +202,17 @@ export default async function StudentDashboardPage() {
                     <BookOpen size={32} />
                   </div>
                   <div className="space-y-1 max-w-md mx-auto">
-                    <h3 className="text-xl font-bold text-white">No Enrolled Courses Yet</h3>
+                    <h3 className="text-xl font-bold text-white">No enrolled courses yet</h3>
                     <p className="text-xs text-white/70 leading-relaxed">
                       You haven&apos;t enrolled in any courses. Explore our curated tech catalog to start your learning path.
                     </p>
                   </div>
                   <Link
                     href="/courses"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white font-bold text-sm transition-all shadow-lg shadow-brand-coral/25"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-sm transition-all shadow-lg shadow-brand-coral/25"
                   >
                     <Search size={16} />
-                    Explore Courses
+                    Explore courses
                   </Link>
                 </div>
               )}
@@ -228,9 +228,9 @@ export default async function StudentDashboardPage() {
                 </div>
                 <Link
                   href="/courses/ultimate-nextjs-guide"
-                  className="px-4 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-white text-xs font-bold transition-colors shrink-0 text-center shadow-md shadow-brand-coral/25"
+                  className="px-4 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-xs font-bold transition-colors shrink-0 text-center shadow-md shadow-brand-coral/25"
                 >
-                  View Details
+                  View details
                 </Link>
               </div>
             </div>
@@ -243,7 +243,7 @@ export default async function StudentDashboardPage() {
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-bold text-white flex items-center gap-2">
                   <TrendingUp size={18} className="text-ice" />
-                  Weekly Target
+                  Weekly target
                 </h3>
                 <span className="text-xs font-semibold text-white/70">{hasEnrollments ? '2 / 7 Hours' : '0 / 7 Hours'}</span>
               </div>
@@ -270,7 +270,7 @@ export default async function StudentDashboardPage() {
             <div className="rounded-2xl border border-ice/20 bg-panel p-6 backdrop-blur-md space-y-4">
               <h3 className="text-base font-bold text-white flex items-center gap-2">
                 <Calendar size={18} className="text-ice" />
-                Live Office Hours
+                Live office hours
               </h3>
 
               <div className="space-y-3">
