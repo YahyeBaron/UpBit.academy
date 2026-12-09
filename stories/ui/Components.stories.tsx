@@ -97,8 +97,7 @@ export const Rows: Story = {
   ),
 };
 
-export const Marks: Story = {
-  render: () => {
+function MarksDemo() {
     const [level, setLevel] = useState('all');
     return (
       <div className="flex flex-col gap-6">
@@ -130,11 +129,11 @@ export const Marks: Story = {
         </div>
       </div>
     );
-  },
-};
+}
 
-export const ModalDialog: Story = {
-  render: () => {
+export const Marks: Story = { render: () => <MarksDemo /> };
+
+function ModalDemo() {
     const [open, setOpen] = useState(false);
     return (
       <>
@@ -154,5 +153,6 @@ export const ModalDialog: Story = {
         </Modal>
       </>
     );
-  },
-};
+}
+
+export const ModalDialog: Story = { render: () => <ModalDemo /> };
