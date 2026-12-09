@@ -100,10 +100,10 @@ export default async function StudentDashboardPage() {
         {/* 2. Key Metrics Bar */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
-            { label: 'Enrolled Courses', value: enrolledCourses.length, sub: hasEnrollments ? `${enrolledCourses.length} Active` : '0 Enrolled', icon: BookOpen, iconColor: 'text-ice' },
-            { label: 'Completed Courses', value: userEnrollments.filter(e => e.progress === 100).length, sub: '0 Certificates', icon: CheckCircle2, iconColor: 'text-ice' },
-            { label: 'Learning Streak', value: `${streak} Day${streak > 1 ? 's' : ''}`, sub: 'Daily active student', icon: Flame, iconColor: 'text-brand-coral' },
-            { label: 'Total Experience XP', value: `${totalXP} XP`, sub: '+50 XP for joining', icon: Trophy, iconColor: 'text-ice' },
+            { label: 'Enrolled courses', value: enrolledCourses.length, sub: hasEnrollments ? `${enrolledCourses.length} Active` : '0 Enrolled', icon: BookOpen, iconColor: 'text-ice' },
+            { label: 'Completed courses', value: userEnrollments.filter(e => e.progress === 100).length, sub: '0 Certificates', icon: CheckCircle2, iconColor: 'text-ice' },
+            { label: 'Learning streak', value: `${streak} Day${streak > 1 ? 's' : ''}`, sub: 'Daily active student', icon: Flame, iconColor: 'text-brand-coral' },
+            { label: 'Total XP', value: `${totalXP} XP`, sub: '+50 XP for joining', icon: Trophy, iconColor: 'text-ice' },
           ].map((stat, i) => {
             const Icon = stat.icon;
             return (
@@ -172,7 +172,7 @@ export default async function StudentDashboardPage() {
 
                             <div className="space-y-1.5">
                               <div className="flex items-center justify-between text-xs">
-                                <span className="text-white/65 font-medium font-sans">Course Progress</span>
+                                <span className="text-white/65 font-medium font-sans">Course progress</span>
                                 <span className="font-bold text-ice">{progressPct}%</span>
                               </div>
                               <div className="h-2 w-full bg-page rounded-full overflow-hidden border border-ice/15">
@@ -225,7 +225,7 @@ export default async function StudentDashboardPage() {
             <div className="rounded-2xl border border-ice/20 bg-panel p-6 backdrop-blur-md">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <span className="text-[10px] font-extrabold uppercase text-ice tracking-wider">Recommended Starter Course</span>
+                  <span className="text-[10px] font-extrabold uppercase text-ice tracking-wider">Recommended starter course</span>
                   <h3 className="text-lg font-bold text-white">The Ultimate Next.js 15 Guide</h3>
                   <p className="text-xs text-white/70">Master Server Components, App Router, Dynamic Data Fetching, and Prisma.</p>
                 </div>

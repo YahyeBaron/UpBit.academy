@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Course } from '@/lib/data';
 import { getCourseImageUrl } from '@/lib/course-image';
 import { courseDuration } from '@/lib/course-stats';
+import { COURSE_CATEGORIES } from '@/lib/course-categories';
 import CurriculumSection from '@/components/curriculum-section';
 import {
   Search,
@@ -88,13 +89,13 @@ export default function CoursesCatalogClient({
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-ice/30 bg-ice/15 text-xs text-ice font-semibold mb-6">
             <span className="w-2 h-2 rounded-full bg-brand-coral animate-pulse" />
-            BitScholar Academy Full Curriculum &amp; Learning Tracks
+            BitScholar Academy curriculum &amp; learning tracks
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold font-heading text-white tracking-tight mb-4">
-            Master Production-Ready{' '}
+            Master production-ready{' '}
             <span className="text-ice">
-              AI &amp; Engineering Skills
+              AI &amp; engineering skills
             </span>
           </h1>
 
@@ -124,7 +125,7 @@ export default function CoursesCatalogClient({
               }`}
             >
               <Compass size={16} />
-              <span>Interactive 12-Month RoadMap</span>
+              <span>Interactive 12-month roadmap</span>
               <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-white text-page">
                 New
               </span>
@@ -149,7 +150,7 @@ export default function CoursesCatalogClient({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search courses by title, topic, or keyword..."
-                className="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-panel border border-ice/25 text-white placeholder-white/45 text-sm focus:outline-none focus:border-ice shadow-xl transition-all"
+                className="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-panel border border-ice/25 text-white placeholder-white/45 text-sm focus:border-ice shadow-xl transition-all"
               />
               {searchQuery && (
                 <button
@@ -165,18 +166,15 @@ export default function CoursesCatalogClient({
             <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 pb-6 border-b border-ice/15">
               <div className="flex flex-wrap items-center gap-2">
                 {[
-                  { id: 'all', label: 'All Categories' },
-                  { id: 'frontend', label: 'Frontend & Next.js' },
-                  { id: '3d', label: '3D & Animations' },
-                  { id: 'saas', label: 'SaaS & Backend' },
-                  { id: 'career', label: 'Career & AI' },
+                  { id: 'all', label: 'All categories' },
+                  ...COURSE_CATEGORIES,
                 ].map((cat) => {
                   const isActive = selectedCategory === cat.id;
                   return (
                     <button
                       key={cat.id}
                       onClick={() => setSelectedCategory(cat.id)}
-                      className={`px-4 py-2 rounded-xl text-xs font-bold font-heading transition-all duration-200 cursor-pointer ${
+                      className={`min-h-11 px-4 py-2 rounded-xl text-xs font-bold font-heading transition-all duration-200 cursor-pointer ${
                         isActive
                           ? 'bg-brand-coral text-brand-navy shadow-lg shadow-brand-coral/25'
                           : 'bg-panel text-white/75 hover:text-white border border-ice/20'
@@ -192,9 +190,9 @@ export default function CoursesCatalogClient({
                 <select
                   value={selectedLevel}
                   onChange={(e) => setSelectedLevel(e.target.value)}
-                  className="bg-panel border border-ice/25 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:border-ice"
+                  className="min-h-11 bg-panel border border-ice/25 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:border-ice"
                 >
-                  <option value="all" className="bg-page text-white">All Levels</option>
+                  <option value="all" className="bg-page text-white">All levels</option>
                   <option value="Beginner" className="bg-page text-white">Beginner</option>
                   <option value="Intermediate" className="bg-page text-white">Intermediate</option>
                   <option value="Advanced" className="bg-page text-white">Advanced</option>
@@ -203,7 +201,7 @@ export default function CoursesCatalogClient({
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                  className="bg-panel border border-ice/25 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:border-ice"
+                  className="min-h-11 bg-panel border border-ice/25 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:border-ice"
                 >
                   <option value="order" className="bg-page text-white">Course order</option>
                   <option value="price-low" className="bg-page text-white">Price: low to high</option>
@@ -213,14 +211,14 @@ export default function CoursesCatalogClient({
                 <div className="flex items-center bg-panel border border-ice/25 rounded-xl p-1">
                   <button
                     onClick={() => setViewMode('grid')}
-                    className={`p-1.5 rounded-lg transition-colors cursor-pointer ${viewMode === 'grid' ? 'bg-brand-coral text-brand-navy' : 'text-white/65 hover:text-white'}`}
+                    className={`hit-44 p-1.5 rounded-lg transition-colors cursor-pointer ${viewMode === 'grid' ? 'bg-brand-coral text-brand-navy' : 'text-white/65 hover:text-white'}`}
                     aria-label="Grid view"
                   >
                     <LayoutGrid size={16} />
                   </button>
                   <button
                     onClick={() => setViewMode('list')}
-                    className={`p-1.5 rounded-lg transition-colors cursor-pointer ${viewMode === 'list' ? 'bg-brand-coral text-brand-navy' : 'text-white/65 hover:text-white'}`}
+                    className={`hit-44 p-1.5 rounded-lg transition-colors cursor-pointer ${viewMode === 'list' ? 'bg-brand-coral text-brand-navy' : 'text-white/65 hover:text-white'}`}
                     aria-label="List view"
                   >
                     <List size={16} />
@@ -238,7 +236,7 @@ export default function CoursesCatalogClient({
             {filteredCourses.length === 0 ? (
               <div className="brand-pattern text-center py-20 bg-panel rounded-3xl border border-ice/20 px-4">
                 <Filter size={48} className="mx-auto text-ice/50 mb-4" />
-                <h3 className="text-xl font-bold font-heading text-white mb-2">No courses match your criteria</h3>
+                <h2 className="text-xl font-bold font-heading text-white mb-2">No courses match your criteria</h2>
                 <p className="text-white/65 text-xs mb-6">Try clearing your filters or searching for something else.</p>
                 <button
                   onClick={() => {
@@ -315,9 +313,9 @@ function UnifiedCourseCard({ course }: { course: Course }) {
           </div>
         )}
 
-        <h3 className="font-heading text-lg font-bold text-white leading-snug mb-2 group-hover:text-ice transition-colors">
+        <h2 className="font-heading text-lg font-bold text-white leading-snug mb-2 group-hover:text-ice transition-colors">
           {course.title}
-        </h3>
+        </h2>
         <p className="text-sm text-white/70 line-clamp-2 mb-4 leading-relaxed">
           {course.tagline || course.description}
         </p>
@@ -370,9 +368,9 @@ function UnifiedListCard({ course }: { course: Course }) {
             )}
           </div>
 
-          <h3 className="text-base sm:text-lg font-bold font-heading text-white group-hover:text-ice transition-colors truncate">
+          <h2 className="text-base sm:text-lg font-bold font-heading text-white group-hover:text-ice transition-colors truncate">
             {course.title}
-          </h3>
+          </h2>
 
           <p className="text-xs sm:text-sm text-white/70 line-clamp-2">
             {course.tagline || course.description}

@@ -159,7 +159,7 @@ function VerifyContent() {
               <span className="text-ice">{receipt.sid}</span>
             </div>
             <div className="flex justify-between text-white/65">
-              <span>Payment Method:</span>
+              <span>Payment method:</span>
               <span className="text-white">{receipt.paymentType}</span>
             </div>
             {receipt.account !== '—' && (
@@ -170,7 +170,7 @@ function VerifyContent() {
             )}
             {receipt.amount !== '—' && (
               <div className="flex justify-between text-white/65 border-t border-ice/15 pt-2">
-                <span>Amount Paid:</span>
+                <span>Amount paid:</span>
                 <span className="text-ice font-bold">${receipt.amount} USD</span>
               </div>
             )}

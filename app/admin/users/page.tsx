@@ -28,7 +28,7 @@ interface User {
 
 const ROLES = ['student', 'INSTRUCTOR', 'ADMIN'];
 const ROLE_COLORS: Record<string, string> = {
-  student: 'bg-white/20/10 text-white/75 border-white/25/20',
+  student: 'bg-white/10 text-white/75 border-white/20',
   INSTRUCTOR: 'bg-ice/10 text-ice border-ice/20',
   ADMIN: 'bg-brand-coral/10 text-brand-coral border-brand-coral/20',
 };
@@ -154,13 +154,13 @@ export default function AdminUsersPage() {
             placeholder="Search by name or email…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-ice/50 transition-all"
+            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm placeholder-gray-500 focus:border-ice/50 transition-all"
           />
         </div>
         <select
           value={roleFilter}
           onChange={(e) => setRoleFilter(e.target.value)}
-          className="px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50 cursor-pointer"
+          className="px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm focus:border-ice/50 cursor-pointer"
         >
           <option value="">All Roles</option>
           <option value="student">Students</option>

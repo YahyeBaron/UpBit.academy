@@ -195,7 +195,7 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
       });
       setLogs(capturedLogs.length ? capturedLogs : ['// Code executed with no console output']);
     } catch (err: any) {
-      setError(err?.message || 'Syntax/Runtime Error');
+      setError(err?.message || 'Syntax/Runtime error');
     } finally {
       setExecuting(false);
     }
@@ -235,7 +235,7 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
           <select
             value={selectedPreset}
             onChange={(e) => handlePresetSelect(e.target.value)}
-            className="px-3 py-1.5 rounded-lg bg-panel border border-ice/25 text-xs font-semibold text-white focus:outline-none focus:border-ice cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-panel border border-ice/25 text-xs font-semibold text-white focus:border-ice cursor-pointer"
           >
             {DEFAULT_PRESETS.map((p) => (
               <option key={p.id} value={p.id} className="bg-page text-white">
@@ -272,7 +272,7 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
           <button
             onClick={resetCode}
             className="p-2 rounded-lg bg-panel hover:bg-panel-raised text-white/70 hover:text-white transition-colors"
-            title="Reset Code"
+            title="Reset code"
           >
             <RotateCcw size={14} />
           </button>
@@ -280,7 +280,7 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
           <button
             onClick={copyCode}
             className="p-2 rounded-lg bg-panel hover:bg-panel-raised text-white/70 hover:text-white transition-colors"
-            title="Copy Snippet"
+            title="Copy snippet"
           >
             {copied ? <Check size={14} className="text-ice" /> : <Copy size={14} />}
           </button>
@@ -309,7 +309,7 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
               value={code}
               onChange={(e) => setCode(e.target.value)}
               spellCheck={false}
-              className="w-full h-full min-h-[320px] bg-transparent text-ice font-mono text-xs leading-relaxed focus:outline-none resize-none selection:bg-ice/30"
+              className="w-full h-full min-h-[320px] bg-transparent text-ice font-mono text-xs leading-relaxed resize-none selection:bg-ice/30"
             />
           </div>
         </div>
@@ -339,7 +339,7 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
             {language === 'html' && (viewMode === 'preview' || viewMode === 'split') ? (
               <iframe
                 ref={iframeRef}
-                title="Live HTML Preview"
+                title="Live HTML preview"
                 className="w-full h-full min-h-[300px] rounded-xl bg-white border border-ice/20"
                 sandbox="allow-scripts"
               />
@@ -349,7 +349,7 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
                   <div className="p-3 rounded-xl bg-brand-coral/15 border border-brand-coral/35 text-brand-coral flex items-start gap-2 text-xs">
                     <AlertCircle size={15} className="shrink-0 mt-0.5" />
                     <div>
-                      <strong className="block font-bold">Runtime Error</strong>
+                      <strong className="block font-bold">Runtime error</strong>
                       <span className="font-mono">{error}</span>
                     </div>
                   </div>

@@ -146,7 +146,7 @@ function CheckoutContent() {
         setAppliedCouponInfo(infoText);
       }
     } catch {
-      setCouponError('Error validating promo code. Please try again.');
+      setCouponError("We couldn't check that code because the connection dropped. Check your internet and try again.");
       setCouponApplied(false);
       setDiscount(0);
       setAppliedCouponInfo('');
@@ -192,10 +192,10 @@ function CheckoutContent() {
           router.push(`/courses/${selectedCourse.slug}/learn`);
           return;
         } else {
-          alert(data?.error || 'Could not complete free enrollment.');
+          alert(data?.error || "Your free enrollment didn't go through, so you're not enrolled yet. Try again, and contact us if it keeps failing.");
         }
       } catch {
-        alert('Network error completing free enrollment. Please try again.');
+        alert("We couldn't reach our server, so you're not enrolled yet. Check your internet and try again.");
       } finally {
         setIsLoading(false);
       }
@@ -216,10 +216,10 @@ function CheckoutContent() {
       if (data?.success && data?.redirectUrl) {
         window.location.href = data.redirectUrl;
       } else {
-        alert(data?.error || 'Could not start checkout. Please try again.');
+        alert(data?.error || "The payment page didn't open, so nothing was charged. Try again in a minute.");
       }
     } catch {
-      alert('Network error. Please try again.');
+      alert("We couldn't reach our server, so the payment page didn't open and nothing was charged. Check your internet and try again.");
     } finally {
       setIsLoading(false);
     }
@@ -317,7 +317,7 @@ function CheckoutContent() {
           <div className="mb-6 p-4 rounded-2xl bg-brand-coral/15 border border-brand-coral/35 flex items-center gap-3 text-xs text-white">
             <AlertCircle size={18} className="text-brand-coral shrink-0" />
             <div>
-              <p className="font-bold text-white">Payment Not Completed</p>
+              <p className="font-bold text-white">Payment not completed</p>
               <p className="text-[11px] text-white/75">Your previous transaction was cancelled or not completed. You can retry below.</p>
             </div>
           </div>
@@ -348,7 +348,7 @@ function CheckoutContent() {
                 <UserCheck size={14} className="text-ice" />
               </div>
               <div className="min-w-0">
-                <span className="text-[10px] uppercase font-bold tracking-wider text-white/60 block">Enrolling As</span>
+                <span className="text-[10px] uppercase font-bold tracking-wider text-white/60 block">Enrolling as</span>
                 <span className="font-semibold text-white truncate block">
                   {user?.primaryEmailAddress?.emailAddress || user?.fullName || 'Active Learner'}
                 </span>
@@ -425,8 +425,8 @@ function CheckoutContent() {
                   type="text"
                   value={coupon}
                   onChange={(e) => setCoupon(e.target.value.toUpperCase())}
-                  placeholder="ENTER CODE"
-                  className="flex-1 min-w-0 bg-page border border-ice/25 rounded-xl px-3.5 py-2.5 text-xs text-white uppercase font-mono tracking-wider focus:outline-none focus:border-ice transition-colors"
+                  placeholder="Enter code"
+                  className="flex-1 min-w-0 bg-page border border-ice/25 rounded-xl px-3.5 py-2.5 text-xs text-white uppercase font-mono tracking-wider focus:border-ice transition-colors"
                   disabled={couponApplied}
                 />
                 {couponApplied ? (
@@ -467,7 +467,7 @@ function CheckoutContent() {
 
             <div className="space-y-2 pt-3 border-t border-ice/15 text-xs">
               <div className="flex justify-between text-white/70">
-                <span>Course Price</span>
+                <span>Course price</span>
                 <span className="text-white font-medium">
                   {priceLoading ? (
                     <span className="inline-block w-12 h-3.5 bg-white/10 rounded animate-pulse" />
@@ -478,16 +478,16 @@ function CheckoutContent() {
               </div>
               {discount > 0 && (
                 <div className="flex justify-between text-ice font-medium">
-                  <span>Discount Applied</span>
+                  <span>Discount applied</span>
                   <span>-${discount.toFixed(2)}</span>
                 </div>
               )}
               <div className="flex justify-between text-white/70">
-                <span>Processing Fee</span>
+                <span>Processing fee</span>
                 <span className="text-ice font-medium">Free</span>
               </div>
               <div className="flex justify-between font-bold text-sm text-white pt-2.5 border-t border-ice/15">
-                <span>Total Amount</span>
+                <span>Total</span>
                 <span className="text-lg text-ice font-extrabold font-mono">
                   {priceLoading ? (
                     <span className="inline-block w-14 h-5 bg-white/10 rounded animate-pulse" />
@@ -523,31 +523,37 @@ function CheckoutContent() {
               ) : (
                 <>
                   <ShieldCheck size={18} />
-                  {finalPrice === 0 ? 'Enroll for Free Now' : `Pay $${finalPrice.toFixed(2)} & Start Learning`}
+                  {finalPrice === 0 ? 'Enroll for free' : `Pay $${finalPrice.toFixed(2)} and start learning`}
                   <ArrowRight size={16} />
                 </>
               )}
             </button>
 
             <div className="flex flex-wrap items-center justify-center gap-3 text-[10px] text-white/55 pt-1">
-              <span className="flex items-center gap-1"><ShieldCheck size={11} /> 30-Day Guarantee</span>
+              {finalPrice > 0 && (
+                <>
+                  <span className="flex items-center gap-1"><ShieldCheck size={11} /> 30-day guarantee</span>
+                  <span>•</span>
+                </>
+              )}
+              <span className="flex items-center gap-1"><Lock size={11} /> Encrypted connection</span>
               <span>•</span>
-              <span className="flex items-center gap-1"><Lock size={11} /> 256-Bit Encryption</span>
-              <span>•</span>
-              <span>Lifetime Access</span>
+              <span>Lifetime access</span>
             </div>
           </div>
         </div>
 
-        <div className="mt-5 p-4 rounded-2xl border border-ice/20 bg-panel flex items-center gap-3 text-xs text-white/70">
-          <div className="w-8 h-8 rounded-xl bg-ice/15 border border-ice/30 flex items-center justify-center shrink-0">
-            <ShieldCheck size={16} className="text-ice" />
+        {finalPrice > 0 && (
+          <div className="mt-5 p-4 rounded-2xl border border-ice/20 bg-panel flex items-center gap-3 text-xs text-white/70">
+            <div className="w-8 h-8 rounded-xl bg-ice/15 border border-ice/30 flex items-center justify-center shrink-0">
+              <ShieldCheck size={16} className="text-ice" />
+            </div>
+            <div>
+              <span className="font-semibold text-white block">30-day money-back guarantee</span>
+              <span className="text-xs text-white/65">Not satisfied? Get a full refund within 30 days.</span>
+            </div>
           </div>
-          <div>
-            <span className="font-semibold text-white block">100% Risk-Free Guarantee</span>
-            <span className="text-[11px] text-white/65">Not satisfied? Get a full refund within 30 days. No questions asked.</span>
-          </div>
-        </div>
+        )}
       </div>
     </section>
   );

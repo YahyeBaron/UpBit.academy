@@ -178,13 +178,13 @@ export default function AdminEnrollmentsPage() {
             placeholder="Search by student name, email, or course…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-ice/50 transition-all"
+            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm placeholder-gray-500 focus:border-ice/50 transition-all"
           />
         </div>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50 cursor-pointer"
+          className="px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm focus:border-ice/50 cursor-pointer"
         >
           <option value="">All Statuses</option>
           <option value="COMPLETED">Completed</option>
@@ -208,7 +208,7 @@ export default function AdminEnrollmentsPage() {
                   type="email" required
                   value={form.studentEmail}
                   onChange={(e) => setForm((f) => ({ ...f, studentEmail: e.target.value }))}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-ice/50"
                   placeholder="student@email.com"
                 />
               </div>
@@ -218,7 +218,7 @@ export default function AdminEnrollmentsPage() {
                   type="text" required
                   value={form.courseSlug}
                   onChange={(e) => setForm((f) => ({ ...f, courseSlug: e.target.value }))}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-ice/50"
                   placeholder="e.g. react-complete-guide"
                 />
               </div>
@@ -229,7 +229,7 @@ export default function AdminEnrollmentsPage() {
                     type="number" min="0" step="0.01"
                     value={form.amountPaid}
                     onChange={(e) => setForm((f) => ({ ...f, amountPaid: e.target.value }))}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-ice/50"
                   />
                 </div>
                 <div>
@@ -237,7 +237,7 @@ export default function AdminEnrollmentsPage() {
                   <select
                     value={form.paymentStatus}
                     onChange={(e) => setForm((f) => ({ ...f, paymentStatus: e.target.value }))}
-                    className="w-full px-3 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50 cursor-pointer"
+                    className="w-full px-3 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-ice/50 cursor-pointer"
                   >
                     <option value="COMPLETED">COMPLETED</option>
                     <option value="PENDING">PENDING</option>
@@ -251,7 +251,7 @@ export default function AdminEnrollmentsPage() {
                   type="text"
                   value={form.provider}
                   onChange={(e) => setForm((f) => ({ ...f, provider: e.target.value }))}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-ice/50"
                   placeholder="MANUAL / ZAAD / STRIPE…"
                 />
               </div>

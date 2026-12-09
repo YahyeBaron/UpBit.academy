@@ -247,8 +247,8 @@ export default function CoursePlayerPage() {
       <div className="min-h-screen bg-page flex items-center justify-center p-4">
         <div className="max-w-md w-full text-center space-y-4 p-8 rounded-2xl bg-white/5 border border-brand-coral/20">
           <AlertCircle className="w-12 h-12 text-brand-coral mx-auto" />
-          <h2 className="text-xl font-bold text-white">Something went wrong</h2>
-          <p className="text-sm text-white/60">{errorMessage || 'An unexpected error occurred.'}</p>
+          <h2 className="text-xl font-bold text-white">This course didn&apos;t load</h2>
+          <p className="text-sm text-white/60">{errorMessage || 'Reload the page to try again. Your progress is saved.'}</p>
           <button
             onClick={() => window.location.reload()}
             className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold transition-colors"
@@ -958,7 +958,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                 {course.nextCourseSlug ? (
                   <>
                     <p className="text-sm font-bold text-white leading-snug">
-                      {nextCourseData?.title || 'Next Course in Learning Track'}
+                      {nextCourseData?.title || 'Next course in this track'}
                     </p>
                     <div className="pt-1 flex flex-col gap-2">
                       <Link
@@ -972,7 +972,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                         href="/roadmap"
                         className="text-[11px] text-center text-ice hover:text-ice transition-colors"
                       >
-                        View Entire RoadMap →
+                        View the whole roadmap →
                       </Link>
                     </div>
                   </>
@@ -1258,7 +1258,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                 [
                   { id: 'overview', label: 'Overview', icon: BookOpen },
                   { id: 'notes', label: `Notes (${notes.length})`, icon: FileText },
-                  { id: 'sandbox', label: 'Code Sandbox', icon: Code2 },
+                  { id: 'sandbox', label: 'Code sandbox', icon: Code2 },
                   { id: 'resources', label: 'Resources', icon: Download },
                   { id: 'discussion', label: `Q&A (${threads.length})`, icon: MessageSquare },
                 ] as const
@@ -1331,10 +1331,10 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                     onChange={(e) => { setNoteInput(e.target.value); noteDraftRef.current = e.target.value; }}
                     placeholder="Write a personal note for this moment in the video…"
                     maxLength={5000}
-                    className="w-full p-3.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice transition-colors resize-none"
+                    className="w-full p-3.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:border-ice transition-colors resize-none"
                   />
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] text-white/40">{noteInput.length}/5000</span>
+                    <span className="text-[10px] text-white/50">{noteInput.length}/5000</span>
                     <button
                       id="btn-save-note"
                       onClick={saveNote}
@@ -1386,7 +1386,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                               onChange={(e) => setEditingNoteContent(e.target.value)}
                               maxLength={5000}
                               autoFocus
-                              className="w-full p-2.5 rounded-lg bg-white/5 border border-ice/40 text-xs text-white focus:outline-none resize-none"
+                              className="w-full p-2.5 rounded-lg bg-white/5 border border-ice/40 text-xs text-white resize-none"
                             />
                             <div className="flex items-center gap-2">
                               <button
@@ -1495,7 +1495,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                     onChange={(e) => setNewThreadTitle(e.target.value)}
                     placeholder="Question title…"
                     maxLength={200}
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:border-ice transition-colors"
                   />
                   <div className="flex gap-3">
                     <textarea
@@ -1505,7 +1505,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                       placeholder="Ask a question about this lesson…"
                       rows={2}
                       maxLength={5000}
-                      className="flex-1 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice transition-colors resize-none"
+                      className="flex-1 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:border-ice transition-colors resize-none"
                     />
                     <button
                       id="btn-post-thread"
@@ -1585,7 +1585,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                 href="/roadmap"
                 className="text-[10px] font-bold text-ice hover:text-ice px-2 py-0.5 rounded bg-ice/15 border border-ice/20 shrink-0 transition-colors"
               >
-                RoadMap
+                Roadmap
               </Link>
             </div>
           )}
@@ -1628,7 +1628,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                             <div className="flex items-center gap-2.5 min-w-0">
                               {isDone
                                 ? <CheckCircle size={15} className="text-ice shrink-0" />
-                                : <Circle size={15} className={`shrink-0 ${isCurrent ? 'text-ice' : 'text-white/40'}`} />
+                                : <Circle size={15} className={`shrink-0 ${isCurrent ? 'text-ice' : 'text-white/50'}`} />
                               }
                               <div className="min-w-0">
                                 <span className={`text-xs block truncate ${isCurrent ? 'text-white font-semibold' : isDone ? 'text-white/60' : 'text-white/75'}`}>
@@ -1756,10 +1756,10 @@ function ThreadCard({
           <h4 className="text-xs font-bold text-white flex items-center gap-2">
             {thread.title}
             {thread.user.role === 'INSTRUCTOR' && (
-              <span className="text-[9px] px-1.5 py-0.2 rounded bg-ice/20 text-ice font-mono">Instructor</span>
+              <span className="text-xs px-1.5 py-0.5 rounded bg-ice/20 text-ice font-mono">Instructor</span>
             )}
             {thread.user.role === 'ADMIN' && (
-              <span className="text-[9px] px-1.5 py-0.2 rounded bg-ice/20 text-ice font-mono">Admin</span>
+              <span className="text-xs px-1.5 py-0.5 rounded bg-ice/20 text-ice font-mono">Admin</span>
             )}
           </h4>
           <div className="flex items-center gap-1.5 shrink-0">
@@ -1794,10 +1794,10 @@ function ThreadCard({
                 <div className="flex items-center gap-1.5 text-[10px] text-white/50">
                   <span className="font-semibold text-white/60">{reply.user.name}</span>
                   {reply.user.role === 'INSTRUCTOR' && (
-                    <span className="text-[9px] px-1 py-0.1 rounded bg-ice/20 text-ice font-mono">Instructor</span>
+                    <span className="text-xs px-1.5 py-0.5 rounded bg-ice/20 text-ice font-mono">Instructor</span>
                   )}
                   {reply.user.role === 'ADMIN' && (
-                    <span className="text-[9px] px-1 py-0.1 rounded bg-ice/20 text-ice font-mono">Admin</span>
+                    <span className="text-xs px-1.5 py-0.5 rounded bg-ice/20 text-ice font-mono">Admin</span>
                   )}
                   <span>•</span>
                   <span>{formatRelativeTime(reply.createdAt)}</span>
@@ -1827,7 +1827,7 @@ function ThreadCard({
                 onChange={(e) => setReplyContent(e.target.value)}
                 placeholder="Write a reply…"
                 maxLength={2000}
-                className="flex-1 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice"
+                className="flex-1 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:border-ice"
               />
               <button
                 type="submit"
@@ -1927,7 +1927,7 @@ function StudentQuizPlayer({
     return (
       <div className="flex flex-col items-center justify-center h-full text-xs text-white/50 space-y-2">
         <Loader2 size={20} className="animate-spin text-ice" />
-        <p>Loading Quiz…</p>
+        <p>Loading quiz…</p>
       </div>
     );
   }

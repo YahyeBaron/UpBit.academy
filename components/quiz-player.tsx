@@ -55,7 +55,7 @@ export default function QuizPlayer({
       setResult({ score: data.score, passed: data.passed });
       if (onComplete) onComplete(data.score, data.passed);
     } catch {
-      alert('Failed to submit quiz. Please try again.');
+      alert("Your answers weren't saved because the connection dropped. Keep this page open and submit again.");
     } finally {
       setSubmitting(false);
     }

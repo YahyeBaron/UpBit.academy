@@ -12,9 +12,9 @@ export async function GET(req: NextRequest) {
     return new NextResponse(
       `<!DOCTYPE html>
       <html lang="en">
-        <head><title>Invalid Unsubscribe Link</title></head>
+        <head><title>Invalid unsubscribe link</title></head>
         <body style="font-family: sans-serif; background: #040711; color: #fff; text-align: center; padding: 60px 20px;">
-          <h1 style="color: #ef4444;">Invalid or Missing Unsubscribe Token</h1>
+          <h1 style="color: #ef4444;">This unsubscribe link is missing its token</h1>
           <p style="color: #9ca3af;">The link you followed is incomplete or invalid.</p>
         </body>
       </html>`,
@@ -28,9 +28,9 @@ export async function GET(req: NextRequest) {
     return new NextResponse(
       `<!DOCTYPE html>
       <html lang="en">
-        <head><title>Invalid Token</title></head>
+        <head><title>Invalid token</title></head>
         <body style="font-family: sans-serif; background: #040711; color: #fff; text-align: center; padding: 60px 20px;">
-          <h1 style="color: #ef4444;">Security Verification Failed</h1>
+          <h1 style="color: #ef4444;">Security check failed</h1>
           <p style="color: #9ca3af;">This unsubscribe link could not be verified.</p>
         </body>
       </html>`,
@@ -48,7 +48,7 @@ export async function GET(req: NextRequest) {
       `<!DOCTYPE html>
       <html lang="en">
         <head>
-          <title>Unsubscribed Successfully</title>
+          <title>You're unsubscribed</title>
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
         </head>
         <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #040711; color: #fff; margin: 0; padding: 60px 20px;">

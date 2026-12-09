@@ -145,7 +145,7 @@ export default function ProfileSettingsPage() {
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full pl-11 pr-4 py-3 rounded-xl bg-page border border-ice/25 text-white text-sm focus:outline-none focus:border-ice transition-colors"
+                  className="w-full pl-11 pr-4 py-3 rounded-xl bg-page border border-ice/25 text-white text-sm focus:border-ice transition-colors"
                 />
               </div>
             </div>
@@ -160,7 +160,7 @@ export default function ProfileSettingsPage() {
                 disabled
                 className="w-full px-4 py-3 rounded-xl bg-page border border-ice/15 text-white/60 text-sm cursor-not-allowed opacity-75"
               />
-              <span className="text-[10px] text-white/55 mt-1 block">Email managed via Clerk Authentication.</span>
+              <span className="text-[10px] text-white/55 mt-1 block">Your email is managed by your sign-in account.</span>
             </div>
           </div>
 

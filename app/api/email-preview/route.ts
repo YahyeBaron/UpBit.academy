@@ -71,7 +71,7 @@ export async function GET(req: NextRequest) {
   const previewNav = `
     <div style="background: #111827; border-bottom: 1px solid #374151; padding: 10px 20px; font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px; display: flex; justify-content: space-between; align-items: center; color: #9ca3af; position: sticky; top: 0; z-index: 1000;">
       <div>
-        <strong style="color: #60a5fa;">Email Previewer</strong>: <span style="color: #f3f4f6;">${rendered.subject}</span>
+        <strong style="color: #60a5fa;">Email preview</strong>: <span style="color: #f3f4f6;">${rendered.subject}</span>
       </div>
       <div style="display: flex; gap: 12px;">
         <a href="?template=welcome" style="color: ${template === 'welcome' ? '#60a5fa' : '#9ca3af'}; text-decoration: none; font-weight: ${template === 'welcome' ? 'bold' : 'normal'};">1. Welcome</a>
@@ -79,7 +79,7 @@ export async function GET(req: NextRequest) {
         <a href="?template=certificate" style="color: ${template === 'certificate' ? '#60a5fa' : '#9ca3af'}; text-decoration: none; font-weight: ${template === 'certificate' ? 'bold' : 'normal'};">3. Certificate</a>
         <a href="?template=alert" style="color: ${template === 'alert' ? '#60a5fa' : '#9ca3af'}; text-decoration: none; font-weight: ${template === 'alert' ? 'bold' : 'normal'};">4. Alert</a>
         <span style="color: #4b5563;">|</span>
-        <a href="?template=${template}&format=text" style="color: #9ca3af; text-decoration: none;">View Plain Text</a>
+        <a href="?template=${template}&format=text" style="color: #9ca3af; text-decoration: none;">View plain text</a>
       </div>
     </div>
   `;

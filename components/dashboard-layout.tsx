@@ -28,8 +28,8 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
 
   const navItems = [
     { href: '/dashboard', label: 'Overview', icon: LayoutDashboard },
-    { href: '/dashboard/my-courses', label: 'My Courses', icon: BookOpen },
-    { href: '/roadmap', label: 'Learning Path', icon: Compass },
+    { href: '/dashboard/my-courses', label: 'My courses', icon: BookOpen },
+    { href: '/roadmap', label: 'Learning path', icon: Compass },
     { href: '/dashboard/achievements', label: 'Achievements', icon: Award },
     { href: '/dashboard/profile', label: 'Profile', icon: UserIcon },
   ];
@@ -47,7 +47,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
             className="md:hidden inline-flex items-center justify-center p-2 rounded-xl border border-ice/25 bg-panel text-white hover:border-ice transition-colors"
-            aria-label="Toggle Dashboard Menu"
+            aria-label="Toggle dashboard menu"
             aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
