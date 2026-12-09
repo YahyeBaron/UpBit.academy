@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Course } from '@/lib/data';
 import { getCourseImageUrl } from '@/lib/course-image';
+import { courseDuration } from '@/lib/course-stats';
 import CurriculumSection from '@/components/curriculum-section';
 import {
   Search,
@@ -31,7 +32,7 @@ export default function CoursesCatalogClient({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedLevel, setSelectedLevel] = useState<string>('all');
-  const [sortBy, setSortBy] = useState<'popular' | 'rating' | 'price-low' | 'price-high'>('popular');
+  const [sortBy, setSortBy] = useState<'order' | 'price-low' | 'price-high'>('order');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
   const handleTabChange = (tab: 'catalog' | 'roadmap') => {
@@ -61,10 +62,16 @@ export default function CoursesCatalogClient({
       return matchesSearch && matchesCategory && matchesLevel;
     })
     .sort((a, b) => {
-      if (sortBy === 'rating') return b.rating - a.rating;
       if (sortBy === 'price-low') return a.price - b.price;
       if (sortBy === 'price-high') return b.price - a.price;
-      return b.students - a.students;
+      // Course order: series first, in series order, then by title.
+      const sa = a.seriesName ?? '\uffff';
+      const sb = b.seriesName ?? '\uffff';
+      if (sa !== sb) return sa.localeCompare(sb);
+      const oa = a.seriesOrder ?? Number.MAX_SAFE_INTEGER;
+      const ob = b.seriesOrder ?? Number.MAX_SAFE_INTEGER;
+      if (oa !== ob) return oa - ob;
+      return a.title.localeCompare(b.title);
     });
 
   return (
@@ -198,10 +205,9 @@ export default function CoursesCatalogClient({
                   onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
                   className="bg-panel border border-ice/25 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:border-ice"
                 >
-                  <option value="popular" className="bg-page text-white">Most Popular</option>
-                  <option value="rating" className="bg-page text-white">Highest Rated</option>
-                  <option value="price-low" className="bg-page text-white">Price: Low to High</option>
-                  <option value="price-high" className="bg-page text-white">Price: High to Low</option>
+                  <option value="order" className="bg-page text-white">Course order</option>
+                  <option value="price-low" className="bg-page text-white">Price: low to high</option>
+                  <option value="price-high" className="bg-page text-white">Price: high to low</option>
                 </select>
 
                 <div className="flex items-center bg-panel border border-ice/25 rounded-xl p-1">
@@ -268,9 +274,7 @@ export default function CoursesCatalogClient({
 function UnifiedCourseCard({ course }: { course: Course }) {
   const imageUrl = getCourseImageUrl(course.image);
   const level = course.level || 'Beginner';
-  const rating = Number(course.rating || 4.95).toFixed(2);
-  const reviews = course.reviews || 980;
-  const duration = course.duration || '6h';
+  const duration = courseDuration(course);
   const mentor = (course.instructors && course.instructors[0]) || 'BitScholar Mentor';
 
   return (
@@ -302,16 +306,14 @@ function UnifiedCourseCard({ course }: { course: Course }) {
       </div>
 
       <div className="p-5 flex flex-col flex-1">
-        <div className="flex items-center justify-between mb-2.5 text-xs">
-          <div className="flex items-center gap-1.5 font-semibold text-white">
-            <span className="text-brand-coral">&#9733;</span> {rating}{' '}
-            <span className="text-white/55 font-normal">({reviews})</span>
+        {duration && (
+          <div className="flex items-center justify-end mb-2.5 text-xs">
+            <div className="flex items-center gap-1.5 text-ice/80">
+              <Clock size={13} />
+              {duration.label}
+            </div>
           </div>
-          <div className="flex items-center gap-1.5 text-ice/80">
-            <Clock size={13} />
-            {duration}
-          </div>
-        </div>
+        )}
 
         <h3 className="font-heading text-lg font-bold text-white leading-snug mb-2 group-hover:text-ice transition-colors">
           {course.title}
@@ -338,8 +340,7 @@ function UnifiedCourseCard({ course }: { course: Course }) {
 
 function UnifiedListCard({ course }: { course: Course }) {
   const imageUrl = getCourseImageUrl(course.image);
-  const rating = Number(course.rating || 4.95).toFixed(2);
-  const reviews = course.reviews || 980;
+  const duration = courseDuration(course);
 
   return (
     <Link
@@ -361,12 +362,12 @@ function UnifiedListCard({ course }: { course: Course }) {
             <span className="px-2.5 py-0.5 rounded-full font-bold bg-ice/15 text-ice border border-ice/30">
               {course.level}
             </span>
-            <span className="text-white/40">•</span>
-            <span className="text-brand-coral font-bold flex items-center gap-1">
-              ★ {rating} <span className="text-white/60 font-normal">({reviews})</span>
-            </span>
-            <span className="text-white/40">•</span>
-            <span className="text-white/65">{course.duration}</span>
+            {duration && (
+              <>
+                <span className="text-white/50">•</span>
+                <span className="text-white/65">{duration.label}</span>
+              </>
+            )}
           </div>
 
           <h3 className="text-base sm:text-lg font-bold font-heading text-white group-hover:text-ice transition-colors truncate">
@@ -380,7 +381,7 @@ function UnifiedListCard({ course }: { course: Course }) {
 
         <div className="sm:text-right shrink-0">
           <span className="text-xs font-bold text-brand-coral group-hover:text-white transition-colors flex items-center gap-1">
-            View Details &rarr;
+            View details &rarr;
           </span>
         </div>
       </div>

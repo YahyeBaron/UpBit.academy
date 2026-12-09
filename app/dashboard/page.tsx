@@ -3,6 +3,7 @@ import Link from 'next/link';
 import DashboardLayout from '@/components/dashboard-layout';
 import { getCoursesAsync, getCurrentDbUserAsync } from '@/lib/db-data';
 import { getCourseImageUrl } from '@/lib/course-image';
+import { courseDuration } from '@/lib/course-stats';
 import {
   PlayCircle,
   Award,
@@ -164,7 +165,9 @@ export default async function StudentDashboardPage() {
                                   {course.title}
                                 </h3>
                               </div>
-                              <span className="text-xs text-white/65 shrink-0">{course.duration}</span>
+                              {courseDuration(course) && (
+                                <span className="text-xs text-white/65 shrink-0">{courseDuration(course)!.label}</span>
+                              )}
                             </div>
 
                             <div className="space-y-1.5">

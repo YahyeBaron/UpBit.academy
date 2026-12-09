@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { INSTRUCTORS } from '@/lib/data';
 import { getInstructorAsync, getInstructorCoursesAsync, getInstructorsAsync } from '@/lib/db-data';
 import { getCourseImageUrl } from '@/lib/course-image';
-import { Star, ArrowRight, ArrowLeft } from 'lucide-react';
+import { ArrowRight, ArrowLeft } from 'lucide-react';
 
 export function generateStaticParams() {
   return INSTRUCTORS.map((instructor) => ({
@@ -70,30 +70,10 @@ export default async function InstructorProfilePage({
             </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 p-6 rounded-2xl border border-ice/20 bg-panel backdrop-blur-md text-center">
-            <div>
-              <div className="text-2xl font-black text-white flex items-center justify-center gap-1">
-                <Star size={18} className="text-brand-coral fill-brand-coral" />
-                {instructor.rating}
-              </div>
-              <div className="text-xs text-white/65 mt-1">Instructor Rating</div>
-            </div>
-
-            <div>
-              <div className="text-2xl font-black text-white">{instructor.students.toLocaleString()}</div>
-              <div className="text-xs text-white/65 mt-1">Total Students</div>
-            </div>
-
-            <div>
-              <div className="text-2xl font-black text-white">{instructor.reviews.toLocaleString()}</div>
-              <div className="text-xs text-white/65 mt-1">Reviews</div>
-            </div>
-
-            <div>
-              <div className="text-2xl font-black text-white">{instructor.courses}</div>
-              <div className="text-xs text-white/65 mt-1">Courses Published</div>
-            </div>
-          </div>
+          <p className="mt-8 text-sm text-white/70">
+            <span className="font-bold text-white">{instructor.courses}</span>{' '}
+            {instructor.courses === 1 ? 'published course' : 'published courses'}
+          </p>
         </div>
       </section>
 
@@ -168,13 +148,8 @@ export default async function InstructorProfilePage({
                     </h3>
                     <p className="text-xs text-white/65 truncate mt-0.5">{other.title}</p>
                     <div className="flex items-center gap-2 mt-1.5 text-[11px] text-white/60">
-                      <span className="text-ice font-mono font-semibold">
-                        {other.courses || 0} courses
-                      </span>
-                      <span>•</span>
-                      <span className="flex items-center gap-1 text-brand-coral font-medium">
-                        <Star size={10} className="fill-brand-coral" />
-                        {other.rating || 5.0}
+                      <span className="text-ice font-semibold">
+                        {other.courses} {other.courses === 1 ? 'course' : 'courses'}
                       </span>
                     </div>
                   </div>

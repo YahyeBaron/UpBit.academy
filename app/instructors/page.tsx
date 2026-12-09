@@ -4,9 +4,7 @@ import Link from 'next/link';
 import { getInstructorsAsync } from '@/lib/db-data';
 import {
   GraduationCap,
-  Star,
   BookOpen,
-  Users,
   ArrowRight,
   Github,
   Twitter,
@@ -87,13 +85,6 @@ export default async function InstructorsDirectoryPage() {
                         {instructor.title}
                       </p>
 
-                      <div className="flex items-center gap-1.5 mt-2">
-                        <Star size={13} className="text-brand-coral fill-brand-coral" />
-                        <span className="text-xs font-bold text-white">{instructor.rating || 5.0}</span>
-                        <span className="text-[11px] text-white/60">
-                          ({(instructor.reviews || 0).toLocaleString()} reviews)
-                        </span>
-                      </div>
                     </div>
                   </div>
 
@@ -122,16 +113,8 @@ export default async function InstructorsDirectoryPage() {
                   <div className="flex items-center justify-between text-xs text-white/70">
                     <div className="flex items-center gap-1.5">
                       <BookOpen size={13} className="text-ice" />
-                      <span className="font-bold text-white font-mono">{instructor.courses || 0}</span>
-                      <span>courses</span>
-                    </div>
-
-                    <div className="flex items-center gap-1.5">
-                      <Users size={13} className="text-ice" />
-                      <span className="font-bold text-white font-mono">
-                        {(instructor.students || 0).toLocaleString()}
-                      </span>
-                      <span>students</span>
+                      <span className="font-bold text-white">{instructor.courses}</span>
+                      <span>{instructor.courses === 1 ? 'course' : 'courses'}</span>
                     </div>
 
                     <div className="flex items-center gap-2 text-white/60">
