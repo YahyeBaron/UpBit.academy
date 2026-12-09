@@ -116,7 +116,7 @@ export default function AdminEnrollmentsPage() {
 
       {/* Toast */}
       {toast && (
-        <div className={`fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-2xl border ${
+        <div className={`fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-popover border ${
           toast.type === 'success' ? 'bg-panel border-sky/30 text-sky' : 'bg-panel border-brand-coral/30 text-brand-coral'
         }`}>
           {toast.type === 'success' ? <Check size={16} /> : <X size={16} />}
@@ -143,7 +143,7 @@ export default function AdminEnrollmentsPage() {
           </button>
           <button
             onClick={() => setShowManual(true)}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-xs font-bold shadow-lg shadow-sky/20 transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-xs font-bold transition-all"
           >
             <Plus size={14} /> Manual Enroll
           </button>
@@ -196,7 +196,7 @@ export default function AdminEnrollmentsPage() {
       {/* Manual Enroll Modal */}
       {showManual && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-page border border-white/10 rounded-2xl p-6 w-full max-w-md shadow-2xl">
+          <div className="bg-page border border-white/10 rounded-container p-6 w-full max-w-md shadow-modal">
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-lg font-black text-white">Manual enrollment</h3>
               <button onClick={() => setShowManual(false)} className="text-white/60 hover:text-white"><X size={20} /></button>
@@ -267,7 +267,7 @@ export default function AdminEnrollmentsPage() {
       )}
 
       {/* Table */}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden">
+      <div className="rounded-container border border-white/10 bg-white/[0.02] overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center py-20 text-white/60 text-sm">
             <RefreshCw size={16} className="animate-spin mr-2" /> Loading enrollments…
@@ -303,7 +303,7 @@ export default function AdminEnrollmentsPage() {
                       <p className="text-xs text-white/50 font-mono">{enr.course.slug}</p>
                     </td>
                     <td className="px-4 py-3 text-center">
-                      <span className={`text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border ${STATUS_COLORS[enr.paymentStatus] || STATUS_COLORS.PENDING}`}>
+                      <span className={`text-label font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border ${STATUS_COLORS[enr.paymentStatus] || STATUS_COLORS.PENDING}`}>
                         {enr.paymentStatus}
                       </span>
                     </td>

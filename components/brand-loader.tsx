@@ -27,7 +27,7 @@ export default function BrandLoader({
 export function BrandLoaderOverlay({ label = 'Loading…' }: { label?: string }) {
   return (
     <div className="pointer-events-none fixed inset-0 z-[60] flex items-center justify-center">
-      <div className="rounded-3xl border border-sky/15 bg-page/80 px-8 py-6 backdrop-blur-md">
+      <div className="rounded-container border border-sky/15 bg-page/80 px-8 py-6 backdrop-blur-md">
         <BrandLoader label={label} />
       </div>
     </div>

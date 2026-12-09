@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Save, AlertCircle, Sparkles } from 'lucide-react';
+import { ArrowLeft, Save, AlertCircle } from 'lucide-react';
 import CourseFormFields, { CourseFormData } from '@/components/admin/course-form-fields';
 
 export default function NewCourseAuthoringPage() {
@@ -89,7 +89,7 @@ export default function NewCourseAuthoringPage() {
           <ArrowLeft size={14} /> Back to Courses
         </Link>
         <span className="text-xs font-bold text-sky bg-sky/10 border border-sky/20 px-3 py-1 rounded-full flex items-center gap-1">
-          <Sparkles size={13} /> Step 1: Core Setup & Settings
+          Step 1: Core Setup & Settings
         </span>
       </div>
 
@@ -121,7 +121,7 @@ export default function NewCourseAuthoringPage() {
           <button
             type="submit"
             disabled={saving || isUploading}
-            className="flex items-center gap-2 px-8 py-3.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-xl shadow-sky/25 transition-all disabled:opacity-50"
+            className="flex items-center gap-2 px-8 py-3.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs transition-all disabled:opacity-50"
           >
             <Save size={15} /> {saving ? 'Creating Course…' : 'Create Course & Open Studio →'}
           </button>

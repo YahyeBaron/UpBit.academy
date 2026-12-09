@@ -88,7 +88,7 @@ export default function CourseFormFields({
   return (
     <div className="space-y-8 font-sans">
       {/* ── 1. PUBLICATION & VISIBILITY STATUS ── */}
-      <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.02] space-y-4">
+      <div className="p-6 rounded-container border border-white/10 bg-white/[0.02] space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
@@ -110,7 +110,7 @@ export default function CourseFormFields({
               onClick={() => setFormData((prev) => ({ ...prev, isPublished: false, isComingSoon: false }))}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 isDraft
-                  ? 'bg-sky/20 text-sky border border-sky/40 shadow-sm'
+                  ? 'bg-sky/20 text-sky border border-sky/40'
                   : 'text-white/60 hover:text-white'
               }`}
             >
@@ -122,7 +122,7 @@ export default function CourseFormFields({
               onClick={() => setFormData((prev) => ({ ...prev, isPublished: true, isComingSoon: true }))}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 isComingSoon
-                  ? 'bg-sky/20 text-sky border border-sky/40 shadow-sm'
+                  ? 'bg-sky/20 text-sky border border-sky/40'
                   : 'text-white/60 hover:text-white'
               }`}
             >
@@ -134,7 +134,7 @@ export default function CourseFormFields({
               onClick={() => setFormData((prev) => ({ ...prev, isPublished: true, isComingSoon: false }))}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 isLive
-                  ? 'bg-sky/20 text-sky border border-sky/40 shadow-sm'
+                  ? 'bg-sky/20 text-sky border border-sky/40'
                   : 'text-white/60 hover:text-white'
               }`}
             >
@@ -166,7 +166,7 @@ export default function CourseFormFields({
 
             <div className="pt-2 border-t border-sky/20 grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
               <div>
-                <label className="block text-[11px] font-bold text-sky mb-1 flex items-center gap-1">
+                <label className="block text-label tracking-normal font-bold text-sky mb-1 flex items-center gap-1">
                   <Calendar size={12} /> Target Release Month / Date (Optional)
                 </label>
                 <input
@@ -177,7 +177,7 @@ export default function CourseFormFields({
                   className="w-full px-3 py-1.5 rounded-lg bg-page border border-sky/30 text-xs text-white placeholder-sky/40 focus:border-sky"
                 />
               </div>
-              <p className="text-[11px] text-sky/80 leading-relaxed">
+              <p className="text-label tracking-normal text-sky/80 leading-relaxed">
                 Displayed as a lock banner on the course detail card (e.g. &quot;Locked until October 2026&quot;).
               </p>
             </div>
@@ -186,8 +186,8 @@ export default function CourseFormFields({
       </div>
 
       {/* ── 2. GENERAL METADATA ── */}
-      <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.02] space-y-5">
-        <h3 className="text-sm font-bold text-white uppercase tracking-wider text-[11px] text-sky">
+      <div className="p-6 rounded-container border border-white/10 bg-white/[0.02] space-y-5">
+        <h3 className="text-sm font-bold text-white uppercase tracking-wider text-label text-sky">
           General Details
         </h3>
 
@@ -298,7 +298,7 @@ export default function CourseFormFields({
             <label className="text-xs font-bold text-white/75 flex items-center gap-1.5">
               <GraduationCap size={15} className="text-sky" /> Assigned Lead Instructor *
             </label>
-            <span className="text-[11px] text-white/60">
+            <span className="text-label tracking-normal text-white/60">
               Instructor shown on course page & certificates
             </span>
           </div>
@@ -361,8 +361,8 @@ export default function CourseFormFields({
       </div>
 
       {/* ── 3. PRICING & COMMERCE ── */}
-      <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.02] space-y-4">
-        <h3 className="text-sm font-bold text-white uppercase tracking-wider text-[11px] text-sky flex items-center gap-1.5">
+      <div className="p-6 rounded-container border border-white/10 bg-white/[0.02] space-y-4">
+        <h3 className="text-sm font-bold text-white uppercase tracking-wider text-label text-sky flex items-center gap-1.5">
           <DollarSign size={14} /> Pricing & Commercials
         </h3>
 
@@ -378,7 +378,7 @@ export default function CourseFormFields({
               onChange={(e) => setFormData((prev) => ({ ...prev, price: Number(e.target.value) }))}
               className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-sky font-bold focus:border-sky"
             />
-            <span className="text-[11px] text-white/60">Set to 0 for 100% free courses.</span>
+            <span className="text-label tracking-normal text-white/60">Set to 0 for 100% free courses.</span>
           </div>
 
           <div className="space-y-1.5">
@@ -391,21 +391,21 @@ export default function CourseFormFields({
               onChange={(e) => setFormData((prev) => ({ ...prev, originalPrice: Number(e.target.value) }))}
               className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-white/60 focus:border-white/25"
             />
-            <span className="text-[11px] text-white/60">Displayed crossed out to highlight discount value.</span>
+            <span className="text-label tracking-normal text-white/60">Displayed crossed out to highlight discount value.</span>
           </div>
         </div>
       </div>
 
       {/* ── 4. CERTIFICATION & ACCREDITATION SETTINGS ── */}
-      <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.02] space-y-4">
-        <h3 className="text-sm font-bold text-white uppercase tracking-wider text-[11px] text-sky flex items-center gap-1.5">
+      <div className="p-6 rounded-container border border-white/10 bg-white/[0.02] space-y-4">
+        <h3 className="text-sm font-bold text-white uppercase tracking-wider text-label text-sky flex items-center gap-1.5">
           <Award size={14} /> Accreditation, Total Hours & Completion Rules
         </h3>
 
         <div className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/10">
           <div>
             <span className="text-xs font-bold text-white block">Certificate Eligibility</span>
-            <span className="text-[11px] text-white/60 block mt-0.5">
+            <span className="text-label tracking-normal text-white/60 block mt-0.5">
               Issue a verified digital certificate with QR verification code upon 100% completion.
             </span>
           </div>
@@ -437,7 +437,7 @@ export default function CourseFormFields({
               placeholder="e.g. 18.5"
               className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-sky font-bold focus:border-sky"
             />
-            <span className="text-[11px] text-white/60">Printed on official completion certificates.</span>
+            <span className="text-label tracking-normal text-white/60">Printed on official completion certificates.</span>
           </div>
 
           <div className="space-y-1.5">
@@ -456,13 +456,13 @@ export default function CourseFormFields({
       </div>
 
       {/* ── 5. COURSE SERIES & LEARNING TRACK (ROADMAP) ── */}
-      <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.02] space-y-4">
+      <div className="p-6 rounded-container border border-white/10 bg-white/[0.02] space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-bold text-white uppercase tracking-wider text-[11px] text-sky flex items-center gap-1.5">
+            <h3 className="text-sm font-bold text-white uppercase tracking-wider text-label text-sky flex items-center gap-1.5">
               <Compass size={14} /> Course series & learning track (roadmap)
             </h3>
-            <p className="text-[11px] text-white/60 mt-0.5">
+            <p className="text-label tracking-normal text-white/60 mt-0.5">
               Group this course into a sequential multi-course curriculum track (e.g. CS50 Computer Science).
             </p>
           </div>
@@ -498,7 +498,7 @@ export default function CourseFormFields({
                   placeholder="e.g. CS50 Computer Science"
                   className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:border-sky font-semibold"
                 />
-                <span className="text-[10px] text-white/60">Courses with the same series name appear connected on the roadmap.</span>
+                <span className="text-label tracking-normal text-white/60">Courses with the same series name appear connected on the roadmap.</span>
               </div>
 
               <div className="space-y-1.5">
@@ -512,7 +512,7 @@ export default function CourseFormFields({
                   placeholder="e.g. 0 for Week 0, 1 for Week 1"
                   className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-sky font-mono font-bold focus:border-sky"
                 />
-                <span className="text-[10px] text-white/60">Order in sequence (0, 1, 2... 10).</span>
+                <span className="text-label tracking-normal text-white/60">Order in sequence (0, 1, 2... 10).</span>
               </div>
             </div>
 
@@ -525,16 +525,16 @@ export default function CourseFormFields({
                 placeholder="Leave blank to automatically suggest next course by order"
                 className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white/75 font-mono focus:border-sky"
               />
-              <span className="text-[10px] text-white/60">Upon 100% completion, students are recommended to proceed to this course.</span>
+              <span className="text-label tracking-normal text-white/60">Upon 100% completion, students are recommended to proceed to this course.</span>
             </div>
           </div>
         )}
       </div>
 
       {/* ── 6. COURSE COVER BANNER & MEDIA ── */}
-      <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.02] space-y-4">
+      <div className="p-6 rounded-container border border-white/10 bg-white/[0.02] space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-bold text-white uppercase tracking-wider text-[11px] text-sky flex items-center gap-1.5">
+          <h3 className="text-sm font-bold text-white uppercase tracking-wider text-label text-sky flex items-center gap-1.5">
             <ImageIcon size={14} /> Course Cover Banner
           </h3>
 
@@ -542,7 +542,7 @@ export default function CourseFormFields({
             <button
               type="button"
               onClick={() => setFormData((prev) => ({ ...prev, image: '' }))}
-              className="flex items-center gap-1 text-[11px] text-brand-coral hover:text-brand-coral font-bold px-2.5 py-1 rounded-lg bg-brand-coral/10 border border-brand-coral/20"
+              className="flex items-center gap-1 text-label tracking-normal text-brand-coral hover:text-brand-coral font-bold px-2.5 py-1 rounded-lg bg-brand-coral/10 border border-brand-coral/20"
             >
               <Trash2 size={12} /> Remove Image
             </button>
@@ -562,10 +562,10 @@ export default function CourseFormFields({
 
           <div className="space-y-1 text-left flex-1 w-full">
             <p className="text-xs font-bold text-white">Active Banner Preview</p>
-            <p className="text-[11px] text-white/60 font-mono truncate max-w-md">
+            <p className="text-label tracking-normal text-white/60 font-mono truncate max-w-md">
               {formData.image || '(Using default asset fallback: /assets/w-rc.jpg)'}
             </p>
-            <p className="text-[10px] text-white/50">
+            <p className="text-label tracking-normal text-white/50">
               Recommended: 16:9 ratio (1280x720 or 1920x1080), PNG, JPG, or WebP up to 8MB.
             </p>
           </div>

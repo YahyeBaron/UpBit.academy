@@ -3,7 +3,10 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import Logo from './logo';
-import { ArrowUp, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUp } from 'lucide-react';
+import { ButtonLink } from '@/components/ui/button';
+import { Block } from '@/components/ui/surfaces';
+import { Label, Marker } from '@/components/ui/marks';
 import { BRAND } from '@/lib/brand';
 
 export default function Footer() {
@@ -18,56 +21,29 @@ export default function Footer() {
     >
       {/* ── Top CTA Banner ── */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-12 sm:pb-14">
-        <div
-          className="relative overflow-hidden rounded-3xl p-8 sm:p-10 md:p-14 text-center border border-sky/25 bg-panel"
-          style={{
-            boxShadow: '0 20px 60px rgba(5, 9, 20, 0.85), inset 0 1px 0 rgba(168, 216, 255, 0.14)',
-          }}
-        >
-          {/* Ambient Ice Blue Corner Glows */}
-          <div
-            className="absolute top-0 right-0 w-72 h-72 rounded-full pointer-events-none blur-[100px]"
-            style={{ background: 'rgba(168, 216, 255, 0.14)' }}
-          />
-          <div
-            className="absolute bottom-0 left-0 w-72 h-72 rounded-full pointer-events-none blur-[100px]"
-            style={{ background: 'rgba(168, 216, 255, 0.12)' }}
-          />
+        <Block className="p-8 sm:p-10 md:p-14 text-center">
+          <div className="max-w-3xl mx-auto flex flex-col items-center">
+            <Label className="mb-5">Full-stack program</Label>
 
-          <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-sky/35 bg-sky/10 text-xs font-bold uppercase tracking-widest text-sky mb-5">
-              <Sparkles size={13} /> The AI-Native Full-Stack Engineer
-            </div>
-
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-white mb-4 tracking-tight">
-              Become an{' '}
-              <span className="text-sky">
-                AI-Native Full-Stack Engineer
-              </span>
+            <h2 className="font-heading text-h1 font-bold text-white mb-4">
+              Become an AI-native full-stack engineer
             </h2>
 
-            <p className="text-white/75 text-sm sm:text-base max-w-2xl mb-8 leading-relaxed">
+            <p className="text-white/75 text-body max-w-2xl mb-8">
               Go from your first web page to production apps and autonomous AI agents. Four semesters over 12 months, four real projects, one portfolio employers can see.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link
-                href="/login"
-                className="footer-cta-primary is-chamfer inline-flex items-center gap-2 px-9 py-3.5 text-base font-bold text-brand-navy bg-brand-coral hover:bg-brand-coral-hover transition-colors"
-                style={{ textDecoration: 'none' }}
-              >
-                Apply now &rarr;
-              </Link>
-              <Link
-                href="/courses"
-                className="footer-cta-secondary is-chamfer inline-flex items-center gap-2 px-8 py-3.5 text-base font-semibold text-page bg-white hover:bg-sky transition-colors"
-                style={{ textDecoration: 'none' }}
-              >
-                Browse curriculum
-              </Link>
+              <ButtonLink href="/login" className="no-underline">
+                Apply now
+                <ArrowRight size={16} aria-hidden />
+              </ButtonLink>
+              <ButtonLink href="/courses" variant="secondary" className="no-underline">
+                Browse the curriculum
+              </ButtonLink>
             </div>
           </div>
-        </div>
+        </Block>
       </div>
 
       {/* ── Main Footer Columns ── */}
@@ -81,10 +57,10 @@ export default function Footer() {
             <p className="max-w-sm text-white/70 text-sm leading-relaxed">
               BitScholar Academy trains AI-native full-stack engineers: modern web, backend, DevOps and AI engineering, learned by building real projects.
             </p>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-sky bg-sky/10 border border-sky/30 px-3 py-1.5 rounded-full">
-              <span className="w-2 h-2 rounded-full bg-brand-coral animate-pulse" />
-              Admissions Open
-            </div>
+            <p className="inline-flex items-center gap-2 text-small font-semibold text-white/80">
+              <Marker />
+              Admissions open
+            </p>
           </div>
 
           {/* Curriculum Links */}

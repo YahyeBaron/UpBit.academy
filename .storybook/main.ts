@@ -5,10 +5,9 @@ const config: StorybookConfig = {
     '../stories/**/*.mdx',
     '../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)',
   ],
-  addons: [
-    '@storybook/addon-essentials',
-    '@storybook/addon-interactions',
-  ],
+  // Storybook 10 includes controls, actions, docs and interactions. The v8 addon packages
+  // (addon-essentials, addon-interactions) are incompatible with it and broke the build.
+  addons: [],
   framework: {
     name: '@storybook/nextjs',
     options: {},

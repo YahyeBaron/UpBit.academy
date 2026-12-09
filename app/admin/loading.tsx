@@ -25,14 +25,14 @@ export default function AdminLoadingSkeleton() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="p-6 rounded-2xl bg-panel border border-sky/15 space-y-3">
+            <div key={i} className="p-6 rounded-container bg-panel border border-sky/15 space-y-3">
               <div className="w-24 h-4 rounded bg-white/10" />
               <div className="w-16 h-8 rounded bg-white/10" />
             </div>
           ))}
         </div>
 
-        <div className="rounded-2xl bg-panel border border-sky/15 p-6 space-y-4">
+        <div className="rounded-container bg-panel border border-sky/15 p-6 space-y-4">
           <div className="w-40 h-6 rounded bg-white/10" />
           <div className="space-y-3 pt-2">
             {[1, 2, 3, 4, 5].map((i) => (

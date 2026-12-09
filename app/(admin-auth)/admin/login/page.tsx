@@ -57,7 +57,7 @@ export default function AdminLoginPage() {
           </p>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-sky/10 border border-sky/25 text-xs text-sky flex items-start gap-2.5">
+        <div className="p-3.5 rounded-container bg-sky/10 border border-sky/25 text-xs text-sky flex items-start gap-2.5">
           <Lock size={16} className="shrink-0 text-sky mt-0.5" />
           <div>
             <strong className="block font-bold text-white">Registration restricted</strong>
@@ -65,7 +65,7 @@ export default function AdminLoginPage() {
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="rounded-3xl border border-sky/20 bg-panel p-7 backdrop-blur-xl space-y-5 shadow-2xl">
+        <form onSubmit={handleSubmit} className="rounded-container border border-sky/20 bg-panel p-7 backdrop-blur-xl space-y-5">
           {error && (
             <div className="p-3.5 rounded-xl bg-brand-coral/15 border border-brand-coral/35 text-xs text-brand-coral font-semibold flex items-center gap-2">
               <AlertCircle size={16} className="shrink-0 text-brand-coral" />
@@ -104,7 +104,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 px-6 rounded-2xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-extrabold text-sm shadow-xl shadow-brand-coral/25 transition-all flex items-center justify-center gap-2 disabled:opacity-50 mt-2"
+            className="w-full py-3.5 px-6 rounded-container bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-extrabold text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50 mt-2"
           >
             {loading ? 'Authenticating...' : 'Sign in to BitScholar Studio'}
             <ArrowRight size={16} />

@@ -114,7 +114,7 @@ export default function CurriculumSection({
     <section
       id="roadmap"
       className={`section_curriculum theme-light2 relative bg-white text-page py-16 sm:py-20 lg:py-28 ${
-        rounded ? 'rounded-3xl' : ''
+        rounded ? 'rounded-container' : ''
       }`}
       style={{ overflow: 'visible' }}
     >
@@ -161,7 +161,7 @@ export default function CurriculumSection({
                   ease: [0.21, 0.47, 0.32, 0.98],
                   delay: idx * 0.06,
                 }}
-                className="rounded-2xl bg-white border-2 border-sky p-6 sm:p-8 lg:p-10 shadow-[0_12px_36px_rgba(5,9,20,0.06)] flex flex-col justify-between gap-6 transition-shadow"
+                className="rounded-container bg-white border-2 border-sky p-6 sm:p-8 lg:p-10 shadow-[0_12px_36px_rgba(5,9,20,0.06)] flex flex-col justify-between gap-6 transition-shadow"
               >
                 <div className="space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">

@@ -223,7 +223,7 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
   };
 
   return (
-    <div className="rounded-2xl border border-sky/20 bg-panel overflow-hidden shadow-2xl flex flex-col font-sans">
+    <div className="rounded-container border border-sky/20 bg-panel overflow-hidden flex flex-col font-sans">
       <div className="px-4 py-3 bg-page border-b border-sky/15 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5 mr-2">
@@ -288,7 +288,7 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
           <button
             onClick={runCode}
             disabled={executing}
-            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-lg shadow-brand-coral/25 transition-all disabled:opacity-50"
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs transition-all disabled:opacity-50"
           >
             <Play size={13} fill="currentColor" /> {executing ? 'Running…' : 'Run Code'}
           </button>
@@ -297,7 +297,7 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
 
       <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[380px] divide-y lg:divide-y-0 lg:divide-x divide-sky/15">
         <div className={`flex flex-col bg-page ${viewMode === 'console' || viewMode === 'preview' ? 'hidden lg:flex' : ''}`}>
-          <div className="px-4 py-2 bg-panel border-b border-sky/10 flex items-center justify-between text-[11px] font-mono text-white/65">
+          <div className="px-4 py-2 bg-panel border-b border-sky/10 flex items-center justify-between text-label tracking-normal font-mono text-white/65">
             <span className="flex items-center gap-1.5">
               <Code2 size={13} className="text-sky" /> {language === 'javascript' ? 'script.js' : 'index.html'}
             </span>
@@ -315,7 +315,7 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
         </div>
 
         <div className={`flex flex-col bg-panel ${viewMode === 'split' ? 'block' : ''}`}>
-          <div className="px-4 py-2 bg-page border-b border-sky/10 flex items-center justify-between text-[11px] font-mono text-white/65">
+          <div className="px-4 py-2 bg-page border-b border-sky/10 flex items-center justify-between text-label tracking-normal font-mono text-white/65">
             <span className="flex items-center gap-1.5">
               {language === 'html' && viewMode === 'preview' ? (
                 <>
@@ -329,7 +329,7 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
             </span>
             <button
               onClick={() => { setLogs([]); setError(null); }}
-              className="text-[10px] text-white/55 hover:text-white"
+              className="text-label tracking-normal text-white/55 hover:text-white"
             >
               Clear output
             </button>

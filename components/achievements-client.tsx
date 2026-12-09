@@ -26,7 +26,7 @@ export default function AchievementsClient({ completedCourses }: AchievementsCli
 
   return (
     <>
-      <div className="rounded-2xl border border-sky/20 bg-panel p-6 space-y-4">
+      <div className="rounded-container border border-sky/20 bg-panel p-6 space-y-4">
         <h2 className="text-lg font-bold text-white flex items-center gap-2">
           <Award className="text-sky" />
           Earned Certificates ({completedCourses.length})
@@ -46,7 +46,7 @@ export default function AchievementsClient({ completedCourses }: AchievementsCli
                   </div>
                   <button
                     onClick={() => setSelectedCourse({ title, id: enrollment.courseId })}
-                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-xs font-bold transition-all shadow-lg shadow-brand-coral/25"
+                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-xs font-bold transition-all"
                   >
                     <Download size={14} />
                     Download PDF certificate

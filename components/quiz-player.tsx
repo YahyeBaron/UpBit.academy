@@ -67,7 +67,7 @@ export default function QuizPlayer({
   };
 
   return (
-    <div className="rounded-2xl border border-sky/20 bg-panel p-6 space-y-6 font-sans shadow-xl">
+    <div className="rounded-container border border-sky/20 bg-panel p-6 space-y-6 font-sans">
       <div>
         <div className="flex items-center gap-2 text-xs font-bold text-sky mb-1">
           <HelpCircle size={14} /> Knowledge Check
@@ -77,7 +77,7 @@ export default function QuizPlayer({
       </div>
 
       {result && (
-        <div className={`p-6 rounded-2xl border flex flex-col items-center text-center space-y-3 ${
+        <div className={`p-6 rounded-container border flex flex-col items-center text-center space-y-3 ${
           result.passed
             ? 'bg-sky/15 border-sky/35 text-sky'
             : 'bg-brand-coral/15 border-brand-coral/35 text-brand-coral'
@@ -114,7 +114,7 @@ export default function QuizPlayer({
                     onClick={() => selectChoice(q.id, choice.id)}
                     className={`w-full text-left px-4 py-3 rounded-xl border text-xs font-medium transition-all flex items-center justify-between ${
                       isSelected
-                        ? 'bg-sky/15 border-sky/50 text-white shadow-md'
+                        ? 'bg-sky/15 border-sky/50 text-white'
                         : 'bg-page border-sky/15 text-white/80 hover:border-sky/35'
                     }`}
                   >
@@ -132,7 +132,7 @@ export default function QuizPlayer({
         <button
           onClick={handleSubmit}
           disabled={submitting}
-          className="w-full py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-sm shadow-lg shadow-brand-coral/25 transition-all disabled:opacity-50"
+          className="w-full py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-sm transition-all disabled:opacity-50"
         >
           {submitting ? 'Grading...' : 'Submit Answers'}
         </button>

@@ -53,7 +53,7 @@ export default function AdminSettingsPage() {
 
       {/* Toast */}
       {toast && (
-        <div className="fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-2xl border bg-panel border-sky/30 text-sky">
+        <div className="fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-popover border bg-panel border-sky/30 text-sky">
           <Check size={16} /> {toast}
         </div>
       )}
@@ -69,7 +69,7 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* Security Status Checklist */}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 space-y-5">
+      <div className="rounded-container border border-white/10 bg-white/[0.02] p-6 space-y-5">
         <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
           <Shield size={18} className="text-sky" /> Security Audit Status
         </h2>
@@ -99,7 +99,7 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* Environment Variables Reference */}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 space-y-5">
+      <div className="rounded-container border border-white/10 bg-white/[0.02] p-6 space-y-5">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
             <Key size={18} className="text-sky" /> Environment Variables Reference
@@ -122,10 +122,10 @@ export default function AdminSettingsPage() {
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-mono text-xs font-bold text-white">{envVar.key}</span>
                   {envVar.required && (
-                    <span className="text-[10px] font-bold text-brand-coral bg-brand-coral/10 border border-brand-coral/20 px-1.5 py-0.5 rounded-full">REQUIRED</span>
+                    <span className="text-label tracking-normal font-bold text-brand-coral bg-brand-coral/10 border border-brand-coral/20 px-1.5 py-0.5 rounded-full">REQUIRED</span>
                   )}
                   {envVar.sensitive && (
-                    <span className="text-[10px] font-bold text-sky bg-sky/10 border border-sky/20 px-1.5 py-0.5 rounded-full">SENSITIVE</span>
+                    <span className="text-label tracking-normal font-bold text-sky bg-sky/10 border border-sky/20 px-1.5 py-0.5 rounded-full">SENSITIVE</span>
                   )}
                 </div>
                 <p className="text-xs text-white/50 mt-0.5">{envVar.desc}</p>
@@ -137,7 +137,7 @@ export default function AdminSettingsPage() {
 
       {/* Database & Infrastructure Info */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 space-y-4">
+        <div className="rounded-container border border-white/10 bg-white/[0.02] p-6 space-y-4">
           <h2 className="text-base font-extrabold text-white flex items-center gap-2">
             <Database size={16} className="text-sky" /> Database
           </h2>
@@ -162,7 +162,7 @@ export default function AdminSettingsPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 space-y-4">
+        <div className="rounded-container border border-white/10 bg-white/[0.02] p-6 space-y-4">
           <h2 className="text-base font-extrabold text-white flex items-center gap-2">
             <Globe size={16} className="text-sky" /> Platform Stack
           </h2>
@@ -184,7 +184,7 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* Deployment Checklist */}
-      <div className="rounded-2xl border border-sky/20 bg-sky/[0.03] p-6 space-y-4">
+      <div className="rounded-container border border-sky/20 bg-sky/[0.03] p-6 space-y-4">
         <h2 className="text-base font-extrabold text-white flex items-center gap-2">
           <AlertTriangle size={16} className="text-sky" /> Pre-Deployment Checklist
         </h2>

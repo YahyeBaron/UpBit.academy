@@ -24,19 +24,19 @@ export default async function AdminQuizzesPage() {
 
       {/* Overview Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] space-y-2 shadow-xl">
+        <div className="p-5 rounded-container border border-white/10 bg-white/[0.02] space-y-2">
           <BookOpen className="text-sky" size={20} />
           <p className="text-xs text-white/60 font-bold uppercase tracking-wider">Registered Courses</p>
           <p className="text-2xl font-black text-white">{courses.length}</p>
         </div>
 
-        <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] space-y-2 shadow-xl">
+        <div className="p-5 rounded-container border border-white/10 bg-white/[0.02] space-y-2">
           <CheckCircle2 className="text-sky" size={20} />
           <p className="text-xs text-white/60 font-bold uppercase tracking-wider">Quiz Status</p>
           <p className="text-2xl font-black text-sky">Active & Ready</p>
         </div>
 
-        <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] space-y-2 shadow-xl">
+        <div className="p-5 rounded-container border border-white/10 bg-white/[0.02] space-y-2">
           <HelpCircle className="text-sky" size={20} />
           <p className="text-xs text-white/60 font-bold uppercase tracking-wider">Auto-Grading</p>
           <p className="text-2xl font-black text-white">Enabled</p>
@@ -44,7 +44,7 @@ export default async function AdminQuizzesPage() {
       </div>
 
       {/* Courses List to Edit Quizzes */}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.02] shadow-2xl overflow-hidden">
+      <div className="rounded-container border border-white/10 bg-white/[0.02] overflow-hidden">
         <div className="p-4 bg-black/40 border-b border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-bold text-white/60">
             <HelpCircle size={16} className="text-sky" /> Select a course to edit its quizzes

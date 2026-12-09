@@ -18,7 +18,7 @@ export default function SignupPage() {
         </div>
 
         <ClerkLoading>
-          <div className="w-full h-[480px] rounded-2xl bg-panel border border-sky/20 backdrop-blur-xl flex items-center justify-center p-8">
+          <div className="w-full h-[480px] rounded-container bg-panel border border-sky/20 backdrop-blur-xl flex items-center justify-center p-8">
             <BrandLoader label="Securing session..." />
           </div>
         </ClerkLoading>
@@ -30,7 +30,7 @@ export default function SignupPage() {
             signInUrl="/login"
             appearance={{
               elements: {
-                card: 'bg-panel/95 border border-sky/25 backdrop-blur-xl shadow-2xl rounded-2xl text-white',
+                card: 'bg-panel/95 border border-sky/25 backdrop-blur-xl rounded-container text-white',
                 headerTitle: 'text-white font-extrabold text-2xl font-heading',
                 headerSubtitle: 'text-white/70 text-sm',
                 socialButtonsBlockButton: 'bg-page border border-sky/25 text-white hover:bg-panel-raised',
@@ -39,7 +39,7 @@ export default function SignupPage() {
                 dividerText: 'text-sky/70 text-xs',
                 formFieldLabel: 'text-white/80 text-xs font-semibold uppercase tracking-wider',
                 formFieldInput: 'bg-page border border-sky/25 text-white focus:border-sky rounded-xl',
-                formButtonPrimary: 'bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold rounded-xl shadow-lg shadow-brand-coral/25',
+                formButtonPrimary: 'bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold rounded-xl',
                 footerActionLink: 'text-sky hover:text-white font-semibold',
                 identityPreviewText: 'text-white',
                 formHeaderTitle: 'text-white font-heading',

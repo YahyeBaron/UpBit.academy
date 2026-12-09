@@ -14,7 +14,7 @@ export default function CoursesCatalogSkeleton() {
         <div className="space-y-4 text-center max-w-2xl mx-auto">
           <div className="h-10 w-3/4 mx-auto rounded-xl bg-white/10" />
           <div className="h-5 w-1/2 mx-auto rounded bg-white/10" />
-          <div className="h-12 w-full rounded-2xl bg-panel border border-sky/15 mt-6" />
+          <div className="h-12 w-full rounded-container bg-panel border border-sky/15 mt-6" />
         </div>
 
         <div className="flex items-center gap-3 overflow-x-auto pb-2">
@@ -25,8 +25,8 @@ export default function CoursesCatalogSkeleton() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pt-4">
           {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="rounded-3xl bg-panel border border-sky/15 p-5 space-y-4">
-              <div className="aspect-video w-full rounded-2xl bg-white/10" />
+            <div key={i} className="rounded-container bg-panel border border-sky/15 p-5 space-y-4">
+              <div className="aspect-video w-full rounded-container bg-white/10" />
               <div className="w-24 h-4 rounded-full bg-sky/20" />
               <div className="w-5/6 h-6 rounded bg-white/10" />
               <div className="w-full h-4 rounded bg-white/10" />
