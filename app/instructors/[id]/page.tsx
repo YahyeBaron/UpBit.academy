@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { ButtonLink, Label, Tag } from '@/components/ui';
 import { notFound } from 'next/navigation';
 import { INSTRUCTORS } from '@/lib/data';
 import { getInstructorAsync, getInstructorCoursesAsync, getInstructorsAsync } from '@/lib/db-data';
@@ -31,46 +32,41 @@ export default async function InstructorProfilePage({
   return (
     <div className="min-h-screen bg-page text-white selection:bg-sky selection:text-page">
       {/* Header Banner */}
-      <section className="relative pt-32 pb-20 overflow-hidden bg-page border-b border-sky/15">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(168,216,255,0.14),transparent_70%)]" />
+      <section className="relative pt-32 pb-20 overflow-hidden bg-page border-b border-white/10">
 
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
           <Link
             href="/instructors"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky/80 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-small font-semibold text-white/70 hover:text-white transition-colors"
           >
-            <ArrowLeft size={14} /> Back to All Instructors
+            <ArrowLeft size={16} aria-hidden /> All instructors
           </Link>
         </div>
 
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center md:items-start gap-8 text-center md:text-left">
-            <div className="relative w-36 h-36 rounded-3xl overflow-hidden border-4 border-sky/40 shadow-2xl shadow-page shrink-0">
+            <div className="relative w-36 h-36 rounded-container overflow-hidden shrink-0 bg-panel">
               <Image src={instructor.avatar} alt={instructor.name} fill className="object-cover" />
             </div>
 
             <div className="space-y-4 flex-1">
               <div>
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-sky/15 text-sky border border-sky/30">
-                  Lead Instructor
-                </span>
-                <h1 className="text-3xl sm:text-4xl font-black text-white mt-2">{instructor.name}</h1>
-                <p className="text-sky font-semibold text-base">{instructor.title}</p>
+                <Label className="justify-center md:justify-start">Instructor</Label>
+                <h1 className="font-heading text-h1 font-bold text-white mt-2">{instructor.name}</h1>
+                <p className="text-white/70 font-semibold text-body">{instructor.title}</p>
               </div>
 
-              <p className="text-white/75 text-sm max-w-2xl leading-relaxed">{instructor.bio}</p>
+              <p className="text-white/75 text-body max-w-reading">{instructor.bio}</p>
 
               <div className="flex flex-wrap gap-2 justify-center md:justify-start">
                 {instructor.expertise.map((exp, i) => (
-                  <span key={i} className="px-3 py-1 rounded-lg bg-panel border border-sky/20 text-xs font-semibold text-white/85">
-                    {exp}
-                  </span>
+                  <Tag key={i}>{exp}</Tag>
                 ))}
               </div>
             </div>
           </div>
 
-          <p className="mt-8 text-sm text-white/70">
+          <p className="mt-8 text-small text-white/70">
             <span className="font-bold text-white">{instructor.courses}</span>{' '}
             {instructor.courses === 1 ? 'published course' : 'published courses'}
           </p>
@@ -78,52 +74,47 @@ export default async function InstructorProfilePage({
       </section>
 
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <h2 className="text-2xl font-bold text-white mb-8">Courses by {instructor.name}</h2>
+        <h2 className="font-heading text-h2 font-bold text-white mb-8">Courses by {instructor.name}</h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {courses.map((course) => (
-            <div key={course.slug} className="rounded-2xl border border-sky/20 bg-panel overflow-hidden flex flex-col hover:border-sky/50 transition-all">
+            <article key={course.slug} className="rounded-container border border-white/10 bg-panel overflow-hidden flex flex-col hover:border-white/25 transition-colors">
               <div className="relative aspect-video w-full overflow-hidden bg-page">
                 <Image src={getCourseImageUrl(course.image)} alt={course.title} fill className="object-cover" />
               </div>
 
               <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                 <div>
-                  <h3 className="text-lg font-bold text-white mb-2">{course.title}</h3>
-                  <p className="text-xs text-white/70 line-clamp-2">{course.tagline}</p>
+                  <h3 className="font-heading text-h4 font-bold text-white mb-2">{course.title}</h3>
+                  <p className="text-small text-white/70 line-clamp-2">{course.tagline}</p>
                 </div>
 
-                <div className="flex items-center justify-between pt-4 border-t border-sky/15">
-                  <span className="text-xl font-black text-white">${course.price}</span>
-                  <Link
-                    href={`/courses/${course.slug}`}
-                    className="flex items-center gap-1 px-4 py-2 rounded-xl bg-brand-coral text-brand-navy text-xs font-bold hover:bg-brand-coral-hover transition-colors"
-                  >
+                <div className="flex items-center justify-between pt-4 border-t border-white/10">
+                  <span className="font-heading text-h4 font-bold text-white tabular-nums">${course.price}</span>
+                  <ButtonLink href={`/courses/${course.slug}`} variant="secondary" size="sm">
                     View course
-                    <ArrowRight size={14} />
-                  </Link>
+                    <ArrowRight size={16} aria-hidden />
+                  </ButtonLink>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </section>
 
       {otherInstructors.length > 0 && (
         <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 pt-4">
-          <div className="border-t border-sky/15 pt-12">
+          <div className="border-t border-white/10 pt-12">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
               <div>
-                <h2 className="text-2xl font-bold text-white">Other faculty &amp; mentors</h2>
-                <p className="text-xs text-white/65 mt-1">
-                  Explore other specialized courses taught by BitScholar Academy instructors
-                </p>
+                <h2 className="font-heading text-h2 font-bold text-white">Other instructors</h2>
+                <p className="text-small text-white/65 mt-1">Courses from the rest of the BitScholar faculty.</p>
               </div>
               <Link
                 href="/instructors"
-                className="text-xs font-bold text-sky hover:text-white flex items-center gap-1 transition-colors"
+                className="text-small font-semibold text-white/80 hover:text-white flex items-center gap-1 transition-colors"
               >
-                View All Instructors <ArrowRight size={13} />
+                All instructors <ArrowRight size={16} aria-hidden />
               </Link>
             </div>
 
@@ -132,9 +123,9 @@ export default async function InstructorProfilePage({
                 <Link
                   key={other.id}
                   href={`/instructors/${other.id}`}
-                  className="p-5 rounded-2xl border border-sky/20 bg-panel hover:border-sky/50 transition-all flex items-center gap-4 group shadow-xl"
+                  className="p-5 rounded-container border border-white/10 bg-panel hover:border-white/25 transition-colors flex items-center gap-4 group"
                 >
-                  <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-sky/25 shrink-0 bg-page group-hover:border-sky transition-colors">
+                  <div className="relative w-14 h-14 rounded-container overflow-hidden shrink-0 bg-page">
                     <Image
                       src={other.avatar || '/assets/pri-next.jpg'}
                       alt={other.name}
@@ -143,15 +134,13 @@ export default async function InstructorProfilePage({
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-sm font-bold text-white group-hover:text-sky transition-colors truncate">
+                    <h3 className="text-body font-bold text-white truncate">
                       {other.name}
                     </h3>
-                    <p className="text-xs text-white/65 truncate mt-0.5">{other.title}</p>
-                    <div className="flex items-center gap-2 mt-1.5 text-[11px] text-white/60">
-                      <span className="text-sky font-semibold">
-                        {other.courses} {other.courses === 1 ? 'course' : 'courses'}
-                      </span>
-                    </div>
+                    <p className="text-small text-white/65 truncate mt-0.5">{other.title}</p>
+                    <p className="mt-1.5 text-small text-white/60 tabular-nums">
+                      {other.courses} {other.courses === 1 ? 'course' : 'courses'}
+                    </p>
                   </div>
                 </Link>
               ))}

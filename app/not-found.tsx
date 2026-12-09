@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Home, ArrowLeft } from 'lucide-react';
 import Logo from '@/components/logo';
+import { ButtonLink, Label } from '@/components/ui';
 
 export default function NotFound() {
   return (
@@ -8,28 +9,20 @@ export default function NotFound() {
       <Link href="/" aria-label="BitScholar Academy home">
         <Logo kind="icon" tone="for-dark-bg" height={88} priority />
       </Link>
-      <p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-sky/70">Error 404</p>
-      <h1 className="mb-4 text-2xl sm:text-3xl font-extrabold text-white">Page not found</h1>
+      <Label className="mb-3 mt-4 justify-center">Error 404</Label>
+      <h1 className="mb-4 font-heading text-h2 font-bold text-white">Page not found</h1>
 
-      <p className="max-w-md text-white/70 text-sm mb-8 leading-relaxed">
-        The page or resource you are looking for does not exist, has been moved, or is temporarily unavailable.
+      <p className="max-w-md text-white/70 text-body mb-8">
+        This page doesn&apos;t exist or has moved. Check the address, or go to the homepage or the courses.
       </p>
 
-      <div className="flex flex-wrap gap-4 justify-center">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-sm transition-all shadow-lg shadow-brand-coral/25"
-        >
-          <Home size={16} />
-          Return home
-        </Link>
-        <Link
-          href="/courses"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-panel hover:bg-panel-raised border border-sky/30 text-white font-bold text-sm transition-all"
-        >
-          <ArrowLeft size={16} />
+      <div className="flex flex-wrap gap-3 justify-center">
+        <ButtonLink href="/" icon={<Home size={16} aria-hidden />}>
+          Go to the homepage
+        </ButtonLink>
+        <ButtonLink href="/courses" variant="secondary" icon={<ArrowLeft size={16} aria-hidden />}>
           Browse courses
-        </Link>
+        </ButtonLink>
       </div>
     </div>
   );
