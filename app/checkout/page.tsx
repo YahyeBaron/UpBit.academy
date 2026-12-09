@@ -6,6 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useUser } from '@clerk/nextjs';
 import { COURSES, Course } from '@/lib/data';
+import { courseDuration, courseIncludes, courseLessonCount } from '@/lib/course-stats';
 import {
   ShieldCheck,
   Lock,
@@ -15,7 +16,6 @@ import {
   CheckCircle,
   AlertCircle,
   ArrowRight,
-  Star,
   BookOpen,
   Clock,
   User,
@@ -383,21 +383,29 @@ function CheckoutContent() {
               <h2 className="text-base font-black text-white leading-tight">{selectedCourse.title}</h2>
               <p className="text-xs text-white/70 mt-1 line-clamp-2">{selectedCourse.tagline}</p>
 
-              <div className="flex flex-wrap items-center gap-4 mt-3 text-xs text-white/70">
-                <span className="flex items-center gap-1 text-brand-coral font-semibold">
-                  <Star size={12} className="fill-brand-coral" /> {selectedCourse.rating} ({selectedCourse.reviews} reviews)
-                </span>
-                <span className="flex items-center gap-1">
-                  <BookOpen size={12} className="text-ice" /> {selectedCourse.totalLessons} lessons
-                </span>
-                <span className="flex items-center gap-1">
-                  <Clock size={12} className="text-ice" /> {selectedCourse.duration}
-                </span>
-              </div>
+              {(() => {
+                const lessons = courseLessonCount(selectedCourse);
+                const duration = courseDuration(selectedCourse);
+                if (!lessons && !duration) return null;
+                return (
+                  <div className="flex flex-wrap items-center gap-4 mt-3 text-xs text-white/70">
+                    {lessons > 0 && (
+                      <span className="flex items-center gap-1">
+                        <BookOpen size={12} className="text-ice" /> {lessons} {lessons === 1 ? 'lesson' : 'lessons'}
+                      </span>
+                    )}
+                    {duration && (
+                      <span className="flex items-center gap-1">
+                        <Clock size={12} className="text-ice" /> {duration.label}
+                      </span>
+                    )}
+                  </div>
+                );
+              })()}
 
-              {selectedCourse.includes && selectedCourse.includes.length > 0 && (
+              {courseIncludes(selectedCourse).length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mt-3">
-                  {selectedCourse.includes.slice(0, 3).map((inc) => (
+                  {courseIncludes(selectedCourse).slice(0, 3).map((inc) => (
                     <span key={inc} className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-ice/10 border border-ice/25 text-ice font-medium">
                       <Check size={9} /> {inc}
                     </span>

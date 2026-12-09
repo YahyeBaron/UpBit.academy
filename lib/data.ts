@@ -23,6 +23,8 @@ export interface Course {
   originalPrice: number;
   tags: string[];
   lastUpdated: string;
+  /** ISO time the course row last changed (from the database). */
+  updatedAt?: string;
   includes: string[];
   whatYouLearn: string[];
   curriculum: CurriculumSection[];

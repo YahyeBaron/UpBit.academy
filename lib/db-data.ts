@@ -83,6 +83,8 @@ export const getCourseAndInstructorAsync = cache(
         originalPrice: Number(course.originalPrice),
         tags: course.tags,
         lastUpdated: course.lastUpdated,
+
+        updatedAt: course.updatedAt instanceof Date ? course.updatedAt.toISOString() : undefined,
         includes: course.includes,
         whatYouLearn: course.whatYouLearn,
         hasCertificate: (course as any).hasCertificate ?? true,
@@ -210,6 +212,8 @@ export const getCoursesAsync = cache(async (): Promise<Course[]> => {
       originalPrice: Number(course.originalPrice),
       tags: course.tags,
       lastUpdated: course.lastUpdated,
+
+      updatedAt: course.updatedAt instanceof Date ? course.updatedAt.toISOString() : undefined,
       includes: course.includes,
       whatYouLearn: course.whatYouLearn,
       hasCertificate: (course as any).hasCertificate ?? true,
@@ -256,7 +260,12 @@ export const getInstructorAsync = cache(async (id: string): Promise<Instructor |
   }
   try {
     const { prisma } = await import('@/lib/prisma');
-    const inst = await withDbRetry(() => prisma.instructor.findUnique({ where: { id } }));
+    const inst = await withDbRetry(() =>
+      prisma.instructor.findUnique({
+        where: { id },
+        include: { _count: { select: { courseList: { where: { isDeleted: false, isPublished: true } } } } },
+      })
+    );
     if (!inst) {
       if (canUseFallback) return INSTRUCTORS.find((i) => i.id === id);
       return undefined;
@@ -272,7 +281,8 @@ export const getInstructorAsync = cache(async (id: string): Promise<Instructor |
       rating: inst.rating,
       reviews: inst.reviews,
       students: inst.students,
-      courses: inst.courses,
+      // Counted from published courses; the stored number was typed by hand.
+      courses: inst._count?.courseList ?? 0,
       expertise: inst.expertise,
       social: {
         github: inst.github ?? undefined,
@@ -302,7 +312,7 @@ export const getInstructorsAsync = cache(async (): Promise<Instructor[]> => {
         orderBy: { name: 'asc' },
         include: {
           _count: {
-            select: { courseList: { where: { isDeleted: false } } },
+            select: { courseList: { where: { isDeleted: false, isPublished: true } } },
           },
         },
       })
@@ -317,7 +327,7 @@ export const getInstructorsAsync = cache(async (): Promise<Instructor[]> => {
       rating: inst.rating,
       reviews: inst.reviews,
       students: inst.students,
-      courses: inst._count?.courseList ?? inst.courses,
+      courses: inst._count?.courseList ?? 0,
       expertise: inst.expertise,
       social: {
         github: inst.github ?? undefined,
@@ -503,6 +513,8 @@ export const getAdminCoursesAsync = cache(async (): Promise<Course[]> => {
       originalPrice: Number(course.originalPrice),
       tags: course.tags,
       lastUpdated: course.lastUpdated,
+
+      updatedAt: course.updatedAt instanceof Date ? course.updatedAt.toISOString() : undefined,
       includes: course.includes,
       whatYouLearn: course.whatYouLearn,
       hasCertificate: (course as any).hasCertificate ?? true,
@@ -598,6 +610,8 @@ export const getAdminCourseBySlugAsync = cache(async (slug: string): Promise<Cou
       originalPrice: Number(course.originalPrice),
       tags: course.tags,
       lastUpdated: course.lastUpdated,
+
+      updatedAt: course.updatedAt instanceof Date ? course.updatedAt.toISOString() : undefined,
       includes: course.includes,
       whatYouLearn: course.whatYouLearn,
       hasCertificate: (course as any).hasCertificate ?? true,

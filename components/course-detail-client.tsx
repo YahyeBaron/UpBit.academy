@@ -8,7 +8,6 @@ import { BRAND } from '@/lib/brand';
 import VideoWatermark from '@/components/video-watermark';
 import {
   Award,
-  Star,
   Clock,
   BookOpen,
   CheckCircle,
@@ -26,6 +25,7 @@ import {
 } from 'lucide-react';
 import MuxPlayer from '@mux/mux-player-react';
 import { getCourse, getInstructor, Course, Instructor } from '@/lib/data';
+import { courseDuration, courseIncludes, courseLessonCount, formatMonthYear, priceInfo } from '@/lib/course-stats';
 
 export default function CourseDetailClientPage({
   courseSlug,
@@ -38,6 +38,15 @@ export default function CourseDetailClientPage({
 }) {
   const course = initialCourse || getCourse(courseSlug) || getCourse('ultimate-nextjs-guide')!;
   const instructor = initialInstructor || getInstructor(course.instructorId);
+
+  // Only numbers that come from the course's real lessons, prices and timestamps.
+  const lessonCount = courseLessonCount(course);
+  const duration = courseDuration(course);
+  const price = priceInfo(course.price, course.originalPrice);
+  const priceLabel = price.isFree ? 'Free' : `$${course.price}`;
+  const enrollLabel = price.isFree ? 'Enroll for free' : `Enroll for $${course.price}`;
+  const updatedLabel = formatMonthYear(course.updatedAt);
+  const includes = courseIncludes(course);
 
   const [isEnrolled, setIsEnrolled] = useState(false);
 
@@ -169,12 +178,12 @@ export default function CourseDetailClientPage({
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <p className="text-xs text-white/70">Like this preview? Enroll now to get access to all {course.totalLessons} lessons!</p>
+              <p className="text-xs text-white/70">Like this preview? Enroll to get all {lessonCount} {lessonCount === 1 ? 'lesson' : 'lessons'}.</p>
               <Link
                 href={`/checkout?course=${course.slug}`}
                 className="px-5 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs transition-colors"
               >
-                Enroll Now — ${course.price}
+                {enrollLabel}
               </Link>
             </div>
           </div>
@@ -221,33 +230,33 @@ export default function CourseDetailClientPage({
               </p>
 
               <div className="flex flex-wrap items-center gap-4 text-sm text-white/80 pt-2">
-                <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-coral/15 border border-brand-coral/35 text-brand-coral font-bold">
-                  <Star size={16} className="fill-brand-coral" />
-                  <span>{course.rating}</span>
-                  <span className="text-white/65 font-normal">({course.reviews} ratings)</span>
-                </div>
-
-                <div className="flex items-center gap-1.5 text-white/70">
-                  <Clock size={16} className="text-ice" />
-                  <span>{course.totalHours > 0 ? `${course.totalHours} hrs` : course.duration} total</span>
-                </div>
+                {duration && (
+                  <div className="flex items-center gap-1.5 text-white/70">
+                    <Clock size={16} className="text-ice" />
+                    <span>{duration.label} total</span>
+                  </div>
+                )}
 
                 {course.hasCertificate && (
                   <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-ice/15 border border-ice/30 text-ice font-semibold text-xs">
                     <Award size={14} className="text-ice" />
-                    <span>Verified Certificate Included</span>
+                    <span>Certificate of completion</span>
                   </div>
                 )}
 
-                <div className="flex items-center gap-1.5 text-white/70">
-                  <BookOpen size={16} className="text-ice" />
-                  <span>{course.totalLessons} lessons</span>
-                </div>
+                {lessonCount > 0 && (
+                  <div className="flex items-center gap-1.5 text-white/70">
+                    <BookOpen size={16} className="text-ice" />
+                    <span>{lessonCount} {lessonCount === 1 ? 'lesson' : 'lessons'}</span>
+                  </div>
+                )}
 
-                <div className="flex items-center gap-1.5 text-white/70">
-                  <Globe size={16} className="text-ice" />
-                  <span>Updated {course.lastUpdated}</span>
-                </div>
+                {updatedLabel && (
+                  <div className="flex items-center gap-1.5 text-white/70">
+                    <Globe size={16} className="text-ice" />
+                    <span>Updated {updatedLabel}</span>
+                  </div>
+                )}
               </div>
 
               {instructor && (
@@ -393,12 +402,16 @@ export default function CourseDetailClientPage({
                   <>
                     <div className="flex items-baseline justify-between">
                       <div className="flex items-baseline gap-3">
-                        <span className="text-4xl font-black text-white">${course.price}</span>
-                        <span className="text-lg text-white/45 line-through">${course.originalPrice}</span>
+                        <span className="text-4xl font-black text-white">{priceLabel}</span>
+                        {price.original !== null && (
+                          <span className="text-lg text-white/50 line-through">${price.original}</span>
+                        )}
                       </div>
-                      <span className="px-2.5 py-1 rounded-lg bg-ice/15 text-ice text-xs font-bold border border-ice/30">
-                        70% OFF
-                      </span>
+                      {price.percentOff !== null && (
+                        <span className="px-2.5 py-1 rounded-lg bg-ice/15 text-ice text-xs font-bold border border-ice/30">
+                          {price.percentOff}% off
+                        </span>
+                      )}
                     </div>
 
                     <div className="space-y-3">
@@ -406,7 +419,7 @@ export default function CourseDetailClientPage({
                         href={`/checkout?course=${course.slug}`}
                         className="is-chamfer w-full flex items-center justify-center gap-2 py-4 px-7 bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-base transition-colors"
                       >
-                        Enroll Now — ${course.price}
+                        {enrollLabel}
                         <ArrowRight size={18} />
                       </Link>
 
@@ -421,20 +434,24 @@ export default function CourseDetailClientPage({
                   </>
                 )}
 
+                {includes.length > 0 && (
                 <div className="pt-4 border-t border-ice/15 space-y-3 text-xs text-white/80">
-                  <p className="font-bold text-white uppercase tracking-wider text-[11px]">This course includes:</p>
-                  {course.includes.map((inc, i) => (
+                  <p className="font-bold text-white text-xs">This course includes</p>
+                  {includes.map((inc, i) => (
                     <div key={i} className="flex items-center gap-2">
                       <CheckCircle size={14} className="text-ice shrink-0" />
                       <span>{inc}</span>
                     </div>
                   ))}
                 </div>
+                )}
 
-                <div className="flex items-center justify-center gap-2 text-xs text-white/65 pt-2">
-                  <ShieldCheck size={14} className="text-ice" />
-                  <span>30-Day Money-Back Guarantee</span>
-                </div>
+                {!price.isFree && (
+                  <div className="flex items-center justify-center gap-2 text-xs text-white/65 pt-2">
+                    <ShieldCheck size={14} className="text-ice" />
+                    <span>30-day money-back guarantee</span>
+                  </div>
+                )}
               </div>
 
               {course.seriesName && (
@@ -490,7 +507,7 @@ export default function CourseDetailClientPage({
                 <Award size={20} />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-white">Accreditation &amp; completion requirements</h3>
+                <h3 className="text-lg font-bold text-white">Certificate requirements</h3>
                 <p className="text-xs text-white/65">
                   {course.hasCertificate
                     ? 'Upon satisfying completion requirements, you receive a cryptographically verified digital certificate.'
@@ -516,7 +533,7 @@ export default function CourseDetailClientPage({
               <p className="text-xs text-white/65 mt-1">Click any lesson with a preview tag to watch video samples</p>
             </div>
             <span className="text-xs text-ice font-mono">
-              {course.curriculum.length} modules • {course.totalLessons} lessons
+              {course.curriculum.length} {course.curriculum.length === 1 ? 'module' : 'modules'} · {lessonCount} {lessonCount === 1 ? 'lesson' : 'lessons'}
             </span>
           </div>
 
@@ -575,35 +592,6 @@ export default function CourseDetailClientPage({
           </div>
         </div>
 
-        {/* Student Reviews */}
-        <div className="rounded-3xl border border-ice/20 bg-panel p-6 sm:p-8 backdrop-blur-md space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-              <Star className="text-brand-coral fill-brand-coral" />
-              Student Reviews ({course.reviews})
-            </h2>
-            <span className="text-sm font-bold text-ice">{course.rating} out of 5.0</span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[
-              { name: 'Michael Chen', role: 'Fullstack Dev @ Stripe', comment: 'The Server Actions and App Router modules in this course saved me weeks of trial and error. Absolutely elite quality.' },
-              { name: 'Elena Rostova', role: 'Frontend Engineer', comment: 'Best Next.js 15 course available. Yahye explains production patterns that you cannot find in documentation.' },
-            ].map((rev, i) => (
-              <div key={i} className="p-5 rounded-2xl bg-page border border-ice/15 space-y-3">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h4 className="text-sm font-bold text-white">{rev.name}</h4>
-                    <p className="text-[11px] text-white/60">{rev.role}</p>
-                  </div>
-                  <div className="flex text-brand-coral text-xs">★★★★★</div>
-                </div>
-                <p className="text-xs text-white/75 italic">&quot;{rev.comment}&quot;</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* Instructor Bio */}
         {instructor && (
           <div className="rounded-3xl border border-ice/20 bg-panel p-6 sm:p-8 flex flex-col md:flex-row items-start gap-6">
@@ -627,11 +615,6 @@ export default function CourseDetailClientPage({
 
               <p className="text-sm text-white/75 leading-relaxed">{instructor.bio}</p>
 
-              <div className="flex flex-wrap items-center gap-6 pt-2 text-xs text-white/65">
-                <span>⭐ {instructor.rating} Instructor Rating</span>
-                <span>👨‍🎓 {instructor.students.toLocaleString()} Students</span>
-                <span>📚 {instructor.courses} Courses</span>
-              </div>
             </div>
           </div>
         )}

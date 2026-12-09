@@ -1,5 +1,6 @@
 import { Course } from '@/lib/data';
 import { HOME_PAGE_TEMPLATE } from '@/lib/home-template';
+import { courseDuration } from '@/lib/course-stats';
 
 function escapeHtml(str: unknown): string {
   if (str === null || str === undefined) return '';
@@ -22,9 +23,7 @@ export function getHomePageHtml(courses: Course[]): string {
         : level.toLowerCase().includes('inter')
         ? 'intermediate'
         : 'beginner';
-      const rating = Number(course.rating || 4.95).toFixed(2);
-      const reviews = course.reviews || 980;
-      const duration = course.duration || '6h';
+      const duration = courseDuration(course);
       const mentor =
         (course.instructors && course.instructors[0]) || 'BitScholar Mentor';
       const title = course.title || 'Course';
@@ -48,15 +47,12 @@ export function getHomePageHtml(courses: Course[]): string {
   </div>
   <div class="course-card__body">
     <div class="course-card__meta">
-      <div class="course-card__rating">
-        <span class="star">&#9733;</span> ${escapeHtml(rating)} <span class="count">(${escapeHtml(reviews)})</span>
-      </div>
-      <div class="course-card__duration">
+      ${duration ? `<div class="course-card__duration">
         <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
         </svg>
-        ${escapeHtml(duration)}
-      </div>
+        ${escapeHtml(duration.label)}
+      </div>` : ''}
     </div>
     <h3 class="course-card__title">${escapeHtml(title)}</h3>
     <p class="course-card__desc">${escapeHtml(desc)}</p>
