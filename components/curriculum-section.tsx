@@ -161,14 +161,14 @@ export default function CurriculumSection({
                   ease: [0.21, 0.47, 0.32, 0.98],
                   delay: idx * 0.06,
                 }}
-                className="rounded-2xl bg-white border-2 border-ice p-6 sm:p-8 lg:p-10 shadow-[0_12px_36px_rgba(5,9,20,0.06)] flex flex-col justify-between gap-6 transition-shadow"
+                className="rounded-2xl bg-white border-2 border-sky p-6 sm:p-8 lg:p-10 shadow-[0_12px_36px_rgba(5,9,20,0.06)] flex flex-col justify-between gap-6 transition-shadow"
               >
                 <div className="space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <SemesterTag className="font-heading text-xl sm:text-2xl font-bold text-page">
                       {phase.title}
                     </SemesterTag>
-                    <span className="px-3.5 py-1 rounded-full bg-ice text-page font-heading text-xs font-bold shrink-0">
+                    <span className="px-3.5 py-1 rounded-full bg-sky text-page font-heading text-xs font-bold shrink-0">
                       {phase.tag}
                     </span>
                   </div>
@@ -182,7 +182,7 @@ export default function CurriculumSection({
                     </div>
                   </div>
 
-                  <div className="h-px w-full bg-ice/60" />
+                  <div className="h-px w-full bg-sky/60" />
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                     {phase.items.map((item, itemIdx) => (
@@ -210,7 +210,7 @@ export default function CurriculumSection({
                         </div>
 
                         <div className="flex items-start gap-3">
-                          <div className="w-5 h-5 rounded-full bg-page text-ice flex items-center justify-center shrink-0 mt-0.5 p-1">
+                          <div className="w-5 h-5 rounded-full bg-page text-sky flex items-center justify-center shrink-0 mt-0.5 p-1">
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
                               width="100%"
@@ -235,7 +235,7 @@ export default function CurriculumSection({
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-ice/40 space-y-1.5">
+                <div className="pt-4 border-t border-sky/40 space-y-1.5">
                   <div className="font-heading text-xs font-bold uppercase tracking-wider text-brand-navy">
                     You Produce
                   </div>

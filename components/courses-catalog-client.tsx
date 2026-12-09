@@ -76,9 +76,9 @@ export default function CoursesCatalogClient({
     });
 
   return (
-    <div className="min-h-screen bg-page text-white selection:bg-ice selection:text-page font-sans">
+    <div className="min-h-screen bg-page text-white selection:bg-sky selection:text-page font-sans">
       {/* Header Banner */}
-      <section className="relative pt-32 sm:pt-36 pb-14 sm:pb-16 overflow-hidden bg-page border-b border-ice/15">
+      <section className="relative pt-32 sm:pt-36 pb-14 sm:pb-16 overflow-hidden bg-page border-b border-sky/15">
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
@@ -87,14 +87,14 @@ export default function CoursesCatalogClient({
         />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-ice/30 bg-ice/15 text-xs text-ice font-semibold mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-sky/30 bg-sky/15 text-xs text-sky font-semibold mb-6">
             <span className="w-2 h-2 rounded-full bg-brand-coral animate-pulse" />
             BitScholar Academy curriculum &amp; learning tracks
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold font-heading text-white tracking-tight mb-4">
             Master production-ready{' '}
-            <span className="text-ice">
+            <span className="text-sky">
               AI &amp; engineering skills
             </span>
           </h1>
@@ -110,7 +110,7 @@ export default function CoursesCatalogClient({
               className={`flex items-center gap-2 px-5 sm:px-6 py-3 rounded-2xl text-xs sm:text-sm font-bold font-heading transition-all cursor-pointer ${
                 mainTab === 'catalog'
                   ? 'bg-brand-coral text-brand-navy shadow-xl shadow-brand-coral/25 border border-brand-coral'
-                  : 'bg-panel text-white/75 hover:text-white hover:border-ice/50 border border-ice/20'
+                  : 'bg-panel text-white/75 hover:text-white hover:border-sky/50 border border-sky/20'
               }`}
             >
               <BookOpen size={16} />
@@ -121,7 +121,7 @@ export default function CoursesCatalogClient({
               className={`flex items-center gap-2 px-5 sm:px-6 py-3 rounded-2xl text-xs sm:text-sm font-bold font-heading transition-all cursor-pointer ${
                 mainTab === 'roadmap'
                   ? 'bg-brand-coral text-brand-navy shadow-xl shadow-brand-coral/25 border border-brand-coral'
-                  : 'bg-panel text-white/75 hover:text-white hover:border-ice/50 border border-ice/20'
+                  : 'bg-panel text-white/75 hover:text-white hover:border-sky/50 border border-sky/20'
               }`}
             >
               <Compass size={16} />
@@ -137,20 +137,20 @@ export default function CoursesCatalogClient({
       {/* Main Content */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {mainTab === 'roadmap' ? (
-          <div className="rounded-3xl overflow-x-clip border border-ice/25 shadow-2xl">
+          <div className="rounded-3xl overflow-x-clip border border-sky/25 shadow-2xl">
             <CurriculumSection rounded />
           </div>
         ) : (
           <>
             {/* Catalog Search bar */}
             <div className="max-w-2xl mx-auto relative group">
-              <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-ice/70 group-focus-within:text-ice transition-colors" />
+              <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-sky/70 group-focus-within:text-sky transition-colors" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search courses by title, topic, or keyword..."
-                className="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-panel border border-ice/25 text-white placeholder-white/45 text-sm focus:border-ice shadow-xl transition-all"
+                className="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-panel border border-sky/25 text-white placeholder-white/45 text-sm focus:border-sky shadow-xl transition-all"
               />
               {searchQuery && (
                 <button
@@ -163,7 +163,7 @@ export default function CoursesCatalogClient({
             </div>
 
             {/* Filter Bar */}
-            <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 pb-6 border-b border-ice/15">
+            <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 pb-6 border-b border-sky/15">
               <div className="flex flex-wrap items-center gap-2">
                 {[
                   { id: 'all', label: 'All categories' },
@@ -177,7 +177,7 @@ export default function CoursesCatalogClient({
                       className={`min-h-11 px-4 py-2 rounded-xl text-xs font-bold font-heading transition-all duration-200 cursor-pointer ${
                         isActive
                           ? 'bg-brand-coral text-brand-navy shadow-lg shadow-brand-coral/25'
-                          : 'bg-panel text-white/75 hover:text-white border border-ice/20'
+                          : 'bg-panel text-white/75 hover:text-white border border-sky/20'
                       }`}
                     >
                       {cat.label}
@@ -190,7 +190,7 @@ export default function CoursesCatalogClient({
                 <select
                   value={selectedLevel}
                   onChange={(e) => setSelectedLevel(e.target.value)}
-                  className="min-h-11 bg-panel border border-ice/25 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:border-ice"
+                  className="min-h-11 bg-panel border border-sky/25 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:border-sky"
                 >
                   <option value="all" className="bg-page text-white">All levels</option>
                   <option value="Beginner" className="bg-page text-white">Beginner</option>
@@ -201,14 +201,14 @@ export default function CoursesCatalogClient({
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                  className="min-h-11 bg-panel border border-ice/25 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:border-ice"
+                  className="min-h-11 bg-panel border border-sky/25 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:border-sky"
                 >
                   <option value="order" className="bg-page text-white">Course order</option>
                   <option value="price-low" className="bg-page text-white">Price: low to high</option>
                   <option value="price-high" className="bg-page text-white">Price: high to low</option>
                 </select>
 
-                <div className="flex items-center bg-panel border border-ice/25 rounded-xl p-1">
+                <div className="flex items-center bg-panel border border-sky/25 rounded-xl p-1">
                   <button
                     onClick={() => setViewMode('grid')}
                     className={`hit-44 p-1.5 rounded-lg transition-colors cursor-pointer ${viewMode === 'grid' ? 'bg-brand-coral text-brand-navy' : 'text-white/65 hover:text-white'}`}
@@ -234,8 +234,8 @@ export default function CoursesCatalogClient({
             </div>
 
             {filteredCourses.length === 0 ? (
-              <div className="brand-pattern text-center py-20 bg-panel rounded-3xl border border-ice/20 px-4">
-                <Filter size={48} className="mx-auto text-ice/50 mb-4" />
+              <div className="brand-pattern text-center py-20 bg-panel rounded-3xl border border-sky/20 px-4">
+                <Filter size={48} className="mx-auto text-sky/50 mb-4" />
                 <h2 className="text-xl font-bold font-heading text-white mb-2">No courses match your criteria</h2>
                 <p className="text-white/65 text-xs mb-6">Try clearing your filters or searching for something else.</p>
                 <button
@@ -278,7 +278,7 @@ function UnifiedCourseCard({ course }: { course: Course }) {
   return (
     <Link
       href={`/courses/${course.slug}`}
-      className="group rounded-2xl border border-ice/20 bg-panel overflow-hidden flex flex-col hover:border-ice hover:-translate-y-1.5 transition-all duration-300 shadow-xl no-underline"
+      className="group rounded-2xl border border-sky/20 bg-panel overflow-hidden flex flex-col hover:border-sky hover:-translate-y-1.5 transition-all duration-300 shadow-xl no-underline"
     >
       <div className="relative w-full aspect-video overflow-hidden bg-page shrink-0">
         {imageUrl ? (
@@ -289,7 +289,7 @@ function UnifiedCourseCard({ course }: { course: Course }) {
             loading="lazy"
           />
         ) : (
-          <div className="w-full h-full bg-panel-raised flex items-center justify-center text-ice font-bold">
+          <div className="w-full h-full bg-panel-raised flex items-center justify-center text-sky font-bold">
             BitScholar Academy
           </div>
         )}
@@ -298,7 +298,7 @@ function UnifiedCourseCard({ course }: { course: Course }) {
             &#9654; View course
           </span>
         </div>
-        <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-page/90 border border-ice/40 text-ice font-heading text-xs font-bold">
+        <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-page/90 border border-sky/40 text-sky font-heading text-xs font-bold">
           {level}
         </div>
       </div>
@@ -306,28 +306,28 @@ function UnifiedCourseCard({ course }: { course: Course }) {
       <div className="p-5 flex flex-col flex-1">
         {duration && (
           <div className="flex items-center justify-end mb-2.5 text-xs">
-            <div className="flex items-center gap-1.5 text-ice/80">
+            <div className="flex items-center gap-1.5 text-sky/80">
               <Clock size={13} />
               {duration.label}
             </div>
           </div>
         )}
 
-        <h2 className="font-heading text-lg font-bold text-white leading-snug mb-2 group-hover:text-ice transition-colors">
+        <h2 className="font-heading text-lg font-bold text-white leading-snug mb-2 group-hover:text-sky transition-colors">
           {course.title}
         </h2>
         <p className="text-sm text-white/70 line-clamp-2 mb-4 leading-relaxed">
           {course.tagline || course.description}
         </p>
 
-        <div className="mt-auto pt-3.5 border-t border-ice/15 flex items-center justify-between gap-2">
+        <div className="mt-auto pt-3.5 border-t border-sky/15 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs text-white/75 min-w-0">
             <div className="w-7 h-7 rounded-full bg-brand-coral text-brand-navy flex items-center justify-center shrink-0">
               <GraduationCap size={14} />
             </div>
             <span className="truncate">{mentor}</span>
           </div>
-          <span className="text-xs font-bold text-ice group-hover:text-brand-coral transition-colors shrink-0">
+          <span className="text-xs font-bold text-sky group-hover:text-brand-coral transition-colors shrink-0">
             View course &rarr;
           </span>
         </div>
@@ -343,7 +343,7 @@ function UnifiedListCard({ course }: { course: Course }) {
   return (
     <Link
       href={`/courses/${course.slug}`}
-      className="group block rounded-2xl border border-ice/20 bg-panel p-4 sm:p-5 hover:border-ice hover:bg-panel-raised transition-all duration-300 no-underline"
+      className="group block rounded-2xl border border-sky/20 bg-panel p-4 sm:p-5 hover:border-sky hover:bg-panel-raised transition-all duration-300 no-underline"
     >
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
         <div className="relative w-full sm:w-48 aspect-video rounded-xl overflow-hidden shrink-0 bg-page">
@@ -357,7 +357,7 @@ function UnifiedListCard({ course }: { course: Course }) {
 
         <div className="flex-1 min-w-0 space-y-2">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="px-2.5 py-0.5 rounded-full font-bold bg-ice/15 text-ice border border-ice/30">
+            <span className="px-2.5 py-0.5 rounded-full font-bold bg-sky/15 text-sky border border-sky/30">
               {course.level}
             </span>
             {duration && (
@@ -368,7 +368,7 @@ function UnifiedListCard({ course }: { course: Course }) {
             )}
           </div>
 
-          <h2 className="text-base sm:text-lg font-bold font-heading text-white group-hover:text-ice transition-colors truncate">
+          <h2 className="text-base sm:text-lg font-bold font-heading text-white group-hover:text-sky transition-colors truncate">
             {course.title}
           </h2>
 

@@ -26,11 +26,11 @@ export default async function AdminCoursesCatalogPage() {
             href="/admin/instructors"
             className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white/75 hover:text-white font-bold text-xs transition-all"
           >
-            <GraduationCap size={15} className="text-ice" /> Manage Instructors
+            <GraduationCap size={15} className="text-sky" /> Manage Instructors
           </Link>
           <Link
             href="/admin/courses/new"
-            className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-xl shadow-ice/25 transition-all"
+            className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-xl shadow-sky/25 transition-all"
           >
             <PlusCircle size={15} /> Create Course
           </Link>
@@ -41,7 +41,7 @@ export default async function AdminCoursesCatalogPage() {
       <div className="rounded-2xl border border-white/10 bg-white/[0.02] shadow-2xl overflow-hidden">
         <div className="p-4 bg-black/40 border-b border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-bold text-white/60">
-            <BookOpen size={15} className="text-ice" /> Total Registered Courses ({courses.length})
+            <BookOpen size={15} className="text-sky" /> Total Registered Courses ({courses.length})
           </div>
         </div>
 
@@ -81,15 +81,15 @@ export default async function AdminCoursesCatalogPage() {
                           />
                         </div>
                         <div>
-                          <span className="font-bold text-white text-sm block group-hover:text-ice transition-colors">
+                          <span className="font-bold text-white text-sm block group-hover:text-sky transition-colors">
                             {course.title}
                           </span>
                           <span className="text-[11px] text-white/60 block truncate max-w-xs font-mono">
                             /{course.slug}
                           </span>
                           {(course.instructors?.[0] || course.instructorId) && (
-                            <span className="inline-flex items-center gap-1 text-[11px] text-ice/90 mt-1 font-medium">
-                              <GraduationCap size={11} className="text-ice" />
+                            <span className="inline-flex items-center gap-1 text-[11px] text-sky/90 mt-1 font-medium">
+                              <GraduationCap size={11} className="text-sky" />
                               {course.instructors?.[0] || course.instructorId}
                             </span>
                           )}
@@ -100,38 +100,38 @@ export default async function AdminCoursesCatalogPage() {
                     <td className="px-6 py-4 space-y-1">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         {isDraft && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border bg-ice/10 text-ice border-ice/20">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border bg-sky/10 text-sky border-sky/20">
                             <Lock size={10} /> Draft
                           </span>
                         )}
                         {isComingSoon && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border bg-ice/10 text-ice border-ice/20">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border bg-sky/10 text-sky border-sky/20">
                             <Rocket size={10} /> Coming Soon
                           </span>
                         )}
                         {isLive && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border bg-ice/10 text-ice border-ice/20">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border bg-sky/10 text-sky border-sky/20">
                             <Globe size={10} /> Published
                           </span>
                         )}
-                        <span className="inline-block px-2 py-0.5 rounded-md bg-ice/10 border border-ice/20 text-ice font-bold text-[10px] uppercase">
+                        <span className="inline-block px-2 py-0.5 rounded-md bg-sky/10 border border-sky/20 text-sky font-bold text-[10px] uppercase">
                           {course.category}
                         </span>
                         {course.seriesName && (
-                          <span className="inline-block px-2 py-0.5 rounded-md bg-ice/15 border border-ice/30 text-ice font-bold text-[10px]">
+                          <span className="inline-block px-2 py-0.5 rounded-md bg-sky/15 border border-sky/30 text-sky font-bold text-[10px]">
                             {course.seriesName} • Wk {course.seriesOrder ?? 0}
                           </span>
                         )}
                       </div>
                       {isComingSoon && course.releaseDate && (
-                        <div className="text-[10px] font-mono text-ice/90 flex items-center gap-1">
+                        <div className="text-[10px] font-mono text-sky/90 flex items-center gap-1">
                           <Clock size={10} /> Release: {course.releaseDate}
                         </div>
                       )}
                       <div className="flex items-center gap-2 text-[11px] text-white/60">
                         <span>{course.level}</span>
                         {course.hasCertificate && (
-                          <span className="inline-flex items-center gap-0.5 text-ice font-semibold">
+                          <span className="inline-flex items-center gap-0.5 text-sky font-semibold">
                             <Award size={11} /> Cert
                           </span>
                         )}
@@ -159,11 +159,11 @@ export default async function AdminCoursesCatalogPage() {
                     <td className="px-6 py-4">
                       <Link
                         href={`/admin/enrollments?courseSlug=${course.slug}`}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-brand-coral-hover/10 border border-white/10 hover:border-ice/25 transition-all text-xs group/enr"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-brand-coral-hover/10 border border-white/10 hover:border-sky/25 transition-all text-xs group/enr"
                         title="View enrolled students in Sales & Enrollments"
                       >
-                        <Users size={12} className="text-ice shrink-0" />
-                        <span className="font-mono font-bold text-white group-hover/enr:text-ice">
+                        <Users size={12} className="text-sky shrink-0" />
+                        <span className="font-mono font-bold text-white group-hover/enr:text-sky">
                           {course.students?.toLocaleString() || 0}
                         </span>
                         <span className="text-[10px] text-white/60 group-hover/enr:text-white/75">

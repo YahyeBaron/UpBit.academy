@@ -108,7 +108,7 @@ describe('Brand kit: colours, fonts and buttons', () => {
     for (const token of [
       '--color-brand-coral: var(--bs-coral)', '--color-brand-navy: var(--bs-navy)', '--color-brand-slate: var(--bs-slate)',
       '--color-brand-mist: var(--bs-mist)', '--color-brand-white: var(--bs-white)', '--color-page: var(--bs-night)',
-      '--color-panel: var(--bs-night-raised)', '--color-ice: var(--bs-sky)', '--font-heading: var(--font-space-grotesk)',
+      '--color-panel: var(--bs-night-raised)', '--color-sky: var(--bs-sky)', '--font-heading: var(--font-space-grotesk)',
       '--font-sans: var(--font-inter)',
     ]) {
       assert.ok(css.includes(token), token);

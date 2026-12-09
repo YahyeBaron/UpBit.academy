@@ -14,12 +14,12 @@ export default function Footer() {
   return (
     <footer
       id="footer"
-      className="relative text-white overflow-hidden border-t border-ice/15 bg-page"
+      className="relative text-white overflow-hidden border-t border-sky/15 bg-page"
     >
       {/* ── Top CTA Banner ── */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-12 sm:pb-14">
         <div
-          className="relative overflow-hidden rounded-3xl p-8 sm:p-10 md:p-14 text-center border border-ice/25 bg-panel"
+          className="relative overflow-hidden rounded-3xl p-8 sm:p-10 md:p-14 text-center border border-sky/25 bg-panel"
           style={{
             boxShadow: '0 20px 60px rgba(5, 9, 20, 0.85), inset 0 1px 0 rgba(168, 216, 255, 0.14)',
           }}
@@ -35,13 +35,13 @@ export default function Footer() {
           />
 
           <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-ice/35 bg-ice/10 text-xs font-bold uppercase tracking-widest text-ice mb-5">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-sky/35 bg-sky/10 text-xs font-bold uppercase tracking-widest text-sky mb-5">
               <Sparkles size={13} /> The AI-Native Full-Stack Engineer
             </div>
 
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-white mb-4 tracking-tight">
               Become an{' '}
-              <span className="text-ice">
+              <span className="text-sky">
                 AI-Native Full-Stack Engineer
               </span>
             </h2>
@@ -60,7 +60,7 @@ export default function Footer() {
               </Link>
               <Link
                 href="/courses"
-                className="footer-cta-secondary is-chamfer inline-flex items-center gap-2 px-8 py-3.5 text-base font-semibold text-page bg-white hover:bg-ice transition-colors"
+                className="footer-cta-secondary is-chamfer inline-flex items-center gap-2 px-8 py-3.5 text-base font-semibold text-page bg-white hover:bg-sky transition-colors"
                 style={{ textDecoration: 'none' }}
               >
                 Browse curriculum
@@ -71,7 +71,7 @@ export default function Footer() {
       </div>
 
       {/* ── Main Footer Columns ── */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-14 border-t border-ice/15">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-14 border-t border-sky/15">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-10 mb-12">
           {/* Brand Info */}
           <div className="sm:col-span-2 space-y-4">
@@ -81,7 +81,7 @@ export default function Footer() {
             <p className="max-w-sm text-white/70 text-sm leading-relaxed">
               BitScholar Academy trains AI-native full-stack engineers: modern web, backend, DevOps and AI engineering, learned by building real projects.
             </p>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-ice bg-ice/10 border border-ice/30 px-3 py-1.5 rounded-full">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-sky bg-sky/10 border border-sky/30 px-3 py-1.5 rounded-full">
               <span className="w-2 h-2 rounded-full bg-brand-coral animate-pulse" />
               Admissions Open
             </div>
@@ -89,27 +89,27 @@ export default function Footer() {
 
           {/* Curriculum Links */}
           <div>
-            <p className="font-heading font-bold text-sm uppercase tracking-wider text-ice mb-4">
+            <p className="font-heading font-bold text-sm uppercase tracking-wider text-sky mb-4">
               Curriculum
             </p>
             <ul className="space-y-0 lg:space-y-2.5 text-sm">
               <li>
-                <Link href="/courses" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-ice font-medium transition-colors">
+                <Link href="/courses" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-sky font-medium transition-colors">
                   All courses
                 </Link>
               </li>
               <li>
-                <Link href="/roadmap" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-ice font-medium transition-colors">
+                <Link href="/roadmap" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-sky font-medium transition-colors">
                   12-month roadmap
                 </Link>
               </li>
               <li>
-                <Link href="/instructors" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-ice font-medium transition-colors">
+                <Link href="/instructors" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-sky font-medium transition-colors">
                   Faculty &amp; mentors
                 </Link>
               </li>
               <li>
-                <Link href="/#blog" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-ice font-medium transition-colors">
+                <Link href="/#blog" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-sky font-medium transition-colors">
                   Blog &amp; insights
                 </Link>
               </li>
@@ -118,27 +118,27 @@ export default function Footer() {
 
           {/* Programs */}
           <div>
-            <p className="font-heading font-bold text-sm uppercase tracking-wider text-ice mb-4">
+            <p className="font-heading font-bold text-sm uppercase tracking-wider text-sky mb-4">
               Programs
             </p>
             <ul className="space-y-0 lg:space-y-2.5 text-sm">
               <li>
-                <Link href="/courses" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-ice font-medium transition-colors">
+                <Link href="/courses" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-sky font-medium transition-colors">
                   AI-Native Full-Stack Engineer
                 </Link>
               </li>
               <li>
-                <Link href="/roadmap" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-ice font-medium transition-colors">
+                <Link href="/roadmap" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-sky font-medium transition-colors">
                   Curriculum roadmap
                 </Link>
               </li>
               <li>
-                <Link href="/courses" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-ice font-medium transition-colors">
+                <Link href="/courses" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-sky font-medium transition-colors">
                   All courses
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-ice font-medium transition-colors">
+                <Link href="/dashboard" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-sky font-medium transition-colors">
                   Student portal
                 </Link>
               </li>
@@ -147,7 +147,7 @@ export default function Footer() {
 
           {/* Social / Connect */}
           <div>
-            <p className="font-heading font-bold text-sm uppercase tracking-wider text-ice mb-4">
+            <p className="font-heading font-bold text-sm uppercase tracking-wider text-sky mb-4">
               Connect
             </p>
             <div className="flex flex-wrap gap-2.5">
@@ -162,7 +162,7 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hit-44 h-10 w-10 flex items-center justify-center rounded-xl border border-ice/25 bg-panel hover:border-ice hover:bg-ice/15 transition-all p-2.5"
+                  className="hit-44 h-10 w-10 flex items-center justify-center rounded-xl border border-sky/25 bg-panel hover:border-sky hover:bg-sky/15 transition-all p-2.5"
                   title={social.name}
                 >
                   <img src={social.icon} alt={social.name} className="w-full h-full opacity-90 hover:opacity-100 invert" />
@@ -173,14 +173,14 @@ export default function Footer() {
         </div>
 
         {/* ── Bottom Bar ── */}
-        <div className="flex flex-col sm:flex-row items-center justify-between pt-8 border-t border-ice/15 text-xs text-white/70 gap-4">
+        <div className="flex flex-col sm:flex-row items-center justify-between pt-8 border-t border-sky/15 text-xs text-white/70 gap-4">
           <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
 
           <div className="flex flex-wrap items-center justify-center gap-6">
-            <Link href="/" className="footer-bottom-link inline-flex items-center min-h-11 text-white hover:text-ice font-medium transition-colors">
+            <Link href="/" className="footer-bottom-link inline-flex items-center min-h-11 text-white hover:text-sky font-medium transition-colors">
               Privacy policy
             </Link>
-            <Link href="/" className="footer-bottom-link inline-flex items-center min-h-11 text-white hover:text-ice font-medium transition-colors">
+            <Link href="/" className="footer-bottom-link inline-flex items-center min-h-11 text-white hover:text-sky font-medium transition-colors">
               Terms of service
             </Link>
 
@@ -188,7 +188,7 @@ export default function Footer() {
               whileHover={{ y: -2 }}
               whileTap={{ y: 0 }}
               onClick={scrollToTop}
-              className="group flex items-center gap-1.5 text-ice hover:text-white font-bold ml-2 cursor-pointer transition-colors"
+              className="group flex items-center gap-1.5 text-sky hover:text-white font-bold ml-2 cursor-pointer transition-colors"
             >
               <span>Back to top</span>
               <ArrowUp size={14} className="group-hover:-translate-y-1 transition-transform duration-300" />

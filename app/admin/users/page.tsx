@@ -29,7 +29,7 @@ interface User {
 const ROLES = ['student', 'INSTRUCTOR', 'ADMIN'];
 const ROLE_COLORS: Record<string, string> = {
   student: 'bg-white/10 text-white/75 border-white/20',
-  INSTRUCTOR: 'bg-ice/10 text-ice border-ice/20',
+  INSTRUCTOR: 'bg-sky/10 text-sky border-sky/20',
   ADMIN: 'bg-brand-coral/10 text-brand-coral border-brand-coral/20',
 };
 
@@ -118,7 +118,7 @@ export default function AdminUsersPage() {
         <div
           className={`fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-2xl border transition-all ${
             toast.type === 'success'
-              ? 'bg-panel border-ice/30 text-ice'
+              ? 'bg-panel border-sky/30 text-sky'
               : 'bg-panel border-brand-coral/30 text-brand-coral'
           }`}
         >
@@ -131,7 +131,7 @@ export default function AdminUsersPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-white flex items-center gap-2">
-            <Users size={22} className="text-ice" /> User Management
+            <Users size={22} className="text-sky" /> User Management
           </h1>
           <p className="text-sm text-white/60 mt-1">
             {total.toLocaleString()} registered users — manage roles, view activity, or delete accounts
@@ -154,13 +154,13 @@ export default function AdminUsersPage() {
             placeholder="Search by name or email…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm placeholder-gray-500 focus:border-ice/50 transition-all"
+            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm placeholder-white/50 focus:border-sky/50 transition-all"
           />
         </div>
         <select
           value={roleFilter}
           onChange={(e) => setRoleFilter(e.target.value)}
-          className="px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm focus:border-ice/50 cursor-pointer"
+          className="px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm focus:border-sky/50 cursor-pointer"
         >
           <option value="">All Roles</option>
           <option value="student">Students</option>
@@ -221,7 +221,7 @@ export default function AdminUsersPage() {
                     </td>
                     <td className="px-4 py-4 text-center">
                       <span className="flex items-center justify-center gap-1 text-sm font-bold text-white">
-                        <BookOpen size={13} className="text-ice" />
+                        <BookOpen size={13} className="text-sky" />
                         {user._count.enrollments}
                       </span>
                     </td>
@@ -256,7 +256,7 @@ export default function AdminUsersPage() {
                                 key={role}
                                 onClick={() => updateRole(user.id, role)}
                                 className={`w-full flex items-center gap-2 px-3 py-2 text-xs font-bold rounded-lg hover:bg-white/5 transition-colors text-left cursor-pointer ${
-                                  user.role === role ? 'text-ice bg-ice/10' : 'text-white/75'
+                                  user.role === role ? 'text-sky bg-sky/10' : 'text-white/75'
                                 }`}
                               >
                                 {user.role === role && <Check size={12} />}

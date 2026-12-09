@@ -26,9 +26,9 @@ export default function AchievementsClient({ completedCourses }: AchievementsCli
 
   return (
     <>
-      <div className="rounded-2xl border border-ice/20 bg-panel p-6 space-y-4">
+      <div className="rounded-2xl border border-sky/20 bg-panel p-6 space-y-4">
         <h2 className="text-lg font-bold text-white flex items-center gap-2">
-          <Award className="text-ice" />
+          <Award className="text-sky" />
           Earned Certificates ({completedCourses.length})
         </h2>
 
@@ -37,7 +37,7 @@ export default function AchievementsClient({ completedCourses }: AchievementsCli
             {completedCourses.map((enrollment) => {
               const title = formatTitle(enrollment.courseId);
               return (
-                <div key={enrollment.courseId} className="p-4 rounded-xl bg-page border border-ice/20 flex items-center justify-between flex-wrap gap-4">
+                <div key={enrollment.courseId} className="p-4 rounded-xl bg-page border border-sky/20 flex items-center justify-between flex-wrap gap-4">
                   <div>
                     <h3 className="font-bold text-white text-sm">{title} Certificate</h3>
                     <p className="text-xs text-white/65">
@@ -56,8 +56,8 @@ export default function AchievementsClient({ completedCourses }: AchievementsCli
             })}
           </div>
         ) : (
-          <div className="p-6 rounded-xl bg-page border border-dashed border-ice/20 text-center">
-            <Trophy size={28} className="text-ice/60 mx-auto mb-2" />
+          <div className="p-6 rounded-xl bg-page border border-dashed border-sky/20 text-center">
+            <Trophy size={28} className="text-sky/60 mx-auto mb-2" />
             <p className="text-sm text-white/70">Complete a course to 100% to unlock your official verified certificate.</p>
           </div>
         )}

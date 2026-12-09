@@ -67,9 +67,9 @@ export default function QuizPlayer({
   };
 
   return (
-    <div className="rounded-2xl border border-ice/20 bg-panel p-6 space-y-6 font-sans shadow-xl">
+    <div className="rounded-2xl border border-sky/20 bg-panel p-6 space-y-6 font-sans shadow-xl">
       <div>
-        <div className="flex items-center gap-2 text-xs font-bold text-ice mb-1">
+        <div className="flex items-center gap-2 text-xs font-bold text-sky mb-1">
           <HelpCircle size={14} /> Knowledge Check
         </div>
         <h3 className="text-xl font-black text-white">{title}</h3>
@@ -79,10 +79,10 @@ export default function QuizPlayer({
       {result && (
         <div className={`p-6 rounded-2xl border flex flex-col items-center text-center space-y-3 ${
           result.passed
-            ? 'bg-ice/15 border-ice/35 text-ice'
+            ? 'bg-sky/15 border-sky/35 text-sky'
             : 'bg-brand-coral/15 border-brand-coral/35 text-brand-coral'
         }`}>
-          {result.passed ? <Award size={36} className="text-ice" /> : <XCircle size={36} className="text-brand-coral" />}
+          {result.passed ? <Award size={36} className="text-sky" /> : <XCircle size={36} className="text-brand-coral" />}
           <div>
             <h4 className="text-lg font-black text-white">{result.passed ? 'Quiz Passed!' : 'Needs Improvement'}</h4>
             <p className="text-sm mt-1 text-white/85">
@@ -91,7 +91,7 @@ export default function QuizPlayer({
           </div>
           <button
             onClick={resetQuiz}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-page hover:bg-panel-raised border border-ice/25 text-white font-bold text-xs transition-all mt-2"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-page hover:bg-panel-raised border border-sky/25 text-white font-bold text-xs transition-all mt-2"
           >
             <RotateCcw size={14} /> Try Again
           </button>
@@ -114,12 +114,12 @@ export default function QuizPlayer({
                     onClick={() => selectChoice(q.id, choice.id)}
                     className={`w-full text-left px-4 py-3 rounded-xl border text-xs font-medium transition-all flex items-center justify-between ${
                       isSelected
-                        ? 'bg-ice/15 border-ice/50 text-white shadow-md'
-                        : 'bg-page border-ice/15 text-white/80 hover:border-ice/35'
+                        ? 'bg-sky/15 border-sky/50 text-white shadow-md'
+                        : 'bg-page border-sky/15 text-white/80 hover:border-sky/35'
                     }`}
                   >
                     <span>{choice.text}</span>
-                    {isSelected && <CheckCircle2 size={15} className="text-ice shrink-0" />}
+                    {isSelected && <CheckCircle2 size={15} className="text-sky shrink-0" />}
                   </button>
                 );
               })}

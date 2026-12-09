@@ -18,8 +18,8 @@ interface Enrollment {
 }
 
 const STATUS_COLORS: Record<string, string> = {
-  COMPLETED: 'bg-ice/10 text-ice border-ice/20',
-  PENDING: 'bg-ice/10 text-ice border-ice/20',
+  COMPLETED: 'bg-sky/10 text-sky border-sky/20',
+  PENDING: 'bg-sky/10 text-sky border-sky/20',
   FAILED: 'bg-brand-coral/10 text-brand-coral border-brand-coral/20',
 };
 
@@ -117,7 +117,7 @@ export default function AdminEnrollmentsPage() {
       {/* Toast */}
       {toast && (
         <div className={`fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-2xl border ${
-          toast.type === 'success' ? 'bg-panel border-ice/30 text-ice' : 'bg-panel border-brand-coral/30 text-brand-coral'
+          toast.type === 'success' ? 'bg-panel border-sky/30 text-sky' : 'bg-panel border-brand-coral/30 text-brand-coral'
         }`}>
           {toast.type === 'success' ? <Check size={16} /> : <X size={16} />}
           {toast.msg}
@@ -128,7 +128,7 @@ export default function AdminEnrollmentsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-white flex items-center gap-2">
-            <CreditCard size={22} className="text-ice" /> Sales & Enrollments
+            <CreditCard size={22} className="text-sky" /> Sales & Enrollments
           </h1>
           <p className="text-sm text-white/60 mt-1">
             {filtered.length} enrollments · Manually grant or revoke course access
@@ -143,7 +143,7 @@ export default function AdminEnrollmentsPage() {
           </button>
           <button
             onClick={() => setShowManual(true)}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-xs font-bold shadow-lg shadow-ice/20 transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-xs font-bold shadow-lg shadow-sky/20 transition-all"
           >
             <Plus size={14} /> Manual Enroll
           </button>
@@ -152,7 +152,7 @@ export default function AdminEnrollmentsPage() {
 
       {/* Active Course Filter Badge */}
       {courseFilter && (
-        <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-ice/10 border border-ice/25 text-ice text-xs font-semibold w-fit">
+        <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-sky/10 border border-sky/25 text-sky text-xs font-semibold w-fit">
           <span>Filtering by course: <strong className="text-white font-mono">{courseFilter}</strong></span>
           <button
             onClick={() => {
@@ -161,7 +161,7 @@ export default function AdminEnrollmentsPage() {
                 window.history.replaceState({}, '', '/admin/enrollments');
               }
             }}
-            className="text-ice hover:text-white ml-1 p-0.5 rounded hover:bg-white/10 transition-colors"
+            className="text-sky hover:text-white ml-1 p-0.5 rounded hover:bg-white/10 transition-colors"
             title="Clear course filter"
           >
             <X size={13} />
@@ -178,13 +178,13 @@ export default function AdminEnrollmentsPage() {
             placeholder="Search by student name, email, or course…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm placeholder-gray-500 focus:border-ice/50 transition-all"
+            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm placeholder-white/50 focus:border-sky/50 transition-all"
           />
         </div>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm focus:border-ice/50 cursor-pointer"
+          className="px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm focus:border-sky/50 cursor-pointer"
         >
           <option value="">All Statuses</option>
           <option value="COMPLETED">Completed</option>
@@ -208,7 +208,7 @@ export default function AdminEnrollmentsPage() {
                   type="email" required
                   value={form.studentEmail}
                   onChange={(e) => setForm((f) => ({ ...f, studentEmail: e.target.value }))}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-ice/50"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-sky/50"
                   placeholder="student@email.com"
                 />
               </div>
@@ -218,7 +218,7 @@ export default function AdminEnrollmentsPage() {
                   type="text" required
                   value={form.courseSlug}
                   onChange={(e) => setForm((f) => ({ ...f, courseSlug: e.target.value }))}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-ice/50"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-sky/50"
                   placeholder="e.g. react-complete-guide"
                 />
               </div>
@@ -229,7 +229,7 @@ export default function AdminEnrollmentsPage() {
                     type="number" min="0" step="0.01"
                     value={form.amountPaid}
                     onChange={(e) => setForm((f) => ({ ...f, amountPaid: e.target.value }))}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-ice/50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-sky/50"
                   />
                 </div>
                 <div>
@@ -237,7 +237,7 @@ export default function AdminEnrollmentsPage() {
                   <select
                     value={form.paymentStatus}
                     onChange={(e) => setForm((f) => ({ ...f, paymentStatus: e.target.value }))}
-                    className="w-full px-3 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-ice/50 cursor-pointer"
+                    className="w-full px-3 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-sky/50 cursor-pointer"
                   >
                     <option value="COMPLETED">COMPLETED</option>
                     <option value="PENDING">PENDING</option>
@@ -251,7 +251,7 @@ export default function AdminEnrollmentsPage() {
                   type="text"
                   value={form.provider}
                   onChange={(e) => setForm((f) => ({ ...f, provider: e.target.value }))}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-ice/50"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-sky/50"
                   placeholder="MANUAL / ZAAD / STRIPE…"
                 />
               </div>
@@ -307,7 +307,7 @@ export default function AdminEnrollmentsPage() {
                         {enr.paymentStatus}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-right font-bold text-ice">${Number(enr.amountPaid || 0)}</td>
+                    <td className="px-4 py-3 text-right font-bold text-sky">${Number(enr.amountPaid || 0)}</td>
                     <td className="px-4 py-3 text-xs text-white/60 font-mono">{enr.provider || '—'}</td>
                     <td className="px-4 py-3 text-xs text-white/60">
                       {new Date(enr.enrolledAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: '2-digit' })}

@@ -81,7 +81,7 @@ export default function RootLayout({
       <head>
         <link rel="stylesheet" href="/assets/css/lenis.css" />
       </head>
-      <body className="bg-page font-sans text-white antialiased selection:bg-ice selection:text-page">
+      <body className="bg-page font-sans text-white antialiased selection:bg-sky selection:text-page">
         <ClerkProvider
           // Our page already shows the BitScholar logo above Clerk's card, and the Clerk
           // dashboard's application name is not ours to rely on: brand the card in code.

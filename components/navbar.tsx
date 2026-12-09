@@ -106,8 +106,8 @@ export default function Navbar() {
                     fontSize: '0.9rem',
                     fontWeight: 600,
                     color: 'var(--color-page)',
-                    backgroundColor: 'var(--color-ice)',
-                    border: '1px solid var(--color-ice)',
+                    backgroundColor: 'var(--color-sky)',
+                    border: '1px solid var(--color-sky)',
                     borderRadius: '9999px',
                     padding: '6px 18px',
                     whiteSpace: 'nowrap',
@@ -140,7 +140,7 @@ export default function Navbar() {
                   lineHeight: 1.2,
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.color = 'var(--color-ice)';
+                  e.currentTarget.style.color = 'var(--color-sky)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.color = 'rgba(255, 255, 255, 0.82)';
@@ -164,7 +164,7 @@ export default function Navbar() {
                   alignItems: 'center',
                   justifyContent: 'center',
                   padding: '9px 20px',
-                  backgroundColor: '#FFFFFF',
+                  backgroundColor: 'var(--color-brand-white)',
                   color: 'var(--color-page)',
                   fontSize: '0.85rem',
                   fontWeight: 700,
@@ -184,7 +184,7 @@ export default function Navbar() {
                       avatarBox: {
                         width: '36px',
                         height: '36px',
-                        border: '2px solid var(--color-ice)',
+                        border: '2px solid var(--color-sky)',
                         borderRadius: '50%',
                       },
                     },
@@ -226,7 +226,7 @@ export default function Navbar() {
             style={{
               borderRadius: '50%',
               backgroundColor: 'rgba(10, 17, 36, 0.92)',
-              color: 'var(--color-ice)',
+              color: 'var(--color-sky)',
               border: '1px solid rgba(168, 216, 255, 0.35)',
               boxShadow: '0 2px 10px rgba(5, 9, 20, 0.45)',
               textDecoration: 'none',
@@ -252,7 +252,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleDrawer}
-            className="mobile-drawer-btn hit-44 inline-flex lg:hidden items-center justify-center w-[34px] h-[34px] rounded-full text-white hover:bg-ice/15 transition-colors border-0 bg-transparent cursor-pointer shrink-0"
+            className="mobile-drawer-btn hit-44 inline-flex lg:hidden items-center justify-center w-[34px] h-[34px] rounded-full text-white hover:bg-sky/15 transition-colors border-0 bg-transparent cursor-pointer shrink-0"
             aria-label="Toggle navigation menu"
             aria-expanded={drawerVisible}
           >
@@ -323,7 +323,7 @@ export default function Navbar() {
                     justifyContent: 'space-between',
                     padding: '10px 0',
                     borderBottom: '1px solid rgba(168, 216, 255, 0.12)',
-                    color: item.active ? '#FFFFFF' : 'rgba(255, 255, 255, 0.72)',
+                    color: item.active ? 'var(--color-brand-white)' : 'rgba(255, 255, 255, 0.72)',
                     textDecoration: 'none',
                     fontSize: '1.05rem',
                     fontFamily: 'var(--font-heading)',
@@ -332,7 +332,7 @@ export default function Navbar() {
                 >
                   <span>{item.label}</span>
                   {item.active && (
-                    <span style={{ fontSize: '0.75rem', padding: '3px 10px', borderRadius: '9999px', backgroundColor: 'var(--color-ice)', color: 'var(--color-page)', fontWeight: 700 }}>
+                    <span style={{ fontSize: '0.75rem', padding: '3px 10px', borderRadius: '9999px', backgroundColor: 'var(--color-sky)', color: 'var(--color-page)', fontWeight: 700 }}>
                       Current
                     </span>
                   )}
@@ -349,7 +349,7 @@ export default function Navbar() {
                       textDecoration: 'none',
                       width: '100%',
                       padding: '12px',
-                      backgroundColor: '#FFFFFF',
+                      backgroundColor: 'var(--color-brand-white)',
                       color: 'var(--color-page)',
                       fontWeight: 700,
                       clipPath: 'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)',
