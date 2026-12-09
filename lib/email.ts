@@ -37,7 +37,10 @@ function getResendConfig(): { apiKey: string; fromEmail: string; replyToEmail: s
     throw new Error('RESEND_API_KEY is not configured in the environment.');
   }
 
-  const fromEmail = (process.env.RESEND_FROM_EMAIL || `${BRAND.name} <onboarding@resend.dev>`).trim();
+  // Sender name is always the brand name, whatever address RESEND_FROM_EMAIL configures.
+  const configuredFrom = (process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev').trim();
+  const fromAddress = configuredFrom.match(/<([^>]+)>/)?.[1]?.trim() || configuredFrom;
+  const fromEmail = `${BRAND.name} <${fromAddress}>`;
   const replyToEmail = (process.env.SENDER_EMAIL || BRAND.supportEmail).trim();
 
   // Safety warning: If running in production with default Resend test onboarding domain

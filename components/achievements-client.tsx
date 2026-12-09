@@ -26,9 +26,9 @@ export default function AchievementsClient({ completedCourses }: AchievementsCli
 
   return (
     <>
-      <div className="rounded-2xl border border-[#A8D8FF]/20 bg-[#0A1124] p-6 space-y-4">
+      <div className="rounded-2xl border border-ice/20 bg-panel p-6 space-y-4">
         <h2 className="text-lg font-bold text-white flex items-center gap-2">
-          <Award className="text-[#A8D8FF]" />
+          <Award className="text-ice" />
           Earned Certificates ({completedCourses.length})
         </h2>
 
@@ -37,7 +37,7 @@ export default function AchievementsClient({ completedCourses }: AchievementsCli
             {completedCourses.map((enrollment) => {
               const title = formatTitle(enrollment.courseId);
               return (
-                <div key={enrollment.courseId} className="p-4 rounded-xl bg-[#050914] border border-[#A8D8FF]/20 flex items-center justify-between flex-wrap gap-4">
+                <div key={enrollment.courseId} className="p-4 rounded-xl bg-page border border-ice/20 flex items-center justify-between flex-wrap gap-4">
                   <div>
                     <h3 className="font-bold text-white text-sm">{title} Certificate</h3>
                     <p className="text-xs text-white/65">
@@ -46,18 +46,18 @@ export default function AchievementsClient({ completedCourses }: AchievementsCli
                   </div>
                   <button
                     onClick={() => setSelectedCourse({ title, id: enrollment.courseId })}
-                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white text-xs font-bold transition-all shadow-lg shadow-[#FF4D5A]/25"
+                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-xs font-bold transition-all shadow-lg shadow-brand-coral/25"
                   >
                     <Download size={14} />
-                    Download PDF Certificate
+                    Download PDF certificate
                   </button>
                 </div>
               );
             })}
           </div>
         ) : (
-          <div className="p-6 rounded-xl bg-[#050914] border border-dashed border-[#A8D8FF]/20 text-center">
-            <Trophy size={28} className="text-[#A8D8FF]/60 mx-auto mb-2" />
+          <div className="p-6 rounded-xl bg-page border border-dashed border-ice/20 text-center">
+            <Trophy size={28} className="text-ice/60 mx-auto mb-2" />
             <p className="text-sm text-white/70">Complete a course to 100% to unlock your official verified certificate.</p>
           </div>
         )}

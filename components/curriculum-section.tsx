@@ -104,7 +104,7 @@ export default function CurriculumSection({ rounded = false }: { rounded?: boole
   return (
     <section
       id="roadmap"
-      className={`section_curriculum theme-light2 relative bg-white text-[#050914] py-16 sm:py-20 lg:py-28 ${
+      className={`section_curriculum theme-light2 relative bg-white text-page py-16 sm:py-20 lg:py-28 ${
         rounded ? 'rounded-3xl' : ''
       }`}
       style={{ overflow: 'visible' }}
@@ -122,13 +122,13 @@ export default function CurriculumSection({ rounded = false }: { rounded?: boole
             transition={{ duration: 0.55, ease: [0.21, 0.47, 0.32, 0.98] }}
             className="curriculum-sticky-title lg:col-span-5 lg:sticky lg:top-28 self-start z-20 space-y-4"
           >
-            <p className="font-space-grotesk text-sm sm:text-base font-bold uppercase tracking-widest text-[#FF4D5A]">
+            <p className="font-heading text-sm sm:text-base font-bold uppercase tracking-widest text-brand-coral">
               Curriculum
             </p>
-            <h3 className="font-space-grotesk text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight leading-[1.15] text-[#050914]">
-              <span className="text-[#FF4D5A]">12 months:</span> {COURSE_TITLE}
+            <h3 className="font-heading text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight leading-[1.15] text-page">
+              <span className="text-brand-coral">12 months:</span> {COURSE_TITLE}
             </h3>
-            <p className="text-sm sm:text-base text-[#050914]/75 leading-relaxed max-w-md">
+            <p className="text-sm sm:text-base text-page/75 leading-relaxed max-w-md">
               The curriculum runs in four 3-month semesters. Each semester returns to the same
               delivery questions with more demanding constraints, so nothing
               is learned once and forgotten.
@@ -152,34 +152,34 @@ export default function CurriculumSection({ rounded = false }: { rounded?: boole
                   ease: [0.21, 0.47, 0.32, 0.98],
                   delay: idx * 0.06,
                 }}
-                className="rounded-2xl bg-white border-2 border-[#A8D8FF] p-6 sm:p-8 lg:p-10 shadow-[0_12px_36px_rgba(5,9,20,0.06)] flex flex-col justify-between gap-6 transition-shadow"
+                className="rounded-2xl bg-white border-2 border-ice p-6 sm:p-8 lg:p-10 shadow-[0_12px_36px_rgba(5,9,20,0.06)] flex flex-col justify-between gap-6 transition-shadow"
               >
                 <div className="space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h3 className="font-space-grotesk text-xl sm:text-2xl font-bold text-[#050914]">
+                    <h3 className="font-heading text-xl sm:text-2xl font-bold text-page">
                       {phase.title}
                     </h3>
-                    <span className="px-3.5 py-1 rounded-full bg-[#A8D8FF] text-[#050914] font-space-grotesk text-xs font-bold shrink-0">
+                    <span className="px-3.5 py-1 rounded-full bg-ice text-page font-heading text-xs font-bold shrink-0">
                       {phase.tag}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                    <div className="font-space-grotesk text-sm sm:text-base font-bold text-[#FF4D5A]">
+                    <div className="font-heading text-sm sm:text-base font-bold text-brand-coral">
                       Technical Track
                     </div>
-                    <div className="font-space-grotesk text-sm sm:text-base font-bold text-[#050914]">
+                    <div className="font-heading text-sm sm:text-base font-bold text-page">
                       Product &amp; Delivery Track
                     </div>
                   </div>
 
-                  <div className="h-px w-full bg-[#A8D8FF]/60" />
+                  <div className="h-px w-full bg-ice/60" />
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                     {phase.items.map((item, itemIdx) => (
                       <Fragment key={itemIdx}>
                         <div className="flex items-start gap-3">
-                          <div className="w-5 h-5 rounded-full bg-[#FF4D5A] text-white flex items-center justify-center shrink-0 mt-0.5 p-1">
+                          <div className="w-5 h-5 rounded-full bg-brand-coral text-brand-navy flex items-center justify-center shrink-0 mt-0.5 p-1">
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
                               width="100%"
@@ -195,13 +195,13 @@ export default function CurriculumSection({ rounded = false }: { rounded?: boole
                               />
                             </svg>
                           </div>
-                          <p className="text-sm text-[#050914]/85 leading-snug m-0">
+                          <p className="text-sm text-page/85 leading-snug m-0">
                             {item.technical}
                           </p>
                         </div>
 
                         <div className="flex items-start gap-3">
-                          <div className="w-5 h-5 rounded-full bg-[#050914] text-[#A8D8FF] flex items-center justify-center shrink-0 mt-0.5 p-1">
+                          <div className="w-5 h-5 rounded-full bg-page text-ice flex items-center justify-center shrink-0 mt-0.5 p-1">
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
                               width="100%"
@@ -217,7 +217,7 @@ export default function CurriculumSection({ rounded = false }: { rounded?: boole
                               />
                             </svg>
                           </div>
-                          <p className="text-sm text-[#050914]/85 leading-snug m-0">
+                          <p className="text-sm text-page/85 leading-snug m-0">
                             {item.delivery}
                           </p>
                         </div>
@@ -226,11 +226,11 @@ export default function CurriculumSection({ rounded = false }: { rounded?: boole
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[#A8D8FF]/40 space-y-1.5">
-                  <div className="font-space-grotesk text-xs font-bold uppercase tracking-wider text-[#FF4D5A]">
+                <div className="pt-4 border-t border-ice/40 space-y-1.5">
+                  <div className="font-heading text-xs font-bold uppercase tracking-wider text-brand-coral">
                     You Produce
                   </div>
-                  <p className="text-sm font-medium text-[#050914] leading-relaxed m-0">
+                  <p className="text-sm font-medium text-page leading-relaxed m-0">
                     {phase.output}
                   </p>
                 </div>

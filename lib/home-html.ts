@@ -33,16 +33,16 @@ export function getHomePageHtml(courses: Course[]): string {
 
       const thumbContent = course.image
         ? `<img src="${escapeHtml(course.image)}" alt="${escapeHtml(title)}" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" />`
-        : `<div class="course-card__thumb-art" style="background:#0A1124">
-            <span class="thumb-glow" style="width:120px;height:120px;top:-20px;left:-20px;background:#A8D8FF"></span>
-            <span class="thumb-glow" style="width:90px;height:90px;bottom:-10px;right:10px;background:#FF4D5A"></span>
+        : `<div class="course-card__thumb-art" style="background:var(--color-panel)">
+            <span class="thumb-glow" style="width:120px;height:120px;top:-20px;left:-20px;background:var(--color-ice)"></span>
+            <span class="thumb-glow" style="width:90px;height:90px;bottom:-10px;right:10px;background:var(--color-brand-coral)"></span>
           </div>`;
 
       return `
 <a href="/courses/${escapeHtml(slug)}" class="course-card" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;">
   <div class="course-card__thumb" style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;flex-shrink:0;">
     ${thumbContent}
-    <div class="course-card__preview-btn"><span>&#9654; View Course</span></div>
+    <div class="course-card__preview-btn"><span>&#9654; View course</span></div>
     <div class="course-card__badge ${levelClass}">${escapeHtml(level)}</div>
     <div class="course-card__bookmark">&#9646;</div>
   </div>
@@ -65,7 +65,7 @@ export function getHomePageHtml(courses: Course[]): string {
         <div class="course-card__mentor-icon">&#127891;</div>
         ${escapeHtml(mentor)}
       </div>
-      <span class="course-card__cta">View Course &#8594;</span>
+      <span class="course-card__cta">View course &#8594;</span>
     </div>
   </div>
 </a>
@@ -76,7 +76,7 @@ export function getHomePageHtml(courses: Course[]): string {
   const viewAllBtnHtml = `
 <div class="courses-view-all-wrap" style="display:flex;justify-content:center;margin-top:3.5rem;width:100%;">
   <a href="/courses" class="button is-chamfer is-grad w-button" style="padding:16px 44px;font-size:1.05rem;font-weight:700;display:inline-flex;align-items:center;gap:12px;text-decoration:none;letter-spacing:0.02em;box-shadow:0 12px 36px rgba(255,77,90,0.35);">
-    View All Courses &amp; Categories &#8594;
+    View all courses &amp; categories &#8594;
   </a>
 </div>
 `;

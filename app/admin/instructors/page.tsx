@@ -196,8 +196,8 @@ export default function AdminInstructorsPage() {
         <div
           className={`fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-2xl border ${
             toast.type === 'success'
-              ? 'bg-[#0A1124] border-[#A8D8FF]/30 text-[#A8D8FF]'
-              : 'bg-[#0A1124] border-[#FF4D5A]/30 text-[#FF4D5A]'
+              ? 'bg-panel border-ice/30 text-ice'
+              : 'bg-panel border-brand-coral/30 text-brand-coral'
           }`}
         >
           {toast.type === 'success' ? <Check size={16} /> : <AlertCircle size={16} />}
@@ -209,12 +209,12 @@ export default function AdminInstructorsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full bg-[#A8D8FF]/10 border border-[#A8D8FF]/20 text-[#A8D8FF] font-bold text-[10px] uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-ice/10 border border-ice/20 text-ice font-bold text-[10px] uppercase tracking-wider">
               Faculty & Mentors
             </span>
           </div>
           <h1 className="text-3xl font-black text-white tracking-tight flex items-center gap-2.5">
-            <GraduationCap size={28} className="text-[#A8D8FF]" /> Instructor Management Hub
+            <GraduationCap size={28} className="text-ice" /> Instructor Management Hub
           </h1>
           <p className="text-sm text-white/60 mt-1">
             Manage course instructors, update bios, and oversee assigned catalog curricula.
@@ -232,7 +232,7 @@ export default function AdminInstructorsPage() {
 
           <button
             onClick={openCreateModal}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-bold text-xs shadow-xl shadow-[#A8D8FF]/20 transition-all"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-xl shadow-ice/20 transition-all"
           >
             <Plus size={15} /> Add New Instructor
           </button>
@@ -248,7 +248,7 @@ export default function AdminInstructorsPage() {
             placeholder="Search by name, expertise, or title…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF] transition-colors"
+            className="w-full pl-9 pr-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice transition-colors"
           />
         </div>
 
@@ -259,7 +259,7 @@ export default function AdminInstructorsPage() {
           <span className="h-3 w-px bg-white/10" />
           <span>
             Assigned Courses:{' '}
-            <strong className="text-[#A8D8FF] font-mono">
+            <strong className="text-ice font-mono">
               {instructors.reduce((acc, i) => acc + (i.coursesCount || 0), 0)}
             </strong>
           </span>
@@ -269,7 +269,7 @@ export default function AdminInstructorsPage() {
       {/* Instructors Grid */}
       {loading ? (
         <div className="p-12 text-center text-white/60 text-xs flex items-center justify-center gap-2">
-          <RefreshCw size={16} className="animate-spin text-[#A8D8FF]" /> Loading instructors…
+          <RefreshCw size={16} className="animate-spin text-ice" /> Loading instructors…
         </div>
       ) : filtered.length === 0 ? (
         <div className="p-12 rounded-2xl border border-white/10 bg-white/[0.01] text-center space-y-3">
@@ -284,24 +284,24 @@ export default function AdminInstructorsPage() {
           {filtered.map((inst) => (
             <div
               key={inst.id}
-              className="rounded-2xl border border-white/10 bg-white/[0.02] hover:border-[#A8D8FF]/30 hover:bg-white/[0.03] transition-all p-6 flex flex-col justify-between space-y-4 shadow-xl group relative overflow-hidden"
+              className="rounded-2xl border border-white/10 bg-white/[0.02] hover:border-ice/30 hover:bg-white/[0.03] transition-all p-6 flex flex-col justify-between space-y-4 shadow-xl group relative overflow-hidden"
             >
               <div className="space-y-4">
                 {/* Header Profile */}
                 <div className="flex items-start gap-4">
-                  <div className="relative w-14 h-14 rounded-2xl overflow-hidden border-2 border-white/15 shrink-0 bg-[#050914] shadow-md">
+                  <div className="relative w-14 h-14 rounded-2xl overflow-hidden border-2 border-white/15 shrink-0 bg-page shadow-md">
                     <Image src={inst.avatar || '/assets/pri-next.jpg'} alt={inst.name} fill className="object-cover" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between">
-                      <h3 className="font-extrabold text-white text-base truncate group-hover:text-[#A8D8FF] transition-colors">
+                      <h3 className="font-extrabold text-white text-base truncate group-hover:text-ice transition-colors">
                         {inst.name}
                       </h3>
                       <span className="text-[10px] font-mono text-white/50 uppercase px-2 py-0.5 rounded bg-white/5">
                         /{inst.id}
                       </span>
                     </div>
-                    <p className="text-xs text-[#A8D8FF] font-semibold truncate mt-0.5">{inst.title}</p>
+                    <p className="text-xs text-ice font-semibold truncate mt-0.5">{inst.title}</p>
                   </div>
                 </div>
 
@@ -328,7 +328,7 @@ export default function AdminInstructorsPage() {
                 {/* Metrics */}
                 <div className="pt-2 border-t border-white/5 flex items-center justify-between text-xs">
                   <div className="flex items-center gap-1.5 text-white/60">
-                    <BookOpen size={13} className="text-[#A8D8FF]" />
+                    <BookOpen size={13} className="text-ice" />
                     <span className="font-mono font-bold text-white">{inst.coursesCount || 0}</span>
                     <span>courses</span>
                   </div>
@@ -341,12 +341,12 @@ export default function AdminInstructorsPage() {
                       </a>
                     )}
                     {inst.social?.twitter && (
-                      <a href={inst.social.twitter} target="_blank" rel="noreferrer" className="hover:text-[#A8D8FF] transition-colors">
+                      <a href={inst.social.twitter} target="_blank" rel="noreferrer" className="hover:text-ice transition-colors">
                         <Twitter size={13} />
                       </a>
                     )}
                     {inst.social?.linkedin && (
-                      <a href={inst.social.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#A8D8FF] transition-colors">
+                      <a href={inst.social.linkedin} target="_blank" rel="noreferrer" className="hover:text-ice transition-colors">
                         <Linkedin size={13} />
                       </a>
                     )}
@@ -365,7 +365,7 @@ export default function AdminInstructorsPage() {
 
                 <button
                   onClick={() => handleDelete(inst.id, inst.name)}
-                  className="p-2 rounded-xl bg-white/5 hover:bg-[#FF4D5A]/20 text-white/60 hover:text-[#FF4D5A] border border-white/10 hover:border-[#FF4D5A]/30 transition-all"
+                  className="p-2 rounded-xl bg-white/5 hover:bg-brand-coral/20 text-white/60 hover:text-brand-coral border border-white/10 hover:border-brand-coral/30 transition-all"
                   title="Delete instructor"
                 >
                   <Trash2 size={14} />
@@ -379,10 +379,10 @@ export default function AdminInstructorsPage() {
       {/* ── Create / Edit Modal ── */}
       {modalOpen && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
-          <div className="bg-[#0A1124] border border-white/15 rounded-3xl p-6 sm:p-8 w-full max-w-lg shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
+          <div className="bg-panel border border-white/15 rounded-3xl p-6 sm:p-8 w-full max-w-lg shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-[#A8D8FF]/10 text-[#A8D8FF] border border-[#A8D8FF]/20">
+                <div className="p-2 rounded-xl bg-ice/10 text-ice border border-ice/20">
                   <GraduationCap size={20} />
                 </div>
                 <div>
@@ -414,7 +414,7 @@ export default function AdminInstructorsPage() {
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="e.g. Yahye Baron"
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF]"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice"
                   />
                 </div>
 
@@ -434,7 +434,7 @@ export default function AdminInstructorsPage() {
                     }
                     onChange={(e) => setForm({ ...form, id: e.target.value })}
                     placeholder="e.g. yahye"
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-[#A8D8FF] font-mono focus:outline-none focus:border-[#A8D8FF] disabled:opacity-50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-ice font-mono focus:outline-none focus:border-ice disabled:opacity-50"
                   />
                 </div>
               </div>
@@ -447,7 +447,7 @@ export default function AdminInstructorsPage() {
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                   placeholder="e.g. Lead Instructor & Full-Stack Architect"
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice"
                 />
               </div>
 
@@ -459,7 +459,7 @@ export default function AdminInstructorsPage() {
                   value={form.avatar}
                   onChange={(e) => setForm({ ...form, avatar: e.target.value })}
                   placeholder="/assets/pri-next.jpg or https://..."
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice"
                 />
               </div>
 
@@ -471,7 +471,7 @@ export default function AdminInstructorsPage() {
                   value={form.bio}
                   onChange={(e) => setForm({ ...form, bio: e.target.value })}
                   placeholder="Experienced engineer with 10+ years specializing in Next.js, TypeScript, and high-scale applications."
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF] resize-none"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice resize-none"
                 />
               </div>
 
@@ -484,7 +484,7 @@ export default function AdminInstructorsPage() {
                   value={form.expertise}
                   onChange={(e) => setForm({ ...form, expertise: e.target.value })}
                   placeholder="Next.js 15, Three.js, TypeScript, Cloud"
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice"
                 />
               </div>
 
@@ -498,21 +498,21 @@ export default function AdminInstructorsPage() {
                     value={form.github}
                     onChange={(e) => setForm({ ...form, github: e.target.value })}
                     placeholder="GitHub URL"
-                    className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF]"
+                    className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice"
                   />
                   <input
                     type="text"
                     value={form.twitter}
                     onChange={(e) => setForm({ ...form, twitter: e.target.value })}
                     placeholder="Twitter/X URL"
-                    className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF]"
+                    className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice"
                   />
                   <input
                     type="text"
                     value={form.linkedin}
                     onChange={(e) => setForm({ ...form, linkedin: e.target.value })}
                     placeholder="LinkedIn URL"
-                    className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF]"
+                    className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice"
                   />
                 </div>
               </div>
@@ -528,7 +528,7 @@ export default function AdminInstructorsPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-bold text-xs shadow-lg shadow-[#A8D8FF]/20 transition-all disabled:opacity-50 flex items-center gap-1.5"
+                  className="px-6 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs shadow-lg shadow-ice/20 transition-all disabled:opacity-50 flex items-center gap-1.5"
                 >
                   {submitting ? 'Saving…' : editingInstructor ? 'Update Instructor' : 'Create Instructor'}
                 </button>
