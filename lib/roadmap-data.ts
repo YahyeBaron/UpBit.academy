@@ -54,10 +54,6 @@ export interface RoadmapPhase {
   completedCount: number;
   totalCount: number;
   progressPct: number;
-  accentColor: string;
-  badgeBg: string;
-  badgeText: string;
-  borderColor: string;
 }
 
 export interface RoadmapViewModel {
@@ -1673,10 +1669,6 @@ export const ROADMAP_PHASES_META: Array<{
   subtitle: string;
   description: string;
   weeksRange: string;
-  accentColor: string;
-  badgeBg: string;
-  badgeText: string;
-  borderColor: string;
 }> = [
   {
     id: 'phase-1',
@@ -1686,10 +1678,6 @@ export const ROADMAP_PHASES_META: Array<{
     description:
       'Python, Git, workflows, modern AI tooling; Prompting patterns and APIs; Basic system design paired with understanding business problems, asking better questions, and framing testable AI use cases.',
     weeksRange: 'Months 1–3',
-    accentColor: '#10b981', // emerald
-    badgeBg: 'bg-emerald-500/10',
-    badgeText: 'text-emerald-400',
-    borderColor: 'border-emerald-500/30',
   },
   {
     id: 'phase-2',
@@ -1699,10 +1687,6 @@ export const ROADMAP_PHASES_META: Array<{
     description:
       'LLM applications and workflows; Context engineering and RAG foundations; Early evaluation, reliability, and application-layer patterns paired with requirement discovery, PRDs, and trade-off communication.',
     weeksRange: 'Months 4–6',
-    accentColor: '#3b82f6', // blue
-    badgeBg: 'bg-blue-500/10',
-    badgeText: 'text-blue-400',
-    borderColor: 'border-blue-500/30',
   },
   {
     id: 'phase-3',
@@ -1712,10 +1696,6 @@ export const ROADMAP_PHASES_META: Array<{
     description:
       'Advanced retrieval and RAG; Evaluation, monitoring, and iteration; Scale, reliability, and security failure handling paired with stakeholder alignment, delivery planning, and managing competing constraints.',
     weeksRange: 'Months 7–9',
-    accentColor: '#06b6d4', // cyan
-    badgeBg: 'bg-cyan-500/10',
-    badgeText: 'text-cyan-400',
-    borderColor: 'border-cyan-500/30',
   },
   {
     id: 'phase-4',
@@ -1725,10 +1705,6 @@ export const ROADMAP_PHASES_META: Array<{
     description:
       'MCP tools, policies, and production deployment; Multi-agent design; An SLM you train and serve yourself paired with end-to-end engagement simulation, case study writing, and live capstone defense.',
     weeksRange: 'Months 10–12',
-    accentColor: '#6366f1', // indigo
-    badgeBg: 'bg-indigo-500/10',
-    badgeText: 'text-indigo-400',
-    borderColor: 'border-indigo-500/30',
   },
 ];
 

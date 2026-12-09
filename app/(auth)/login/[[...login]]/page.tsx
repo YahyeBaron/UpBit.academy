@@ -18,7 +18,7 @@ export default function LoginPage() {
         </div>
 
         <ClerkLoading>
-          <div className="w-full h-[480px] rounded-2xl bg-panel border border-ice/20 backdrop-blur-xl flex items-center justify-center p-8">
+          <div className="w-full h-[480px] rounded-2xl bg-panel border border-sky/20 backdrop-blur-xl flex items-center justify-center p-8">
             <BrandLoader label="Securing session..." />
           </div>
         </ClerkLoading>
@@ -30,17 +30,17 @@ export default function LoginPage() {
             signUpUrl="/signup"
             appearance={{
               elements: {
-                card: 'bg-panel/95 border border-ice/25 backdrop-blur-xl shadow-2xl rounded-2xl text-white',
+                card: 'bg-panel/95 border border-sky/25 backdrop-blur-xl shadow-2xl rounded-2xl text-white',
                 headerTitle: 'text-white font-extrabold text-2xl font-heading',
                 headerSubtitle: 'text-white/70 text-sm',
-                socialButtonsBlockButton: 'bg-page border border-ice/25 text-white hover:bg-panel-raised',
+                socialButtonsBlockButton: 'bg-page border border-sky/25 text-white hover:bg-panel-raised',
                 socialButtonsBlockButtonText: 'text-white font-medium',
-                dividerLine: 'bg-ice/20',
-                dividerText: 'text-ice/70 text-xs',
+                dividerLine: 'bg-sky/20',
+                dividerText: 'text-sky/70 text-xs',
                 formFieldLabel: 'text-white/80 text-xs font-semibold uppercase tracking-wider',
-                formFieldInput: 'bg-page border border-ice/25 text-white focus:border-ice rounded-xl',
+                formFieldInput: 'bg-page border border-sky/25 text-white focus:border-sky rounded-xl',
                 formButtonPrimary: 'bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold rounded-xl shadow-lg shadow-brand-coral/25',
-                footerActionLink: 'text-ice hover:text-white font-semibold',
+                footerActionLink: 'text-sky hover:text-white font-semibold',
                 identityPreviewText: 'text-white',
                 formHeaderTitle: 'text-white font-heading',
               },

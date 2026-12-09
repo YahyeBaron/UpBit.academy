@@ -15,7 +15,7 @@ export default function CheckoutVerifyPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen bg-page flex items-center justify-center">
-        <Loader2 size={24} className="animate-spin text-ice" />
+        <Loader2 size={24} className="animate-spin text-sky" />
       </div>
     }>
       <VerifyContent />
@@ -122,15 +122,15 @@ function VerifyContent() {
     <section className="flex items-center justify-center min-h-[85vh] px-4 pt-24 pb-12 bg-page">
       {/* ── LOADING ── */}
       {state === 'loading' && (
-        <div className="max-w-sm w-full text-center space-y-4 p-8 rounded-3xl border border-ice/25 bg-panel">
-          <div className="w-16 h-16 rounded-full bg-ice/15 border border-ice/30 flex items-center justify-center mx-auto animate-pulse">
-            <Loader2 size={28} className="animate-spin text-ice" />
+        <div className="max-w-sm w-full text-center space-y-4 p-8 rounded-3xl border border-sky/25 bg-panel">
+          <div className="w-16 h-16 rounded-full bg-sky/15 border border-sky/30 flex items-center justify-center mx-auto animate-pulse">
+            <Loader2 size={28} className="animate-spin text-sky" />
           </div>
           <h2 className="text-xl font-black text-white">Verifying payment…</h2>
           <p className="text-xs text-white/70">Please wait while we confirm your transaction with Sifalo Pay.</p>
           <div className="flex flex-wrap items-center justify-center gap-1.5">
             {['Order Reference:', sid || orderId].map((t, i) => (
-              <span key={i} className={i === 0 ? 'text-xs text-white/55' : 'text-xs font-mono text-ice'}>{t}</span>
+              <span key={i} className={i === 0 ? 'text-xs text-white/55' : 'text-xs font-mono text-sky'}>{t}</span>
             ))}
           </div>
         </div>
@@ -138,13 +138,13 @@ function VerifyContent() {
 
       {/* ── SUCCESS ── */}
       {state === 'success' && receipt && (
-        <div className="max-w-md w-full space-y-6 p-8 rounded-3xl border border-ice/35 bg-panel text-center shadow-2xl">
-          <div className="w-20 h-20 rounded-full bg-ice/15 border border-ice/40 flex items-center justify-center mx-auto shadow-xl">
-            <CheckCircle size={40} className="text-ice" />
+        <div className="max-w-md w-full space-y-6 p-8 rounded-3xl border border-sky/35 bg-panel text-center shadow-2xl">
+          <div className="w-20 h-20 rounded-full bg-sky/15 border border-sky/40 flex items-center justify-center mx-auto shadow-xl">
+            <CheckCircle size={40} className="text-sky" />
           </div>
 
           <div className="space-y-1">
-            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-ice/15 text-ice border border-ice/30">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-sky/15 text-sky border border-sky/30">
               ✓ Payment Confirmed
             </span>
             <h2 className="text-2xl font-black text-white">You&apos;re enrolled!</h2>
@@ -153,10 +153,10 @@ function VerifyContent() {
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-page border border-ice/20 text-left space-y-2 font-mono text-xs">
+          <div className="p-4 rounded-2xl bg-page border border-sky/20 text-left space-y-2 font-mono text-xs">
             <div className="flex justify-between text-white/65">
               <span>Transaction ID:</span>
-              <span className="text-ice">{receipt.sid}</span>
+              <span className="text-sky">{receipt.sid}</span>
             </div>
             <div className="flex justify-between text-white/65">
               <span>Payment method:</span>
@@ -169,9 +169,9 @@ function VerifyContent() {
               </div>
             )}
             {receipt.amount !== '—' && (
-              <div className="flex justify-between text-white/65 border-t border-ice/15 pt-2">
+              <div className="flex justify-between text-white/65 border-t border-sky/15 pt-2">
                 <span>Amount paid:</span>
-                <span className="text-ice font-bold">${receipt.amount} USD</span>
+                <span className="text-sky font-bold">${receipt.amount} USD</span>
               </div>
             )}
           </div>
@@ -189,7 +189,7 @@ function VerifyContent() {
                 Start Learning Now <ArrowRight size={18} />
               </Link>
             )}
-            <Link href="/dashboard" className="flex items-center justify-center gap-1.5 text-xs text-ice/80 hover:text-white transition-colors">
+            <Link href="/dashboard" className="flex items-center justify-center gap-1.5 text-xs text-sky/80 hover:text-white transition-colors">
               <LayoutDashboard size={13} /> My Dashboard
             </Link>
           </div>
@@ -198,15 +198,15 @@ function VerifyContent() {
 
       {/* ── PENDING ── */}
       {state === 'pending' && (
-        <div className="max-w-sm w-full text-center space-y-5 p-8 rounded-3xl border border-ice/30 bg-panel">
-          <div className="w-16 h-16 rounded-full bg-ice/15 border border-ice/30 flex items-center justify-center mx-auto">
-            <Loader2 size={28} className="text-ice animate-spin" />
+        <div className="max-w-sm w-full text-center space-y-5 p-8 rounded-3xl border border-sky/30 bg-panel">
+          <div className="w-16 h-16 rounded-full bg-sky/15 border border-sky/30 flex items-center justify-center mx-auto">
+            <Loader2 size={28} className="text-sky animate-spin" />
           </div>
           <h2 className="text-xl font-black text-white">Payment pending</h2>
           <p className="text-sm text-white/75 leading-relaxed">
             Your payment is still being processed by Sifalo Pay. This can take a few minutes.
           </p>
-          <p className="text-xs text-ice/80 font-mono">
+          <p className="text-xs text-sky/80 font-mono">
             Reference: {sid || orderId || '—'}
           </p>
           <div className="flex flex-col gap-3">
@@ -217,7 +217,7 @@ function VerifyContent() {
             >
               <Loader2 size={16} className="animate-spin" /> Retry Verification
             </button>
-            <Link href={backToCheckoutUrl} className="text-xs text-ice/75 hover:text-white transition-colors">
+            <Link href={backToCheckoutUrl} className="text-xs text-sky/75 hover:text-white transition-colors">
               ← Back to Checkout
             </Link>
             <Link href="/dashboard" className="text-xs text-white/60 hover:text-white transition-colors">
@@ -243,7 +243,7 @@ function VerifyContent() {
             >
               Retry
             </button>
-            <Link href={backToCheckoutUrl} className="text-xs text-ice/75 hover:text-white transition-colors">
+            <Link href={backToCheckoutUrl} className="text-xs text-sky/75 hover:text-white transition-colors">
               ← Back to Checkout
             </Link>
           </div>

@@ -11,7 +11,7 @@
      Navy #141C3A (brand) · Coral #FF4D5A (accent, ~10% of a screen at most) ·
      Slate #2A3358 (secondary text) · Mist #E3E6F5 (light text/panels) · White
      Website surfaces: page #050914 (kit "night") · panel #0A1124 ("night-raised")
-     Light blue #A8D8FF (kit "sky") keeps its utility name: text-ice, bg-ice …
+     Light blue #A8D8FF (kit "sky"): text-sky, bg-sky, border-sky …
    Primary buttons: coral fill with NAVY text (never white on coral).
    Fonts: Space Grotesk (headings, labels, numbers: font-heading) · Inter (body,
    font-sans), loaded with next/font in app/layout.tsx.
@@ -29,7 +29,50 @@
   --color-panel: var(--bs-night-raised);
   /* Raised panel: night-raised lifted slightly towards slate. */
   --color-panel-raised: color-mix(in oklab, var(--bs-night-raised) 80%, var(--bs-slate));
-  --color-ice: var(--bs-sky);
+  --color-sky: var(--bs-sky);
+
+  /* Type scale (UI plan): text-display, text-h1 … text-label, text-numeral.
+     Each sets size, line height and tracking. Display, h1 and h2 shrink on small screens. */
+  --text-display: clamp(3.5rem, 2.2rem + 5.5vw, 6rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.04em;
+  --text-h1: clamp(2.5rem, 1.9rem + 2.6vw, 3.5rem);
+  --text-h1--line-height: 1.07;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: clamp(2rem, 1.7rem + 1.3vw, 2.5rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 2rem;
+  --text-h4: 1.25rem;
+  --text-h4--line-height: 1.75rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--letter-spacing: 0.08em;
+  --text-numeral: clamp(4rem, 2.5rem + 6vw, 7.5rem);
+  --text-numeral--line-height: 0.9;
+  --text-numeral--letter-spacing: -0.04em;
+
+  /* Radius: sharp containers, rounded controls. rounded-container (sections, cards, images,
+     tables, modals), rounded-tag, rounded-control (buttons, inputs, menus). Pills
+     (rounded-full) only for clickable chips and avatars. */
+  --radius-container: 4px;
+  --radius-tag: 6px;
+  --radius-control: 12px;
+
+  /* Shadows: neutral only. Cards use a border, never a shadow. */
+  --shadow-menu: 0 2px 8px rgb(0 0 0 / 0.25);
+  --shadow-popover: 0 8px 24px rgb(0 0 0 / 0.35);
+  --shadow-modal: 0 24px 64px rgb(0 0 0 / 0.5);
+
+  /* Containers: max-w-page (pages), max-w-reading (reading, forms), max-w-narrow (auth, modals). */
+  --container-page: 80rem;
+  --container-reading: 42rem;
+  --container-narrow: 28rem;
 
   --font-sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-heading: var(--font-space-grotesk), system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -37,40 +80,14 @@
 }
 
 :root {
-  --layer-content: 0;
-  --layer-sticky: 20;
-  --layer-nav: 1000;
-  --layer-dropdown: 1010;
-  --layer-drawer: 1020;
-  --layer-modal: 1050;
-  --layer-toast: 1100;
-  --layer-tooltip: 1200;
+  /* Stacking: z-(--z-nav), z-(--z-overlay), z-(--z-modal), z-(--z-toast). */
+  --z-nav: 40;
+  --z-overlay: 50;
+  --z-modal: 60;
+  --z-toast: 70;
 
   --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  --navy-950: var(--color-page);
-  --navy-900: var(--color-panel);
-  --navy-800: var(--color-panel-raised);
-  --ice-blue: var(--color-ice);
-  --hot-coral: var(--color-brand-coral);
-  --hot-coral-hover: var(--color-brand-coral-hover);
-  --pure-white: var(--color-brand-white);
-
-  --bg-base: var(--color-page);
-  --bg-lift: var(--color-panel);
-  --bg-card: rgba(10, 17, 36, 0.85);
-
-  --accent-1: var(--color-ice);
-  --accent-2: var(--color-brand-coral);
-  --accent-3: var(--color-brand-white);
-  --accent-grad: var(--color-brand-coral);
-
-  --text-1: var(--color-brand-white);
-  --text-2: rgba(255, 255, 255, 0.78);
-  --text-3: rgba(168, 216, 255, 0.65);
-
-  --section-py: clamp(72px, 9vw, 128px);
 }
 
 @layer base {
@@ -84,6 +101,16 @@
 :focus-visible {
   outline: 2px solid var(--bs-sky);
   outline-offset: 2px;
+}
+
+/* Icons (UI plan 3.4): Lucide at stroke 1.75 with square caps and miter joins.
+   Sizes 16 / 20 / 24 / 40: use <Icon> from components/ui/icon.tsx for new code. */
+svg.lucide[stroke-width="2"] {
+  stroke-width: 1.75;
+}
+svg.lucide {
+  stroke-linecap: square;
+  stroke-linejoin: miter;
 }
 
 /* Touch target of at least 44 x 44 px without changing how the element looks (UI plan 2.6). */
@@ -212,7 +239,7 @@ html {
   overflow-y: scroll;
 }
 
-/* Custom scrollbar (Midnight Navy + Ice Blue + Hot Coral hover, high-visibility) */
+/* Custom scrollbar (panel track, sky thumb, coral on hover) */
 ::-webkit-scrollbar {
   width: 12px;
   height: 12px;
@@ -220,11 +247,11 @@ html {
 
 ::-webkit-scrollbar-track {
   background: var(--color-panel);
-  border-left: 1px solid rgba(168, 216, 255, 0.16);
+  border-left: 1px solid color-mix(in oklab, var(--color-sky) 16%, transparent);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(168, 216, 255, 0.72);
+  background: color-mix(in oklab, var(--color-sky) 72%, transparent);
   border-radius: 999px;
   border: 2px solid var(--color-panel);
   min-height: 44px;
@@ -238,13 +265,13 @@ html {
 @supports not selector(::-webkit-scrollbar) {
   html {
     scrollbar-width: auto;
-    scrollbar-color: var(--color-ice) var(--color-panel);
+    scrollbar-color: var(--color-sky) var(--color-panel);
   }
 }
 
 body {
-  background-color: var(--bg-base);
-  color: var(--text-1);
+  background-color: var(--color-page);
+  color: var(--color-brand-white);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -260,7 +287,7 @@ body {
   background: var(--color-brand-coral) !important;
   color: var(--color-brand-navy) !important;
   border: none;
-  box-shadow: 0 8px 24px rgba(255, 77, 90, 0.35);
+  box-shadow: 0 8px 24px color-mix(in oklab, var(--color-brand-coral) 35%, transparent);
   transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -268,7 +295,7 @@ body {
 .is-grad:hover {
   background: var(--color-brand-coral-hover) !important;
   transform: translateY(-1px);
-  box-shadow: 0 12px 28px rgba(255, 77, 90, 0.45);
+  box-shadow: 0 12px 28px color-mix(in oklab, var(--color-brand-coral) 45%, transparent);
 }
 
 .font-heading {
@@ -277,19 +304,19 @@ body {
 
 /* ─── Scoped Shared Utilities (inside @layer components so Tailwind utilities win) ─── */
 @layer components {
-  .section-base { background-color: var(--bg-base); }
-  .section-lift { background-color: var(--bg-lift); }
+  .section-base { background-color: var(--color-page); }
+  .section-lift { background-color: var(--color-panel); }
 
   .card {
-    background: var(--bg-card);
-    border: 1px solid rgba(168, 216, 255, 0.16);
+    background: color-mix(in oklab, var(--color-panel) 85%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-sky) 16%, transparent);
     border-radius: 1.5rem;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     transition: border-color 0.35s var(--ease-fluid), transform 0.35s var(--ease-fluid), box-shadow 0.35s var(--ease-fluid);
   }
   .card:hover {
-    border-color: rgba(168, 216, 255, 0.4);
+    border-color: color-mix(in oklab, var(--color-sky) 40%, transparent);
   }
 
   .section-badge {
@@ -298,29 +325,29 @@ body {
     gap: 6px;
     padding: 5px 14px;
     border-radius: 999px;
-    border: 1px solid rgba(168, 216, 255, 0.32);
-    background: rgba(168, 216, 255, 0.1);
+    border: 1px solid color-mix(in oklab, var(--color-sky) 32%, transparent);
+    background: color-mix(in oklab, var(--color-sky) 10%, transparent);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-ice);
+    color: var(--color-sky);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     margin-bottom: 1rem;
     transition: border-color 0.3s ease, background-color 0.3s ease;
   }
   .section-badge:hover {
-    border-color: rgba(168, 216, 255, 0.55);
-    background: rgba(168, 216, 255, 0.16);
+    border-color: color-mix(in oklab, var(--color-sky) 55%, transparent);
+    background: color-mix(in oklab, var(--color-sky) 16%, transparent);
   }
 
 .section-lift {
-  background-color: var(--bg-lift);
+  background-color: var(--color-panel);
 }
 
   .gradient-text {
-    color: var(--color-ice);
+    color: var(--color-sky);
   }
 
   .btn-primary {
@@ -333,14 +360,14 @@ body {
     font-size: 0.9rem;
     color: var(--color-brand-white);
     background-color: var(--color-brand-coral);
-    box-shadow: 0 8px 28px rgba(255, 77, 90, 0.35);
+    box-shadow: 0 8px 28px color-mix(in oklab, var(--color-brand-coral) 35%, transparent);
     transition: background-color 0.25s var(--ease-fluid), transform 0.25s var(--ease-fluid), box-shadow 0.25s var(--ease-fluid);
     text-decoration: none;
     white-space: nowrap;
   }
   .btn-primary:hover {
     background-color: var(--color-brand-coral-hover);
-    box-shadow: 0 12px 36px rgba(255, 77, 90, 0.5);
+    box-shadow: 0 12px 36px color-mix(in oklab, var(--color-brand-coral) 50%, transparent);
     transform: translateY(-2px);
   }
   .btn-primary:active { transform: translateY(0); }

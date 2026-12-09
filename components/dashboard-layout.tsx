@@ -38,15 +38,15 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
   const avatarUrl = isLoaded && user ? user.imageUrl : MOCK_STUDENT.avatar;
 
   return (
-    <div className="min-h-screen bg-page text-white flex flex-col font-sans selection:bg-ice selection:text-page">
+    <div className="min-h-screen bg-page text-white flex flex-col font-sans selection:bg-sky selection:text-page">
       {/* ── Dashboard Topbar ── */}
-      <header className="min-h-16 border-b border-ice/15 bg-page/90 backdrop-blur-xl px-4 md:px-6 flex items-center justify-between sticky top-0 z-40">
+      <header className="min-h-16 border-b border-sky/15 bg-page/90 backdrop-blur-xl px-4 md:px-6 flex items-center justify-between sticky top-0 z-40">
         {/* Left: Mobile drawer toggle + Logo + badge */}
         <div className="flex items-center gap-3 flex-shrink-0">
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="md:hidden inline-flex items-center justify-center p-2 rounded-xl border border-ice/25 bg-panel text-white hover:border-ice transition-colors"
+            className="md:hidden inline-flex items-center justify-center p-2 rounded-xl border border-sky/25 bg-panel text-white hover:border-sky transition-colors"
             aria-label="Toggle dashboard menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -55,7 +55,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           <Link href="/" className="flex items-center gap-2">
             <HeaderLogo tone="for-dark-bg" />
           </Link>
-          <span className="hidden sm:inline px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-ice/15 text-ice border border-ice/30 uppercase tracking-wider font-heading">
+          <span className="hidden sm:inline px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky/15 text-sky border border-sky/30 uppercase tracking-wider font-heading">
             Student Portal
           </span>
         </div>
@@ -70,7 +70,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           </div>
 
           {/* XP */}
-          <div className="flex items-center gap-1 md:gap-1.5 px-2 md:px-3 py-1.5 rounded-xl bg-ice/15 border border-ice/30 text-ice text-xs font-bold font-heading">
+          <div className="flex items-center gap-1 md:gap-1.5 px-2 md:px-3 py-1.5 rounded-xl bg-sky/15 border border-sky/30 text-sky text-xs font-bold font-heading">
             <Zap size={15} className="shrink-0" />
             <span className="hidden sm:inline">{MOCK_STUDENT.totalPoints} XP</span>
             <span className="sm:hidden text-[11px]">{MOCK_STUDENT.totalPoints}</span>
@@ -87,7 +87,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                         avatarBox: {
                           width: '34px',
                           height: '34px',
-                          border: '2px solid var(--color-ice)',
+                          border: '2px solid var(--color-sky)',
                           borderRadius: '50%',
                         },
                       },
@@ -95,17 +95,17 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                   />
                 </ClerkLoaded>
                 <ClerkLoading>
-                  <div className="w-8 h-8 rounded-full bg-ice/15 animate-pulse border border-ice/40" />
+                  <div className="w-8 h-8 rounded-full bg-sky/15 animate-pulse border border-sky/40" />
                 </ClerkLoading>
               </>
             ) : (
-              <div className="relative w-8 h-8 rounded-full overflow-hidden border border-ice/40">
+              <div className="relative w-8 h-8 rounded-full overflow-hidden border border-sky/40">
                 <Image src={avatarUrl} alt={displayName} fill className="object-cover" />
               </div>
             )}
             <div className="hidden lg:block text-left">
               <p className="text-xs font-bold text-white font-heading">{displayName}</p>
-              <p className="text-[10px] text-ice/70">{MOCK_STUDENT.level}</p>
+              <p className="text-[10px] text-sky/70">{MOCK_STUDENT.level}</p>
             </div>
           </div>
         </div>
@@ -113,7 +113,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
 
       {/* Mobile Dropdown Drawer (no bottom bar) */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-ice/20 bg-panel px-4 py-4 space-y-2 z-30">
+        <div className="md:hidden border-b border-sky/20 bg-panel px-4 py-4 space-y-2 z-30">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = pathname === item.href;
@@ -125,15 +125,15 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                 className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold font-heading transition-all ${
                   isActive
                     ? 'bg-brand-coral text-brand-navy font-bold'
-                    : 'text-white/80 hover:text-white hover:bg-ice/10'
+                    : 'text-white/80 hover:text-white hover:bg-sky/10'
                 }`}
               >
-                <Icon size={17} className={isActive ? 'text-white' : 'text-ice'} />
+                <Icon size={17} className={isActive ? 'text-white' : 'text-sky'} />
                 {item.label}
               </Link>
             );
           })}
-          <div className="pt-2 border-t border-ice/15">
+          <div className="pt-2 border-t border-sky/15">
             <SignOutButton>
               <button className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-coral hover:bg-brand-coral/15 transition-colors">
                 <LogOut size={17} />
@@ -147,9 +147,9 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
       {/* ── Body ── */}
       <div className="flex-1 flex overflow-x-hidden">
         {/* Sidebar — md+ only */}
-        <aside className="w-64 border-r border-ice/15 bg-panel p-6 flex-col justify-between hidden md:flex shrink-0">
+        <aside className="w-64 border-r border-sky/15 bg-panel p-6 flex-col justify-between hidden md:flex shrink-0">
           <div className="space-y-1">
-            <p className="text-[10px] font-bold text-ice/70 uppercase tracking-wider mb-4 px-3 font-heading">
+            <p className="text-[10px] font-bold text-sky/70 uppercase tracking-wider mb-4 px-3 font-heading">
               Navigation
             </p>
             {navItems.map((item) => {
@@ -162,17 +162,17 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                   className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold font-heading transition-all ${
                     isActive
                       ? 'bg-brand-coral text-brand-navy shadow-lg shadow-brand-coral/25 border border-brand-coral'
-                      : 'text-white/80 hover:text-white hover:bg-ice/10'
+                      : 'text-white/80 hover:text-white hover:bg-sky/10'
                   }`}
                 >
-                  <Icon size={18} className={isActive ? 'text-white' : 'text-ice'} />
+                  <Icon size={18} className={isActive ? 'text-white' : 'text-sky'} />
                   {item.label}
                 </Link>
               );
             })}
           </div>
 
-          <div className="pt-6 border-t border-ice/15">
+          <div className="pt-6 border-t border-sky/15">
             <SignOutButton>
               <button className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-white/75 hover:text-brand-coral hover:bg-brand-coral/10 transition-colors">
                 <LogOut size={18} />

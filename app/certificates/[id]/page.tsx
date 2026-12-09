@@ -25,11 +25,11 @@ export default async function CertificateViewPage({
       <div className="w-full max-w-5xl flex flex-wrap items-center justify-between gap-4 mb-8 print:hidden">
         <Link
           href="/dashboard"
-          className="flex items-center gap-2 text-xs font-bold text-white/75 hover:text-white px-4 py-2 rounded-xl bg-panel border border-ice/20 transition-colors"
+          className="flex items-center gap-2 text-xs font-bold text-white/75 hover:text-white px-4 py-2 rounded-xl bg-panel border border-sky/20 transition-colors"
         >
           <ArrowLeft size={14} /> Return to dashboard
         </Link>
-        <div className="flex items-center gap-1.5 text-xs font-bold text-ice bg-ice/15 border border-ice/30 px-3 py-1.5 rounded-xl">
+        <div className="flex items-center gap-1.5 text-xs font-bold text-sky bg-sky/15 border border-sky/30 px-3 py-1.5 rounded-xl">
           <CheckCircle2 size={14} /> Digitally verified
         </div>
       </div>

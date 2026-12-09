@@ -39,18 +39,18 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen bg-page text-white flex flex-col font-sans selection:bg-ice selection:text-page">
+    <div className="min-h-screen bg-page text-white flex flex-col font-sans selection:bg-sky selection:text-page">
       <DbKeepAlive />
 
       {/* ── Admin Top Navigation Bar ── */}
-      <header className="min-h-16 border-b border-ice/15 bg-page/90 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between sticky top-0 z-50">
+      <header className="min-h-16 border-b border-sky/15 bg-page/90 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between sticky top-0 z-50">
         <div className="flex items-center gap-4 min-w-0">
           <Link href="/" className="flex items-center gap-2 shrink-0">
             <HeaderLogo tone="for-dark-bg" />
           </Link>
-          <div className="hidden sm:block h-4 w-px bg-ice/20" />
+          <div className="hidden sm:block h-4 w-px bg-sky/20" />
           <div className="hidden sm:flex items-center gap-2">
-            <span className="flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider bg-ice/15 border border-ice/30 text-ice px-2.5 py-1 rounded-full font-heading">
+            <span className="flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider bg-sky/15 border border-sky/30 text-sky px-2.5 py-1 rounded-full font-heading">
               <ShieldCheck size={11} /> Admin Control Panel
             </span>
           </div>
@@ -64,66 +64,66 @@ export default async function AdminLayout({
           >
             <PlusCircle size={14} /> <span className="hidden sm:inline">Create course</span>
           </Link>
-          <div className="h-4 w-px bg-ice/20" />
+          <div className="h-4 w-px bg-sky/20" />
           <AdminLogoutBtn adminName={activeAdminName} />
         </div>
       </header>
 
       {/* ── Sub Navigation Bar ── */}
-      <div className="border-b border-ice/15 bg-panel px-4 sm:px-8 flex items-center gap-1 overflow-x-auto text-xs font-bold text-white/70">
+      <div className="border-b border-sky/15 bg-panel px-4 sm:px-8 flex items-center gap-1 overflow-x-auto text-xs font-bold text-white/70">
         <Link
           href="/admin"
-          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-ice transition-all whitespace-nowrap"
+          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-sky transition-all whitespace-nowrap"
         >
-          <LayoutDashboard size={14} className="text-ice" /> Overview
+          <LayoutDashboard size={14} className="text-sky" /> Overview
         </Link>
         <Link
           href="/admin/courses"
-          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-ice transition-all whitespace-nowrap"
+          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-sky transition-all whitespace-nowrap"
         >
-          <BookOpen size={14} className="text-ice" /> Courses &amp; Studio
+          <BookOpen size={14} className="text-sky" /> Courses &amp; Studio
         </Link>
         <Link
           href="/admin/instructors"
-          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-ice transition-all whitespace-nowrap"
+          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-sky transition-all whitespace-nowrap"
         >
-          <GraduationCap size={14} className="text-ice" /> Faculty &amp; Instructors
+          <GraduationCap size={14} className="text-sky" /> Faculty &amp; Instructors
         </Link>
         <Link
           href="/admin/users"
-          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-ice transition-all whitespace-nowrap"
+          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-sky transition-all whitespace-nowrap"
         >
-          <Users size={14} className="text-ice" /> User Management
+          <Users size={14} className="text-sky" /> User Management
         </Link>
         <Link
           href="/admin/enrollments"
-          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-ice transition-all whitespace-nowrap"
+          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-sky transition-all whitespace-nowrap"
         >
-          <CreditCard size={14} className="text-ice" /> Sales &amp; Enrollments
+          <CreditCard size={14} className="text-sky" /> Sales &amp; Enrollments
         </Link>
         <Link
           href="/admin/promo-codes"
-          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-ice transition-all whitespace-nowrap"
+          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-sky transition-all whitespace-nowrap"
         >
-          <Tag size={14} className="text-ice" /> Promo Codes
+          <Tag size={14} className="text-sky" /> Promo Codes
         </Link>
         <Link
           href="/admin/quizzes"
-          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-ice transition-all whitespace-nowrap"
+          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-sky transition-all whitespace-nowrap"
         >
-          <HelpCircle size={14} className="text-ice" /> Quizzes Hub
+          <HelpCircle size={14} className="text-sky" /> Quizzes Hub
         </Link>
         <Link
           href="/admin/analytics"
-          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-ice transition-all whitespace-nowrap"
+          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-sky transition-all whitespace-nowrap"
         >
-          <BarChart3 size={14} className="text-ice" /> Analytics
+          <BarChart3 size={14} className="text-sky" /> Analytics
         </Link>
         <Link
           href="/admin/settings"
-          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-ice transition-all whitespace-nowrap"
+          className="flex items-center gap-1.5 py-3 px-3 border-b-2 border-transparent hover:text-white hover:border-sky transition-all whitespace-nowrap"
         >
-          <Settings size={14} className="text-ice" /> Settings
+          <Settings size={14} className="text-sky" /> Settings
         </Link>
       </div>
 

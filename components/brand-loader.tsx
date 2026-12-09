@@ -18,7 +18,7 @@ export default function BrandLoader({
       <span className="motion-safe:animate-pulse">
         <Logo kind="icon" tone="for-dark-bg" height={size} alt="" />
       </span>
-      <span className="text-xs font-medium uppercase tracking-wide text-ice/80">{label}</span>
+      <span className="text-xs font-medium uppercase tracking-wide text-sky/80">{label}</span>
     </div>
   );
 }
@@ -27,7 +27,7 @@ export default function BrandLoader({
 export function BrandLoaderOverlay({ label = 'Loading…' }: { label?: string }) {
   return (
     <div className="pointer-events-none fixed inset-0 z-[60] flex items-center justify-center">
-      <div className="rounded-3xl border border-ice/15 bg-page/80 px-8 py-6 backdrop-blur-md">
+      <div className="rounded-3xl border border-sky/15 bg-page/80 px-8 py-6 backdrop-blur-md">
         <BrandLoader label={label} />
       </div>
     </div>

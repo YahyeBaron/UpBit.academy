@@ -40,15 +40,15 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-page text-white flex flex-col items-center justify-center p-4 selection:bg-ice selection:text-page font-sans relative overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-ice/10 rounded-full blur-[140px] pointer-events-none" />
+    <div className="min-h-screen bg-page text-white flex flex-col items-center justify-center p-4 selection:bg-sky selection:text-page font-sans relative overflow-hidden">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-sky/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="w-full max-w-md space-y-6 relative z-10">
         <div className="text-center space-y-2">
           <div className="flex justify-center mb-3">
             <Logo kind="stacked" tone="for-dark-bg" width={160} priority />
           </div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ice/15 border border-ice/30 text-xs font-extrabold text-ice uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky/15 border border-sky/30 text-xs font-extrabold text-sky uppercase tracking-wider">
             <ShieldCheck size={14} /> BitScholar Studio Admin Gateway
           </div>
           <h1 className="text-3xl font-black tracking-tight text-white">Administrator portal</h1>
@@ -57,15 +57,15 @@ export default function AdminLoginPage() {
           </p>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-ice/10 border border-ice/25 text-xs text-ice flex items-start gap-2.5">
-          <Lock size={16} className="shrink-0 text-ice mt-0.5" />
+        <div className="p-3.5 rounded-2xl bg-sky/10 border border-sky/25 text-xs text-sky flex items-start gap-2.5">
+          <Lock size={16} className="shrink-0 text-sky mt-0.5" />
           <div>
             <strong className="block font-bold text-white">Registration restricted</strong>
             New admin registration is strictly disabled. Only existing accounts in the database are allowed access.
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="rounded-3xl border border-ice/20 bg-panel p-7 backdrop-blur-xl space-y-5 shadow-2xl">
+        <form onSubmit={handleSubmit} className="rounded-3xl border border-sky/20 bg-panel p-7 backdrop-blur-xl space-y-5 shadow-2xl">
           {error && (
             <div className="p-3.5 rounded-xl bg-brand-coral/15 border border-brand-coral/35 text-xs text-brand-coral font-semibold flex items-center gap-2">
               <AlertCircle size={16} className="shrink-0 text-brand-coral" />
@@ -75,7 +75,7 @@ export default function AdminLoginPage() {
 
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-white/75 mb-2 flex items-center gap-1.5">
-              <User size={13} className="text-ice" /> Admin Username / Email
+              <User size={13} className="text-sky" /> Admin Username / Email
             </label>
             <input
               type="text"
@@ -83,13 +83,13 @@ export default function AdminLoginPage() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="Enter admin username or email"
-              className="w-full px-4 py-3 rounded-xl bg-page border border-ice/25 text-white text-sm focus:border-ice transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-page border border-sky/25 text-white text-sm focus:border-sky transition-colors"
             />
           </div>
 
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-white/75 mb-2 flex items-center gap-1.5">
-              <Lock size={13} className="text-ice" /> Master Password
+              <Lock size={13} className="text-sky" /> Master Password
             </label>
             <input
               type="password"
@@ -97,7 +97,7 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-4 py-3 rounded-xl bg-page border border-ice/25 text-white text-sm font-mono focus:border-ice transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-page border border-sky/25 text-white text-sm font-mono focus:border-sky transition-colors"
             />
           </div>
 
@@ -112,7 +112,7 @@ export default function AdminLoginPage() {
         </form>
 
         <div className="text-center">
-          <Link href="/dashboard" className="text-xs text-ice/75 hover:text-white font-semibold transition-colors">
+          <Link href="/dashboard" className="text-xs text-sky/75 hover:text-white font-semibold transition-colors">
             ← Return to student dashboard
           </Link>
         </div>

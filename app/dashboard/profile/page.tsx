@@ -77,19 +77,19 @@ export default function ProfileSettingsPage() {
           <p className="text-sm text-white/70 mt-1">Manage your account profile picture and personal information.</p>
         </div>
 
-        <form onSubmit={handleSave} className="rounded-2xl border border-ice/20 bg-panel p-6 backdrop-blur-md space-y-8">
-          <div className="space-y-4 pb-6 border-b border-ice/15">
-            <label className="block text-xs font-semibold text-ice uppercase tracking-wider">
+        <form onSubmit={handleSave} className="rounded-2xl border border-sky/20 bg-panel p-6 backdrop-blur-md space-y-8">
+          <div className="space-y-4 pb-6 border-b border-sky/15">
+            <label className="block text-xs font-semibold text-sky uppercase tracking-wider">
               Profile Photo
             </label>
 
             <div className="flex flex-col sm:flex-row items-center gap-6">
               <div className="relative">
-                <div className="relative w-24 h-24 rounded-full overflow-hidden border-2 border-ice/60 shadow-xl bg-page">
+                <div className="relative w-24 h-24 rounded-full overflow-hidden border-2 border-sky/60 shadow-xl bg-page">
                   <Image src={avatar} alt={name} fill className="object-cover" />
                   {isUploading && (
                     <div className="absolute inset-0 bg-page/75 flex items-center justify-center">
-                      <Loader2 className="animate-spin text-ice" size={24} />
+                      <Loader2 className="animate-spin text-sky" size={24} />
                     </div>
                   )}
                 </div>
@@ -124,7 +124,7 @@ export default function ProfileSettingsPage() {
                     type="button"
                     onClick={() => handleImageUpload(url)}
                     className={`relative w-12 h-12 rounded-full overflow-hidden border-2 transition-all ${
-                      avatar === url ? 'border-ice scale-110 ring-2 ring-ice/30' : 'border-white/15 hover:border-ice/60'
+                      avatar === url ? 'border-sky scale-110 ring-2 ring-sky/30' : 'border-white/15 hover:border-sky/60'
                     }`}
                   >
                     <Image src={url} alt={`Preset ${idx + 1}`} fill className="object-cover" />
@@ -140,12 +140,12 @@ export default function ProfileSettingsPage() {
                 Full Name
               </label>
               <div className="relative">
-                <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-ice/70" />
+                <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-sky/70" />
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full pl-11 pr-4 py-3 rounded-xl bg-page border border-ice/25 text-white text-sm focus:border-ice transition-colors"
+                  className="w-full pl-11 pr-4 py-3 rounded-xl bg-page border border-sky/25 text-white text-sm focus:border-sky transition-colors"
                 />
               </div>
             </div>
@@ -158,13 +158,13 @@ export default function ProfileSettingsPage() {
                 type="email"
                 value={email}
                 disabled
-                className="w-full px-4 py-3 rounded-xl bg-page border border-ice/15 text-white/60 text-sm cursor-not-allowed opacity-75"
+                className="w-full px-4 py-3 rounded-xl bg-page border border-sky/15 text-white/60 text-sm cursor-not-allowed opacity-75"
               />
               <span className="text-[10px] text-white/55 mt-1 block">Your email is managed by your sign-in account.</span>
             </div>
           </div>
 
-          <div className="pt-4 border-t border-ice/15 flex flex-wrap items-center justify-between gap-4">
+          <div className="pt-4 border-t border-sky/15 flex flex-wrap items-center justify-between gap-4">
             <button
               type="submit"
               className="flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-sm transition-all shadow-lg shadow-brand-coral/25"
@@ -174,7 +174,7 @@ export default function ProfileSettingsPage() {
             </button>
 
             {saved && (
-              <span className="flex items-center gap-1.5 text-xs text-ice font-semibold bg-ice/15 px-3 py-1.5 rounded-lg border border-ice/30">
+              <span className="flex items-center gap-1.5 text-xs text-sky font-semibold bg-sky/15 px-3 py-1.5 rounded-lg border border-sky/30">
                 <Check size={14} />
                 Profile updated successfully!
               </span>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RoadmapPage() {
   return (
-    <div className="min-h-screen bg-page text-white selection:bg-ice selection:text-page font-sans antialiased">
+    <div className="min-h-screen bg-page text-white selection:bg-sky selection:text-page font-sans antialiased">
       {/* Top spacing below fixed navbar */}
       <div className="pt-24" />
       <CurriculumSection pageHeading />

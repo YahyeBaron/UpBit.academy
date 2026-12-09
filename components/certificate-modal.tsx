@@ -46,7 +46,7 @@ export default function CertificateModal({
 
   return (
     <div className="fixed inset-0 z-[200] flex items-center justify-center bg-page/90 backdrop-blur-md p-4 overflow-y-auto font-sans">
-      <div className="relative bg-panel border border-ice/30 rounded-3xl p-6 sm:p-10 max-w-4xl w-full text-center space-y-6 shadow-2xl my-8">
+      <div className="relative bg-panel border border-sky/30 rounded-3xl p-6 sm:p-10 max-w-4xl w-full text-center space-y-6 shadow-2xl my-8">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 p-2 rounded-xl bg-page hover:bg-panel-raised text-white/75 hover:text-white transition-colors"
@@ -54,7 +54,7 @@ export default function CertificateModal({
           <X size={18} />
         </button>
 
-        <div className="flex items-center justify-center gap-2 text-xs font-bold text-ice bg-ice/15 border border-ice/30 rounded-full px-4 py-1.5 w-max mx-auto">
+        <div className="flex items-center justify-center gap-2 text-xs font-bold text-sky bg-sky/15 border border-sky/30 rounded-full px-4 py-1.5 w-max mx-auto">
           <Sparkles size={14} /> Official BitScholar Academy certificate
         </div>
 
@@ -72,16 +72,16 @@ export default function CertificateModal({
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
           <button
             onClick={copyVerifyLink}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-page border border-ice/25 text-xs font-semibold text-white/80 hover:text-white hover:border-ice transition-colors"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-page border border-sky/25 text-xs font-semibold text-white/80 hover:text-white hover:border-sky transition-colors"
           >
-            {copied ? <Check size={14} className="text-ice" /> : <ShieldCheck size={14} />}
+            {copied ? <Check size={14} className="text-sky" /> : <ShieldCheck size={14} />}
             {copied ? 'Verification link copied' : 'Copy verification link'}
           </button>
 
           <div className="flex items-center gap-3">
             <button
               onClick={onClose}
-              className="px-5 py-2.5 rounded-xl bg-page border border-ice/20 hover:border-ice text-xs font-bold text-white/80 transition-colors"
+              className="px-5 py-2.5 rounded-xl bg-page border border-sky/20 hover:border-sky text-xs font-bold text-white/80 transition-colors"
             >
               Close
             </button>

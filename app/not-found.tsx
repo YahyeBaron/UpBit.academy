@@ -4,11 +4,11 @@ import Logo from '@/components/logo';
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-page text-white flex flex-col items-center justify-center p-4 text-center selection:bg-ice selection:text-page">
+    <div className="min-h-screen bg-page text-white flex flex-col items-center justify-center p-4 text-center selection:bg-sky selection:text-page">
       <Link href="/" aria-label="BitScholar Academy home">
         <Logo kind="icon" tone="for-dark-bg" height={88} priority />
       </Link>
-      <p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-ice/70">Error 404</p>
+      <p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-sky/70">Error 404</p>
       <h1 className="mb-4 text-2xl sm:text-3xl font-extrabold text-white">Page not found</h1>
 
       <p className="max-w-md text-white/70 text-sm mb-8 leading-relaxed">
@@ -25,7 +25,7 @@ export default function NotFound() {
         </Link>
         <Link
           href="/courses"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-panel hover:bg-panel-raised border border-ice/30 text-white font-bold text-sm transition-all"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-panel hover:bg-panel-raised border border-sky/30 text-white font-bold text-sm transition-all"
         >
           <ArrowLeft size={16} />
           Browse courses

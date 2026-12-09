@@ -34,7 +34,7 @@ export function getHomePageHtml(courses: Course[]): string {
       const thumbContent = course.image
         ? `<img src="${escapeHtml(course.image)}" alt="${escapeHtml(title)}" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" />`
         : `<div class="course-card__thumb-art" style="background:var(--color-panel)">
-            <span class="thumb-glow" style="width:120px;height:120px;top:-20px;left:-20px;background:var(--color-ice)"></span>
+            <span class="thumb-glow" style="width:120px;height:120px;top:-20px;left:-20px;background:var(--color-sky)"></span>
             <span class="thumb-glow" style="width:90px;height:90px;bottom:-10px;right:10px;background:var(--color-brand-coral)"></span>
           </div>`;
 
