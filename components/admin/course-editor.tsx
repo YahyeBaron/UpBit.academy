@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Course, CurriculumSection, Lesson } from '@/lib/data';
+import { lessonDurationLabel } from '@/lib/course-stats';
 import { UploadDropzone } from '@/lib/uploadthing';
 import {
   Save,
@@ -255,7 +256,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
         {
           id: `lesson-${Date.now()}`,
           title: 'Lesson 1: Introduction',
-          duration: '10:00',
+          duration: '',
           type: 'video',
           preview: true,
           muxPlaybackId: '',
@@ -281,7 +282,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
     const newLesson: Lesson = {
       id: `lesson-${Date.now()}`,
       title: 'New Video Lesson',
-      duration: '12:30',
+      duration: '',
       type: 'video',
       preview: false,
       muxPlaybackId: '',
@@ -533,13 +534,16 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
 
                         {/* Lesson Properties Controls */}
                         <div className="flex items-center gap-2">
-                          <input
-                            type="text"
-                            value={lesson.duration}
-                            onChange={(e) => updateLesson(sIdx, lIdx, 'duration', e.target.value)}
-                            placeholder="12:00"
-                            className="w-16 px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-center font-mono text-white/75"
-                          />
+                          <span
+                            className="min-w-16 px-2 py-1 text-xs text-center font-mono text-white/60"
+                            title="Read from the video when you save. Lessons without a video have no duration."
+                          >
+                            {lesson.type !== 'video' || !lesson.muxPlaybackId
+                              ? '—'
+                              : lessonDurationLabel({ ...lesson, hasVideo: true }) === '—'
+                              ? 'on save'
+                              : lessonDurationLabel({ ...lesson, hasVideo: true })}
+                          </span>
 
                           <select
                             value={lesson.type}

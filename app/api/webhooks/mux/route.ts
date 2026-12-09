@@ -5,6 +5,7 @@ import { logger } from '@/lib/logger';
 import { captureAlert, captureException } from '@/lib/telemetry';
 import { verifyMuxWebhookSignature } from '@/lib/mux-server';
 import { checkRateLimitAsync } from '@/lib/rate-limit';
+import { formatLessonClock } from '@/lib/course-stats';
 
 const MAX_PAYLOAD_SIZE_BYTES = 131072; // 128 KB
 
@@ -113,9 +114,7 @@ export async function POST(req: NextRequest) {
         playbackIds[0]?.id;
 
       const durationSec = typeof data.duration === 'number' ? Math.round(data.duration) : null;
-      const formattedDuration = durationSec
-        ? `${Math.floor(durationSec / 60)}:${String(durationSec % 60).padStart(2, '0')}`
-        : undefined;
+      const formattedDuration = durationSec ? formatLessonClock(durationSec) : undefined;
 
       // Update Database Lesson Record if lessonId matches
       if (lessonId && signedPlayback) {

@@ -17,7 +17,8 @@ import {
   courseIncludes,
 } from '../lib/course-stats.ts';
 
-const lesson = (duration: string) => ({ id: duration, title: 't', duration, type: 'video' as const });
+// Test lessons have a video: only lessons with one have a duration (phase 6).
+const lesson = (duration: string) => ({ id: duration, title: 't', duration, type: 'video' as const, hasVideo: true });
 const courseWith = (...durations: string[]) => ({ curriculum: [{ title: 's', lessons: durations.map(lesson) }] });
 
 describe('parseDurationSeconds', () => {

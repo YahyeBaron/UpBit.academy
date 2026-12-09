@@ -26,7 +26,7 @@ import {
 import MuxPlayer from '@mux/mux-player-react';
 import { getCourse, getInstructor, Course, Instructor } from '@/lib/data';
 import { categoryLabel } from '@/lib/course-categories';
-import { courseDuration, courseIncludes, courseLessonCount, formatMonthYear, priceInfo } from '@/lib/course-stats';
+import { courseDuration, courseIncludes, courseLessonCount, formatMonthYear, lessonDurationLabel, priceInfo } from '@/lib/course-stats';
 
 export default function CourseDetailClientPage({
   courseSlug,
@@ -589,7 +589,7 @@ export default function CourseDetailClientPage({
                               </span>
                             )}
                           </span>
-                          <span className="text-xs text-white/55 font-mono shrink-0">{lesson.duration}</span>
+                          <span className="text-xs text-white/55 font-mono shrink-0">{lessonDurationLabel(lesson)}</span>
                         </Row>
                         );
                       })}

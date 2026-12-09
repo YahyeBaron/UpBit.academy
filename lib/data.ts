@@ -56,6 +56,8 @@ export interface Lesson {
   preview?: boolean;
   completed?: boolean;
   muxPlaybackId?: string;
+  /** True when the lesson has a video. Durations only count for lessons with one. */
+  hasVideo?: boolean;
 }
 
 export interface Instructor {

@@ -107,6 +107,7 @@ export const getCourseAndInstructorAsync = cache(
             type: les.type as Lesson['type'],
             preview: les.preview,
             muxPlaybackId: les.muxPlaybackId ?? undefined,
+            hasVideo: !!les.muxPlaybackId,
           })),
         })),
       };
@@ -235,6 +236,7 @@ export const getCoursesAsync = cache(async (): Promise<Course[]> => {
           type: les.type as Lesson['type'],
           preview: les.preview,
           muxPlaybackId: les.muxPlaybackId ?? undefined,
+            hasVideo: !!les.muxPlaybackId,
         })),
       })),
     }));
@@ -538,6 +540,7 @@ export const getAdminCoursesAsync = cache(async (): Promise<Course[]> => {
           type: les.type as Lesson['type'],
           preview: les.preview,
           muxPlaybackId: les.muxPlaybackId ?? undefined,
+            hasVideo: !!les.muxPlaybackId,
         })),
       })),
     }));
@@ -635,6 +638,7 @@ export const getAdminCourseBySlugAsync = cache(async (slug: string): Promise<Cou
           type: les.type as Lesson['type'],
           preview: les.preview,
           muxPlaybackId: les.muxPlaybackId ?? undefined,
+            hasVideo: !!les.muxPlaybackId,
         })),
       })),
     };

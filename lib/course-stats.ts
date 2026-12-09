@@ -44,6 +44,34 @@ export function formatDuration(seconds: number): string {
   return m ? `${h} h ${m} m` : `${h} h`;
 }
 
+/** Seconds to a lesson clock: "4:16" or "1:02:03". */
+export function formatLessonClock(seconds: number): string {
+  const s = Math.max(0, Math.round(seconds));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = String(s % 60).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
+}
+
+/** A video lesson that has a video. Quizzes and projects never have a running time. */
+export function lessonHasVideo(lesson: Pick<Lesson, 'type' | 'muxPlaybackId' | 'hasVideo'>): boolean {
+  return lesson.type === 'video' && (lesson.hasVideo ?? !!lesson.muxPlaybackId);
+}
+
+/**
+ * The lesson's running time in seconds, only when it has a video. Durations of lessons
+ * without a video were typed in by hand and are not shown or counted.
+ */
+export function lessonDurationSeconds(lesson: Pick<Lesson, 'type' | 'muxPlaybackId' | 'hasVideo' | 'duration'>): number | null {
+  return lessonHasVideo(lesson) ? parseDurationSeconds(lesson.duration) : null;
+}
+
+/** What to show next to a lesson: its clock, or "—" when there is no real duration. */
+export function lessonDurationLabel(lesson: Pick<Lesson, 'type' | 'muxPlaybackId' | 'hasVideo' | 'duration'>): string {
+  const s = lessonDurationSeconds(lesson);
+  return s === null ? '—' : formatLessonClock(s);
+}
+
 type CourseLike = Pick<Course, 'curriculum'>;
 
 export function courseLessons(course: CourseLike): Lesson[] {
@@ -55,14 +83,14 @@ export function courseLessonCount(course: CourseLike): number {
 }
 
 /**
- * Total running time: the sum of the lesson durations. Null when no lesson has a readable
- * duration, so the UI can leave it out instead of inventing one.
+ * Total running time: the sum of the durations of lessons that have a video. Null when
+ * none has one, so the UI can leave it out instead of inventing one.
  */
 export function courseDuration(course: CourseLike): { seconds: number; label: string } | null {
   let seconds = 0;
   let timed = 0;
   for (const lesson of courseLessons(course)) {
-    const s = parseDurationSeconds(lesson.duration);
+    const s = lessonDurationSeconds(lesson);
     if (s !== null) {
       seconds += s;
       timed++;

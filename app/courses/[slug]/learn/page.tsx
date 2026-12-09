@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { notFound, useParams } from 'next/navigation';
 import MuxPlayer from '@mux/mux-player-react';
 import { Course, Lesson } from '@/lib/data';
+import { lessonDurationLabel } from '@/lib/course-stats';
 import { UploadDropzone } from '@/lib/uploadthing';
 import CodeSandbox from '@/components/code-sandbox';
 import CertificateModal from '@/components/certificate-modal';
@@ -1297,7 +1298,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                     {completedIds.includes(activeLesson.id) ? 'Completed' : 'In progress'}
                   </span>
                   <span>•</span>
-                  <span>{activeLesson.duration}</span>
+                  <span>{lessonDurationLabel(activeLesson)}</span>
                   <span>•</span>
                   <span className="capitalize">{activeLesson.type}</span>
                 </div>
@@ -1636,7 +1637,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                                 </span>
                               </div>
                             </div>
-                            <span className="text-[10px] text-white/50 font-mono shrink-0 ml-2">{lesson.duration}</span>
+                            <span className="text-[10px] text-white/50 font-mono shrink-0 ml-2">{lessonDurationLabel(lesson)}</span>
                           </button>
                         );
                       })}
