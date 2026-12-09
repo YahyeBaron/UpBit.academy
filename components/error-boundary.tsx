@@ -41,10 +41,10 @@ export class ErrorBoundary extends Component<Props, State> {
             </svg>
           </div>
           <h3 className="text-lg font-semibold text-white mb-1">
-            {this.props.fallbackTitle || 'Something went wrong'}
+            {this.props.fallbackTitle || "This part of the page didn't load"}
           </h3>
           <p className="text-sm text-white/70 max-w-md mb-6">
-            {this.props.fallbackMessage || this.state.error?.message || 'An unexpected component error occurred. Please try reloading.'}
+            {this.props.fallbackMessage || 'Try again, or reload the page. The rest of the page still works.'}
           </p>
           <div className="flex gap-3">
             <button

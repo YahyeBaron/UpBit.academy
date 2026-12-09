@@ -9,9 +9,9 @@ const ALL_BADGES = [
   { icon: '🎉', name: 'Joined BitScholar', key: 'joined', description: 'Signed up to BitScholar Academy' },
   { icon: '🎯', name: 'First Lesson', key: 'first_lesson', description: 'Completed your first lesson' },
   { icon: '🔥', name: '7-Day Streak', key: 'streak_7', description: 'Learned 7 days in a row' },
-  { icon: '⚡', name: 'Speed Learner', key: 'speed_learner', description: 'Completed 3 lessons in a day' },
-  { icon: '🏆', name: 'Course Complete', key: 'course_complete', description: 'Finished an entire course' },
-  { icon: '💎', name: 'Top Performer', key: 'top_performer', description: 'Scored 100% on a quiz' },
+  { icon: '⚡', name: 'Speed learner', key: 'speed_learner', description: 'Completed 3 lessons in a day' },
+  { icon: '🏆', name: 'Course complete', key: 'course_complete', description: 'Finished an entire course' },
+  { icon: '💎', name: 'Top performer', key: 'top_performer', description: 'Scored 100% on a quiz' },
 ];
 
 export default async function AchievementsPage() {

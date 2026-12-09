@@ -248,7 +248,7 @@ export default function AdminInstructorsPage() {
             placeholder="Search by name, expertise, or title…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice transition-colors"
+            className="w-full pl-9 pr-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:border-ice transition-colors"
           />
         </div>
 
@@ -273,7 +273,7 @@ export default function AdminInstructorsPage() {
         </div>
       ) : filtered.length === 0 ? (
         <div className="p-12 rounded-2xl border border-white/10 bg-white/[0.01] text-center space-y-3">
-          <GraduationCap size={36} className="mx-auto text-white/40" />
+          <GraduationCap size={36} className="mx-auto text-white/50" />
           <p className="text-sm font-bold text-white/75">No instructors found</p>
           <p className="text-xs text-white/50">
             {search ? 'Try clearing your search query.' : 'Click "Add New Instructor" to create your first teacher profile.'}
@@ -414,7 +414,7 @@ export default function AdminInstructorsPage() {
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="e.g. Yahye Baron"
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:border-ice"
                   />
                 </div>
 
@@ -434,7 +434,7 @@ export default function AdminInstructorsPage() {
                     }
                     onChange={(e) => setForm({ ...form, id: e.target.value })}
                     placeholder="e.g. yahye"
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-ice font-mono focus:outline-none focus:border-ice disabled:opacity-50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-ice font-mono focus:border-ice disabled:opacity-50"
                   />
                 </div>
               </div>
@@ -447,7 +447,7 @@ export default function AdminInstructorsPage() {
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                   placeholder="e.g. Lead Instructor & Full-Stack Architect"
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:border-ice"
                 />
               </div>
 
@@ -459,7 +459,7 @@ export default function AdminInstructorsPage() {
                   value={form.avatar}
                   onChange={(e) => setForm({ ...form, avatar: e.target.value })}
                   placeholder="/assets/pri-next.jpg or https://..."
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:border-ice"
                 />
               </div>
 
@@ -471,7 +471,7 @@ export default function AdminInstructorsPage() {
                   value={form.bio}
                   onChange={(e) => setForm({ ...form, bio: e.target.value })}
                   placeholder="Experienced engineer with 10+ years specializing in Next.js, TypeScript, and high-scale applications."
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice resize-none"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:border-ice resize-none"
                 />
               </div>
 
@@ -484,7 +484,7 @@ export default function AdminInstructorsPage() {
                   value={form.expertise}
                   onChange={(e) => setForm({ ...form, expertise: e.target.value })}
                   placeholder="Next.js 15, Three.js, TypeScript, Cloud"
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:border-ice"
                 />
               </div>
 
@@ -498,21 +498,21 @@ export default function AdminInstructorsPage() {
                     value={form.github}
                     onChange={(e) => setForm({ ...form, github: e.target.value })}
                     placeholder="GitHub URL"
-                    className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice"
+                    className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:border-ice"
                   />
                   <input
                     type="text"
                     value={form.twitter}
                     onChange={(e) => setForm({ ...form, twitter: e.target.value })}
                     placeholder="Twitter/X URL"
-                    className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice"
+                    className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:border-ice"
                   />
                   <input
                     type="text"
                     value={form.linkedin}
                     onChange={(e) => setForm({ ...form, linkedin: e.target.value })}
                     placeholder="LinkedIn URL"
-                    className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-ice"
+                    className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:border-ice"
                   />
                 </div>
               </div>

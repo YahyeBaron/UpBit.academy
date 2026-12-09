@@ -5,7 +5,7 @@ import Logo from '@/components/logo';
 export default function NotFound() {
   return (
     <div className="min-h-screen bg-page text-white flex flex-col items-center justify-center p-4 text-center selection:bg-ice selection:text-page">
-      <Link href="/" aria-label="BitScholar Academy Home">
+      <Link href="/" aria-label="BitScholar Academy home">
         <Logo kind="icon" tone="for-dark-bg" height={88} priority />
       </Link>
       <p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-ice/70">Error 404</p>

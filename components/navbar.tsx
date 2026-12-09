@@ -47,7 +47,7 @@ export default function Navbar() {
 
   const navLinks = [
     { href: isHome ? '#header' : '/', label: 'Home', active: isHome },
-    { href: isHome ? '#courses' : '/courses', label: 'Category', active: isCourses },
+    { href: isHome ? '#courses' : '/courses', label: 'Courses', active: isCourses },
     { href: isHome ? '#roadmap' : '/roadmap', label: 'Roadmap', active: isRoadmap },
     { href: isHome ? '#blog' : '/#blog', label: 'Blog & Insights', active: isBlog },
   ];
@@ -77,7 +77,8 @@ export default function Navbar() {
         {/* Brand Logo */}
         <Link
           href="/"
-          aria-label="BitScholar Academy Home"
+          aria-label="BitScholar Academy home"
+          className="hit-44"
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -220,8 +221,8 @@ export default function Navbar() {
             href="tel:+252634718722"
             data-modal-trigger="modal-contact"
             aria-label="Call BitScholar Academy"
-            title="Call Us: +252 63 4718722"
-            className="navbar-phone-btn inline-flex items-center justify-center cursor-pointer flex-shrink-0 transition-colors duration-200 hover:bg-panel-raised"
+            title="Call us: +252 63 4718722"
+            className="navbar-phone-btn hit-44 inline-flex items-center justify-center cursor-pointer flex-shrink-0 transition-colors duration-200 hover:bg-panel-raised"
             style={{
               borderRadius: '50%',
               backgroundColor: 'rgba(10, 17, 36, 0.92)',
@@ -251,8 +252,8 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleDrawer}
-            className="mobile-drawer-btn inline-flex lg:hidden items-center justify-center w-[34px] h-[34px] rounded-full text-white hover:bg-ice/15 transition-colors border-0 bg-transparent cursor-pointer shrink-0"
-            aria-label="Toggle Navigation Menu"
+            className="mobile-drawer-btn hit-44 inline-flex lg:hidden items-center justify-center w-[34px] h-[34px] rounded-full text-white hover:bg-ice/15 transition-colors border-0 bg-transparent cursor-pointer shrink-0"
+            aria-label="Toggle navigation menu"
             aria-expanded={drawerVisible}
           >
             <img
@@ -308,7 +309,7 @@ export default function Navbar() {
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               {/* Full logo in the mobile drawer (the header shows only the icon below 640px) */}
-              <Link href="/" onClick={closeDrawer} aria-label="BitScholar Academy Home" style={{ alignSelf: 'flex-start' }}>
+              <Link href="/" onClick={closeDrawer} aria-label="BitScholar Academy home" style={{ alignSelf: 'flex-start' }}>
                 <Logo kind="horizontal" tone="for-dark-bg" width={160} />
               </Link>
               {navLinks.map((item) => (

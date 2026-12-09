@@ -39,12 +39,12 @@ export default function Footer() {
               <Sparkles size={13} /> The AI-Native Full-Stack Engineer
             </div>
 
-            <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-white mb-4 tracking-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-white mb-4 tracking-tight">
               Become an{' '}
               <span className="text-ice">
                 AI-Native Full-Stack Engineer
               </span>
-            </h3>
+            </h2>
 
             <p className="text-white/75 text-sm sm:text-base max-w-2xl mb-8 leading-relaxed">
               Go from your first web page to production apps and autonomous AI agents. Four semesters over 12 months, four real projects, one portfolio employers can see.
@@ -89,28 +89,28 @@ export default function Footer() {
 
           {/* Curriculum Links */}
           <div>
-            <h4 className="font-heading font-bold text-sm uppercase tracking-wider text-ice mb-4">
+            <p className="font-heading font-bold text-sm uppercase tracking-wider text-ice mb-4">
               Curriculum
-            </h4>
-            <ul className="space-y-2.5 text-sm">
+            </p>
+            <ul className="space-y-0 lg:space-y-2.5 text-sm">
               <li>
-                <Link href="/courses" className="text-white hover:text-ice font-medium transition-colors">
-                  All Courses
+                <Link href="/courses" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-ice font-medium transition-colors">
+                  All courses
                 </Link>
               </li>
               <li>
-                <Link href="/roadmap" className="text-white hover:text-ice font-medium transition-colors">
-                  12-Month Roadmap
+                <Link href="/roadmap" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-ice font-medium transition-colors">
+                  12-month roadmap
                 </Link>
               </li>
               <li>
-                <Link href="/instructors" className="text-white hover:text-ice font-medium transition-colors">
-                  Faculty &amp; Mentors
+                <Link href="/instructors" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-ice font-medium transition-colors">
+                  Faculty &amp; mentors
                 </Link>
               </li>
               <li>
-                <Link href="/#blog" className="text-white hover:text-ice font-medium transition-colors">
-                  Blog &amp; Insights
+                <Link href="/#blog" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-ice font-medium transition-colors">
+                  Blog &amp; insights
                 </Link>
               </li>
             </ul>
@@ -118,28 +118,28 @@ export default function Footer() {
 
           {/* Programs */}
           <div>
-            <h4 className="font-heading font-bold text-sm uppercase tracking-wider text-ice mb-4">
+            <p className="font-heading font-bold text-sm uppercase tracking-wider text-ice mb-4">
               Programs
-            </h4>
-            <ul className="space-y-2.5 text-sm">
+            </p>
+            <ul className="space-y-0 lg:space-y-2.5 text-sm">
               <li>
-                <Link href="/courses" className="text-white hover:text-ice font-medium transition-colors">
+                <Link href="/courses" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-ice font-medium transition-colors">
                   AI-Native Full-Stack Engineer
                 </Link>
               </li>
               <li>
-                <Link href="/roadmap" className="text-white hover:text-ice font-medium transition-colors">
-                  Curriculum Roadmap
+                <Link href="/roadmap" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-ice font-medium transition-colors">
+                  Curriculum roadmap
                 </Link>
               </li>
               <li>
-                <Link href="/courses" className="text-white hover:text-ice font-medium transition-colors">
-                  All Courses
+                <Link href="/courses" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-ice font-medium transition-colors">
+                  All courses
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard" className="text-white hover:text-ice font-medium transition-colors">
-                  Student Portal
+                <Link href="/dashboard" className="inline-flex items-center min-h-11 lg:min-h-0 text-white hover:text-ice font-medium transition-colors">
+                  Student portal
                 </Link>
               </li>
             </ul>
@@ -147,9 +147,9 @@ export default function Footer() {
 
           {/* Social / Connect */}
           <div>
-            <h4 className="font-heading font-bold text-sm uppercase tracking-wider text-ice mb-4">
+            <p className="font-heading font-bold text-sm uppercase tracking-wider text-ice mb-4">
               Connect
-            </h4>
+            </p>
             <div className="flex flex-wrap gap-2.5">
               {[
                 { name: 'GitHub', icon: '/assets/github-2.svg', href: 'https://github.com' },
@@ -162,7 +162,7 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="h-10 w-10 flex items-center justify-center rounded-xl border border-ice/25 bg-panel hover:border-ice hover:bg-ice/15 transition-all p-2.5"
+                  className="hit-44 h-10 w-10 flex items-center justify-center rounded-xl border border-ice/25 bg-panel hover:border-ice hover:bg-ice/15 transition-all p-2.5"
                   title={social.name}
                 >
                   <img src={social.icon} alt={social.name} className="w-full h-full opacity-90 hover:opacity-100 invert" />
@@ -177,11 +177,11 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
 
           <div className="flex flex-wrap items-center justify-center gap-6">
-            <Link href="/" className="footer-bottom-link text-white hover:text-ice font-medium transition-colors">
-              Privacy Policy
+            <Link href="/" className="footer-bottom-link inline-flex items-center min-h-11 text-white hover:text-ice font-medium transition-colors">
+              Privacy policy
             </Link>
-            <Link href="/" className="footer-bottom-link text-white hover:text-ice font-medium transition-colors">
-              Terms of Service
+            <Link href="/" className="footer-bottom-link inline-flex items-center min-h-11 text-white hover:text-ice font-medium transition-colors">
+              Terms of service
             </Link>
 
             <motion.button

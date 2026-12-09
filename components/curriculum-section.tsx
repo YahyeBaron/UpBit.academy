@@ -100,7 +100,16 @@ const SEMESTERS: SemesterData[] = [
   },
 ];
 
-export default function CurriculumSection({ rounded = false }: { rounded?: boolean }) {
+export default function CurriculumSection({
+  rounded = false,
+  pageHeading = false,
+}: {
+  rounded?: boolean;
+  /** True when this section is the page itself (/roadmap): title is the h1, semesters are h2. */
+  pageHeading?: boolean;
+}) {
+  const TitleTag = pageHeading ? 'h1' : 'h2';
+  const SemesterTag = pageHeading ? 'h2' : 'h3';
   return (
     <section
       id="roadmap"
@@ -122,12 +131,12 @@ export default function CurriculumSection({ rounded = false }: { rounded?: boole
             transition={{ duration: 0.55, ease: [0.21, 0.47, 0.32, 0.98] }}
             className="curriculum-sticky-title lg:col-span-5 lg:sticky lg:top-28 self-start z-20 space-y-4"
           >
-            <p className="font-heading text-sm sm:text-base font-bold uppercase tracking-widest text-brand-coral">
+            <p className="font-heading text-sm sm:text-base font-bold uppercase tracking-widest text-brand-navy">
               Curriculum
             </p>
-            <h3 className="font-heading text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight leading-[1.15] text-page">
+            <TitleTag className="font-heading text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight leading-[1.15] text-page">
               <span className="text-brand-coral">12 months:</span> {COURSE_TITLE}
-            </h3>
+            </TitleTag>
             <p className="text-sm sm:text-base text-page/75 leading-relaxed max-w-md">
               The curriculum runs in four 3-month semesters. Each semester returns to the same
               delivery questions with more demanding constraints, so nothing
@@ -156,16 +165,16 @@ export default function CurriculumSection({ rounded = false }: { rounded?: boole
               >
                 <div className="space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h3 className="font-heading text-xl sm:text-2xl font-bold text-page">
+                    <SemesterTag className="font-heading text-xl sm:text-2xl font-bold text-page">
                       {phase.title}
-                    </h3>
+                    </SemesterTag>
                     <span className="px-3.5 py-1 rounded-full bg-ice text-page font-heading text-xs font-bold shrink-0">
                       {phase.tag}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                    <div className="font-heading text-sm sm:text-base font-bold text-brand-coral">
+                    <div className="font-heading text-sm sm:text-base font-bold text-brand-navy">
                       Technical Track
                     </div>
                     <div className="font-heading text-sm sm:text-base font-bold text-page">
@@ -227,7 +236,7 @@ export default function CurriculumSection({ rounded = false }: { rounded?: boole
                 </div>
 
                 <div className="pt-4 border-t border-ice/40 space-y-1.5">
-                  <div className="font-heading text-xs font-bold uppercase tracking-wider text-brand-coral">
+                  <div className="font-heading text-xs font-bold uppercase tracking-wider text-brand-navy">
                     You Produce
                   </div>
                   <p className="text-sm font-medium text-page leading-relaxed m-0">

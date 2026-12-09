@@ -16,7 +16,7 @@ import type { Metadata } from 'next';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Instructors & Faculty',
+  title: 'Instructors & faculty',
   description:
     'Learn from experienced engineers and practitioners who build modern web, backend, and AI systems and lead BitScholar Academy programs.',
 };
@@ -37,11 +37,11 @@ export default async function InstructorsDirectoryPage() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ice/15 border border-ice/30 text-ice text-xs font-bold uppercase tracking-wider">
             <Sparkles size={13} className="text-brand-coral" />
-            World-Class Mentors &amp; AI Practitioners
+            Mentors &amp; AI practitioners
           </div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-heading text-white tracking-tight">
-            Meet Our <span className="text-ice">Faculty</span>
+            Meet our <span className="text-ice">faculty</span>
           </h1>
 
           <p className="text-white/70 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">

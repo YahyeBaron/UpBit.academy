@@ -79,6 +79,27 @@
   }
 }
 
+/* Keyboard focus: one visible outline on every focusable element (UI plan 2.2).
+   Unlayered on purpose, so utility classes such as outline-none cannot hide it. */
+:focus-visible {
+  outline: 2px solid var(--bs-sky);
+  outline-offset: 2px;
+}
+
+/* Touch target of at least 44 x 44 px without changing how the element looks (UI plan 2.6). */
+.hit-44 {
+  position: relative;
+}
+.hit-44::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);

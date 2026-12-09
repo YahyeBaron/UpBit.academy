@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import MuxPlayer from '@mux/mux-player-react';
 import { getCourse, getInstructor, Course, Instructor } from '@/lib/data';
+import { categoryLabel } from '@/lib/course-categories';
 import { courseDuration, courseIncludes, courseLessonCount, formatMonthYear, priceInfo } from '@/lib/course-stats';
 
 export default function CourseDetailClientPage({
@@ -204,9 +205,9 @@ export default function CourseDetailClientPage({
             {/* Left 2 Cols */}
             <div className="lg:col-span-2 space-y-6">
               <div className="flex flex-wrap items-center gap-2 text-xs text-white/65">
-                <Link href="/courses" className="hover:text-white transition-colors">Courses</Link>
+                <Link href="/courses" className="hit-44 hover:text-white transition-colors">Courses</Link>
                 <span>/</span>
-                <span className="capitalize">{course.category}</span>
+                <span>{categoryLabel(course.category)}</span>
                 <span>/</span>
                 <span className="text-ice truncate max-w-[200px]">{course.title}</span>
               </div>
@@ -216,7 +217,7 @@ export default function CourseDetailClientPage({
                   <Compass size={14} className="text-ice shrink-0" />
                   <span>Part of {course.seriesName} • Week {course.seriesOrder ?? 0}</span>
                   <Link href="/roadmap" className="text-white hover:text-ice underline ml-1.5 font-normal">
-                    View Track RoadMap →
+                    View the roadmap →
                   </Link>
                 </div>
               )}
@@ -277,7 +278,9 @@ export default function CourseDetailClientPage({
             {/* Right Sticky Sidebar */}
             <div className="lg:col-span-1 lg:sticky lg:top-28">
               <div className="rounded-3xl border border-ice/25 bg-panel backdrop-blur-xl p-6 shadow-2xl space-y-6">
-                <div
+                <button
+                  type="button"
+                  aria-label={`Watch a preview of ${course.title}`}
                   onClick={() => {
                     const firstLessonWithPlayback = course.curriculum.flatMap(s => s.lessons).find(l => l.muxPlaybackId);
                     if (firstLessonWithPlayback) {
@@ -286,7 +289,7 @@ export default function CourseDetailClientPage({
                       openPreviewVideo(undefined, course.title + ' — Preview', '');
                     }
                   }}
-                  className="relative aspect-video w-full rounded-2xl overflow-hidden bg-page group cursor-pointer border border-ice/20"
+                  className="relative block aspect-video w-full rounded-2xl overflow-hidden bg-page group cursor-pointer border border-ice/20 p-0"
                 >
                   <Image
                     src={getCourseImageUrl(course.image)}
@@ -294,15 +297,15 @@ export default function CourseDetailClientPage({
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  <div className="absolute inset-0 bg-page/45 flex flex-col items-center justify-center gap-2 group-hover:bg-page/60 transition-colors">
-                    <div className="w-14 h-14 rounded-full bg-brand-coral flex items-center justify-center text-brand-navy shadow-xl shadow-brand-coral/45 group-hover:scale-110 transition-transform">
+                  <span className="absolute inset-0 bg-page/45 flex flex-col items-center justify-center gap-2 group-hover:bg-page/60 transition-colors">
+                    <span className="w-14 h-14 rounded-full bg-brand-coral flex items-center justify-center text-brand-navy shadow-xl shadow-brand-coral/45 group-hover:scale-110 transition-transform">
                       <PlayCircle size={32} className="ml-0.5" />
-                    </div>
-                    <span className="text-xs font-bold text-white tracking-wider uppercase bg-page/80 px-3 py-1 rounded-full border border-ice/30 backdrop-blur-md">
-                      Watch Preview
                     </span>
-                  </div>
-                </div>
+                    <span className="text-xs font-bold text-white bg-page/80 px-3 py-1 rounded-full border border-ice/30 backdrop-blur-md">
+                      Watch preview
+                    </span>
+                  </span>
+                </button>
 
                 {isEnrolled ? (
                   <div className="space-y-4">
@@ -330,7 +333,7 @@ export default function CourseDetailClientPage({
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-ice/15 text-ice font-bold uppercase text-[10px] tracking-wider border border-ice/30">
                           <Rocket size={12} /> Coming Soon
                         </span>
-                        <span className="text-[11px] font-mono text-ice">Priority Waitlist</span>
+                        <span className="text-[11px] font-mono text-ice">Priority waitlist</span>
                       </div>
                       <p className="text-white font-bold text-sm">
                         {course.releaseDate ? `Enrollment locked until ${course.releaseDate}` : 'Preparing for release — enrollment locked'}
@@ -367,7 +370,7 @@ export default function CourseDetailClientPage({
                             value={waitlistEmail}
                             onChange={(e) => setWaitlistEmail(e.target.value)}
                             placeholder="you@domain.com"
-                            className="w-full px-4 py-2.5 rounded-xl bg-page border border-ice/25 text-xs text-white placeholder-white/45 focus:outline-none focus:border-ice transition-colors"
+                            className="w-full px-4 py-2.5 rounded-xl bg-page border border-ice/25 text-xs text-white placeholder-white/45 focus:border-ice transition-colors"
                           />
                         </div>
 
@@ -381,7 +384,7 @@ export default function CourseDetailClientPage({
                           ) : (
                             <>
                               <Rocket size={16} />
-                              Join Priority Waitlist
+                              Join the priority waitlist
                               <ArrowRight size={16} />
                             </>
                           )}
@@ -459,7 +462,7 @@ export default function CourseDetailClientPage({
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-ice flex items-center gap-1.5">
                       <Milestone size={14} className="text-ice" />
-                      Learning Track
+                      Learning track
                     </span>
                     <span className="text-[10px] font-mono text-page px-2.5 py-0.5 rounded-md bg-ice font-bold">
                       Week {course.seriesOrder ?? 1}
@@ -488,7 +491,7 @@ export default function CourseDetailClientPage({
         <div className="rounded-3xl border border-ice/20 bg-panel p-6 sm:p-8 backdrop-blur-md space-y-6">
           <h2 className="text-2xl font-bold text-white flex items-center gap-2">
             <CheckCircle className="text-ice" />
-            What You&apos;ll Learn
+            What you&apos;ll learn
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {course.whatYouLearn.map((item, idx) => (
@@ -518,7 +521,7 @@ export default function CourseDetailClientPage({
 
             {course.completionCriteria && (
               <div className="p-4 rounded-2xl bg-page border border-ice/15 text-xs text-white/80 leading-relaxed font-sans">
-                <span className="font-bold text-white block mb-1">Criteria for Graduation:</span>
+                <span className="font-bold text-white block mb-1">To earn the certificate:</span>
                 {course.completionCriteria}
               </div>
             )}
@@ -544,46 +547,52 @@ export default function CourseDetailClientPage({
               return (
                 <div key={sIdx} className="rounded-2xl border border-ice/20 bg-panel overflow-hidden transition-colors">
                   <button
+                    type="button"
+                    aria-expanded={isOpen}
                     onClick={() => toggleSection(sIdx)}
                     className="w-full p-5 bg-panel hover:bg-panel-raised flex items-center justify-between gap-4 transition-colors text-left"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <span className="flex items-center gap-3 min-w-0">
                       <ChevronDown size={18} className={`text-ice shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-                      <h3 className="font-bold text-white text-base">{section.title}</h3>
-                    </div>
+                      <span className="font-bold text-white text-base">{section.title}</span>
+                    </span>
                     <span className="text-xs text-white/65 font-mono shrink-0">{section.lessons.length} lessons</span>
                   </button>
 
                   {isOpen && (
                     <div className="divide-y divide-ice/10 border-t border-ice/15">
-                      {section.lessons.map((lesson) => (
-                        <div
+                      {section.lessons.map((lesson) => {
+                        const Row = lesson.preview ? 'button' : 'div';
+                        return (
+                        <Row
                           key={lesson.id}
-                          onClick={() => {
-                            if (lesson.preview) {
-                              openPreviewVideo(lesson.id, lesson.title, lesson.muxPlaybackId || '');
-                            }
-                          }}
-                          className={`p-4 flex items-center justify-between gap-3 transition-colors ${
+                          type={lesson.preview ? 'button' : undefined}
+                          onClick={
+                            lesson.preview
+                              ? () => openPreviewVideo(lesson.id, lesson.title, lesson.muxPlaybackId || '')
+                              : undefined
+                          }
+                          className={`w-full text-left p-4 flex items-center justify-between gap-3 transition-colors ${
                             lesson.preview ? 'hover:bg-panel-raised cursor-pointer' : 'hover:bg-page/50'
                           }`}
                         >
-                          <div className="flex flex-wrap items-center gap-3 min-w-0">
+                          <span className="flex flex-wrap items-center gap-3 min-w-0">
                             {lesson.preview ? (
                               <PlayCircle size={18} className="text-brand-coral shrink-0" />
                             ) : (
-                              <Lock size={18} className="text-white/40 shrink-0" />
+                              <Lock size={18} className="text-white/50 shrink-0" />
                             )}
                             <span className="text-sm text-white/85 font-medium">{lesson.title}</span>
                             {lesson.preview && (
                               <span className="px-2 py-0.5 rounded text-[10px] bg-ice/15 text-ice font-bold border border-ice/30 flex items-center gap-1">
-                                <PlayCircle size={10} /> FREE PREVIEW
+                                <PlayCircle size={10} /> Free preview
                               </span>
                             )}
-                          </div>
+                          </span>
                           <span className="text-xs text-white/55 font-mono shrink-0">{lesson.duration}</span>
-                        </div>
-                      ))}
+                        </Row>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
@@ -607,9 +616,9 @@ export default function CourseDetailClientPage({
                 </div>
                 <Link
                   href={`/instructors/${instructor.id}`}
-                  className="text-xs text-ice hover:text-white hover:underline font-semibold"
+                  className="hit-44 text-xs text-ice hover:text-white hover:underline font-semibold"
                 >
-                  View Full Profile →
+                  View full profile →
                 </Link>
               </div>
 

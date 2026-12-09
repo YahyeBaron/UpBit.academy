@@ -495,7 +495,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                       type="text"
                       value={section.title}
                       onChange={(e) => updateSectionTitle(sIdx, e.target.value)}
-                      className="flex-1 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-white focus:outline-none focus:border-ice transition-colors"
+                      className="flex-1 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-white focus:border-ice transition-colors"
                     />
                   </div>
 
@@ -527,7 +527,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                             type="text"
                             value={lesson.title}
                             onChange={(e) => updateLesson(sIdx, lIdx, 'title', e.target.value)}
-                            className="flex-1 px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-white focus:outline-none focus:border-ice transition-colors"
+                            className="flex-1 px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-white focus:border-ice transition-colors"
                           />
                         </div>
 
@@ -582,7 +582,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                             value={lesson.muxPlaybackId || ''}
                             onChange={(e) => updateLesson(sIdx, lIdx, 'muxPlaybackId', e.target.value)}
                             placeholder="iybZvocdgFrKRGg81D01oZhOC2vAdl02QZxPOspT00sY68"
-                            className="flex-1 px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 text-[11px] font-mono text-ice focus:outline-none focus:border-ice"
+                            className="flex-1 px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 text-[11px] font-mono text-ice focus:border-ice"
                           />
                         </div>
                       )}
@@ -611,7 +611,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
               <select
                 value={selectedLessonForResource}
                 onChange={(e) => setSelectedLessonForResource(e.target.value)}
-                className="w-full sm:w-96 px-3 py-2 rounded-xl bg-page border border-white/10 text-xs font-semibold text-white focus:outline-none focus:border-ice"
+                className="w-full sm:w-96 px-3 py-2 rounded-xl bg-page border border-white/10 text-xs font-semibold text-white focus:border-ice"
               >
                 {allLessons.map((l) => (
                   <option key={l.id} value={l.id}>
@@ -716,7 +716,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
               <select
                 value={selectedLessonForQuiz}
                 onChange={(e) => setSelectedLessonForQuiz(e.target.value)}
-                className="w-full sm:w-96 px-3 py-2 rounded-xl bg-page border border-white/10 text-xs font-semibold text-white focus:outline-none focus:border-ice"
+                className="w-full sm:w-96 px-3 py-2 rounded-xl bg-page border border-white/10 text-xs font-semibold text-white focus:border-ice"
               >
                 {allLessons.map((l) => (
                   <option key={l.id} value={l.id}>
@@ -808,7 +808,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                             updated[qIdx].question = e.target.value;
                             setActiveQuiz({ ...activeQuiz, questions: updated });
                           }}
-                          className="flex-1 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold text-white focus:outline-none focus:border-ice"
+                          className="flex-1 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold text-white focus:border-ice"
                         />
                       </div>
 
@@ -851,7 +851,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                               updated[qIdx].choices[cIdx].text = e.target.value;
                               setActiveQuiz({ ...activeQuiz, questions: updated });
                             }}
-                            className={`flex-1 px-3 py-1 rounded-lg bg-white/5 border text-xs text-white focus:outline-none ${
+                            className={`flex-1 px-3 py-1 rounded-lg bg-white/5 border text-xs text-white ${
                               c.isCorrect ? 'border-ice/50 text-ice' : 'border-white/10'
                             }`}
                           />

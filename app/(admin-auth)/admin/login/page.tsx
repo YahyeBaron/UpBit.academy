@@ -83,7 +83,7 @@ export default function AdminLoginPage() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="Enter admin username or email"
-              className="w-full px-4 py-3 rounded-xl bg-page border border-ice/25 text-white text-sm focus:outline-none focus:border-ice transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-page border border-ice/25 text-white text-sm focus:border-ice transition-colors"
             />
           </div>
 
@@ -97,7 +97,7 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-4 py-3 rounded-xl bg-page border border-ice/25 text-white text-sm font-mono focus:outline-none focus:border-ice transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-page border border-ice/25 text-white text-sm font-mono focus:border-ice transition-colors"
             />
           </div>
 

@@ -1,6 +1,7 @@
 import { Course } from '@/lib/data';
 import { HOME_PAGE_TEMPLATE } from '@/lib/home-template';
 import { courseDuration } from '@/lib/course-stats';
+import { HOME_SCRIPTS_RAN_MARKER } from '@/lib/home-scripts-marker';
 
 function escapeHtml(str: unknown): string {
   if (str === null || str === undefined) return '';
@@ -77,7 +78,10 @@ export function getHomePageHtml(courses: Course[]): string {
 </div>
 `;
 
-  return HOME_PAGE_TEMPLATE
-    .replace('<!-- COURSES_GRID_PLACEHOLDER -->', cardsHtml)
-    .replace('<!-- VIEW_ALL_BUTTON_PLACEHOLDER -->', viewAllBtnHtml);
+  return (
+    HOME_SCRIPTS_RAN_MARKER +
+    HOME_PAGE_TEMPLATE
+      .replace('<!-- COURSES_GRID_PLACEHOLDER -->', cardsHtml)
+      .replace('<!-- VIEW_ALL_BUTTON_PLACEHOLDER -->', viewAllBtnHtml)
+  );
 }

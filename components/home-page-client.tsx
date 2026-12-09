@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import CurriculumSection from '@/components/curriculum-section';
+import { HOME_SCRIPTS_RAN_ATTR } from '@/lib/home-scripts-marker';
 
 interface HomePageClientProps {
   html: string;
@@ -11,6 +12,9 @@ const SLOT_MARKER = '<!-- CURRICULUM_SECTION_SLOT -->';
 
 export default function HomePageClient({ html }: HomePageClientProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  // The html whose scripts this component has already run. A ref survives React Strict Mode's
+  // development-only mount → cleanup → mount, so the scripts still run exactly once.
+  const scriptsRanFor = useRef<string | null>(null);
 
   const hasMarker = html.includes(SLOT_MARKER);
   if (!hasMarker && typeof console !== 'undefined') {
@@ -23,8 +27,12 @@ export default function HomePageClient({ html }: HomePageClientProps) {
     const root = containerRef.current;
     if (!root) return;
 
-    let cancelled = false;
-    const injectedScripts: HTMLScriptElement[] = [];
+    // Full page load: the browser has already run the inline scripts in the server HTML.
+    // Running them again would bind every slider, form and player twice.
+    if (root.querySelector(`script[${HOME_SCRIPTS_RAN_ATTR}="1"]`)) return;
+    if (scriptsRanFor.current === html) return;
+    scriptsRanFor.current = html;
+
     const deferredDomReadyCallbacks: EventListenerOrEventListenerObject[] = [];
 
     // Intercept DOMContentLoaded registrations when React mounts after DOMContentLoaded has fired
@@ -49,7 +57,6 @@ export default function HomePageClient({ html }: HomePageClientProps) {
       const scripts = Array.from(root!.querySelectorAll('script'));
 
       for (const oldScript of scripts) {
-        if (cancelled) break;
         if (oldScript.dataset.executed === 'true') continue;
 
         const newScript = document.createElement('script');
@@ -66,13 +73,11 @@ export default function HomePageClient({ html }: HomePageClientProps) {
               resolve();
             };
             oldScript.parentNode?.replaceChild(newScript, oldScript);
-            injectedScripts.push(newScript);
           });
         } else {
           try {
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode?.replaceChild(newScript, oldScript);
-            injectedScripts.push(newScript);
           } catch (err) {
             console.error('[HomePageClient] Inline script execution error:', err);
           }
@@ -82,7 +87,7 @@ export default function HomePageClient({ html }: HomePageClientProps) {
       // Restore original document.addEventListener and replay queued DOMContentLoaded callbacks
       document.addEventListener = origDocAddEventListener;
 
-      if (!cancelled && deferredDomReadyCallbacks.length > 0) {
+      if (deferredDomReadyCallbacks.length > 0) {
         const syntheticEvent = new Event('DOMContentLoaded', { bubbles: true, cancelable: false });
         for (const cb of deferredDomReadyCallbacks) {
           try {
@@ -103,11 +108,8 @@ export default function HomePageClient({ html }: HomePageClientProps) {
       console.error('[HomePageClient] Script orchestration failure:', err);
     });
 
-    return () => {
-      cancelled = true;
-      document.addEventListener = origDocAddEventListener;
-      injectedScripts.forEach((s) => s.remove());
-    };
+    // No cleanup: the run finishes on its own and then restores document.addEventListener.
+    // Cancelling it halfway would drop DOMContentLoaded callbacks that earlier scripts queued.
   }, [html]);
 
   return (

@@ -190,7 +190,7 @@ export default function AdminPromoCodesPage() {
                   type="text" required
                   value={form.code}
                   onChange={(e) => setForm((f) => ({ ...f, code: e.target.value.toUpperCase() }))}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm font-mono focus:outline-none focus:border-ice/50 uppercase"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm font-mono focus:border-ice/50 uppercase"
                   placeholder="SUMMER25"
                 />
               </div>
@@ -201,7 +201,7 @@ export default function AdminPromoCodesPage() {
                   <select
                     value={form.discountType}
                     onChange={(e) => setForm((f) => ({ ...f, discountType: e.target.value as any }))}
-                    className="w-full px-4 py-2.5 rounded-xl bg-page border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-page border border-white/10 text-white text-sm focus:border-ice/50"
                   >
                     <option value="PERCENTAGE">Percentage (%)</option>
                     <option value="FIXED_AMOUNT">Fixed Dollar ($)</option>
@@ -216,7 +216,7 @@ export default function AdminPromoCodesPage() {
                         type="number" min="1" max="100" required
                         value={form.discount}
                         onChange={(e) => setForm((f) => ({ ...f, discount: e.target.value }))}
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50"
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-ice/50"
                       />
                     </>
                   ) : (
@@ -226,7 +226,7 @@ export default function AdminPromoCodesPage() {
                         type="number" min="1" step="0.01" required
                         value={form.discountAmount}
                         onChange={(e) => setForm((f) => ({ ...f, discountAmount: e.target.value }))}
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50"
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-ice/50"
                         placeholder="10.00"
                       />
                     </>
@@ -241,7 +241,7 @@ export default function AdminPromoCodesPage() {
                     type="number" min="0" step="0.01"
                     value={form.minOrderAmount}
                     onChange={(e) => setForm((f) => ({ ...f, minOrderAmount: e.target.value }))}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-ice/50"
                     placeholder="None"
                   />
                 </div>
@@ -251,7 +251,7 @@ export default function AdminPromoCodesPage() {
                     type="number" min="0" step="0.01"
                     value={form.maxDiscountAmount}
                     onChange={(e) => setForm((f) => ({ ...f, maxDiscountAmount: e.target.value }))}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-ice/50"
                     placeholder="None"
                   />
                 </div>
@@ -264,7 +264,7 @@ export default function AdminPromoCodesPage() {
                     type="date" required
                     value={form.expiresAt}
                     onChange={(e) => setForm((f) => ({ ...f, expiresAt: e.target.value }))}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-ice/50"
                   />
                 </div>
                 <div>
@@ -273,7 +273,7 @@ export default function AdminPromoCodesPage() {
                     type="number" min="1"
                     value={form.maxUses}
                     onChange={(e) => setForm((f) => ({ ...f, maxUses: e.target.value }))}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-ice/50"
                     placeholder="Unlimited"
                   />
                 </div>
@@ -285,7 +285,7 @@ export default function AdminPromoCodesPage() {
                   type="text"
                   value={form.description}
                   onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-ice/50"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-ice/50"
                   placeholder="Summer 2026 promotion"
                 />
               </div>
