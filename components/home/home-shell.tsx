@@ -8,7 +8,6 @@ import type { Behavior, Disposer } from './behaviors/disposer';
 import { initModals } from './behaviors/modals';
 import {
   initAccordion,
-  initCohortJourney,
   initCountUp,
   initLeadForms,
   initProcessSteps,
@@ -20,7 +19,6 @@ import { initVideoPlayers } from './behaviors/video-player';
 
 const BEHAVIORS: Array<[string, Behavior]> = [
   ['modals', initModals],
-  ['cohort journey', initCohortJourney],
   ['process steps', initProcessSteps],
   ['read more', initReadMore],
   ['lead forms', initLeadForms],

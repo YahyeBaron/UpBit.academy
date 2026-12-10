@@ -150,14 +150,13 @@ describe('5.6 thumbnails', () => {
 });
 
 describe('5.7 glyphs and 5.8 Clerk', () => {
-  test('five glyphs on the Lucide stroke rules, used in the curriculum', () => {
+  test('five glyphs on the Lucide stroke rules', () => {
     const src = read('components/icons/glyphs.tsx');
     for (const name of ['SemesterGlyph', 'ProjectGlyph', 'CodeReviewGlyph', 'DeployGlyph', 'AgentGlyph']) {
       assert.match(src, new RegExp(`export function ${name}`));
     }
     assert.match(src, /strokeWidth=\{1\.75\}/);
     assert.match(src, /strokeLinecap="square"/);
-    assert.match(read('components/curriculum-section.tsx'), /SemesterGlyph|ProjectGlyph/);
   });
 
   test('one Clerk appearance, used by the provider and both auth pages', () => {

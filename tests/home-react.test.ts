@@ -26,11 +26,21 @@ describe('homepage sections', () => {
     assert.deepStrictEqual([...at].sort((a, b) => a - b), at);
   });
 
-  test('15 sections and 106 images, as in the Webflow page', () => {
+  test('15 sections and 95 images (the Webflow page minus the journey widget, removed 2026-12-10)', () => {
     const files = readdirSync(SECTIONS).map((f) => read(`${SECTIONS}/${f}`));
     const count = (re: RegExp) => files.reduce((n, src) => n + (src.match(re) || []).length, 0);
     assert.strictEqual(count(/<section\b/g), 15);
-    assert.strictEqual(count(/<img\b/g), 106);
+    assert.strictEqual(count(/<img\b/g), 95);
+  });
+
+  test('the "AI-Native Journey" widget is gone from the cohort section, with its CSS and script', () => {
+    assert.doesNotMatch(read(`${SECTIONS}/cohort-section.tsx`), /bitscholar-lab|data-bsl/);
+    assert.doesNotMatch(read('public/assets/css/home.css'), /\.bsl\b/);
+    assert.doesNotMatch(read('components/home/home-shell.tsx'), /CohortJourney/);
+  });
+
+  test('the curriculum section keeps its original look and scroll animation', () => {
+    assert.match(read('components/curriculum-section.tsx'), /from 'framer-motion'/);
   });
 
   test('the moved stylesheet keeps the hero padding the inline !important used to set', () => {
