@@ -23,6 +23,8 @@ export interface Course {
   originalPrice: number;
   tags: string[];
   lastUpdated: string;
+  /** ISO time the course row last changed (from the database). */
+  updatedAt?: string;
   includes: string[];
   whatYouLearn: string[];
   curriculum: CurriculumSection[];
@@ -54,6 +56,8 @@ export interface Lesson {
   preview?: boolean;
   completed?: boolean;
   muxPlaybackId?: string;
+  /** True when the lesson has a video. Durations only count for lessons with one. */
+  hasVideo?: boolean;
 }
 
 export interface Instructor {

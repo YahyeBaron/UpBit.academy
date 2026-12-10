@@ -1,0 +1,14 @@
+:root {
+  --bs-navy: #141C3A;
+  --bs-coral: #FF4D5A;
+  --bs-slate: #2A3358;
+  --bs-mist: #E3E6F5;
+  --bs-white: #FFFFFF;
+  --bs-night: #050914;
+  --bs-night-raised: #0A1124;
+  --bs-sky: #A8D8FF;
+  --bs-accent: var(--bs-coral);
+  --bs-on-coral: var(--bs-navy);
+  --bs-font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --bs-font-body: 'Inter', system-ui, sans-serif;
+}

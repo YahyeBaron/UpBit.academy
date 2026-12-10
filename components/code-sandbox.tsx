@@ -94,7 +94,7 @@ fetchUserDemo();`,
     <span class="badge">BitScholar Academy Interactive</span>
     <h3>Next.js 15 LMS</h3>
     <p>Practice writing clean code and dynamic styling right inside your lesson environment.</p>
-    <button onclick="alert('Hello from BitScholar Sandbox!')">Click Me</button>
+    <button onclick="alert('Hello from BitScholar Sandbox!')">Click me</button>
   </div>
 </body>
 </html>`,
@@ -195,7 +195,7 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
       });
       setLogs(capturedLogs.length ? capturedLogs : ['// Code executed with no console output']);
     } catch (err: any) {
-      setError(err?.message || 'Syntax/Runtime Error');
+      setError(err?.message || 'Syntax/Runtime error');
     } finally {
       setExecuting(false);
     }
@@ -223,22 +223,22 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
   };
 
   return (
-    <div className="rounded-2xl border border-[#A8D8FF]/20 bg-[#0A1124] overflow-hidden shadow-2xl flex flex-col font-sans">
-      <div className="px-4 py-3 bg-[#050914] border-b border-[#A8D8FF]/15 flex flex-wrap items-center justify-between gap-3">
+    <div className="rounded-container border border-sky/20 bg-panel overflow-hidden flex flex-col font-sans">
+      <div className="px-4 py-3 bg-page border-b border-sky/15 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5 mr-2">
-            <span className="w-3 h-3 rounded-full bg-[#FF4D5A] inline-block" />
+            <span className="w-3 h-3 rounded-full bg-brand-coral inline-block" />
             <span className="w-3 h-3 rounded-full bg-white/40 inline-block" />
-            <span className="w-3 h-3 rounded-full bg-[#A8D8FF] inline-block" />
+            <span className="w-3 h-3 rounded-full bg-sky inline-block" />
           </div>
 
           <select
             value={selectedPreset}
             onChange={(e) => handlePresetSelect(e.target.value)}
-            className="px-3 py-1.5 rounded-lg bg-[#0A1124] border border-[#A8D8FF]/25 text-xs font-semibold text-white focus:outline-none focus:border-[#A8D8FF] cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-panel border border-sky/25 text-xs font-semibold text-white focus:border-sky cursor-pointer"
           >
             {DEFAULT_PRESETS.map((p) => (
-              <option key={p.id} value={p.id} className="bg-[#050914] text-white">
+              <option key={p.id} value={p.id} className="bg-page text-white">
                 {p.name} ({p.language.toUpperCase()})
               </option>
             ))}
@@ -246,23 +246,23 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center bg-[#0A1124] border border-[#A8D8FF]/20 rounded-lg p-0.5 text-xs text-white/70">
+          <div className="flex items-center bg-panel border border-sky/20 rounded-lg p-0.5 text-xs text-white/70">
             <button
               onClick={() => setViewMode('split')}
-              className={`px-2.5 py-1 rounded-md transition-colors ${viewMode === 'split' ? 'bg-[#A8D8FF] text-[#050914] font-bold' : 'hover:text-white'}`}
+              className={`px-2.5 py-1 rounded-md transition-colors ${viewMode === 'split' ? 'bg-sky text-page font-bold' : 'hover:text-white'}`}
             >
               Split
             </button>
             <button
               onClick={() => setViewMode('console')}
-              className={`px-2.5 py-1 rounded-md transition-colors ${viewMode === 'console' ? 'bg-[#A8D8FF] text-[#050914] font-bold' : 'hover:text-white'}`}
+              className={`px-2.5 py-1 rounded-md transition-colors ${viewMode === 'console' ? 'bg-sky text-page font-bold' : 'hover:text-white'}`}
             >
               Console
             </button>
             {language === 'html' && (
               <button
                 onClick={() => setViewMode('preview')}
-                className={`px-2.5 py-1 rounded-md transition-colors ${viewMode === 'preview' ? 'bg-[#A8D8FF] text-[#050914] font-bold' : 'hover:text-white'}`}
+                className={`px-2.5 py-1 rounded-md transition-colors ${viewMode === 'preview' ? 'bg-sky text-page font-bold' : 'hover:text-white'}`}
               >
                 UI Preview
               </button>
@@ -271,35 +271,35 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
 
           <button
             onClick={resetCode}
-            className="p-2 rounded-lg bg-[#0A1124] hover:bg-[#101B36] text-white/70 hover:text-white transition-colors"
-            title="Reset Code"
+            className="p-2 rounded-lg bg-panel hover:bg-panel-raised text-white/70 hover:text-white transition-colors"
+            title="Reset code"
           >
             <RotateCcw size={14} />
           </button>
 
           <button
             onClick={copyCode}
-            className="p-2 rounded-lg bg-[#0A1124] hover:bg-[#101B36] text-white/70 hover:text-white transition-colors"
-            title="Copy Snippet"
+            className="p-2 rounded-lg bg-panel hover:bg-panel-raised text-white/70 hover:text-white transition-colors"
+            title="Copy snippet"
           >
-            {copied ? <Check size={14} className="text-[#A8D8FF]" /> : <Copy size={14} />}
+            {copied ? <Check size={14} className="text-sky" /> : <Copy size={14} />}
           </button>
 
           <button
             onClick={runCode}
             disabled={executing}
-            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-bold text-xs shadow-lg shadow-[#FF4D5A]/25 transition-all disabled:opacity-50"
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs transition-all disabled:opacity-50"
           >
             <Play size={13} fill="currentColor" /> {executing ? 'Running…' : 'Run Code'}
           </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[380px] divide-y lg:divide-y-0 lg:divide-x divide-[#A8D8FF]/15">
-        <div className={`flex flex-col bg-[#050914] ${viewMode === 'console' || viewMode === 'preview' ? 'hidden lg:flex' : ''}`}>
-          <div className="px-4 py-2 bg-[#0A1124] border-b border-[#A8D8FF]/10 flex items-center justify-between text-[11px] font-mono text-white/65">
+      <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[380px] divide-y lg:divide-y-0 lg:divide-x divide-sky/15">
+        <div className={`flex flex-col bg-page ${viewMode === 'console' || viewMode === 'preview' ? 'hidden lg:flex' : ''}`}>
+          <div className="px-4 py-2 bg-panel border-b border-sky/10 flex items-center justify-between text-label tracking-normal font-mono text-white/65">
             <span className="flex items-center gap-1.5">
-              <Code2 size={13} className="text-[#A8D8FF]" /> {language === 'javascript' ? 'script.js' : 'index.html'}
+              <Code2 size={13} className="text-sky" /> {language === 'javascript' ? 'script.js' : 'index.html'}
             </span>
             <span className="text-white/50">{code.split('\n').length} lines</span>
           </div>
@@ -309,29 +309,29 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
               value={code}
               onChange={(e) => setCode(e.target.value)}
               spellCheck={false}
-              className="w-full h-full min-h-[320px] bg-transparent text-[#A8D8FF] font-mono text-xs leading-relaxed focus:outline-none resize-none selection:bg-[#A8D8FF]/30"
+              className="w-full h-full min-h-[320px] bg-transparent text-sky font-mono text-xs leading-relaxed resize-none selection:bg-sky/30"
             />
           </div>
         </div>
 
-        <div className={`flex flex-col bg-[#0A1124] ${viewMode === 'split' ? 'block' : ''}`}>
-          <div className="px-4 py-2 bg-[#050914] border-b border-[#A8D8FF]/10 flex items-center justify-between text-[11px] font-mono text-white/65">
+        <div className={`flex flex-col bg-panel ${viewMode === 'split' ? 'block' : ''}`}>
+          <div className="px-4 py-2 bg-page border-b border-sky/10 flex items-center justify-between text-label tracking-normal font-mono text-white/65">
             <span className="flex items-center gap-1.5">
               {language === 'html' && viewMode === 'preview' ? (
                 <>
-                  <Layout size={13} className="text-[#A8D8FF]" /> Rendered UI Preview
+                  <Layout size={13} className="text-sky" /> Rendered UI Preview
                 </>
               ) : (
                 <>
-                  <Terminal size={13} className="text-[#A8D8FF]" /> Output Console
+                  <Terminal size={13} className="text-sky" /> Output Console
                 </>
               )}
             </span>
             <button
               onClick={() => { setLogs([]); setError(null); }}
-              className="text-[10px] text-white/55 hover:text-white"
+              className="text-label tracking-normal text-white/55 hover:text-white"
             >
-              Clear Output
+              Clear output
             </button>
           </div>
 
@@ -339,17 +339,17 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
             {language === 'html' && (viewMode === 'preview' || viewMode === 'split') ? (
               <iframe
                 ref={iframeRef}
-                title="Live HTML Preview"
-                className="w-full h-full min-h-[300px] rounded-xl bg-white border border-[#A8D8FF]/20"
+                title="Live HTML preview"
+                className="w-full h-full min-h-[300px] rounded-xl bg-white border border-sky/20"
                 sandbox="allow-scripts"
               />
             ) : (
               <div className="space-y-2">
                 {error && (
-                  <div className="p-3 rounded-xl bg-[#FF4D5A]/15 border border-[#FF4D5A]/35 text-[#FF4D5A] flex items-start gap-2 text-xs">
+                  <div className="p-3 rounded-xl bg-brand-coral/15 border border-brand-coral/35 text-brand-coral flex items-start gap-2 text-xs">
                     <AlertCircle size={15} className="shrink-0 mt-0.5" />
                     <div>
-                      <strong className="block font-bold">Runtime Error</strong>
+                      <strong className="block font-bold">Runtime error</strong>
                       <span className="font-mono">{error}</span>
                     </div>
                   </div>
@@ -359,7 +359,7 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
                   logs.map((log, i) => (
                     <pre
                       key={i}
-                      className="p-2 rounded-lg bg-[#050914] border border-[#A8D8FF]/15 text-[#A8D8FF] font-mono text-xs leading-relaxed whitespace-pre-wrap break-all"
+                      className="p-2 rounded-lg bg-page border border-sky/15 text-sky font-mono text-xs leading-relaxed whitespace-pre-wrap break-all"
                     >
                       {log}
                     </pre>

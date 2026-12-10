@@ -81,7 +81,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ success: false, error: err.message }, { status: err.statusCode || 401 });
     }
     captureException(err, { endpoint: 'GET /api/checkout/sifalo' });
-    return NextResponse.json({ success: false, error: 'Payment verification failed. Please try again.' }, { status: 500 });
+    return NextResponse.json({ success: false, error: "We couldn't confirm your payment right now. If you were charged, don't pay again: check back in a few minutes or contact us with your order ID." }, { status: 500 });
   }
 }
 
@@ -300,7 +300,7 @@ export async function POST(req: NextRequest) {
       captureException(apiErr, { endpoint: 'POST /api/checkout/sifalo DIRECT_PAY fetch' });
       return NextResponse.json({
         success: false,
-        error: 'Unable to reach Sifalo Pay server. Please try again.',
+        error: "We couldn't reach the payment provider (Sifalo Pay). Check your phone for a payment prompt or charge before trying again.",
       }, { status: 502 });
     }
 
@@ -408,7 +408,7 @@ export async function POST(req: NextRequest) {
     }
     captureException(error, { endpoint: 'POST /api/checkout/sifalo' });
     return NextResponse.json(
-      { success: false, error: 'Payment processing failed. Please try again.' },
+      { success: false, error: "Something failed on our side while starting your payment. Check for a charge before trying again, and contact us if you see one." },
       { status: 500 }
     );
   }

@@ -2,6 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { verifyUnsubscribeToken } from '@/lib/email-delivery';
 import { captureAlert } from '@/lib/telemetry';
+import { BRAND } from '@/lib/brand';
+
+const C = BRAND.colors;
+const MUTED = 'rgba(255, 255, 255, 0.7)';
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -12,10 +16,10 @@ export async function GET(req: NextRequest) {
     return new NextResponse(
       `<!DOCTYPE html>
       <html lang="en">
-        <head><title>Invalid Unsubscribe Link</title></head>
-        <body style="font-family: sans-serif; background: #040711; color: #fff; text-align: center; padding: 60px 20px;">
-          <h1 style="color: #ef4444;">Invalid or Missing Unsubscribe Token</h1>
-          <p style="color: #9ca3af;">The link you followed is incomplete or invalid.</p>
+        <head><title>Invalid unsubscribe link</title></head>
+        <body style="font-family: sans-serif; background: ${C.page}; color: ${C.white}; text-align: center; padding: 60px 20px;">
+          <h1 style="color: ${C.coral};">This unsubscribe link is missing its token</h1>
+          <p style="color: ${MUTED};">The link you followed is incomplete or invalid.</p>
         </body>
       </html>`,
       { status: 400, headers: { 'Content-Type': 'text/html' } }
@@ -28,10 +32,10 @@ export async function GET(req: NextRequest) {
     return new NextResponse(
       `<!DOCTYPE html>
       <html lang="en">
-        <head><title>Invalid Token</title></head>
-        <body style="font-family: sans-serif; background: #040711; color: #fff; text-align: center; padding: 60px 20px;">
-          <h1 style="color: #ef4444;">Security Verification Failed</h1>
-          <p style="color: #9ca3af;">This unsubscribe link could not be verified.</p>
+        <head><title>Invalid token</title></head>
+        <body style="font-family: sans-serif; background: ${C.page}; color: ${C.white}; text-align: center; padding: 60px 20px;">
+          <h1 style="color: ${C.coral};">Security check failed</h1>
+          <p style="color: ${MUTED};">This unsubscribe link could not be verified.</p>
         </body>
       </html>`,
       { status: 403, headers: { 'Content-Type': 'text/html' } }
@@ -48,19 +52,19 @@ export async function GET(req: NextRequest) {
       `<!DOCTYPE html>
       <html lang="en">
         <head>
-          <title>Unsubscribed Successfully</title>
+          <title>You're unsubscribed</title>
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
         </head>
-        <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #040711; color: #fff; margin: 0; padding: 60px 20px;">
-          <div style="max-width: 500px; margin: 0 auto; background: #070B16; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 40px; text-align: center;">
+        <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: ${C.page}; color: ${C.white}; margin: 0; padding: 60px 20px;">
+          <div style="max-width: 500px; margin: 0 auto; background: ${C.panel}; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 40px; text-align: center;">
             <div style="font-size: 36px; margin-bottom: 16px;">✉️</div>
-            <h1 style="font-size: 22px; font-weight: 800; margin-bottom: 12px; color: #fff;">
+            <h1 style="font-size: 22px; font-weight: 800; margin-bottom: 12px; color: ${C.white};">
               You're Unsubscribed
             </h1>
-            <p style="color: #9ca3af; font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
+            <p style="color: ${MUTED}; font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
               You have been successfully removed from BitScholar Academy marketing dispatches and newsletter updates. You will still receive essential transactional emails regarding your active courses and certificates.
             </p>
-            <a href="/" style="display: inline-block; background-color: #2563eb; color: #ffffff; text-decoration: none; font-weight: bold; padding: 10px 24px; border-radius: 9999px; font-size: 14px;">
+            <a href="/" style="display: inline-block; background-color: ${C.coral}; color: ${C.navy}; text-decoration: none; font-weight: bold; padding: 10px 24px; border-radius: 9999px; font-size: 14px;">
               Return to Homepage
             </a>
           </div>

@@ -53,7 +53,7 @@ export default function AdminSettingsPage() {
 
       {/* Toast */}
       {toast && (
-        <div className="fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-2xl border bg-[#0A1124] border-[#A8D8FF]/30 text-[#A8D8FF]">
+        <div className="fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-popover border bg-panel border-sky/30 text-sky">
           <Check size={16} /> {toast}
         </div>
       )}
@@ -69,9 +69,9 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* Security Status Checklist */}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 space-y-5">
+      <div className="rounded-container border border-white/10 bg-white/[0.02] p-6 space-y-5">
         <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
-          <Shield size={18} className="text-[#A8D8FF]" /> Security Audit Status
+          <Shield size={18} className="text-sky" /> Security Audit Status
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {SECURITY_CHECKLIST.map(({ label, pass }) => (
@@ -79,34 +79,34 @@ export default function AdminSettingsPage() {
               key={label}
               className={`flex items-start gap-3 p-3 rounded-xl border ${
                 pass
-                  ? 'bg-[#A8D8FF]/5 border-[#A8D8FF]/20'
-                  : 'bg-[#FF4D5A]/5 border-[#FF4D5A]/20'
+                  ? 'bg-sky/5 border-sky/20'
+                  : 'bg-brand-coral/5 border-brand-coral/20'
               }`}
             >
-              <div className={`mt-0.5 shrink-0 ${pass ? 'text-[#A8D8FF]' : 'text-[#FF4D5A]'}`}>
+              <div className={`mt-0.5 shrink-0 ${pass ? 'text-sky' : 'text-brand-coral'}`}>
                 {pass ? <Check size={15} /> : <AlertTriangle size={15} />}
               </div>
-              <p className={`text-xs font-medium ${pass ? 'text-[#A8D8FF]' : 'text-[#FF4D5A]'}`}>{label}</p>
+              <p className={`text-xs font-medium ${pass ? 'text-sky' : 'text-brand-coral'}`}>{label}</p>
             </div>
           ))}
         </div>
-        <div className="flex items-center gap-2 p-3 rounded-xl bg-[#A8D8FF]/5 border border-[#A8D8FF]/20">
-          <Info size={14} className="text-[#A8D8FF] shrink-0" />
-          <p className="text-xs text-[#A8D8FF]">
+        <div className="flex items-center gap-2 p-3 rounded-xl bg-sky/5 border border-sky/20">
+          <Info size={14} className="text-sky shrink-0" />
+          <p className="text-xs text-sky">
             All P0 critical security vulnerabilities have been patched. Run the security test checklist to verify your deployment.
           </p>
         </div>
       </div>
 
       {/* Environment Variables Reference */}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 space-y-5">
+      <div className="rounded-container border border-white/10 bg-white/[0.02] p-6 space-y-5">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
-            <Key size={18} className="text-[#A8D8FF]" /> Environment Variables Reference
+            <Key size={18} className="text-sky" /> Environment Variables Reference
           </h2>
           <button
             onClick={copyEnvTemplate}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#A8D8FF]/10 border border-[#A8D8FF]/20 text-[#A8D8FF] text-xs font-bold hover:bg-[#E63B48]/20 transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-sky/10 border border-sky/20 text-sky text-xs font-bold hover:bg-brand-coral-hover/20 transition-all"
           >
             <Save size={13} /> Copy .env Template
           </button>
@@ -122,10 +122,10 @@ export default function AdminSettingsPage() {
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-mono text-xs font-bold text-white">{envVar.key}</span>
                   {envVar.required && (
-                    <span className="text-[10px] font-bold text-[#FF4D5A] bg-[#FF4D5A]/10 border border-[#FF4D5A]/20 px-1.5 py-0.5 rounded-full">REQUIRED</span>
+                    <span className="text-label tracking-normal font-bold text-brand-coral bg-brand-coral/10 border border-brand-coral/20 px-1.5 py-0.5 rounded-full">REQUIRED</span>
                   )}
                   {envVar.sensitive && (
-                    <span className="text-[10px] font-bold text-[#A8D8FF] bg-[#A8D8FF]/10 border border-[#A8D8FF]/20 px-1.5 py-0.5 rounded-full">SENSITIVE</span>
+                    <span className="text-label tracking-normal font-bold text-sky bg-sky/10 border border-sky/20 px-1.5 py-0.5 rounded-full">SENSITIVE</span>
                   )}
                 </div>
                 <p className="text-xs text-white/50 mt-0.5">{envVar.desc}</p>
@@ -137,9 +137,9 @@ export default function AdminSettingsPage() {
 
       {/* Database & Infrastructure Info */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 space-y-4">
+        <div className="rounded-container border border-white/10 bg-white/[0.02] p-6 space-y-4">
           <h2 className="text-base font-extrabold text-white flex items-center gap-2">
-            <Database size={16} className="text-[#A8D8FF]" /> Database
+            <Database size={16} className="text-sky" /> Database
           </h2>
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
@@ -152,19 +152,19 @@ export default function AdminSettingsPage() {
             </div>
             <div className="flex justify-between">
               <span className="text-white/60">Connection</span>
-              <span className={`font-bold ${process.env.DATABASE_URL ? 'text-[#A8D8FF]' : 'text-[#FF4D5A]'}`}>
+              <span className={`font-bold ${process.env.DATABASE_URL ? 'text-sky' : 'text-brand-coral'}`}>
                 {process.env.DATABASE_URL ? '✓ Connected' : '✗ Not configured'}
               </span>
             </div>
           </div>
           <div className="pt-2 border-t border-white/5">
-            <p className="text-xs text-white/50">Run migrations: <code className="text-[#A8D8FF]">npx prisma migrate dev</code></p>
+            <p className="text-xs text-white/50">Run migrations: <code className="text-sky">npx prisma migrate dev</code></p>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 space-y-4">
+        <div className="rounded-container border border-white/10 bg-white/[0.02] p-6 space-y-4">
           <h2 className="text-base font-extrabold text-white flex items-center gap-2">
-            <Globe size={16} className="text-[#A8D8FF]" /> Platform Stack
+            <Globe size={16} className="text-sky" /> Platform Stack
           </h2>
           <div className="space-y-2 text-sm">
             {[
@@ -184,9 +184,9 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* Deployment Checklist */}
-      <div className="rounded-2xl border border-[#A8D8FF]/20 bg-[#A8D8FF]/[0.03] p-6 space-y-4">
+      <div className="rounded-container border border-sky/20 bg-sky/[0.03] p-6 space-y-4">
         <h2 className="text-base font-extrabold text-white flex items-center gap-2">
-          <AlertTriangle size={16} className="text-[#A8D8FF]" /> Pre-Deployment Checklist
+          <AlertTriangle size={16} className="text-sky" /> Pre-Deployment Checklist
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
           {[
@@ -199,9 +199,9 @@ export default function AdminSettingsPage() {
             'Clerk webhook endpoint registered',
             'MUX streaming credentials configured',
           ].map((item) => (
-            <div key={item} className="flex items-center gap-2 text-xs text-[#A8D8FF]/80">
-              <div className="w-4 h-4 rounded border border-[#A8D8FF]/40 shrink-0 flex items-center justify-center">
-                <div className="w-2 h-2 rounded-sm bg-[#A8D8FF]/20" />
+            <div key={item} className="flex items-center gap-2 text-xs text-sky/80">
+              <div className="w-4 h-4 rounded border border-sky/40 shrink-0 flex items-center justify-center">
+                <div className="w-2 h-2 rounded-sm bg-sky/20" />
               </div>
               {item}
             </div>

@@ -6,6 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useUser } from '@clerk/nextjs';
 import { COURSES, Course } from '@/lib/data';
+import { courseDuration, courseIncludes, courseLessonCount } from '@/lib/course-stats';
 import {
   ShieldCheck,
   Lock,
@@ -15,20 +16,18 @@ import {
   CheckCircle,
   AlertCircle,
   ArrowRight,
-  Star,
   BookOpen,
   Clock,
   User,
   UserCheck,
-  Sparkles,
-} from 'lucide-react';
+  } from 'lucide-react';
 
 export default function CheckoutPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-[#050914] flex items-center justify-center">
+      <div className="min-h-screen bg-page flex items-center justify-center">
         <div className="flex items-center gap-2 text-xs text-white/70">
-          <Loader2 size={16} className="animate-spin text-[#A8D8FF]" />
+          <Loader2 size={16} className="animate-spin text-sky" />
           Loading checkout...
         </div>
       </div>
@@ -146,7 +145,7 @@ function CheckoutContent() {
         setAppliedCouponInfo(infoText);
       }
     } catch {
-      setCouponError('Error validating promo code. Please try again.');
+      setCouponError("We couldn't check that code because the connection dropped. Check your internet and try again.");
       setCouponApplied(false);
       setDiscount(0);
       setAppliedCouponInfo('');
@@ -192,10 +191,10 @@ function CheckoutContent() {
           router.push(`/courses/${selectedCourse.slug}/learn`);
           return;
         } else {
-          alert(data?.error || 'Could not complete free enrollment.');
+          alert(data?.error || "Your free enrollment didn't go through, so you're not enrolled yet. Try again, and contact us if it keeps failing.");
         }
       } catch {
-        alert('Network error completing free enrollment. Please try again.');
+        alert("We couldn't reach our server, so you're not enrolled yet. Check your internet and try again.");
       } finally {
         setIsLoading(false);
       }
@@ -216,10 +215,10 @@ function CheckoutContent() {
       if (data?.success && data?.redirectUrl) {
         window.location.href = data.redirectUrl;
       } else {
-        alert(data?.error || 'Could not start checkout. Please try again.');
+        alert(data?.error || "The payment page didn't open, so nothing was charged. Try again in a minute.");
       }
     } catch {
-      alert('Network error. Please try again.');
+      alert("We couldn't reach our server, so the payment page didn't open and nothing was charged. Check your internet and try again.");
     } finally {
       setIsLoading(false);
     }
@@ -228,12 +227,12 @@ function CheckoutContent() {
   if (!courseSlugParam || (courseNotFound && !selectedCourse && !priceLoading)) {
     return (
       <div className="flex items-center justify-center min-h-[80vh] px-4 pt-24">
-        <div className="max-w-md w-full text-center space-y-6 p-8 rounded-3xl border border-[#A8D8FF]/20 bg-[#0A1124] backdrop-blur-xl">
-          <div className="w-16 h-16 rounded-full bg-[#A8D8FF]/15 border border-[#A8D8FF]/30 flex items-center justify-center mx-auto">
-            <BookOpen size={28} className="text-[#A8D8FF]" />
+        <div className="max-w-md w-full text-center space-y-6 p-8 rounded-container border border-sky/20 bg-panel backdrop-blur-xl">
+          <div className="w-16 h-16 rounded-full bg-sky/15 border border-sky/30 flex items-center justify-center mx-auto">
+            <BookOpen size={28} className="text-sky" />
           </div>
           <div>
-            <h2 className="text-2xl font-black text-white">No Course Selected</h2>
+            <h2 className="text-2xl font-black text-white">No course selected</h2>
             <p className="text-sm text-white/70 mt-2">
               {courseNotFound
                 ? `The requested course "${courseSlugParam}" could not be found.`
@@ -243,12 +242,12 @@ function CheckoutContent() {
           <div className="flex flex-col gap-3">
             <Link
               href="/courses"
-              className="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-2xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-black text-sm transition-all shadow-xl shadow-[#FF4D5A]/25"
+              className="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-container bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-black text-sm transition-all"
             >
               Browse Course Catalog <ArrowRight size={18} />
             </Link>
-            <Link href="/dashboard" className="text-xs text-[#A8D8FF]/80 hover:text-white transition-colors">
-              Go to Dashboard
+            <Link href="/dashboard" className="text-xs text-sky/80 hover:text-white transition-colors">
+              Go to dashboard
             </Link>
           </div>
         </div>
@@ -260,7 +259,7 @@ function CheckoutContent() {
     return (
       <div className="flex items-center justify-center min-h-[80vh] px-4 pt-24">
         <div className="flex items-center gap-3 text-sm text-white/70">
-          <Loader2 size={20} className="animate-spin text-[#A8D8FF]" />
+          <Loader2 size={20} className="animate-spin text-sky" />
           Loading course details...
         </div>
       </div>
@@ -270,12 +269,12 @@ function CheckoutContent() {
   if (isAlreadyEnrolled && selectedCourse) {
     return (
       <div className="flex items-center justify-center min-h-[80vh] px-4 pt-24">
-        <div className="max-w-md w-full text-center space-y-6 p-8 rounded-3xl border border-[#A8D8FF]/35 bg-[#0A1124]">
-          <div className="w-16 h-16 rounded-full bg-[#A8D8FF]/20 border border-[#A8D8FF]/40 flex items-center justify-center mx-auto">
-            <CheckCircle size={32} className="text-[#A8D8FF]" />
+        <div className="max-w-md w-full text-center space-y-6 p-8 rounded-container border border-sky/35 bg-panel">
+          <div className="w-16 h-16 rounded-full bg-sky/20 border border-sky/40 flex items-center justify-center mx-auto">
+            <CheckCircle size={32} className="text-sky" />
           </div>
           <div>
-            <h2 className="text-2xl font-black text-white">Already Enrolled!</h2>
+            <h2 className="text-2xl font-black text-white">Already enrolled!</h2>
             <p className="text-sm text-white/75 mt-2">
               You already have full access to <strong className="text-white">{selectedCourse.title}</strong>. No need to pay again.
             </p>
@@ -283,12 +282,12 @@ function CheckoutContent() {
           <div className="flex flex-col gap-3">
             <Link
               href={`/courses/${selectedCourse.slug}/learn`}
-              className="flex items-center justify-center gap-2 py-3 px-6 rounded-2xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-black text-sm transition-all shadow-xl shadow-[#FF4D5A]/25"
+              className="flex items-center justify-center gap-2 py-3 px-6 rounded-container bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-black text-sm transition-all"
             >
               <PlayCircle size={18} /> Continue Learning
             </Link>
-            <Link href="/dashboard" className="text-xs text-[#A8D8FF]/80 hover:text-white transition-colors">
-              Go to Dashboard
+            <Link href="/dashboard" className="text-xs text-sky/80 hover:text-white transition-colors">
+              Go to dashboard
             </Link>
           </div>
         </div>
@@ -299,68 +298,68 @@ function CheckoutContent() {
   if (!selectedCourse) return null;
 
   return (
-    <section className="relative pt-28 sm:pt-32 pb-24 overflow-hidden bg-[#050914]">
+    <section className="relative pt-28 sm:pt-32 pb-24 overflow-hidden bg-page">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(168,216,255,0.14),transparent_70%)] pointer-events-none" />
 
       <div className="relative max-w-lg mx-auto px-4 sm:px-6">
         <div className="text-center mb-7">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#A8D8FF]/35 bg-[#A8D8FF]/15 text-[11px] text-[#A8D8FF] font-bold mb-4">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-sky/35 bg-sky/15 text-label tracking-normal text-sky font-bold mb-4">
             <Lock size={10} /> SSL 256-Bit Encrypted Checkout
           </span>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            Complete Your Enrollment
+            Complete your enrollment
           </h1>
           <p className="text-xs text-white/70 mt-1.5">Review your order, then proceed to finalize enrollment.</p>
         </div>
 
         {isCancelled && (
-          <div className="mb-6 p-4 rounded-2xl bg-[#FF4D5A]/15 border border-[#FF4D5A]/35 flex items-center gap-3 text-xs text-white">
-            <AlertCircle size={18} className="text-[#FF4D5A] shrink-0" />
+          <div className="mb-6 p-4 rounded-container bg-brand-coral/15 border border-brand-coral/35 flex items-center gap-3 text-xs text-white">
+            <AlertCircle size={18} className="text-brand-coral shrink-0" />
             <div>
-              <p className="font-bold text-white">Payment Not Completed</p>
-              <p className="text-[11px] text-white/75">Your previous transaction was cancelled or not completed. You can retry below.</p>
+              <p className="font-bold text-white">Payment not completed</p>
+              <p className="text-label tracking-normal text-white/75">Your previous transaction was cancelled or not completed. You can retry below.</p>
             </div>
           </div>
         )}
 
         {isLoaded && !isSignedIn && (
-          <div className="mb-6 p-4 rounded-2xl bg-[#0A1124] border border-[#A8D8FF]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div className="mb-6 p-4 rounded-container bg-panel border border-sky/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2.5 text-white">
-              <User size={18} className="text-[#A8D8FF] shrink-0" />
+              <User size={18} className="text-sky shrink-0" />
               <div>
                 <p className="font-bold text-white">Sign in required to enroll</p>
-                <p className="text-[11px] text-white/70">Your course progress and certificates will be saved to your account.</p>
+                <p className="text-label tracking-normal text-white/70">Your course progress and certificates will be saved to your account.</p>
               </div>
             </div>
             <Link
               href={`/login?redirect_url=${encodeURIComponent(typeof window !== 'undefined' ? window.location.pathname + window.location.search : `/checkout?course=${selectedCourse.slug}`)}`}
-              className="px-4 py-2 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-bold text-xs text-center shrink-0 transition-all shadow-md shadow-[#FF4D5A]/25"
+              className="px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs text-center shrink-0 transition-all"
             >
-              Sign In / Sign Up
+              Sign in / sign up
             </Link>
           </div>
         )}
 
         {isLoaded && isSignedIn && (
-          <div className="mb-6 flex items-center justify-between gap-2 px-4 py-2.5 rounded-2xl bg-[#0A1124] border border-[#A8D8FF]/20 text-xs">
+          <div className="mb-6 flex items-center justify-between gap-2 px-4 py-2.5 rounded-container bg-panel border border-sky/20 text-xs">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-7 h-7 rounded-full bg-[#A8D8FF]/20 border border-[#A8D8FF]/35 flex items-center justify-center shrink-0">
-                <UserCheck size={14} className="text-[#A8D8FF]" />
+              <div className="w-7 h-7 rounded-full bg-sky/20 border border-sky/35 flex items-center justify-center shrink-0">
+                <UserCheck size={14} className="text-sky" />
               </div>
               <div className="min-w-0">
-                <span className="text-[10px] uppercase font-bold tracking-wider text-white/60 block">Enrolling As</span>
+                <span className="text-label uppercase font-bold tracking-wider text-white/60 block">Enrolling as</span>
                 <span className="font-semibold text-white truncate block">
                   {user?.primaryEmailAddress?.emailAddress || user?.fullName || 'Active Learner'}
                 </span>
               </div>
             </div>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#A8D8FF]/15 text-[#A8D8FF] border border-[#A8D8FF]/30 shrink-0">
+            <span className="text-label tracking-normal font-mono px-2 py-0.5 rounded-md bg-sky/15 text-sky border border-sky/30 shrink-0">
               Authenticated
             </span>
           </div>
         )}
 
-        <div className="rounded-3xl border border-[#A8D8FF]/20 bg-[#0A1124] backdrop-blur-xl shadow-2xl overflow-hidden">
+        <div className="rounded-container border border-sky/20 bg-panel backdrop-blur-xl overflow-hidden">
           <div className="relative">
             <div className="relative w-full h-32 overflow-hidden">
               <Image
@@ -370,11 +369,11 @@ function CheckoutContent() {
                 className="object-cover"
                 priority
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0A1124] via-[#050914]/60 to-transparent" />
-              <span className="absolute top-4 left-4 px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#050914]/80 backdrop-blur-md text-[#A8D8FF] border border-[#A8D8FF]/30 uppercase tracking-wider">
+              <div className="absolute inset-0 bg-gradient-to-t from-panel via-page/60 to-transparent" />
+              <span className="absolute top-4 left-4 px-2.5 py-1 rounded-lg text-label font-bold bg-page/80 backdrop-blur-md text-sky border border-sky/30 uppercase tracking-wider">
                 {selectedCourse.category}
               </span>
-              <span className="absolute top-4 right-4 px-2.5 py-1 rounded-lg text-[10px] font-medium bg-[#050914]/80 backdrop-blur-md text-white border border-[#A8D8FF]/20">
+              <span className="absolute top-4 right-4 px-2.5 py-1 rounded-lg text-label tracking-normal font-medium bg-page/80 backdrop-blur-md text-white border border-sky/20">
                 {selectedCourse.level}
               </span>
             </div>
@@ -383,22 +382,30 @@ function CheckoutContent() {
               <h2 className="text-base font-black text-white leading-tight">{selectedCourse.title}</h2>
               <p className="text-xs text-white/70 mt-1 line-clamp-2">{selectedCourse.tagline}</p>
 
-              <div className="flex flex-wrap items-center gap-4 mt-3 text-xs text-white/70">
-                <span className="flex items-center gap-1 text-[#FF4D5A] font-semibold">
-                  <Star size={12} className="fill-[#FF4D5A]" /> {selectedCourse.rating} ({selectedCourse.reviews} reviews)
-                </span>
-                <span className="flex items-center gap-1">
-                  <BookOpen size={12} className="text-[#A8D8FF]" /> {selectedCourse.totalLessons} lessons
-                </span>
-                <span className="flex items-center gap-1">
-                  <Clock size={12} className="text-[#A8D8FF]" /> {selectedCourse.duration}
-                </span>
-              </div>
+              {(() => {
+                const lessons = courseLessonCount(selectedCourse);
+                const duration = courseDuration(selectedCourse);
+                if (!lessons && !duration) return null;
+                return (
+                  <div className="flex flex-wrap items-center gap-4 mt-3 text-xs text-white/70">
+                    {lessons > 0 && (
+                      <span className="flex items-center gap-1">
+                        <BookOpen size={12} className="text-sky" /> {lessons} {lessons === 1 ? 'lesson' : 'lessons'}
+                      </span>
+                    )}
+                    {duration && (
+                      <span className="flex items-center gap-1">
+                        <Clock size={12} className="text-sky" /> {duration.label}
+                      </span>
+                    )}
+                  </div>
+                );
+              })()}
 
-              {selectedCourse.includes && selectedCourse.includes.length > 0 && (
+              {courseIncludes(selectedCourse).length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mt-3">
-                  {selectedCourse.includes.slice(0, 3).map((inc) => (
-                    <span key={inc} className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-[#A8D8FF]/10 border border-[#A8D8FF]/25 text-[#A8D8FF] font-medium">
+                  {courseIncludes(selectedCourse).slice(0, 3).map((inc) => (
+                    <span key={inc} className="flex items-center gap-1 px-2 py-0.5 rounded-full text-label tracking-normal bg-sky/10 border border-sky/25 text-sky font-medium">
                       <Check size={9} /> {inc}
                     </span>
                   ))}
@@ -408,7 +415,7 @@ function CheckoutContent() {
           </div>
 
           <div className="px-5 pb-5 space-y-4 mt-1">
-            <div className="pt-4 border-t border-[#A8D8FF]/15">
+            <div className="pt-4 border-t border-sky/15">
               <label className="block text-xs font-semibold text-white/70 mb-2 uppercase tracking-wider">
                 Have a coupon?
               </label>
@@ -417,8 +424,8 @@ function CheckoutContent() {
                   type="text"
                   value={coupon}
                   onChange={(e) => setCoupon(e.target.value.toUpperCase())}
-                  placeholder="ENTER CODE"
-                  className="flex-1 min-w-0 bg-[#050914] border border-[#A8D8FF]/25 rounded-xl px-3.5 py-2.5 text-xs text-white uppercase font-mono tracking-wider focus:outline-none focus:border-[#A8D8FF] transition-colors"
+                  placeholder="Enter code"
+                  className="flex-1 min-w-0 bg-page border border-sky/25 rounded-xl px-3.5 py-2.5 text-xs text-white uppercase font-mono tracking-wider focus:border-sky transition-colors"
                   disabled={couponApplied}
                 />
                 {couponApplied ? (
@@ -430,7 +437,7 @@ function CheckoutContent() {
                       setCoupon('');
                       setAppliedCouponInfo('');
                     }}
-                    className="px-3.5 py-2.5 rounded-xl border border-[#FF4D5A]/40 bg-[#FF4D5A]/15 text-[#FF4D5A] text-xs font-bold hover:bg-[#FF4D5A]/25 transition-colors shrink-0"
+                    className="px-3.5 py-2.5 rounded-xl border border-brand-coral/40 bg-brand-coral/15 text-brand-coral text-xs font-bold hover:bg-brand-coral/25 transition-colors shrink-0"
                   >
                     Remove
                   </button>
@@ -439,27 +446,27 @@ function CheckoutContent() {
                     type="button"
                     onClick={applyCoupon}
                     disabled={validatingCoupon || !coupon.trim()}
-                    className="px-4 py-2.5 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] disabled:opacity-50 text-white text-xs font-bold transition-all shadow-md shadow-[#FF4D5A]/20 shrink-0"
+                    className="px-4 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover disabled:opacity-50 text-brand-navy text-xs font-bold transition-all shrink-0"
                   >
                     {validatingCoupon ? <Loader2 size={13} className="animate-spin" /> : 'Apply'}
                   </button>
                 )}
               </div>
               {couponError && (
-                <p className="text-[11px] text-[#FF4D5A] mt-1.5 flex items-center gap-1">
+                <p className="text-label tracking-normal text-brand-coral mt-1.5 flex items-center gap-1">
                   <span>✕</span> {couponError}
                 </p>
               )}
               {couponApplied && (
-                <p className="text-[11px] text-[#A8D8FF] mt-1.5 flex items-center gap-1 font-medium">
-                  <Sparkles size={11} /> {appliedCouponInfo}
+                <p className="text-label tracking-normal text-sky mt-1.5 flex items-center gap-1 font-medium">
+                  {appliedCouponInfo}
                 </p>
               )}
             </div>
 
-            <div className="space-y-2 pt-3 border-t border-[#A8D8FF]/15 text-xs">
+            <div className="space-y-2 pt-3 border-t border-sky/15 text-xs">
               <div className="flex justify-between text-white/70">
-                <span>Course Price</span>
+                <span>Course price</span>
                 <span className="text-white font-medium">
                   {priceLoading ? (
                     <span className="inline-block w-12 h-3.5 bg-white/10 rounded animate-pulse" />
@@ -469,18 +476,18 @@ function CheckoutContent() {
                 </span>
               </div>
               {discount > 0 && (
-                <div className="flex justify-between text-[#A8D8FF] font-medium">
-                  <span>Discount Applied</span>
+                <div className="flex justify-between text-sky font-medium">
+                  <span>Discount applied</span>
                   <span>-${discount.toFixed(2)}</span>
                 </div>
               )}
               <div className="flex justify-between text-white/70">
-                <span>Processing Fee</span>
-                <span className="text-[#A8D8FF] font-medium">Free</span>
+                <span>Processing fee</span>
+                <span className="text-sky font-medium">Free</span>
               </div>
-              <div className="flex justify-between font-bold text-sm text-white pt-2.5 border-t border-[#A8D8FF]/15">
-                <span>Total Amount</span>
-                <span className="text-lg text-[#A8D8FF] font-extrabold font-mono">
+              <div className="flex justify-between font-bold text-sm text-white pt-2.5 border-t border-sky/15">
+                <span>Total</span>
+                <span className="text-lg text-sky font-extrabold font-mono">
                   {priceLoading ? (
                     <span className="inline-block w-14 h-5 bg-white/10 rounded animate-pulse" />
                   ) : (
@@ -490,12 +497,12 @@ function CheckoutContent() {
               </div>
             </div>
 
-            <div className="p-3 rounded-2xl bg-[#050914] border border-[#A8D8FF]/20 flex flex-wrap items-center justify-between gap-2 text-xs text-white/75">
+            <div className="p-3 rounded-container bg-page border border-sky/20 flex flex-wrap items-center justify-between gap-2 text-xs text-white/75">
               <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-[#A8D8FF] animate-pulse" />
+                <div className="w-2 h-2 rounded-full bg-sky animate-pulse" />
                 <span>Sifalo Pay (ZAAD / Sahal / EVC Plus)</span>
               </div>
-              <span className="text-[10px] font-bold text-[#050914] bg-[#A8D8FF] px-2 py-0.5 rounded-full">
+              <span className="text-label tracking-normal font-bold text-page bg-sky px-2 py-0.5 rounded-full">
                 Instant Access
               </span>
             </div>
@@ -505,7 +512,7 @@ function CheckoutContent() {
               id="checkout-order-btn"
               onClick={handleOrder}
               disabled={isLoading || priceLoading}
-              className="w-full py-4 px-6 rounded-2xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-extrabold text-sm transition-all shadow-xl shadow-[#FF4D5A]/25 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="w-full py-4 px-6 rounded-container bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-extrabold text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               {isLoading ? (
                 <>
@@ -515,31 +522,37 @@ function CheckoutContent() {
               ) : (
                 <>
                   <ShieldCheck size={18} />
-                  {finalPrice === 0 ? 'Enroll for Free Now' : `Pay $${finalPrice.toFixed(2)} & Start Learning`}
+                  {finalPrice === 0 ? 'Enroll for free' : `Pay $${finalPrice.toFixed(2)} and start learning`}
                   <ArrowRight size={16} />
                 </>
               )}
             </button>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 text-[10px] text-white/55 pt-1">
-              <span className="flex items-center gap-1"><ShieldCheck size={11} /> 30-Day Guarantee</span>
+            <div className="flex flex-wrap items-center justify-center gap-3 text-label tracking-normal text-white/55 pt-1">
+              {finalPrice > 0 && (
+                <>
+                  <span className="flex items-center gap-1"><ShieldCheck size={11} /> 30-day guarantee</span>
+                  <span>•</span>
+                </>
+              )}
+              <span className="flex items-center gap-1"><Lock size={11} /> Encrypted connection</span>
               <span>•</span>
-              <span className="flex items-center gap-1"><Lock size={11} /> 256-Bit Encryption</span>
-              <span>•</span>
-              <span>Lifetime Access</span>
+              <span>Lifetime access</span>
             </div>
           </div>
         </div>
 
-        <div className="mt-5 p-4 rounded-2xl border border-[#A8D8FF]/20 bg-[#0A1124] flex items-center gap-3 text-xs text-white/70">
-          <div className="w-8 h-8 rounded-xl bg-[#A8D8FF]/15 border border-[#A8D8FF]/30 flex items-center justify-center shrink-0">
-            <ShieldCheck size={16} className="text-[#A8D8FF]" />
+        {finalPrice > 0 && (
+          <div className="mt-5 p-4 rounded-container border border-sky/20 bg-panel flex items-center gap-3 text-xs text-white/70">
+            <div className="w-8 h-8 rounded-xl bg-sky/15 border border-sky/30 flex items-center justify-center shrink-0">
+              <ShieldCheck size={16} className="text-sky" />
+            </div>
+            <div>
+              <span className="font-semibold text-white block">30-day money-back guarantee</span>
+              <span className="text-xs text-white/65">Not satisfied? Get a full refund within 30 days.</span>
+            </div>
           </div>
-          <div>
-            <span className="font-semibold text-white block">100% Risk-Free Guarantee</span>
-            <span className="text-[11px] text-white/65">Not satisfied? Get a full refund within 30 days. No questions asked.</span>
-          </div>
-        </div>
+        )}
       </div>
     </section>
   );

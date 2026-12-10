@@ -21,7 +21,7 @@ const PROVIDER_COLORS: Record<string, string> = {
   EDAHAB: '',
   EVC_PLUS: '',
   STRIPE: '',
-  MANUAL: 'from-[#A8D8FF]',
+  MANUAL: 'from-sky',
   GOLIS_SAHAL: '',
 };
 
@@ -59,7 +59,7 @@ export default function AdminAnalyticsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-white flex items-center gap-2">
-            <BarChart3 size={22} className="text-[#FF4D5A]" /> Analytics & Revenue
+            <BarChart3 size={22} className="text-brand-coral" /> Analytics & Revenue
           </h1>
           <p className="text-sm text-white/60 mt-1">Platform performance, revenue breakdown, and student insights</p>
         </div>
@@ -77,12 +77,12 @@ export default function AdminAnalyticsPage() {
           {/* KPI Row */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { label: 'Total Courses', value: stats?.totalCourses || 0, icon: BookOpen, color: 'text-[#A8D8FF]', bg: 'bg-[#A8D8FF]/10 border-[#A8D8FF]/20' },
-              { label: 'Total Students', value: (stats?.totalStudents || 0).toLocaleString(), icon: Users, color: 'text-[#A8D8FF]', bg: 'bg-[#A8D8FF]/10 border-[#A8D8FF]/20' },
-              { label: 'Total Revenue', value: `$${(stats?.totalRevenue || 0).toLocaleString()}`, icon: DollarSign, color: 'text-[#A8D8FF]', bg: 'bg-[#A8D8FF]/10 border-[#A8D8FF]/20' },
-              { label: 'Recent Sales', value: stats?.recentEnrollments?.length || 0, icon: TrendingUp, color: 'text-[#A8D8FF]', bg: 'bg-[#A8D8FF]/10 border-[#A8D8FF]/20' },
+              { label: 'Total Courses', value: stats?.totalCourses || 0, icon: BookOpen, color: 'text-sky', bg: 'bg-sky/10 border-sky/20' },
+              { label: 'Total Students', value: (stats?.totalStudents || 0).toLocaleString(), icon: Users, color: 'text-sky', bg: 'bg-sky/10 border-sky/20' },
+              { label: 'Total Revenue', value: `$${(stats?.totalRevenue || 0).toLocaleString()}`, icon: DollarSign, color: 'text-sky', bg: 'bg-sky/10 border-sky/20' },
+              { label: 'Recent Sales', value: stats?.recentEnrollments?.length || 0, icon: TrendingUp, color: 'text-sky', bg: 'bg-sky/10 border-sky/20' },
             ].map(({ label, value, icon: Icon, color, bg }) => (
-              <div key={label} className="p-5 rounded-2xl border border-white/10 bg-white/[0.03] space-y-3">
+              <div key={label} className="p-5 rounded-container border border-white/10 bg-white/[0.03] space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-white/60 uppercase tracking-wider">{label}</span>
                   <div className={`p-2 rounded-xl border ${bg}`}>
@@ -96,9 +96,9 @@ export default function AdminAnalyticsPage() {
 
           {/* Payment Provider Breakdown */}
           {providers.length > 0 && (
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+            <div className="rounded-container border border-white/10 bg-white/[0.02] p-6">
               <h2 className="text-lg font-extrabold text-white mb-5 flex items-center gap-2">
-                <DollarSign size={18} className="text-[#A8D8FF]" /> Revenue by Payment Provider
+                <DollarSign size={18} className="text-sky" /> Revenue by Payment Provider
               </h2>
               <div className="space-y-4">
                 {providers
@@ -107,14 +107,14 @@ export default function AdminAnalyticsPage() {
                     const name = p.provider || 'Unknown';
                     const revenue = p._sum.amountPaid || 0;
                     const pct = totalProviderRevenue > 0 ? Math.round((revenue / totalProviderRevenue) * 100) : 0;
-                    const gradient = PROVIDER_COLORS[name] || 'from-[#A8D8FF]';
+                    const gradient = PROVIDER_COLORS[name] || 'from-sky';
                     return (
                       <div key={name} className="space-y-1.5">
                         <div className="flex items-center justify-between text-sm">
                           <span className="font-bold text-white">{name}</span>
                           <div className="flex items-center gap-3 text-right">
                             <span className="text-white/60 text-xs">{p._count} sales</span>
-                            <span className="font-extrabold text-[#A8D8FF]">${revenue.toLocaleString()}</span>
+                            <span className="font-extrabold text-sky">${revenue.toLocaleString()}</span>
                             <span className="text-white/50 text-xs w-8 text-right">{pct}%</span>
                           </div>
                         </div>
@@ -133,12 +133,12 @@ export default function AdminAnalyticsPage() {
 
           {/* Recent Enrollments Table */}
           {stats?.recentEnrollments && stats.recentEnrollments.length > 0 && (
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+            <div className="rounded-container border border-white/10 bg-white/[0.02] p-6">
               <div className="flex items-center justify-between mb-5">
                 <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
-                  <TrendingUp size={18} className="text-[#A8D8FF]" /> Recent Completed Sales
+                  <TrendingUp size={18} className="text-sky" /> Recent Completed Sales
                 </h2>
-                <a href="/admin/enrollments" className="text-xs font-bold text-[#A8D8FF] hover:text-[#A8D8FF] flex items-center gap-1">
+                <a href="/admin/enrollments" className="text-xs font-bold text-sky hover:text-sky flex items-center gap-1">
                   View All <ArrowUpRight size={12} />
                 </a>
               </div>
@@ -159,7 +159,7 @@ export default function AdminAnalyticsPage() {
                           <p className="text-xs text-white/60">{enr.user?.email}</p>
                         </td>
                         <td className="py-3 text-white/75 text-xs">{enr.course?.title}</td>
-                        <td className="py-3 text-right font-bold text-[#A8D8FF]">${enr.amountPaid || 0}</td>
+                        <td className="py-3 text-right font-bold text-sky">${enr.amountPaid || 0}</td>
                       </tr>
                     ))}
                   </tbody>

@@ -1,35 +1,28 @@
 import Link from 'next/link';
 import { Home, ArrowLeft } from 'lucide-react';
+import Logo from '@/components/logo';
+import { ButtonLink, Label } from '@/components/ui';
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#050914] text-white flex flex-col items-center justify-center p-4 text-center selection:bg-[#A8D8FF] selection:text-[#050914]">
-      <div className="relative mb-6">
-        <div className="text-9xl font-black tracking-widest text-[#A8D8FF]/15 select-none">404</div>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-2xl sm:text-3xl font-extrabold text-[#A8D8FF]">Page Not Found</span>
-        </div>
-      </div>
+    <div className="min-h-screen bg-page text-white flex flex-col items-center justify-center p-4 text-center selection:bg-sky selection:text-page">
+      <Link href="/" aria-label="BitScholar Academy home">
+        <Logo kind="icon" tone="for-dark-bg" height={88} priority />
+      </Link>
+      <Label className="mb-3 mt-4 justify-center">Error 404</Label>
+      <h1 className="mb-4 font-heading text-h2 font-bold text-white">Page not found</h1>
 
-      <p className="max-w-md text-white/70 text-sm mb-8 leading-relaxed">
-        The page or resource you are looking for does not exist, has been moved, or is temporarily unavailable.
+      <p className="max-w-md text-white/70 text-body mb-8">
+        This page doesn&apos;t exist or has moved. Check the address, or go to the homepage or the courses.
       </p>
 
-      <div className="flex flex-wrap gap-4 justify-center">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white font-bold text-sm transition-all shadow-lg shadow-[#FF4D5A]/25"
-        >
-          <Home size={16} />
-          Return Home
-        </Link>
-        <Link
-          href="/courses"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0A1124] hover:bg-[#101B36] border border-[#A8D8FF]/30 text-white font-bold text-sm transition-all"
-        >
-          <ArrowLeft size={16} />
-          Browse Courses
-        </Link>
+      <div className="flex flex-wrap gap-3 justify-center">
+        <ButtonLink href="/" icon={<Home size={16} aria-hidden />}>
+          Go to the homepage
+        </ButtonLink>
+        <ButtonLink href="/courses" variant="secondary" icon={<ArrowLeft size={16} aria-hidden />}>
+          Browse courses
+        </ButtonLink>
       </div>
     </div>
   );

@@ -88,13 +88,13 @@ export default function CourseFormFields({
   return (
     <div className="space-y-8 font-sans">
       {/* ── 1. PUBLICATION & VISIBILITY STATUS ── */}
-      <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.02] space-y-4">
+      <div className="p-6 rounded-container border border-white/10 bg-white/[0.02] space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              {isDraft && <Lock size={16} className="text-[#A8D8FF]" />}
-              {isComingSoon && <Rocket size={16} className="text-[#A8D8FF]" />}
-              {isLive && <Globe size={16} className="text-[#A8D8FF]" />}
+              {isDraft && <Lock size={16} className="text-sky" />}
+              {isComingSoon && <Rocket size={16} className="text-sky" />}
+              {isLive && <Globe size={16} className="text-sky" />}
               Publication Status
             </h3>
             <p className="text-xs text-white/60 mt-0.5">
@@ -110,7 +110,7 @@ export default function CourseFormFields({
               onClick={() => setFormData((prev) => ({ ...prev, isPublished: false, isComingSoon: false }))}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 isDraft
-                  ? 'bg-[#A8D8FF]/20 text-[#A8D8FF] border border-[#A8D8FF]/40 shadow-sm'
+                  ? 'bg-sky/20 text-sky border border-sky/40'
                   : 'text-white/60 hover:text-white'
               }`}
             >
@@ -122,7 +122,7 @@ export default function CourseFormFields({
               onClick={() => setFormData((prev) => ({ ...prev, isPublished: true, isComingSoon: true }))}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 isComingSoon
-                  ? 'bg-[#A8D8FF]/20 text-[#A8D8FF] border border-[#A8D8FF]/40 shadow-sm'
+                  ? 'bg-sky/20 text-sky border border-sky/40'
                   : 'text-white/60 hover:text-white'
               }`}
             >
@@ -134,7 +134,7 @@ export default function CourseFormFields({
               onClick={() => setFormData((prev) => ({ ...prev, isPublished: true, isComingSoon: false }))}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 isLive
-                  ? 'bg-[#A8D8FF]/20 text-[#A8D8FF] border border-[#A8D8FF]/40 shadow-sm'
+                  ? 'bg-sky/20 text-sky border border-sky/40'
                   : 'text-white/60 hover:text-white'
               }`}
             >
@@ -144,8 +144,8 @@ export default function CourseFormFields({
         </div>
 
         {isDraft && (
-          <div className="p-3 rounded-xl bg-[#A8D8FF]/10 border border-[#A8D8FF]/20 text-[#A8D8FF] text-xs flex items-start gap-2">
-            <AlertTriangle size={15} className="shrink-0 mt-0.5 text-[#A8D8FF]" />
+          <div className="p-3 rounded-xl bg-sky/10 border border-sky/20 text-sky text-xs flex items-start gap-2">
+            <AlertTriangle size={15} className="shrink-0 mt-0.5 text-sky" />
             <span>
               Draft mode ensures this course is safely isolated while you curate curriculum, configure prices, and review media.
             </span>
@@ -153,9 +153,9 @@ export default function CourseFormFields({
         )}
 
         {isComingSoon && (
-          <div className="p-4 rounded-xl bg-[#A8D8FF]/10 border border-[#A8D8FF]/20 text-[#A8D8FF] text-xs space-y-3">
+          <div className="p-4 rounded-xl bg-sky/10 border border-sky/20 text-sky text-xs space-y-3">
             <div className="flex items-start gap-2">
-              <Rocket size={16} className="shrink-0 mt-0.5 text-[#A8D8FF]" />
+              <Rocket size={16} className="shrink-0 mt-0.5 text-sky" />
               <div>
                 <span className="font-bold text-white block mb-0.5">Waitlist Mode Active</span>
                 <span>
@@ -164,9 +164,9 @@ export default function CourseFormFields({
               </div>
             </div>
 
-            <div className="pt-2 border-t border-[#A8D8FF]/20 grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+            <div className="pt-2 border-t border-sky/20 grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
               <div>
-                <label className="block text-[11px] font-bold text-[#A8D8FF] mb-1 flex items-center gap-1">
+                <label className="block text-label tracking-normal font-bold text-sky mb-1 flex items-center gap-1">
                   <Calendar size={12} /> Target Release Month / Date (Optional)
                 </label>
                 <input
@@ -174,10 +174,10 @@ export default function CourseFormFields({
                   value={formData.releaseDate || ''}
                   onChange={(e) => setFormData((prev) => ({ ...prev, releaseDate: e.target.value }))}
                   placeholder="e.g. October 2026, Q4 2026, or Next Month"
-                  className="w-full px-3 py-1.5 rounded-lg bg-[#050914] border border-[#A8D8FF]/30 text-xs text-white placeholder-[#A8D8FF]/40 focus:outline-none focus:border-[#A8D8FF]"
+                  className="w-full px-3 py-1.5 rounded-lg bg-page border border-sky/30 text-xs text-white placeholder-sky/40 focus:border-sky"
                 />
               </div>
-              <p className="text-[11px] text-[#A8D8FF]/80 leading-relaxed">
+              <p className="text-label tracking-normal text-sky/80 leading-relaxed">
                 Displayed as a lock banner on the course detail card (e.g. &quot;Locked until October 2026&quot;).
               </p>
             </div>
@@ -186,8 +186,8 @@ export default function CourseFormFields({
       </div>
 
       {/* ── 2. GENERAL METADATA ── */}
-      <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.02] space-y-5">
-        <h3 className="text-sm font-bold text-white uppercase tracking-wider text-[11px] text-[#A8D8FF]">
+      <div className="p-6 rounded-container border border-white/10 bg-white/[0.02] space-y-5">
+        <h3 className="text-sm font-bold text-white uppercase tracking-wider text-label text-sky">
           General Details
         </h3>
 
@@ -211,7 +211,7 @@ export default function CourseFormFields({
                 }
               }}
               placeholder="e.g. Next.js 15 & React 19 Architect"
-              className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF] transition-colors"
+              className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-white/50 focus:border-sky transition-colors"
             />
           </div>
 
@@ -224,7 +224,7 @@ export default function CourseFormFields({
               value={formData.slug}
               onChange={(e) => setFormData((prev) => ({ ...prev, slug: e.target.value }))}
               placeholder="nextjs-15-architect"
-              className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-[#A8D8FF] font-mono focus:outline-none focus:border-[#A8D8FF] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-sky font-mono focus:border-sky transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
             />
           </div>
         </div>
@@ -236,7 +236,7 @@ export default function CourseFormFields({
             value={formData.tagline}
             onChange={(e) => setFormData((prev) => ({ ...prev, tagline: e.target.value }))}
             placeholder="Build enterprise SaaS apps with dynamic server actions and streaming"
-            className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF] transition-colors"
+            className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-white/50 focus:border-sky transition-colors"
           />
         </div>
 
@@ -246,7 +246,7 @@ export default function CourseFormFields({
             <select
               value={formData.category}
               onChange={(e) => setFormData((prev) => ({ ...prev, category: e.target.value }))}
-              className="w-full px-4 py-2.5 rounded-xl bg-[#050914] border border-white/10 text-xs text-white focus:outline-none focus:border-[#A8D8FF] cursor-pointer"
+              className="w-full px-4 py-2.5 rounded-xl bg-page border border-white/10 text-xs text-white focus:border-sky cursor-pointer"
             >
               <option value="frontend">Frontend & Fullstack</option>
               <option value="3d">3D & Creative WebGL</option>
@@ -260,7 +260,7 @@ export default function CourseFormFields({
             <select
               value={formData.level}
               onChange={(e) => setFormData((prev) => ({ ...prev, level: e.target.value }))}
-              className="w-full px-4 py-2.5 rounded-xl bg-[#050914] border border-white/10 text-xs text-white focus:outline-none focus:border-[#A8D8FF] cursor-pointer"
+              className="w-full px-4 py-2.5 rounded-xl bg-page border border-white/10 text-xs text-white focus:border-sky cursor-pointer"
             >
               <option value="Beginner">Beginner</option>
               <option value="Intermediate">Intermediate</option>
@@ -276,7 +276,7 @@ export default function CourseFormFields({
               value={formData.duration}
               onChange={(e) => setFormData((prev) => ({ ...prev, duration: e.target.value }))}
               placeholder="18h 30m"
-              className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF]"
+              className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-white/50 focus:border-sky"
             />
           </div>
         </div>
@@ -288,7 +288,7 @@ export default function CourseFormFields({
             value={formData.tags}
             onChange={(e) => setFormData((prev) => ({ ...prev, tags: e.target.value }))}
             placeholder="Next.js 15, React 19, TypeScript, PostgreSQL"
-            className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF]"
+            className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-white/50 focus:border-sky"
           />
         </div>
 
@@ -296,16 +296,16 @@ export default function CourseFormFields({
         <div className="space-y-2.5 p-4 rounded-xl bg-white/[0.02] border border-white/10">
           <div className="flex items-center justify-between">
             <label className="text-xs font-bold text-white/75 flex items-center gap-1.5">
-              <GraduationCap size={15} className="text-[#A8D8FF]" /> Assigned Lead Instructor *
+              <GraduationCap size={15} className="text-sky" /> Assigned Lead Instructor *
             </label>
-            <span className="text-[11px] text-white/60">
+            <span className="text-label tracking-normal text-white/60">
               Instructor shown on course page & certificates
             </span>
           </div>
 
           <div className="flex items-center gap-3">
             {selectedInstructor && (
-              <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-white/20 shrink-0 bg-[#050914]">
+              <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-white/20 shrink-0 bg-page">
                 <Image
                   src={selectedInstructor.avatar || '/assets/pri-next.jpg'}
                   alt={selectedInstructor.name || 'Instructor'}
@@ -317,7 +317,7 @@ export default function CourseFormFields({
             <select
               value={formData.instructorId || 'yahye'}
               onChange={(e) => setFormData((prev) => ({ ...prev, instructorId: e.target.value }))}
-              className="flex-1 px-4 py-2.5 rounded-xl bg-[#050914] border border-white/15 text-xs text-white focus:outline-none focus:border-[#A8D8FF] cursor-pointer"
+              className="flex-1 px-4 py-2.5 rounded-xl bg-page border border-white/15 text-xs text-white focus:border-sky cursor-pointer"
             >
               {instructorsList.length > 0 ? (
                 instructorsList.map((inst) => (
@@ -344,7 +344,7 @@ export default function CourseFormFields({
             value={formData.description}
             onChange={(e) => setFormData((prev) => ({ ...prev, description: e.target.value }))}
             placeholder="A concise overview of what students will accomplish in this course..."
-            className="w-full p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF] resize-none"
+            className="w-full p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-white/50 focus:border-sky resize-none"
           />
         </div>
 
@@ -355,14 +355,14 @@ export default function CourseFormFields({
             value={formData.longDescription}
             onChange={(e) => setFormData((prev) => ({ ...prev, longDescription: e.target.value }))}
             placeholder="Detailed course description, prerequisites, architectural concepts, and expected outcomes..."
-            className="w-full p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF] resize-none"
+            className="w-full p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-white/50 focus:border-sky resize-none"
           />
         </div>
       </div>
 
       {/* ── 3. PRICING & COMMERCE ── */}
-      <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.02] space-y-4">
-        <h3 className="text-sm font-bold text-white uppercase tracking-wider text-[11px] text-[#A8D8FF] flex items-center gap-1.5">
+      <div className="p-6 rounded-container border border-white/10 bg-white/[0.02] space-y-4">
+        <h3 className="text-sm font-bold text-white uppercase tracking-wider text-label text-sky flex items-center gap-1.5">
           <DollarSign size={14} /> Pricing & Commercials
         </h3>
 
@@ -376,9 +376,9 @@ export default function CourseFormFields({
               required
               value={formData.price}
               onChange={(e) => setFormData((prev) => ({ ...prev, price: Number(e.target.value) }))}
-              className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-[#A8D8FF] font-bold focus:outline-none focus:border-[#A8D8FF]"
+              className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-sky font-bold focus:border-sky"
             />
-            <span className="text-[11px] text-white/60">Set to 0 for 100% free courses.</span>
+            <span className="text-label tracking-normal text-white/60">Set to 0 for 100% free courses.</span>
           </div>
 
           <div className="space-y-1.5">
@@ -389,23 +389,23 @@ export default function CourseFormFields({
               step="any"
               value={formData.originalPrice}
               onChange={(e) => setFormData((prev) => ({ ...prev, originalPrice: Number(e.target.value) }))}
-              className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-white/60 focus:outline-none focus:border-white/25"
+              className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-white/60 focus:border-white/25"
             />
-            <span className="text-[11px] text-white/60">Displayed crossed out to highlight discount value.</span>
+            <span className="text-label tracking-normal text-white/60">Displayed crossed out to highlight discount value.</span>
           </div>
         </div>
       </div>
 
       {/* ── 4. CERTIFICATION & ACCREDITATION SETTINGS ── */}
-      <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.02] space-y-4">
-        <h3 className="text-sm font-bold text-white uppercase tracking-wider text-[11px] text-[#A8D8FF] flex items-center gap-1.5">
+      <div className="p-6 rounded-container border border-white/10 bg-white/[0.02] space-y-4">
+        <h3 className="text-sm font-bold text-white uppercase tracking-wider text-label text-sky flex items-center gap-1.5">
           <Award size={14} /> Accreditation, Total Hours & Completion Rules
         </h3>
 
         <div className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/10">
           <div>
             <span className="text-xs font-bold text-white block">Certificate Eligibility</span>
-            <span className="text-[11px] text-white/60 block mt-0.5">
+            <span className="text-label tracking-normal text-white/60 block mt-0.5">
               Issue a verified digital certificate with QR verification code upon 100% completion.
             </span>
           </div>
@@ -415,7 +415,7 @@ export default function CourseFormFields({
             onClick={() => setFormData((prev) => ({ ...prev, hasCertificate: !prev.hasCertificate }))}
             className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
               formData.hasCertificate
-                ? 'bg-[#A8D8FF]/20 text-[#A8D8FF] border border-[#A8D8FF]/40'
+                ? 'bg-sky/20 text-sky border border-sky/40'
                 : 'bg-white/5 text-white/60 border border-white/10'
             }`}
           >
@@ -426,7 +426,7 @@ export default function CourseFormFields({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <label className="block text-xs font-bold text-white/75 flex items-center gap-1">
-              <Clock size={13} className="text-[#A8D8FF]" /> Total Accredited Hours
+              <Clock size={13} className="text-sky" /> Total Accredited Hours
             </label>
             <input
               type="number"
@@ -435,34 +435,34 @@ export default function CourseFormFields({
               value={formData.totalHours}
               onChange={(e) => setFormData((prev) => ({ ...prev, totalHours: Number(e.target.value) }))}
               placeholder="e.g. 18.5"
-              className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-[#A8D8FF] font-bold focus:outline-none focus:border-[#A8D8FF]"
+              className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-sky font-bold focus:border-sky"
             />
-            <span className="text-[11px] text-white/60">Printed on official completion certificates.</span>
+            <span className="text-label tracking-normal text-white/60">Printed on official completion certificates.</span>
           </div>
 
           <div className="space-y-1.5">
             <label className="block text-xs font-bold text-white/75 flex items-center gap-1">
-              <FileCheck2 size={13} className="text-[#A8D8FF]" /> Completion Criteria
+              <FileCheck2 size={13} className="text-sky" /> Completion Criteria
             </label>
             <textarea
               rows={2}
               value={formData.completionCriteria}
               onChange={(e) => setFormData((prev) => ({ ...prev, completionCriteria: e.target.value }))}
               placeholder="Complete all lessons, quizzes with >= 80%, and deploy the final capstone project."
-              className="w-full p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF] resize-none"
+              className="w-full p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-white/50 focus:border-sky resize-none"
             />
           </div>
         </div>
       </div>
 
       {/* ── 5. COURSE SERIES & LEARNING TRACK (ROADMAP) ── */}
-      <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.02] space-y-4">
+      <div className="p-6 rounded-container border border-white/10 bg-white/[0.02] space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-bold text-white uppercase tracking-wider text-[11px] text-[#A8D8FF] flex items-center gap-1.5">
-              <Compass size={14} /> Course Series & Learning Track (RoadMap)
+            <h3 className="text-sm font-bold text-white uppercase tracking-wider text-label text-sky flex items-center gap-1.5">
+              <Compass size={14} /> Course series & learning track (roadmap)
             </h3>
-            <p className="text-[11px] text-white/60 mt-0.5">
+            <p className="text-label tracking-normal text-white/60 mt-0.5">
               Group this course into a sequential multi-course curriculum track (e.g. CS50 Computer Science).
             </p>
           </div>
@@ -478,7 +478,7 @@ export default function CourseFormFields({
             }}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
               formData.seriesName
-                ? 'bg-[#A8D8FF]/20 text-[#A8D8FF] border border-[#A8D8FF]/40'
+                ? 'bg-sky/20 text-sky border border-sky/40'
                 : 'bg-white/5 text-white/60 border border-white/10'
             }`}
           >
@@ -487,7 +487,7 @@ export default function CourseFormFields({
         </div>
 
         {Boolean(formData.seriesName) && (
-          <div className="p-4 rounded-xl bg-[#A8D8FF]/5 border border-[#A8D8FF]/20 space-y-4">
+          <div className="p-4 rounded-xl bg-sky/5 border border-sky/20 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
                 <label className="block text-xs font-bold text-white/75">Series / Track Name *</label>
@@ -496,9 +496,9 @@ export default function CourseFormFields({
                   value={formData.seriesName || ''}
                   onChange={(e) => setFormData((prev) => ({ ...prev, seriesName: e.target.value }))}
                   placeholder="e.g. CS50 Computer Science"
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:outline-none focus:border-[#A8D8FF] font-semibold"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:border-sky font-semibold"
                 />
-                <span className="text-[10px] text-white/60">Courses with the same series name appear connected on the RoadMap.</span>
+                <span className="text-label tracking-normal text-white/60">Courses with the same series name appear connected on the roadmap.</span>
               </div>
 
               <div className="space-y-1.5">
@@ -510,9 +510,9 @@ export default function CourseFormFields({
                   value={formData.seriesOrder ?? 0}
                   onChange={(e) => setFormData((prev) => ({ ...prev, seriesOrder: Number(e.target.value) }))}
                   placeholder="e.g. 0 for Week 0, 1 for Week 1"
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-[#A8D8FF] font-mono font-bold focus:outline-none focus:border-[#A8D8FF]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-sky font-mono font-bold focus:border-sky"
                 />
-                <span className="text-[10px] text-white/60">Order in sequence (0, 1, 2... 10).</span>
+                <span className="text-label tracking-normal text-white/60">Order in sequence (0, 1, 2... 10).</span>
               </div>
             </div>
 
@@ -523,18 +523,18 @@ export default function CourseFormFields({
                 value={formData.nextCourseSlug || ''}
                 onChange={(e) => setFormData((prev) => ({ ...prev, nextCourseSlug: e.target.value }))}
                 placeholder="Leave blank to automatically suggest next course by order"
-                className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white/75 font-mono focus:outline-none focus:border-[#A8D8FF]"
+                className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white/75 font-mono focus:border-sky"
               />
-              <span className="text-[10px] text-white/60">Upon 100% completion, students are recommended to proceed to this course.</span>
+              <span className="text-label tracking-normal text-white/60">Upon 100% completion, students are recommended to proceed to this course.</span>
             </div>
           </div>
         )}
       </div>
 
       {/* ── 6. COURSE COVER BANNER & MEDIA ── */}
-      <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.02] space-y-4">
+      <div className="p-6 rounded-container border border-white/10 bg-white/[0.02] space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-bold text-white uppercase tracking-wider text-[11px] text-[#A8D8FF] flex items-center gap-1.5">
+          <h3 className="text-sm font-bold text-white uppercase tracking-wider text-label text-sky flex items-center gap-1.5">
             <ImageIcon size={14} /> Course Cover Banner
           </h3>
 
@@ -542,7 +542,7 @@ export default function CourseFormFields({
             <button
               type="button"
               onClick={() => setFormData((prev) => ({ ...prev, image: '' }))}
-              className="flex items-center gap-1 text-[11px] text-[#FF4D5A] hover:text-[#FF4D5A] font-bold px-2.5 py-1 rounded-lg bg-[#FF4D5A]/10 border border-[#FF4D5A]/20"
+              className="flex items-center gap-1 text-label tracking-normal text-brand-coral hover:text-brand-coral font-bold px-2.5 py-1 rounded-lg bg-brand-coral/10 border border-brand-coral/20"
             >
               <Trash2 size={12} /> Remove Image
             </button>
@@ -551,7 +551,7 @@ export default function CourseFormFields({
 
         {/* Live Preview Thumbnail */}
         <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl bg-black/40 border border-white/10">
-          <div className="relative w-40 aspect-video rounded-xl overflow-hidden bg-[#050914] border border-white/10 shrink-0">
+          <div className="relative w-40 aspect-video rounded-xl overflow-hidden bg-page border border-white/10 shrink-0">
             <Image
               src={currentImageUrl}
               alt="Course Banner Preview"
@@ -562,10 +562,10 @@ export default function CourseFormFields({
 
           <div className="space-y-1 text-left flex-1 w-full">
             <p className="text-xs font-bold text-white">Active Banner Preview</p>
-            <p className="text-[11px] text-white/60 font-mono truncate max-w-md">
+            <p className="text-label tracking-normal text-white/60 font-mono truncate max-w-md">
               {formData.image || '(Using default asset fallback: /assets/w-rc.jpg)'}
             </p>
-            <p className="text-[10px] text-white/50">
+            <p className="text-label tracking-normal text-white/50">
               Recommended: 16:9 ratio (1280x720 or 1920x1080), PNG, JPG, or WebP up to 8MB.
             </p>
           </div>
@@ -579,7 +579,7 @@ export default function CourseFormFields({
             value={formData.image}
             onChange={(e) => setFormData((prev) => ({ ...prev, image: e.target.value }))}
             placeholder="/assets/The20Ultimate20Next.png or https://utfs.io/f/..."
-            className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-[#A8D8FF] font-mono focus:outline-none focus:border-[#A8D8FF]"
+            className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-sky font-mono focus:border-sky"
           />
         </div>
 
@@ -605,7 +605,7 @@ export default function CourseFormFields({
         </div>
 
         {isUploading && (
-          <div className="p-3 rounded-xl bg-[#A8D8FF]/10 border border-[#A8D8FF]/30 text-[#A8D8FF] text-xs flex items-center gap-2">
+          <div className="p-3 rounded-xl bg-sky/10 border border-sky/30 text-sky text-xs flex items-center gap-2">
             <Info size={14} className="animate-spin" /> Uploading image to CDN... please wait before saving.
           </div>
         )}

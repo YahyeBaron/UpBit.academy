@@ -8,7 +8,7 @@ export default function MarketingLayout({
   children: ReactNode;
 }) {
   return (
-    <div className="relative min-h-screen bg-[#050914] text-white">
+    <div className="relative min-h-screen bg-page text-white">
       {/* Marketing stylesheets scoped strictly to the homepage layout */}
       <link href="/assets/css/webflow.css" rel="stylesheet" type="text/css" />
       <link href="/assets/css/swiper-bundle.min.css" rel="stylesheet" type="text/css" />

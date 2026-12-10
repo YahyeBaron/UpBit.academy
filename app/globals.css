@@ -1,51 +1,130 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap');
 @import "tailwindcss";
 
-/* ─── Canonical 4-Color Design System ───────────────────────────────────────
-   1. Midnight Navy : #050914 (base), #0A1124 (surface), #101B36 (elevated)
-   2. Ice Blue      : #A8D8FF (highlights, borders, active cues, secondary ink)
-   3. Hot Coral     : #FF4D5A (primary buttons, CTAs, interactive highlights)
-   4. White         : #FFFFFF (primary ink on dark/coral, preserved light bands)
+/* Brand kit colour variables (--bs-navy, --bs-coral, ...), imported as shipped in the kit. */
+@import "../public/brand/14-Colours/colours.css";
+
+/* ─── BitScholar Academy design tokens (brand kit v2, public/brand) ──────────
+   Use these tokens, never raw hex:
+     Tailwind utilities: bg-brand-coral, text-brand-navy, border-panel, bg-page/80 …
+     Plain CSS / inline styles: var(--color-brand-coral) …
+   Every colour comes from the kit's 14-Colours/colours.css:
+     Navy #141C3A (brand) · Coral #FF4D5A (accent, ~10% of a screen at most) ·
+     Slate #2A3358 (secondary text) · Mist #E3E6F5 (light text/panels) · White
+     Website surfaces: page #050914 (kit "night") · panel #0A1124 ("night-raised")
+     Light blue #A8D8FF (kit "sky"): text-sky, bg-sky, border-sky …
+   Primary buttons: coral fill with NAVY text (never white on coral).
+   Fonts: Space Grotesk (headings, labels, numbers: font-heading) · Inter (body,
+   font-sans), loaded with next/font in app/layout.tsx.
+   For emails, canvas and other places without CSS, use BRAND.colors (lib/brand.ts).
    ─────────────────────────────────────────────────────────────────────────── */
-:root {
-  --layer-content: 0;
-  --layer-sticky: 20;
-  --layer-nav: 1000;
-  --layer-dropdown: 1010;
-  --layer-drawer: 1020;
-  --layer-modal: 1050;
-  --layer-toast: 1100;
-  --layer-tooltip: 1200;
+@theme static {
+  --color-brand-coral: var(--bs-coral);
+  /* Hover shade of coral for buttons (coral mixed 10% towards black). */
+  --color-brand-coral-hover: color-mix(in oklab, var(--bs-coral) 90%, black);
+  --color-brand-navy: var(--bs-navy);
+  --color-brand-slate: var(--bs-slate);
+  --color-brand-mist: var(--bs-mist);
+  --color-brand-white: var(--bs-white);
+  --color-page: var(--bs-night);
+  --color-panel: var(--bs-night-raised);
+  /* Raised panel: night-raised lifted slightly towards slate. */
+  --color-panel-raised: color-mix(in oklab, var(--bs-night-raised) 80%, var(--bs-slate));
+  --color-sky: var(--bs-sky);
 
-  --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Type scale (UI plan): text-display, text-h1 … text-label, text-numeral.
+     Each sets size, line height and tracking. Display, h1 and h2 shrink on small screens. */
+  --text-display: clamp(3.5rem, 2.2rem + 5.5vw, 6rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.04em;
+  --text-h1: clamp(2.5rem, 1.9rem + 2.6vw, 3.5rem);
+  --text-h1--line-height: 1.07;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: clamp(2rem, 1.7rem + 1.3vw, 2.5rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 2rem;
+  --text-h4: 1.25rem;
+  --text-h4--line-height: 1.75rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--letter-spacing: 0.08em;
+  --text-numeral: clamp(4rem, 2.5rem + 6vw, 7.5rem);
+  --text-numeral--line-height: 0.9;
+  --text-numeral--letter-spacing: -0.04em;
 
-  --navy-950: #050914;
-  --navy-900: #0A1124;
-  --navy-800: #101B36;
-  --ice-blue: #A8D8FF;
-  --hot-coral: #FF4D5A;
-  --hot-coral-hover: #E63B48;
-  --pure-white: #FFFFFF;
+  /* Radius: sharp containers, rounded controls. rounded-container (sections, cards, images,
+     tables, modals), rounded-tag, rounded-control (buttons, inputs, menus). Pills
+     (rounded-full) only for clickable chips and avatars. */
+  --radius-container: 4px;
+  --radius-tag: 6px;
+  --radius-control: 12px;
 
-  --bg-base: #050914;
-  --bg-lift: #0A1124;
-  --bg-card: rgba(10, 17, 36, 0.85);
+  /* Shadows: neutral only. Cards use a border, never a shadow. */
+  --shadow-menu: 0 2px 8px rgb(0 0 0 / 0.25);
+  --shadow-popover: 0 8px 24px rgb(0 0 0 / 0.35);
+  --shadow-modal: 0 24px 64px rgb(0 0 0 / 0.5);
 
-  --accent-1: #A8D8FF;
-  --accent-2: #FF4D5A;
-  --accent-3: #FFFFFF;
-  --accent-grad: #FF4D5A;
+  /* Containers: max-w-page (pages), max-w-reading (reading, forms), max-w-narrow (auth, modals). */
+  --container-page: 80rem;
+  --container-reading: 42rem;
+  --container-narrow: 28rem;
 
-  --text-1: #FFFFFF;
-  --text-2: rgba(255, 255, 255, 0.78);
-  --text-3: rgba(168, 216, 255, 0.65);
-
-  --section-py: clamp(72px, 9vw, 128px);
+  --font-sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: var(--font-space-grotesk), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
-@theme {
-  --font-display: "Space Grotesk", system-ui, sans-serif;
+:root {
+  /* Stacking: z-(--z-nav), z-(--z-overlay), z-(--z-modal), z-(--z-toast). */
+  --z-nav: 40;
+  --z-overlay: 50;
+  --z-modal: 60;
+  --z-toast: 70;
+
+  --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
+
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Keyboard focus: one visible outline on every focusable element (UI plan 2.2).
+   Unlayered on purpose, so utility classes such as outline-none cannot hide it. */
+:focus-visible {
+  outline: 2px solid var(--bs-sky);
+  outline-offset: 2px;
+}
+
+/* Icons (UI plan 3.4): Lucide at stroke 1.75 with square caps and miter joins.
+   Sizes 16 / 20 / 24 / 40: use <Icon> from components/ui/icon.tsx for new code. */
+svg.lucide[stroke-width="2"] {
+  stroke-width: 1.75;
+}
+svg.lucide {
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+/* Touch target of at least 44 x 44 px without changing how the element looks (UI plan 2.6). */
+.hit-44 {
+  position: relative;
+}
+.hit-44::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
 }
 
 @keyframes marquee {
@@ -160,39 +239,39 @@ html {
   overflow-y: scroll;
 }
 
-/* Custom scrollbar (Midnight Navy + Ice Blue + Hot Coral hover, high-visibility) */
+/* Custom scrollbar (panel track, sky thumb, coral on hover) */
 ::-webkit-scrollbar {
   width: 12px;
   height: 12px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0A1124;
-  border-left: 1px solid rgba(168, 216, 255, 0.16);
+  background: var(--color-panel);
+  border-left: 1px solid color-mix(in oklab, var(--color-sky) 16%, transparent);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(168, 216, 255, 0.72);
+  background: color-mix(in oklab, var(--color-sky) 72%, transparent);
   border-radius: 999px;
-  border: 2px solid #0A1124;
+  border: 2px solid var(--color-panel);
   min-height: 44px;
 }
 
 ::-webkit-scrollbar-thumb:hover,
 ::-webkit-scrollbar-thumb:active {
-  background: #FF4D5A;
+  background: var(--color-brand-coral);
 }
 
 @supports not selector(::-webkit-scrollbar) {
   html {
     scrollbar-width: auto;
-    scrollbar-color: #A8D8FF #0A1124;
+    scrollbar-color: var(--color-sky) var(--color-panel);
   }
 }
 
 body {
-  background-color: var(--bg-base);
-  color: var(--text-1);
+  background-color: var(--color-page);
+  color: var(--color-brand-white);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -205,39 +284,39 @@ body {
 
 .button.is-chamfer.is-grad,
 .is-grad {
-  background: #FF4D5A !important;
-  color: #FFFFFF !important;
+  background: var(--color-brand-coral) !important;
+  color: var(--color-brand-navy) !important;
   border: none;
-  box-shadow: 0 8px 24px rgba(255, 77, 90, 0.35);
+  box-shadow: 0 8px 24px color-mix(in oklab, var(--color-brand-coral) 35%, transparent);
   transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .button.is-chamfer.is-grad:hover,
 .is-grad:hover {
-  background: #E63B48 !important;
+  background: var(--color-brand-coral-hover) !important;
   transform: translateY(-1px);
-  box-shadow: 0 12px 28px rgba(255, 77, 90, 0.45);
+  box-shadow: 0 12px 28px color-mix(in oklab, var(--color-brand-coral) 45%, transparent);
 }
 
-.font-space-grotesk {
-  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+.font-heading {
+  font-family: var(--font-heading);
 }
 
 /* ─── Scoped Shared Utilities (inside @layer components so Tailwind utilities win) ─── */
 @layer components {
-  .section-base { background-color: var(--bg-base); }
-  .section-lift { background-color: var(--bg-lift); }
+  .section-base { background-color: var(--color-page); }
+  .section-lift { background-color: var(--color-panel); }
 
   .card {
-    background: var(--bg-card);
-    border: 1px solid rgba(168, 216, 255, 0.16);
+    background: color-mix(in oklab, var(--color-panel) 85%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-sky) 16%, transparent);
     border-radius: 1.5rem;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     transition: border-color 0.35s var(--ease-fluid), transform 0.35s var(--ease-fluid), box-shadow 0.35s var(--ease-fluid);
   }
   .card:hover {
-    border-color: rgba(168, 216, 255, 0.4);
+    border-color: color-mix(in oklab, var(--color-sky) 40%, transparent);
   }
 
   .section-badge {
@@ -246,29 +325,29 @@ body {
     gap: 6px;
     padding: 5px 14px;
     border-radius: 999px;
-    border: 1px solid rgba(168, 216, 255, 0.32);
-    background: rgba(168, 216, 255, 0.1);
+    border: 1px solid color-mix(in oklab, var(--color-sky) 32%, transparent);
+    background: color-mix(in oklab, var(--color-sky) 10%, transparent);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #A8D8FF;
+    color: var(--color-sky);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     margin-bottom: 1rem;
     transition: border-color 0.3s ease, background-color 0.3s ease;
   }
   .section-badge:hover {
-    border-color: rgba(168, 216, 255, 0.55);
-    background: rgba(168, 216, 255, 0.16);
+    border-color: color-mix(in oklab, var(--color-sky) 55%, transparent);
+    background: color-mix(in oklab, var(--color-sky) 16%, transparent);
   }
 
 .section-lift {
-  background-color: var(--bg-lift);
+  background-color: var(--color-panel);
 }
 
   .gradient-text {
-    color: #A8D8FF;
+    color: var(--color-sky);
   }
 
   .btn-primary {
@@ -279,16 +358,16 @@ body {
     border-radius: 999px;
     font-weight: 700;
     font-size: 0.9rem;
-    color: #FFFFFF;
-    background-color: #FF4D5A;
-    box-shadow: 0 8px 28px rgba(255, 77, 90, 0.35);
+    color: var(--color-brand-white);
+    background-color: var(--color-brand-coral);
+    box-shadow: 0 8px 28px color-mix(in oklab, var(--color-brand-coral) 35%, transparent);
     transition: background-color 0.25s var(--ease-fluid), transform 0.25s var(--ease-fluid), box-shadow 0.25s var(--ease-fluid);
     text-decoration: none;
     white-space: nowrap;
   }
   .btn-primary:hover {
-    background-color: #E63B48;
-    box-shadow: 0 12px 36px rgba(255, 77, 90, 0.5);
+    background-color: var(--color-brand-coral-hover);
+    box-shadow: 0 12px 36px color-mix(in oklab, var(--color-brand-coral) 50%, transparent);
     transform: translateY(-2px);
   }
   .btn-primary:active { transform: translateY(0); }
@@ -310,7 +389,7 @@ body {
   margin-top: 0 !important;
   padding-top: 0 !important;
   width: 100% !important;
-  background-color: #050914;
+  background-color: var(--color-page);
 }
 
 .section_header .background-img {
@@ -349,28 +428,53 @@ body {
 /* ============================================================
    SINGLE FLOATING STICKY NAVBAR
    ============================================================ */
+/* UI plan 6.5: one floating top bar. Translucent night with backdrop blur at every width, so the
+   page stays softly visible behind it. Mobile and tablet (below 1024px): a heavy rounded rectangle,
+   about 94% wide and 68px tall, with a round call button and a squircle menu button. Desktop: a
+   taller pill. The !important flags beat webflow.css, which styles <header> on the homepage. */
 .site-floating-nav {
   position: fixed !important;
-  top: 1rem !important;
+  top: 0.75rem !important;
   left: 50% !important;
   transform: translateX(-50%) !important;
-  width: 92% !important;
+  width: 94% !important;
   max-width: 1280px !important;
+  height: 68px !important;
   z-index: 1000 !important;
   pointer-events: auto !important;
   margin: 0 !important;
-}
-
-header.site-floating-nav {
+  padding: 0 12px 0 16px !important;
+  border-radius: 24px !important;
   display: flex !important;
   flex-direction: row !important;
   justify-content: space-between !important;
   align-items: center !important;
   grid-template-columns: none !important;
   grid-template-rows: none !important;
-  width: 92% !important;
-  max-width: 1280px !important;
   line-height: normal !important;
+  background-color: rgba(10, 17, 36, 0.55);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-popover);
+  transition: background-color 200ms ease-out, border-color 200ms ease-out;
+}
+.site-floating-nav[data-scrolled='true'] {
+  background-color: rgba(10, 17, 36, 0.72);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+@media screen and (min-width: 1024px) {
+  .site-floating-nav {
+    top: 1rem !important;
+    width: 92% !important;
+    height: 76px !important;
+    padding: 0 14px 0 22px !important;
+    border-radius: 9999px !important;
+  }
+  .site-floating-nav .mobile-drawer-btn {
+    display: none !important;
+  }
 }
 
 @media screen and (max-width: 1023px) {
@@ -382,19 +486,48 @@ header.site-floating-nav {
   }
 }
 
+/* Action buttons: a round call button, and on mobile a squircle menu button. 44px on mobile, 48px on desktop. */
+.navbar-phone-btn,
+.site-floating-nav .mobile-drawer-btn {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--color-sky);
+}
+.navbar-phone-btn {
+  border-radius: 9999px;
+}
+.site-floating-nav .mobile-drawer-btn {
+  border-radius: 14px;
+}
 @media screen and (min-width: 1024px) {
-  .site-floating-nav .mobile-drawer-btn {
-    display: none !important;
+  .navbar-phone-btn {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    min-height: 48px;
   }
 }
 
-@media screen and (max-width: 767px) {
-  .site-floating-nav {
-    top: 0.625rem !important;
+/* Header lockup (logo.tsx HeaderLogo): the name scales with the bar. */
+.brand-lockup__word {
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+}
+.brand-lockup__academy {
+  margin-top: 3px;
+  font-size: 0.625rem;
+  letter-spacing: 0.32em;
+}
+@media screen and (min-width: 1024px) {
+  .brand-lockup__word {
+    font-size: 1.3125rem;
   }
-  header.site-floating-nav {
-    width: 94% !important;
-    padding: 5px 10px 5px 14px !important;
+  .brand-lockup__academy {
+    font-size: 0.6875rem;
   }
 }
 
@@ -404,25 +537,12 @@ header.site-floating-nav {
 .logo-wordmark-responsive-img {
   height: var(--wordmark-h-mobile, 19px) !important;
 }
-.navbar-phone-btn {
-  width: 34px;
-  min-width: 34px;
-  height: 34px;
-  min-height: 34px;
-}
-
 @media screen and (min-width: 640px) {
   .logo-responsive-img {
     height: var(--logo-h-desktop, 34px) !important;
   }
   .logo-wordmark-responsive-img {
     height: var(--wordmark-h-desktop, 23px) !important;
-  }
-  .navbar-phone-btn {
-    width: 38px;
-    min-width: 38px;
-    height: 38px;
-    min-height: 38px;
   }
 }
 
@@ -444,4 +564,38 @@ header.site-floating-nav {
     align-self: flex-start !important;
     z-index: 20 !important;
   }
+}
+
+/* Printing a certificate from the popup: print only the certificate, on A4 landscape. */
+@media print {
+  body:has(.certificate-print-area) * {
+    visibility: hidden;
+  }
+  .certificate-print-area,
+  .certificate-print-area * {
+    visibility: visible;
+  }
+  .certificate-print-area {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+  }
+}
+
+/* Decorative "01" pattern from the brand kit (13-Pattern) for empty states and hero panels.
+   Low contrast; never use it behind the logo itself. */
+.brand-pattern {
+  position: relative;
+  isolation: isolate;
+}
+.brand-pattern::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: url('/brand/13-Pattern/pattern-navy-tile.svg');
+  background-size: 240px 240px;
+  opacity: 0.22;
+  pointer-events: none;
 }

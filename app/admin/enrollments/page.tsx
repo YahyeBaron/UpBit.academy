@@ -1,5 +1,6 @@
 'use client';
 
+import { Tag, type TagTone } from '@/components/ui';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   CreditCard, Search, Plus, Trash2, RefreshCw, Check, X,
@@ -17,11 +18,12 @@ interface Enrollment {
   course: { slug: string; title: string; price: number };
 }
 
-const STATUS_COLORS: Record<string, string> = {
-  COMPLETED: 'bg-[#A8D8FF]/10 text-[#A8D8FF] border-[#A8D8FF]/20',
-  PENDING: 'bg-[#A8D8FF]/10 text-[#A8D8FF] border-[#A8D8FF]/20',
-  FAILED: 'bg-[#FF4D5A]/10 text-[#FF4D5A] border-[#FF4D5A]/20',
+const STATUS_TONES: Record<string, TagTone> = {
+  COMPLETED: 'sky',
+  FAILED: 'coral',
+  REVERSED: 'coral',
 };
+const statusLabel = (s: string) => (s === 'COMPLETED' ? 'Paid' : s.charAt(0) + s.slice(1).toLowerCase());
 
 export default function AdminEnrollmentsPage() {
   const [enrollments, setEnrollments] = useState<Enrollment[]>([]);
@@ -116,8 +118,8 @@ export default function AdminEnrollmentsPage() {
 
       {/* Toast */}
       {toast && (
-        <div className={`fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-2xl border ${
-          toast.type === 'success' ? 'bg-[#0A1124] border-[#A8D8FF]/30 text-[#A8D8FF]' : 'bg-[#0A1124] border-[#FF4D5A]/30 text-[#FF4D5A]'
+        <div className={`fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-popover border ${
+          toast.type === 'success' ? 'bg-panel border-sky/30 text-sky' : 'bg-panel border-brand-coral/30 text-brand-coral'
         }`}>
           {toast.type === 'success' ? <Check size={16} /> : <X size={16} />}
           {toast.msg}
@@ -128,7 +130,7 @@ export default function AdminEnrollmentsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-white flex items-center gap-2">
-            <CreditCard size={22} className="text-[#A8D8FF]" /> Sales & Enrollments
+            <CreditCard size={22} className="text-sky" /> Sales & Enrollments
           </h1>
           <p className="text-sm text-white/60 mt-1">
             {filtered.length} enrollments · Manually grant or revoke course access
@@ -143,7 +145,7 @@ export default function AdminEnrollmentsPage() {
           </button>
           <button
             onClick={() => setShowManual(true)}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white text-xs font-bold shadow-lg shadow-[#A8D8FF]/20 transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-xs font-bold transition-all"
           >
             <Plus size={14} /> Manual Enroll
           </button>
@@ -152,7 +154,7 @@ export default function AdminEnrollmentsPage() {
 
       {/* Active Course Filter Badge */}
       {courseFilter && (
-        <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#A8D8FF]/10 border border-[#A8D8FF]/25 text-[#A8D8FF] text-xs font-semibold w-fit">
+        <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-sky/10 border border-sky/25 text-sky text-xs font-semibold w-fit">
           <span>Filtering by course: <strong className="text-white font-mono">{courseFilter}</strong></span>
           <button
             onClick={() => {
@@ -161,7 +163,7 @@ export default function AdminEnrollmentsPage() {
                 window.history.replaceState({}, '', '/admin/enrollments');
               }
             }}
-            className="text-[#A8D8FF] hover:text-white ml-1 p-0.5 rounded hover:bg-white/10 transition-colors"
+            className="text-sky hover:text-white ml-1 p-0.5 rounded hover:bg-white/10 transition-colors"
             title="Clear course filter"
           >
             <X size={13} />
@@ -178,13 +180,13 @@ export default function AdminEnrollmentsPage() {
             placeholder="Search by student name, email, or course…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-[#A8D8FF]/50 transition-all"
+            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm placeholder-white/50 focus:border-sky/50 transition-all"
           />
         </div>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm focus:outline-none focus:border-[#A8D8FF]/50 cursor-pointer"
+          className="px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm focus:border-sky/50 cursor-pointer"
         >
           <option value="">All Statuses</option>
           <option value="COMPLETED">Completed</option>
@@ -196,9 +198,9 @@ export default function AdminEnrollmentsPage() {
       {/* Manual Enroll Modal */}
       {showManual && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#050914] border border-white/10 rounded-2xl p-6 w-full max-w-md shadow-2xl">
+          <div className="bg-page border border-white/10 rounded-container p-6 w-full max-w-md shadow-modal">
             <div className="flex items-center justify-between mb-5">
-              <h3 className="text-lg font-black text-white">Manual Enrollment</h3>
+              <h3 className="text-lg font-black text-white">Manual enrollment</h3>
               <button onClick={() => setShowManual(false)} className="text-white/60 hover:text-white"><X size={20} /></button>
             </div>
             <form onSubmit={handleManualEnroll} className="space-y-4">
@@ -208,7 +210,7 @@ export default function AdminEnrollmentsPage() {
                   type="email" required
                   value={form.studentEmail}
                   onChange={(e) => setForm((f) => ({ ...f, studentEmail: e.target.value }))}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-[#A8D8FF]/50"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-sky/50"
                   placeholder="student@email.com"
                 />
               </div>
@@ -218,7 +220,7 @@ export default function AdminEnrollmentsPage() {
                   type="text" required
                   value={form.courseSlug}
                   onChange={(e) => setForm((f) => ({ ...f, courseSlug: e.target.value }))}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-[#A8D8FF]/50"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-sky/50"
                   placeholder="e.g. react-complete-guide"
                 />
               </div>
@@ -229,7 +231,7 @@ export default function AdminEnrollmentsPage() {
                     type="number" min="0" step="0.01"
                     value={form.amountPaid}
                     onChange={(e) => setForm((f) => ({ ...f, amountPaid: e.target.value }))}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-[#A8D8FF]/50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-sky/50"
                   />
                 </div>
                 <div>
@@ -237,7 +239,7 @@ export default function AdminEnrollmentsPage() {
                   <select
                     value={form.paymentStatus}
                     onChange={(e) => setForm((f) => ({ ...f, paymentStatus: e.target.value }))}
-                    className="w-full px-3 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-[#A8D8FF]/50 cursor-pointer"
+                    className="w-full px-3 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-sky/50 cursor-pointer"
                   >
                     <option value="COMPLETED">COMPLETED</option>
                     <option value="PENDING">PENDING</option>
@@ -251,13 +253,13 @@ export default function AdminEnrollmentsPage() {
                   type="text"
                   value={form.provider}
                   onChange={(e) => setForm((f) => ({ ...f, provider: e.target.value }))}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:outline-none focus:border-[#A8D8FF]/50"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-sm focus:border-sky/50"
                   placeholder="MANUAL / ZAAD / STRIPE…"
                 />
               </div>
               <div className="flex gap-3 pt-2">
                 <button type="button" onClick={() => setShowManual(false)} className="flex-1 py-2.5 rounded-xl border border-white/10 text-white/75 text-sm font-bold hover:bg-white/5 transition-all">Cancel</button>
-                <button type="submit" disabled={submitting} className="flex-1 py-2.5 rounded-xl bg-[#FF4D5A] hover:bg-[#E63B48] text-white text-sm font-bold transition-all disabled:opacity-50">
+                <button type="submit" disabled={submitting} className="flex-1 py-2.5 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-sm font-bold transition-all disabled:opacity-50">
                   {submitting ? 'Enrolling…' : 'Enroll Student'}
                 </button>
               </div>
@@ -267,7 +269,7 @@ export default function AdminEnrollmentsPage() {
       )}
 
       {/* Table */}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden">
+      <div className="rounded-container border border-white/10 bg-white/[0.02] overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center py-20 text-white/60 text-sm">
             <RefreshCw size={16} className="animate-spin mr-2" /> Loading enrollments…
@@ -303,11 +305,9 @@ export default function AdminEnrollmentsPage() {
                       <p className="text-xs text-white/50 font-mono">{enr.course.slug}</p>
                     </td>
                     <td className="px-4 py-3 text-center">
-                      <span className={`text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border ${STATUS_COLORS[enr.paymentStatus] || STATUS_COLORS.PENDING}`}>
-                        {enr.paymentStatus}
-                      </span>
+                      <Tag tone={STATUS_TONES[enr.paymentStatus] ?? 'neutral'}>{statusLabel(enr.paymentStatus)}</Tag>
                     </td>
-                    <td className="px-4 py-3 text-right font-bold text-[#A8D8FF]">${Number(enr.amountPaid || 0)}</td>
+                    <td className="px-4 py-3 text-right font-bold text-sky">${Number(enr.amountPaid || 0)}</td>
                     <td className="px-4 py-3 text-xs text-white/60 font-mono">{enr.provider || '—'}</td>
                     <td className="px-4 py-3 text-xs text-white/60">
                       {new Date(enr.enrolledAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: '2-digit' })}
@@ -316,7 +316,7 @@ export default function AdminEnrollmentsPage() {
                       <button
                         onClick={() => revokeEnrollment(enr.id)}
                         disabled={deletingId === enr.id}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FF4D5A]/10 border border-[#FF4D5A]/20 text-[#FF4D5A] text-xs font-bold hover:bg-[#FF4D5A]/20 transition-all disabled:opacity-40 ml-auto"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-coral/10 border border-brand-coral/20 text-brand-coral text-xs font-bold hover:bg-brand-coral/20 transition-all disabled:opacity-40 ml-auto"
                       >
                         <Trash2 size={12} /> {deletingId === enr.id ? '…' : 'Revoke'}
                       </button>

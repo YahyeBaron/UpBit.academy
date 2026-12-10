@@ -26,3 +26,21 @@ export function isValidCourseImageUrl(url?: string | null): boolean {
   }
   return false;
 }
+
+/**
+ * Generated thumbnails (UI plan 5.6): courses without an image of their own, or still on a
+ * stock render from /assets/ (several courses share these), get the generated template.
+ * Images uploaded for a course (UploadThing or other https URLs) are kept.
+ */
+export function usesGeneratedThumbnail(image?: string | null): boolean {
+  const trimmed = image?.trim();
+  if (!trimmed) return true;
+  return trimmed.startsWith('/assets/');
+}
+
+/** With the week numeral shown, a leading "… Week N:" in the title would repeat it. */
+export function thumbnailTitle(title: string, numeral: string | null): string {
+  if (!numeral) return title;
+  const short = title.replace(/^.*?\bweek\s*\d+\s*[:\-–]\s*/i, '').trim();
+  return short || title;
+}

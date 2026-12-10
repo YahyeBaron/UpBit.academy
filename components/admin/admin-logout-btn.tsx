@@ -25,8 +25,8 @@ export default function AdminLogoutBtn({ adminName }: { adminName?: string }) {
       )}
       <button
         onClick={handleLogout}
-        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FF4D5A]/15 border border-[#FF4D5A]/35 text-[#FF4D5A] hover:bg-[#FF4D5A] hover:text-white text-xs font-bold transition-all"
-        title="Sign Out of Admin Portal"
+        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-coral/15 border border-brand-coral/35 text-brand-coral hover:bg-brand-coral hover:text-brand-navy text-xs font-bold transition-all"
+        title="Sign out of the admin portal"
       >
         <LogOut size={13} /> Exit Studio
       </button>
