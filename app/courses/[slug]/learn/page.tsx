@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { notFound, useParams } from 'next/navigation';
 import MuxPlayer from '@mux/mux-player-react';
 import { Course, Lesson } from '@/lib/data';
-import { lessonDurationLabel } from '@/lib/course-stats';
+import { lessonDurationLabel, lessonHasVideo } from '@/lib/course-stats';
 import { UploadDropzone } from '@/lib/uploadthing';
 import CodeSandbox from '@/components/code-sandbox';
 import CertificateModal from '@/components/certificate-modal';
@@ -285,6 +285,10 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
     thumbnail?: string;
     storyboard?: string;
   } | null>(null);
+  // The lesson's playback ID comes from the playback API after the enrollment check, never from
+  // the public course data (plan 3.2, N-3). Bumped by Retry to ask again.
+  const [authorizedPlaybackId, setAuthorizedPlaybackId] = useState<string | null>(null);
+  const [playbackAttempt, setPlaybackAttempt] = useState(0);
 
   // UI state
   const [activeTab, setActiveTab] = useState<'overview' | 'notes' | 'sandbox' | 'resources' | 'discussion'>('overview');
@@ -358,7 +362,8 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
 
   // ─── Fetch Mux signed playback tokens ──────────────────
   useEffect(() => {
-    if (activeLesson.type !== 'video' || !activeLesson.muxPlaybackId) {
+    setAuthorizedPlaybackId(null);
+    if (activeLesson.type !== 'video' || !lessonHasVideo(activeLesson)) {
       setPlaybackTokens(null);
       return;
     }
@@ -374,6 +379,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
       })
       .then((data) => {
         if (isCancelled) return;
+        setAuthorizedPlaybackId(data.playbackConfig?.playbackId ?? null);
         if (data.playbackConfig?.tokens) {
           setPlaybackTokens(data.playbackConfig.tokens);
         } else if (data.playbackConfig?.token) {
@@ -382,16 +388,18 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
           setPlaybackTokens(null);
         }
       })
-      .catch((_err) => {
+      .catch((err) => {
         if (isCancelled) return;
-        // Unsigned fallback or unauthenticated preview fallback
         setPlaybackTokens(null);
+        setPlayerError(err instanceof Error ? err.message : 'Playback authorization failed');
+        setPlayerState('error');
       });
 
     return () => {
       isCancelled = true;
     };
-  }, [activeLesson.id, activeLesson.type, activeLesson.muxPlaybackId, slug]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- re-run per lesson, not per object identity
+  }, [activeLesson.id, activeLesson.type, activeLesson.hasVideo, activeLesson.muxPlaybackId, slug, playbackAttempt]);
 
   // ─── Toast helper ─────────────────────────────────────
   const showToast = useCallback((msg: string) => {
@@ -1089,7 +1097,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
             {activeLesson.type === 'video' && <VideoWatermark />}
 
             {/* Loading skeleton */}
-            {(playerState === 'idle' || playerState === 'loading') && activeLesson.type === 'video' && activeLesson.muxPlaybackId && (
+            {(playerState === 'idle' || playerState === 'loading') && activeLesson.type === 'video' && lessonHasVideo(activeLesson) && (
               <div className="absolute inset-0 bg-panel flex items-center justify-center z-10">
                 <div className="space-y-3 w-full px-8">
                   <div className="h-2 bg-white/5 rounded-full overflow-hidden">
@@ -1104,12 +1112,12 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
             )}
 
             {/* Mux Video Player */}
-            {activeLesson.type === 'video' && activeLesson.muxPlaybackId && (
+            {activeLesson.type === 'video' && authorizedPlaybackId && (
               <MuxPlayer
                 ref={muxPlayerRef}
                 key={activeLesson.id}
                 streamType="on-demand"
-                playbackId={activeLesson.muxPlaybackId}
+                playbackId={authorizedPlaybackId}
                 tokens={playbackTokens || undefined}
                 metadata={{ video_title: activeLesson.title, video_id: activeLesson.id }}
                 accentColor={BRAND.colors.sky}
@@ -1134,7 +1142,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                 <AlertCircle className="text-brand-coral" size={40} />
                 <p className="text-sm text-white/75">{playerError}</p>
                 <button
-                  onClick={() => { setPlayerState('idle'); setPlayerError(null); }}
+                  onClick={() => { setPlayerState('idle'); setPlayerError(null); setPlaybackAttempt((n) => n + 1); }}
                   className="px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-xs font-bold"
                 >
                   Retry
@@ -1143,7 +1151,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
             )}
 
             {/* Video unavailable — no Mux playback ID */}
-            {activeLesson.type === 'video' && !activeLesson.muxPlaybackId && (
+            {activeLesson.type === 'video' && !lessonHasVideo(activeLesson) && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-brand-coral hover:bg-brand-coral-hover text-center p-6">
                 <div className="w-16 h-16 rounded-container bg-sky/10 border border-sky/20 flex items-center justify-center shrink-0">
                   <Volume2 size={28} className="text-sky" />

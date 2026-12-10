@@ -1,9 +1,13 @@
 import { cache } from 'react';
 import { unstable_noStore as noStore } from 'next/cache';
 import { COURSES, INSTRUCTORS, Course, Instructor, Lesson } from './data';
+import { publicPlaybackId, withoutPaidPlayback } from './courses/public-lesson';
 import { withDbRetry } from './prisma';
 import { logger } from './logger';
 import { publicCourseWhere } from './courses/visibility';
+
+// Static catalogue as served publicly: paid lessons without playback IDs (plan 3.2, N-3).
+const PUBLIC_COURSES = COURSES.map(withoutPaidPlayback);
 
 // ───────────────────────────────────────────
 // ENVIRONMENT BEHAVIOR
@@ -34,7 +38,7 @@ export const getCourseAndInstructorAsync = cache(
         logger.error('Database is not configured in production', undefined, { slug });
         return { error: 'Database is not configured' };
       }
-      const course = COURSES.find((c) => c.slug === slug);
+      const course = PUBLIC_COURSES.find((c) => c.slug === slug);
       const instructor = course ? INSTRUCTORS.find((i) => i.id === course.instructorId) : undefined;
       return { course, instructor };
     }
@@ -62,7 +66,7 @@ export const getCourseAndInstructorAsync = cache(
         // (draft or deleted) course must not reappear through the fallback.
         if (canUseFallback && (await prisma.course.count({ where: { slug } })) === 0) {
           logger.warn('Course not found in DB, using static fallback', { slug });
-          const fallbackCourse = COURSES.find((c) => c.slug === slug);
+          const fallbackCourse = PUBLIC_COURSES.find((c) => c.slug === slug);
           const fallbackInstructor = fallbackCourse
             ? INSTRUCTORS.find((i) => i.id === fallbackCourse.instructorId)
             : undefined;
@@ -114,7 +118,7 @@ export const getCourseAndInstructorAsync = cache(
             duration: les.duration,
             type: les.type as Lesson['type'],
             preview: les.preview,
-            muxPlaybackId: les.muxPlaybackId ?? undefined,
+            muxPlaybackId: publicPlaybackId(les),
             hasVideo: !!les.muxPlaybackId,
           })),
         })),
@@ -145,7 +149,7 @@ export const getCourseAndInstructorAsync = cache(
     } catch (error) {
       if (canUseFallback) {
         logger.warn('Prisma DB query failed, using static fallback', { slug });
-        const fallbackCourse = COURSES.find((c) => c.slug === slug);
+        const fallbackCourse = PUBLIC_COURSES.find((c) => c.slug === slug);
         const fallbackInstructor = fallbackCourse
           ? INSTRUCTORS.find((i) => i.id === fallbackCourse.instructorId)
           : undefined;
@@ -172,7 +176,7 @@ export const getCoursesAsync = cache(async (): Promise<Course[]> => {
       logger.error('Database is not configured in production for getCoursesAsync');
       return [];
     }
-    return COURSES;
+    return PUBLIC_COURSES;
   }
 
   try {
@@ -195,7 +199,7 @@ export const getCoursesAsync = cache(async (): Promise<Course[]> => {
     if (!courses || courses.length === 0) {
       if (canUseFallback) {
         logger.warn('No courses in DB, using static fallback for course list');
-        return COURSES;
+        return PUBLIC_COURSES;
       }
       return [];
     }
@@ -243,7 +247,7 @@ export const getCoursesAsync = cache(async (): Promise<Course[]> => {
           duration: les.duration,
           type: les.type as Lesson['type'],
           preview: les.preview,
-          muxPlaybackId: les.muxPlaybackId ?? undefined,
+          muxPlaybackId: publicPlaybackId(les),
             hasVideo: !!les.muxPlaybackId,
         })),
       })),
@@ -251,7 +255,7 @@ export const getCoursesAsync = cache(async (): Promise<Course[]> => {
   } catch (error) {
     if (canUseFallback) {
       logger.warn('Prisma DB query failed for getCoursesAsync, using static fallback');
-      return COURSES;
+      return PUBLIC_COURSES;
     }
     logger.error('Prisma DB query failed in production for getCoursesAsync', error);
     return [];
