@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { UserButton, useUser, ClerkLoaded, ClerkLoading } from '@clerk/nextjs';
 import { motion, AnimatePresence } from 'framer-motion';
-import Logo, { HeaderLogo } from '@/components/logo';
+import { HeaderLogo } from '@/components/logo';
+import { Menu, X } from 'lucide-react';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -57,28 +58,13 @@ export default function Navbar() {
       <header
         role="banner"
         className="site-floating-nav"
-        style={{
-          backgroundColor: scrolled ? 'rgba(5, 9, 20, 0.96)' : 'rgba(10, 17, 36, 0.88)',
-          backdropFilter: 'blur(24px)',
-          WebkitBackdropFilter: 'blur(24px)',
-          border: '1px solid rgba(168, 216, 255, 0.22)',
-          borderRadius: '9999px',
-          boxShadow: scrolled
-            ? '0 16px 40px -10px rgba(5, 9, 20, 0.9), 0 0 0 1px rgba(168, 216, 255, 0.12) inset'
-            : '0 10px 32px -8px rgba(5, 9, 20, 0.7), 0 0 0 1px rgba(168, 216, 255, 0.08) inset',
-          // The logo carries its own clear space (half the icon height on every side).
-          padding: '0 14px 0 4px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          transition: 'background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease',
-        }}
+        data-scrolled={scrolled ? 'true' : 'false'}
       >
         {/* Brand Logo */}
         <Link
           href="/"
           aria-label="BitScholar Academy home"
-          className="hit-44"
+          className="hit-44 rounded-control"
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -153,7 +139,7 @@ export default function Navbar() {
         </nav>
 
         {/* Right Action Buttons & Phone Icon */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
           {/* Primary CTA: Hot Coral button or Dashboard */}
           {isLoaded && isSignedIn ? (
             <div className="hidden sm:inline-flex items-center gap-2.5">
@@ -222,26 +208,19 @@ export default function Navbar() {
             data-modal-trigger="modal-contact"
             aria-label="Call BitScholar Academy"
             title="Call us: +252 63 4718722"
-            className="navbar-phone-btn hit-44 inline-flex items-center justify-center cursor-pointer flex-shrink-0 transition-colors duration-200 hover:bg-panel-raised"
-            style={{
-              borderRadius: '50%',
-              backgroundColor: 'rgba(10, 17, 36, 0.92)',
-              color: 'var(--color-sky)',
-              border: '1px solid rgba(168, 216, 255, 0.35)',
-              boxShadow: '0 2px 10px rgba(5, 9, 20, 0.45)',
-              textDecoration: 'none',
-            }}
+            className="navbar-phone-btn inline-flex items-center justify-center cursor-pointer flex-shrink-0 transition-colors duration-150 hover:bg-white/15 no-underline"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
+              width="20"
+              height="20"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2.1"
+              strokeWidth="1.75"
               strokeLinecap="round"
               strokeLinejoin="round"
+              aria-hidden
               style={{ display: 'block' }}
             >
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -252,15 +231,11 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleDrawer}
-            className="mobile-drawer-btn hit-44 inline-flex lg:hidden items-center justify-center w-[34px] h-[34px] rounded-full text-white hover:bg-sky/15 transition-colors border-0 bg-transparent cursor-pointer shrink-0"
-            aria-label="Toggle navigation menu"
+            className="mobile-drawer-btn inline-flex lg:hidden items-center justify-center text-white hover:bg-white/15 transition-colors duration-150 cursor-pointer shrink-0 p-0"
+            aria-label={drawerVisible ? 'Close the menu' : 'Open the menu'}
             aria-expanded={drawerVisible}
           >
-            <img
-              src={drawerVisible ? '/assets/images/6adafc8ee717813214025d60_Cross.svg' : '/assets/images/6adafc8e60841bdf28c2d4f4_Icon.svg'}
-              alt=""
-              style={{ width: '21px', height: '21px', display: 'block' }}
-            />
+            {drawerVisible ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
           </button>
         </div>
       </header>
@@ -286,7 +261,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="lg:hidden top-[4.1rem] sm:top-[5rem]"
+            className="lg:hidden top-[5.5rem]"
             style={{
               position: 'fixed',
               // Centred without a transform: framer-motion's y animation owns `transform`.
@@ -308,10 +283,6 @@ export default function Navbar() {
             }}
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              {/* Full logo in the mobile drawer (the header shows only the icon below 640px) */}
-              <Link href="/" onClick={closeDrawer} aria-label="BitScholar Academy home" style={{ alignSelf: 'flex-start' }}>
-                <Logo kind="horizontal" tone="for-dark-bg" width={160} />
-              </Link>
               {navLinks.map((item) => (
                 <Link
                   key={item.label}
