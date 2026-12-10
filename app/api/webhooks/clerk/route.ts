@@ -4,6 +4,12 @@ import { WebhookEvent } from '@clerk/nextjs/server';
 import { NextResponse } from 'next/server';
 import { captureException, captureAlert } from '@/lib/telemetry';
 import { logger } from '@/lib/logger';
+import {
+  DEFAULT_AVATAR,
+  displayName,
+  joinedDateLabel,
+  syncUserFromClerkWebhook,
+} from '@/lib/auth/user-sync';
 
 const PLACEHOLDER_SECRET = 'whsec_placeholder_clerk_webhook_secret';
 const MAX_PAYLOAD_SIZE_BYTES = 65536; // 64 KB
@@ -93,39 +99,33 @@ export async function POST(req: Request) {
     if (eventType === 'user.created' || eventType === 'user.updated') {
       const { id, email_addresses, first_name, last_name, username, image_url, created_at } = evt.data;
 
-      const primaryEmail =
-        email_addresses?.find((e) => e.id === evt.data.primary_email_address_id)?.email_address ||
-        email_addresses?.[0]?.email_address;
+      const primary =
+        email_addresses?.find((e) => e.id === evt.data.primary_email_address_id) || email_addresses?.[0];
+      const primaryEmail = primary?.email_address;
 
       if (!primaryEmail) {
         logger.warn('Clerk webhook: user event has no primary email', { clerkId: id, eventType });
         return NextResponse.json({ message: 'Skipped: no primary email on user' }, { status: 200 });
       }
 
-      const fullName = `${first_name || ''} ${last_name || ''}`.trim() || username || 'Student';
-      const avatar = image_url || '/assets/w-rc.jpg';
-      const joinedDate = created_at
-        ? new Date(created_at).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
-        : new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-
-      await prisma.user.upsert({
-        where: { email: primaryEmail },
-        update: {
-          clerkId: id,
-          name: fullName,
-          avatar,
-        },
-        create: {
-          clerkId: id,
-          email: primaryEmail,
-          name: fullName,
-          avatar,
-          role: 'student',
-          joinedDate,
-        },
+      // Plan 2.2 (N-8): link by email only for a verified address onto a row with no real
+      // Clerk account; never replace another account's clerkId. Rules in lib/auth/user-sync.
+      const result = await syncUserFromClerkWebhook(prisma, {
+        clerkId: id,
+        email: primaryEmail,
+        emailVerified: primary?.verification?.status === 'verified',
+        name: displayName(first_name, last_name, username),
+        avatar: image_url || DEFAULT_AVATAR,
+        joinedDate: joinedDateLabel(created_at),
       });
 
-      logger.info('Clerk user synced', { clerkId: id, eventType, email: primaryEmail });
+      if (result.status === 'conflict') {
+        captureAlert('Clerk webhook: account not linked', result.reason, { clerkId: id, eventType });
+        // 200 so Svix does not retry: the outcome is the same on every retry.
+        return NextResponse.json({ message: `Skipped: ${result.reason}` }, { status: 200 });
+      }
+
+      logger.info('Clerk user synced', { clerkId: id, eventType, status: result.status });
 
     } else if (eventType === 'user.deleted') {
       const { id } = evt.data;
