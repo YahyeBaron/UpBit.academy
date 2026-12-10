@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { clerkAppearance } from '@/lib/clerk-appearance';
 import { Inter } from 'next/font/google';
 import localFont from 'next/font/local';
 import { ClerkProvider } from '@clerk/nextjs';
@@ -85,7 +86,7 @@ export default function RootLayout({
         <ClerkProvider
           // Our page already shows the BitScholar logo above Clerk's card, and the Clerk
           // dashboard's application name is not ours to rely on: brand the card in code.
-          appearance={{ options: { logoPlacement: 'none' } }}
+          appearance={clerkAppearance}
           localization={{
             signIn: { start: { title: `Sign in to ${BRAND.name}`, titleCombined: `Sign in to ${BRAND.name}` } },
             signUp: { start: { title: `Create your ${BRAND.name} account`, titleCombined: `Create your ${BRAND.name} account` } },

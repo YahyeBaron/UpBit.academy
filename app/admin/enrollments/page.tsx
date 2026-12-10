@@ -1,5 +1,6 @@
 'use client';
 
+import { Tag, type TagTone } from '@/components/ui';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   CreditCard, Search, Plus, Trash2, RefreshCw, Check, X,
@@ -17,11 +18,12 @@ interface Enrollment {
   course: { slug: string; title: string; price: number };
 }
 
-const STATUS_COLORS: Record<string, string> = {
-  COMPLETED: 'bg-sky/10 text-sky border-sky/20',
-  PENDING: 'bg-sky/10 text-sky border-sky/20',
-  FAILED: 'bg-brand-coral/10 text-brand-coral border-brand-coral/20',
+const STATUS_TONES: Record<string, TagTone> = {
+  COMPLETED: 'sky',
+  FAILED: 'coral',
+  REVERSED: 'coral',
 };
+const statusLabel = (s: string) => (s === 'COMPLETED' ? 'Paid' : s.charAt(0) + s.slice(1).toLowerCase());
 
 export default function AdminEnrollmentsPage() {
   const [enrollments, setEnrollments] = useState<Enrollment[]>([]);
@@ -303,9 +305,7 @@ export default function AdminEnrollmentsPage() {
                       <p className="text-xs text-white/50 font-mono">{enr.course.slug}</p>
                     </td>
                     <td className="px-4 py-3 text-center">
-                      <span className={`text-label font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border ${STATUS_COLORS[enr.paymentStatus] || STATUS_COLORS.PENDING}`}>
-                        {enr.paymentStatus}
-                      </span>
+                      <Tag tone={STATUS_TONES[enr.paymentStatus] ?? 'neutral'}>{statusLabel(enr.paymentStatus)}</Tag>
                     </td>
                     <td className="px-4 py-3 text-right font-bold text-sky">${Number(enr.amountPaid || 0)}</td>
                     <td className="px-4 py-3 text-xs text-white/60 font-mono">{enr.provider || '—'}</td>

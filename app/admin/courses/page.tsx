@@ -3,7 +3,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { getAdminCoursesAsync } from '@/lib/db-data';
 import { getCourseImageUrl } from '@/lib/course-image';
-import { PlusCircle, Edit3, Eye, BookOpen, Globe, Lock, Award, Clock, Users, GraduationCap, Rocket } from 'lucide-react';
+import { PlusCircle, Edit3, Eye, BookOpen, Award, Clock, Users, GraduationCap } from 'lucide-react';
+import { Tag } from '@/components/ui';
 
 export const dynamic = 'force-dynamic';
 
@@ -100,27 +101,17 @@ export default async function AdminCoursesCatalogPage() {
                     <td className="px-6 py-4 space-y-1">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         {isDraft && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-label font-bold uppercase border bg-sky/10 text-sky border-sky/20">
-                            <Lock size={10} /> Draft
-                          </span>
+                          <Tag>Draft</Tag>
                         )}
                         {isComingSoon && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-label font-bold uppercase border bg-sky/10 text-sky border-sky/20">
-                            <Rocket size={10} /> Coming Soon
-                          </span>
+                          <Tag tone="coral">Coming soon</Tag>
                         )}
                         {isLive && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-label font-bold uppercase border bg-sky/10 text-sky border-sky/20">
-                            <Globe size={10} /> Published
-                          </span>
+                          <Tag tone="sky">Published</Tag>
                         )}
-                        <span className="inline-block px-2 py-0.5 rounded-md bg-sky/10 border border-sky/20 text-sky font-bold text-label uppercase">
-                          {course.category}
-                        </span>
+                        <Tag>{course.category}</Tag>
                         {course.seriesName && (
-                          <span className="inline-block px-2 py-0.5 rounded-md bg-sky/15 border border-sky/30 text-sky font-bold text-label tracking-normal">
-                            {course.seriesName} • Wk {course.seriesOrder ?? 0}
-                          </span>
+                          <Tag>{course.seriesName} · Week {course.seriesOrder ?? 0}</Tag>
                         )}
                       </div>
                       {isComingSoon && course.releaseDate && (
