@@ -5,7 +5,7 @@
  * box, preview exactly what students see, then save. Students read it in the lesson's Overview tab.
  */
 import { useEffect, useRef, useState } from 'react';
-import { Eye, FileUp, Loader2, Pencil, Save, Sparkles, Trash2, X } from 'lucide-react';
+import { Eye, FileUp, ListChecks, Loader2, Pencil, Save, Trash2, X } from 'lucide-react';
 import { LessonMarkdown } from '@/components/lesson/markdown-content';
 
 const MAX_CHARS = 100_000;
@@ -190,9 +190,9 @@ export function LessonOverviewEditor({
             }}
             className="flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1 text-xs font-bold text-white/75 hover:bg-white/10"
           >
-            <Sparkles size={12} /> Insert example
+            <ListChecks size={12} /> Insert example
           </button>
-          <span className={`ml-auto font-mono text-[11px] ${tooLong ? 'text-brand-coral' : 'text-white/45'}`}>
+          <span className={`ml-auto font-mono text-xs ${tooLong ? 'text-brand-coral' : 'text-white/45'}`}>
             {markdown.length.toLocaleString()} / {MAX_CHARS.toLocaleString()}
           </span>
         </div>

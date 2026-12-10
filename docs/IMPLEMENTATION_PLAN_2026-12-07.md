@@ -263,6 +263,19 @@ Rough total: ~12–15 engineering days for PRs 1–17, plus Phase 8.
 
 ---
 
+## Feature F-1: Lesson overview in Markdown (owner request, 2026-12-10) [M]
+
+Staff (admin session, ADMIN, INSTRUCTOR) write each lesson's overview in Markdown, or upload a `.md` file; students read it in the lesson's Overview tab under the video.
+
+- **Content:** GitHub-flavoured Markdown (headings, numbered steps, tables, checklists, images, links, code), callouts (`> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`), and Mermaid diagrams and charts in ```mermaid blocks (flowcharts, sequence, timelines, pie and bar/line charts). Up to 100,000 characters.
+- **Storage:** new table `LessonOverview` (migration `20261210000000_lesson_overview`, additive). Kept apart from `Lesson` so course and curriculum queries never load paid content.
+- **Access:** `GET /api/courses/[slug]/lessons/[lessonId]/overview`, same rules as video: staff; students with a completed enrollment; anyone for a free-preview lesson of a public course. Staff editor: `/api/admin/lessons/[lessonId]/overview` (GET, PUT, DELETE).
+- **Safety:** raw HTML in Markdown is dropped, unsafe link/image URLs removed, Mermaid in strict mode, external links open in a new tab.
+- **Admin UI:** "Overview" button on each lesson in the course editor: write, upload .md, insert example, live preview, save or remove.
+- **Rollout:** the migration must be applied to live (owner "apply") before or with the merge. If the code deploys first, the Overview tab shows the default text instead of failing.
+
+**Done when:** a tutor uploads a .md with steps, a table and a diagram; an enrolled student sees it rendered; a non-enrolled visitor gets 403 for a paid lesson.
+
 ## Manual tasks checklist (🧑)
 
 - [ ] Neon backup taken before any cleanup
@@ -292,7 +305,7 @@ Rough total: ~12–15 engineering days for PRs 1–17, plus Phase 8.
 - **FU-11: Certificate ID format `BSA-CERT-0000` (brand kit v2).** The brand kit's certificate template numbers certificates `BSA-CERT-0000` (sequential). Today a `Certificate` has only a cuid `id` and a random `verificationCode` (`CERT-XXXX-XXXX-XXXX-XXXX`), and public verification links already use those. Sequential numbers need a new column, e.g. `serialNumber Int @unique @default(autoincrement())`, as a new migration that backfills existing certificates in `issuedAt` order. Then show `BSA-CERT-` + the zero-padded number on the certificate (`components/certificate-document.tsx`) and in the certificate email, and let `findPublicCertificate` (`lib/certificates/public.ts`) also accept `BSA-CERT-0000`, so old links keep working. `BRAND.certificatePrefix` is already `BSA-CERT`. The migration changes the **live** database, so it runs only after the owner says "apply" (test it on the test branch first). Until then the certificate shows the existing verification code as its "Certificate ID" (PR #11).
 - **FU-12: Unknown and unpublished course URLs return HTTP 200.** The 404 page renders but streaming has already sent 200. Search engines may index it as a soft 404. Resolve the course before streaming starts (or in `generateMetadata`) so `notFound()` sets the status.
 - **FU-14: Mux settings so lesson videos cannot be downloaded (owner).** In the Mux dashboard: signed playback policy for lesson assets (with the 3.2 signing keys), MP4 support / static renditions **off** (otherwise `stream.mux.com/<id>/high.mp4` is a download link), and a playback restriction allowing only bitscholar.academy referrers. Screen recording cannot be stopped by any website; DRM would only make it harder.
-- **FU-15: Project submissions.** Project lessons used to let students upload files, which were published to everyone as course resources. That upload is removed. If tutors want submissions, build a private submission store (visible to the student and staff only) with its own table.
+- **FU-15: Project submissions.** Project lessons used to let students upload files, which were published to everyone as course resources. That upload is removed. If tutors want submissions, build a private submission store (visible to the student and staff only) with its own table. Owner, 2026-12-10: students will send their work privately, so this is the direction.
 - **FU-13: A deleted account can be relinked.** `user.deleted` sets `clerkId: null` and `role: "deleted"`; a new Clerk account with the same verified email links onto that row (as before 2.2). Decide whether to refuse linking onto deleted rows or restore the role.
 
 ## Progress
@@ -316,6 +329,7 @@ Status as of 2026-12-07.
 | 3.2 Mux video protection (N-3), code part | ✅ Done. Merged (#21). Owner still switches Mux to signed playback and sets the signing keys in Vercel. Public course data (course page, `/api/courses[/slug]`, catalogue, homepage, tRPC) keeps playback IDs for preview lessons only (`lib/courses/public-lesson.ts`); the learn page gets a paid lesson's ID and tokens from the playback API after the enrollment check. 🧑 Still open: switch Mux assets to the signed playback policy and set `MUX_SIGNING_KEY_ID` / `MUX_SIGNING_PRIVATE_KEY`; until then an enrolled student could share a raw ID. Fail-closed signing (`lib/mux-server.ts`) and the production env check follow once the keys are set, so playback doesn't break before. | `fix/mux-playback-ids` |
 | 2.2 User sync and verified-email linking (N-7, N-8) | ✅ Done. Merged (#22). `lib/auth/user-sync.ts`: reads find by `clerkId` and create once, never overwrite name/avatar/email; email linking only for a verified Clerk email onto a row whose `clerkId` is null or `manual_`, otherwise logged and refused. Webhook uses the same rules; name follows Clerk, avatar only while it is a Clerk or default image (uploads kept), email only to a verified unused address. No migration: `nameEditedAt`/`avatarEditedAt` replaced by the avatar-host rule. | — |
 | 2.3 Plain-text notes and posts (N-15) + resource/video lockdown | 🔄 PR open. `sanitizeText` stores text as typed: no HTML escaping; NFC, line endings normalised; control, zero-width and bidi characters removed; titles and file names single-line. React escapes on render; no `dangerouslySetInnerHTML` in the app; notes and posts keep their line breaks. Live DB had 0 notes, threads and replies, so no unescape script was needed. Owner request: course resources are staff-only to upload or delete (UploadThing `courseResourceUploader` was open to any signed-in user and accepted any course); students only open and download them; the student upload boxes on the lesson page (Resources tab and project lessons) are removed. Video files are refused as resources; the player has no right-click menu. Admin editor's resource delete now sends the course (it always failed before). | — |
+| F-1 Lesson overview in Markdown | 🔄 PR open (stacked on 2.3). Needs the `LessonOverview` migration applied to live after the owner's "apply". | — |
 | FU-1 – FU-10 | Open. FU-1's live rows are cleaned up by 0.2; the test itself still needs fixing. | — |
 | FU-11 Certificate ID `BSA-CERT-0000` | Open. Needs a migration on live; waits for the owner's "apply". Certificates show the verification code meanwhile. | — |
 

@@ -15,14 +15,49 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { BRAND } from '@/lib/brand';
+
+// Mermaid can't read CSS variables, so the brand palette is passed in directly.
+const C = BRAND.colors;
+const MERMAID_THEME = {
+  darkMode: true,
+  background: C.panel,
+  fontFamily: 'inherit',
+  fontSize: '14px',
+  primaryColor: C.slate,
+  primaryTextColor: C.white,
+  primaryBorderColor: C.sky,
+  secondaryColor: C.navy,
+  tertiaryColor: C.panel,
+  lineColor: C.sky,
+  textColor: C.mist,
+  mainBkg: C.slate,
+  nodeBorder: C.sky,
+  clusterBkg: C.navy,
+  edgeLabelBackground: C.navy,
+  titleColor: C.white,
+  // Pie and chart series: alternate the brand colours.
+  pie1: C.sky,
+  pie2: C.coral,
+  pie3: C.mist,
+  pie4: C.slate,
+  pie5: '#5C8FBF',
+  pie6: '#B33A44',
+  pieStrokeColor: C.panel,
+  pieOuterStrokeColor: C.panel,
+  pieTitleTextColor: C.white,
+  pieSectionTextColor: C.navy,
+  pieLegendTextColor: C.mist,
+  xyChart: { backgroundColor: C.panel, titleColor: C.white, plotColorPalette: `${C.sky}, ${C.coral}, ${C.mist}` },
+};
 
 // ─── Callouts ([!NOTE] ...) as a tiny remark plugin ───────────────────────────
 const CALLOUTS = {
   NOTE: { label: 'Note', cls: 'border-sky/40 bg-sky/10', title: 'text-sky' },
-  TIP: { label: 'Tip', cls: 'border-emerald-400/40 bg-emerald-400/10', title: 'text-emerald-300' },
-  IMPORTANT: { label: 'Important', cls: 'border-violet-400/40 bg-violet-400/10', title: 'text-violet-300' },
-  WARNING: { label: 'Warning', cls: 'border-amber-400/40 bg-amber-400/10', title: 'text-amber-300' },
-  CAUTION: { label: 'Caution', cls: 'border-brand-coral/50 bg-brand-coral/10', title: 'text-brand-coral' },
+  TIP: { label: 'Tip', cls: 'border-brand-mist/40 bg-brand-mist/10', title: 'text-brand-mist' },
+  IMPORTANT: { label: 'Important', cls: 'border-white/40 bg-white/[0.06]', title: 'text-white' },
+  WARNING: { label: 'Warning', cls: 'border-brand-coral/40 bg-brand-coral/[0.06]', title: 'text-brand-coral' },
+  CAUTION: { label: 'Caution', cls: 'border-brand-coral/70 bg-brand-coral/15', title: 'text-brand-coral' },
 } as const;
 type CalloutKind = keyof typeof CALLOUTS;
 
@@ -60,7 +95,7 @@ function MermaidDiagram({ code }: { code: string }) {
     (async () => {
       try {
         const mermaid = (await import('mermaid')).default;
-        mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'dark', fontFamily: 'inherit' });
+        mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'base', themeVariables: MERMAID_THEME });
         const { svg } = await mermaid.render(id, code);
         // Mermaid's own output, sanitised by Mermaid in strict mode.
         if (!cancelled && ref.current) ref.current.innerHTML = svg;
@@ -87,7 +122,7 @@ function MermaidDiagram({ code }: { code: string }) {
       ref={ref}
       role="img"
       aria-label="Diagram"
-      className="my-5 flex justify-center overflow-x-auto rounded-xl border border-white/10 bg-white/[0.03] p-4 [&_svg]:h-auto [&_svg]:max-w-full"
+      className="my-5 flex justify-center overflow-x-auto rounded-xl border border-white/10 bg-panel p-4 [&_svg]:h-auto [&_svg]:max-h-[420px] [&_svg]:max-w-full"
     >
       <span className="text-xs text-white/50">Loading diagram…</span>
     </div>
@@ -175,7 +210,7 @@ const components: Components = {
     const lang = /language-([\w-]+)/.exec(className)?.[1];
     return (
       <div className="my-4 overflow-hidden rounded-xl border border-white/10 bg-black/50">
-        {lang && <div className="border-b border-white/10 px-4 py-1.5 font-mono text-[11px] uppercase text-white/45">{lang}</div>}
+        {lang && <div className="border-b border-white/10 px-4 py-1.5 font-mono text-xs uppercase text-white/45">{lang}</div>}
         <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-white/85">
           <code>{textOf(children).replace(/\n$/, '')}</code>
         </pre>
