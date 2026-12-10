@@ -18,8 +18,9 @@ function sources(dir: string, out: string[] = []): string[] {
   return out;
 }
 const ALL = [...sources('app'), ...sources('components'), ...sources('lib')];
-// The Webflow homepage export is replaced in phase 7; its own class names are left alone.
-const APP = ALL.filter((f) => f !== 'lib/home-template.ts');
+// The homepage sections keep the Webflow page's own class names and inline styles (phase 7 ports
+// them unchanged so the page looks the same); they are left out of the token checks.
+const APP = ALL.filter((f) => !f.startsWith('components/home/sections/'));
 
 describe('Colour tokens', () => {
   test('no "ice" colour utilities or variables are left (the kit calls it sky)', () => {

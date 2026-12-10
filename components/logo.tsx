@@ -134,23 +134,42 @@ const Logo = ({
 };
 
 /**
- * Header logo: the full horizontal logo from 640px up, the icon (32px) below 640px.
+ * Header lockup (UI plan 6.5.3, approved by the brand owner on 2026-12-10). The kit's horizontal
+ * logo draws "ACADEMY" at about 9% of its height, so in a 40–48px header it is under 4px tall and
+ * reads as dim. Here the kit icon stays as it is, and the name is set in the kit's logo typeface
+ * (Space Grotesk: "Bit" bold, "Scholar" regular) with "ACADEMY" in sky at a legible size.
+ * The name is real text, so the link's accessible name comes from it. Shown at every width.
  */
 export function HeaderLogo({
   tone = 'for-dark-bg',
-  height = 44,
-  iconSize = 32,
+  iconSize = 36,
   className = '',
 }: {
   tone?: LogoTone;
-  height?: number;
   iconSize?: number;
   className?: string;
 }) {
+  const icon = LOGO_SPECS.icon.file(tone);
   return (
-    <span className={`inline-flex items-center ${className}`}>
-      <Logo kind="horizontal" tone={tone} height={height} priority className="hidden sm:inline-flex" />
-      <Logo kind="icon" tone={tone} height={iconSize} priority className="sm:hidden" />
+    <span className={`brand-lockup inline-flex items-center gap-2.5 select-none ${className}`}>
+      <Image
+        src={icon}
+        alt=""
+        width={iconSize}
+        height={iconSize}
+        unoptimized
+        priority
+        draggable={false}
+        className="brand-lockup__icon shrink-0"
+        style={{ width: iconSize, height: iconSize }}
+      />
+      <span className="brand-lockup__name flex flex-col justify-center font-heading leading-none">
+        <span className="brand-lockup__word text-white">
+          <span className="font-bold">Bit</span>
+          <span className="font-normal">Scholar</span>
+        </span>
+        <span className="brand-lockup__academy font-semibold uppercase text-sky">Academy</span>
+      </span>
     </span>
   );
 }

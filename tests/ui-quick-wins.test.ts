@@ -1,35 +1,30 @@
 /**
- * Guards for UI plan phase 2 (quick wins): homepage scripts run once, keyboard focus stays
+ * Guards for UI plan phase 2 (quick wins): homepage behaviours start once, keyboard focus stays
  * visible, the homepage has one h1, and error messages say what failed instead of
  * "Something went wrong".
  */
 import { test, describe } from 'node:test';
 import assert from 'node:assert';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { HOME_SCRIPTS_RAN_ATTR, HOME_SCRIPTS_RAN_MARKER } from '../lib/home-scripts-marker.ts';
 
 const read = (p: string) => readFileSync(path.join(process.cwd(), p), 'utf8');
 
-describe('Homepage inline scripts run once', () => {
-  test('the marker script sets the attribute the client component checks', () => {
-    assert.match(HOME_SCRIPTS_RAN_MARKER, /^<script data-home-marker>/);
-    assert.ok(HOME_SCRIPTS_RAN_MARKER.includes(`setAttribute('${HOME_SCRIPTS_RAN_ATTR}','1')`));
+// Phase 7 replaced the injected HTML string and its script runner with React components.
+describe('Homepage behaviours start once and clean up', () => {
+  test('the homepage renders React sections, not an HTML string', () => {
+    const page = read('app/(marketing)/page.tsx');
+    assert.doesNotMatch(page, /dangerouslySetInnerHTML|home-template|home-html/);
+    for (const f of readdirSync('components/home/sections')) {
+      assert.doesNotMatch(read(`components/home/sections/${f}`), /dangerouslySetInnerHTML|<script/, f);
+    }
   });
 
-  test('the homepage HTML starts with the marker', () => {
-    assert.match(read('lib/home-html.ts'), /HOME_SCRIPTS_RAN_MARKER \+\s*HOME_PAGE_TEMPLATE/);
-  });
-
-  test('the client skips scripts the browser already ran, and never cancels a run halfway', () => {
-    const src = read('components/home-page-client.tsx');
-    assert.ok(src.includes('script[${HOME_SCRIPTS_RAN_ATTR}="1"]'));
-    assert.ok(src.includes('scriptsRanFor.current === html'));
-    // Cancelling or removing scripts in cleanup drops queued DOMContentLoaded callbacks
-    // (React Strict Mode runs cleanup between two mounts in development).
-    assert.doesNotMatch(src, /cancelled|injectedScripts/);
-    // The client component must not import the template module (it would ship it to the browser).
-    assert.doesNotMatch(src, /from '@\/lib\/home-html'/);
+  test('behaviours start in one effect and are disposed on unmount', () => {
+    const shell = read('components/home/home-shell.tsx');
+    assert.match(shell, /useEffect\(\(\) => \{/);
+    assert.match(shell, /d\.dispose\(\)/);
+    assert.match(shell, /\}, \[\]\);/);
   });
 });
 
@@ -44,8 +39,10 @@ describe('Keyboard focus and headings', () => {
     assert.match(read('app/globals.css'), /:focus-visible \{\s*outline: 2px solid var\(--bs-sky\)/);
   });
 
-  test('the homepage template has exactly one h1', () => {
-    const h1s = read('lib/home-template.ts').match(/<h1[\s>]/g) || [];
+  test('the homepage has exactly one h1', () => {
+    const h1s = readdirSync('components/home/sections').flatMap(
+      (f) => read(`components/home/sections/${f}`).match(/<h1[\s>]/g) || [],
+    );
     assert.strictEqual(h1s.length, 1);
   });
 });
