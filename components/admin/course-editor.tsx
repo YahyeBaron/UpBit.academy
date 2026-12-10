@@ -63,6 +63,8 @@ interface QuizData {
 }
 
 import CourseFormFields, { CourseFormData } from '@/components/admin/course-form-fields';
+import { LessonOverviewEditor } from '@/components/admin/lesson-overview-editor';
+import { BookOpenText } from 'lucide-react';
 
 export default function CourseEditor({ course: initialCourse }: CourseEditorProps) {
   const router = useRouter();
@@ -101,6 +103,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
 
   // Resources Tab State
   const [selectedLessonForResource, setSelectedLessonForResource] = useState<string>('');
+  const [overviewLesson, setOverviewLesson] = useState<{ id: string; title: string } | null>(null);
   const [resources, setResources] = useState<ResourceItem[]>([]);
   const [loadingResources, setLoadingResources] = useState(false);
 
@@ -146,7 +149,10 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
 
   const deleteResource = async (id: string) => {
     try {
-      await fetch(`/api/resources?id=${id}`, { method: 'DELETE' });
+      const res = await fetch(`/api/resources?id=${encodeURIComponent(id)}&courseId=${encodeURIComponent(formData.slug)}`, {
+        method: 'DELETE',
+      });
+      if (!res.ok) throw new Error('delete failed');
       setResources((prev) => prev.filter((r) => r.id !== id));
       showToast('Resource removed');
     } catch {
@@ -369,6 +375,14 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
 
   return (
     <div className="space-y-6 font-sans pb-16">
+      {overviewLesson && (
+        <LessonOverviewEditor
+          lessonId={overviewLesson.id}
+          lessonTitle={overviewLesson.title}
+          onClose={() => setOverviewLesson(null)}
+        />
+      )}
+
       {/* Toast Notification */}
       {toast && (
         <div className="fixed top-4 right-4 z-[100] flex items-center gap-2 px-4 py-3 rounded-xl bg-sky/20 border border-sky/30 text-sky text-xs font-bold backdrop-blur-md animate-in fade-in">
@@ -565,6 +579,15 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                             }`}
                           >
                             {lesson.preview ? 'Free Preview' : 'Locked'}
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => setOverviewLesson({ id: lesson.id, title: lesson.title })}
+                            className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-label tracking-normal font-bold border bg-white/5 text-white/75 border-white/10 hover:bg-white/10 transition-colors"
+                            title="Lesson overview students read under the video (Markdown, diagrams, steps)"
+                          >
+                            <BookOpenText size={12} /> Overview
                           </button>
 
                           <button
