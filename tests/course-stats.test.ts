@@ -5,7 +5,7 @@
  */
 import { test, describe } from 'node:test';
 import assert from 'node:assert';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import {
   parseDurationSeconds,
@@ -97,7 +97,7 @@ describe('public pages render no invented numbers', () => {
     'app/instructors/[id]/page.tsx',
     'app/checkout/page.tsx',
     'app/dashboard/page.tsx',
-    'lib/home-html.ts',
+    'components/home/home-course-cards.tsx',
   ];
   for (const file of files) {
     test(file, () => {
@@ -108,7 +108,9 @@ describe('public pages render no invented numbers', () => {
     });
   }
   test('the homepage has no "Applications closing soon" banner', () => {
-    const src = readFileSync(path.join(root, 'lib/home-template.ts'), 'utf8');
-    assert.ok(!src.includes('Applications closing soon'));
+    const dir = path.join(root, 'components/home/sections');
+    for (const f of readdirSync(dir)) {
+      assert.ok(!readFileSync(path.join(dir, f), 'utf8').includes('Applications closing soon'), f);
+    }
   });
 });
