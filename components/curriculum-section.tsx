@@ -145,7 +145,7 @@ export default function CurriculumSection({
           </motion.div>
 
           {/* 2. Right-Hand Column with Preserved White Cards & Ice Blue Borders */}
-          <div className="lg:col-span-7 flex flex-col gap-10 lg:gap-16 pb-8">
+          <div className="lg:col-span-7 flex flex-col gap-6 lg:gap-10 pb-8">
             {SEMESTERS.map((phase, idx) => (
               <motion.div
                 key={phase.title}
@@ -161,11 +161,11 @@ export default function CurriculumSection({
                   ease: [0.21, 0.47, 0.32, 0.98],
                   delay: idx * 0.06,
                 }}
-                className="rounded-container bg-white border-2 border-sky p-6 sm:p-8 lg:p-10 shadow-[0_12px_36px_rgba(5,9,20,0.06)] flex flex-col justify-between gap-6 transition-shadow"
+                className="rounded-container bg-white border-2 border-sky p-5 sm:p-6 lg:p-7 shadow-[0_12px_36px_rgba(5,9,20,0.06)] flex flex-col justify-between gap-4 transition-shadow"
               >
-                <div className="space-y-5">
+                <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <SemesterTag className="font-heading text-xl sm:text-2xl font-bold text-page">
+                    <SemesterTag className="font-heading text-xl! sm:text-2xl! leading-tight! m-0! font-bold text-page">
                       {phase.title}
                     </SemesterTag>
                     <span className="px-3.5 py-1 rounded-full bg-sky text-page font-heading text-xs font-bold shrink-0">
@@ -173,18 +173,18 @@ export default function CurriculumSection({
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                    <div className="font-heading text-sm sm:text-base font-bold text-brand-navy">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-0.5">
+                    <div className="font-heading text-sm font-bold text-brand-navy">
                       Technical Track
                     </div>
-                    <div className="font-heading text-sm sm:text-base font-bold text-page">
+                    <div className="font-heading text-sm font-bold text-page">
                       Product &amp; Delivery Track
                     </div>
                   </div>
 
                   <div className="h-px w-full bg-sky/60" />
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     {phase.items.map((item, itemIdx) => (
                       <Fragment key={itemIdx}>
                         <div className="flex items-start gap-3">
@@ -204,7 +204,7 @@ export default function CurriculumSection({
                               />
                             </svg>
                           </div>
-                          <p className="text-sm text-page/85 leading-snug m-0">
+                          <p className="text-sm! text-page/85 leading-snug! m-0">
                             {item.technical}
                           </p>
                         </div>
@@ -226,7 +226,7 @@ export default function CurriculumSection({
                               />
                             </svg>
                           </div>
-                          <p className="text-sm text-page/85 leading-snug m-0">
+                          <p className="text-sm! text-page/85 leading-snug! m-0">
                             {item.delivery}
                           </p>
                         </div>
@@ -235,11 +235,11 @@ export default function CurriculumSection({
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-sky/40 space-y-1.5">
+                <div className="pt-3 border-t border-sky/40 space-y-1">
                   <div className="font-heading text-xs font-bold uppercase tracking-wider text-brand-navy">
                     You Produce
                   </div>
-                  <p className="text-sm font-medium text-page leading-relaxed m-0">
+                  <p className="text-sm! font-medium text-page leading-relaxed! m-0">
                     {phase.output}
                   </p>
                 </div>
