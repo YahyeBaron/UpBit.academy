@@ -1,23 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { searchCourses } from '@/lib/search/indexer';
+import { parseSearchQuery } from '@/lib/search/params';
 
 export async function GET(request: NextRequest) {
-  try {
-    const { searchParams } = new URL(request.url);
-    const q = searchParams.get('q') || '';
-    const level = searchParams.get('level') || undefined;
-    const maxPriceParam = searchParams.get('maxPrice');
-    const maxPrice = maxPriceParam ? Number(maxPriceParam) : undefined;
-    const limit = Number(searchParams.get('limit') || '12');
-    const offset = Number(searchParams.get('offset') || '0');
+  // Plan 3.3 (N-4): level from the enum, limit clamped to 1-50, offset to >= 0;
+  // non-numeric numbers and unknown levels are a 400, not a 500 or a filter injection.
+  const parsed = parseSearchQuery(new URL(request.url).searchParams);
+  if (!parsed.ok) {
+    return NextResponse.json({ error: parsed.error }, { status: 400 });
+  }
 
-    const result = await searchCourses({
-      query: q,
-      level,
-      maxPrice,
-      limit,
-      offset,
-    });
+  try {
+    const { q, level, maxPrice, limit, offset } = parsed.params;
+    const result = await searchCourses({ query: q, level, maxPrice, limit, offset });
 
     return NextResponse.json(result, {
       headers: {

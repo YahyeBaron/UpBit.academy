@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { COURSE_LEVELS } from '@/lib/courses/visibility';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Strict Coercion Helpers
@@ -56,7 +57,7 @@ export const CourseCreateSchema = z.object({
   price: strictNonNegativeNumberSchema.default(0),
   originalPrice: strictNonNegativeNumberSchema.optional(),
   category: z.string().trim().max(100).default('frontend'),
-  level: z.enum(['Beginner', 'Intermediate', 'Advanced', 'All Levels']).default('Beginner'),
+  level: z.enum(COURSE_LEVELS).default('Beginner'),
   instructorId: z.string().trim().default('yahye'),
   tags: z.preprocess((val) => {
     if (Array.isArray(val)) return val.map((t) => String(t).trim()).filter(Boolean);
@@ -85,7 +86,7 @@ export const CourseUpdateSchema = z.object({
   price: strictNonNegativeNumberSchema.optional(),
   originalPrice: strictNonNegativeNumberSchema.optional(),
   category: z.string().trim().max(100).optional(),
-  level: z.enum(['Beginner', 'Intermediate', 'Advanced', 'All Levels']).optional(),
+  level: z.enum(COURSE_LEVELS).optional(),
   instructorId: z.string().trim().optional(),
   tags: z.preprocess((val) => {
     if (Array.isArray(val)) return val.map((t) => String(t).trim()).filter(Boolean);

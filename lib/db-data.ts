@@ -3,6 +3,7 @@ import { unstable_noStore as noStore } from 'next/cache';
 import { COURSES, INSTRUCTORS, Course, Instructor, Lesson } from './data';
 import { withDbRetry } from './prisma';
 import { logger } from './logger';
+import { publicCourseWhere } from './courses/visibility';
 
 // ───────────────────────────────────────────
 // ENVIRONMENT BEHAVIOR
@@ -18,8 +19,13 @@ const canUseFallback = !isProduction || allowStaticFallback;
 // PRISMA ORM DATABASE QUERIES (SERVER ONLY, REACT CACHED)
 // ───────────────────────────────────────────
 
+/**
+ * A public course (plan 3.3, N-4: published and not deleted). `includeUnpublished` also returns
+ * drafts; only lib/courses/access.ts passes it, after checking the viewer. Deleted courses are
+ * never returned here.
+ */
 export const getCourseAndInstructorAsync = cache(
-  async (slug: string): Promise<{ course?: Course; instructor?: Instructor; error?: string }> => {
+  async (slug: string, includeUnpublished: boolean = false): Promise<{ course?: Course; instructor?: Instructor; error?: string }> => {
     noStore();
 
     // No DATABASE_URL: only return static data if fallback is allowed
@@ -37,7 +43,7 @@ export const getCourseAndInstructorAsync = cache(
       const { prisma } = await import('@/lib/prisma');
       const course = await withDbRetry(() =>
         prisma.course.findUnique({
-          where: { slug, isDeleted: false },
+          where: includeUnpublished ? { slug, isDeleted: false } : { slug, ...publicCourseWhere },
           include: {
             instructor: true,
             curriculum: {
@@ -52,7 +58,9 @@ export const getCourseAndInstructorAsync = cache(
 
       // Course not in DB: no fallback in production
       if (!course) {
-        if (canUseFallback) {
+        // Static demo data only for slugs the database does not have at all: a hidden
+        // (draft or deleted) course must not reappear through the fallback.
+        if (canUseFallback && (await prisma.course.count({ where: { slug } })) === 0) {
           logger.warn('Course not found in DB, using static fallback', { slug });
           const fallbackCourse = COURSES.find((c) => c.slug === slug);
           const fallbackInstructor = fallbackCourse
@@ -171,7 +179,7 @@ export const getCoursesAsync = cache(async (): Promise<Course[]> => {
     const { prisma } = await import('@/lib/prisma');
     const courses = await withDbRetry(() =>
       prisma.course.findMany({
-        where: { isDeleted: false, isPublished: true },
+        where: publicCourseWhere,
         include: {
           instructor: true,
           curriculum: {
@@ -314,7 +322,7 @@ export const getInstructorsAsync = cache(async (): Promise<Instructor[]> => {
         orderBy: { name: 'asc' },
         include: {
           _count: {
-            select: { courseList: { where: { isDeleted: false, isPublished: true } } },
+            select: { courseList: { where: publicCourseWhere } },
           },
         },
       })

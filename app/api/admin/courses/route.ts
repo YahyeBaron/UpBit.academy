@@ -1,10 +1,11 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { getAdminCoursesAsync } from '@/lib/db-data';
 import { requireStaffOrAdmin, handleApiError } from '@/lib/auth-policy';
 import { CourseCreateSchema } from '@/lib/validation-schemas';
 import { getCourseImageUrl } from '@/lib/course-image';
 import { prisma } from '@/lib/prisma';
+import { syncCourseInSearchIndex } from '@/lib/search/indexer';
 import { fillVideoDurations } from '@/lib/courses/lesson-durations';
 
 export async function GET() {
@@ -136,6 +137,8 @@ export async function POST(req: Request) {
       revalidatePath('/courses');
       revalidatePath('/admin/courses');
       revalidatePath('/admin');
+      // Plan 3.3 (N-4): index the course only while it is public (after the response is sent).
+      after(() => syncCourseInSearchIndex(newCourse.slug));
 
       const courseDTO = {
         ...newCourse,

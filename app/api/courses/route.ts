@@ -6,8 +6,9 @@ export async function GET() {
     const courses = await getCoursesAsync();
     return NextResponse.json({ courses });
   } catch (error) {
+    console.error('Error in /api/courses:', error);
     return NextResponse.json(
-      { error: 'Failed to fetch courses from database', details: String(error) },
+      { error: 'Failed to fetch courses' },
       { status: 500 }
     );
   }

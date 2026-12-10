@@ -4,6 +4,7 @@ import { calculatePromoDiscount } from '@/lib/payments/domain';
 import { COURSES } from '@/lib/data';
 import { requireAuthUser, AuthError } from '@/lib/auth-policy';
 import { checkPromoRateLimit } from '@/lib/rate-limit';
+import { publicCourseWhere } from '@/lib/courses/visibility';
 
 export async function POST(req: NextRequest) {
   try {
@@ -27,7 +28,7 @@ export async function POST(req: NextRequest) {
     // Determine course base price
     let basePrice = 0;
     if (courseSlug && process.env.DATABASE_URL) {
-      const course = await prisma.course.findUnique({ where: { slug: courseSlug } });
+      const course = await prisma.course.findUnique({ where: { slug: courseSlug, ...publicCourseWhere } });
       if (course) {
         basePrice = Number(course.price);
       }
