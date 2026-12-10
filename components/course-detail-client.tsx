@@ -1,27 +1,21 @@
 'use client';
 
-import { getCourseImageUrl } from '@/lib/course-image';
+import { CourseThumbnail } from '@/components/course-thumbnail';
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { BRAND } from '@/lib/brand';
 import VideoWatermark from '@/components/video-watermark';
-import {
-  Award,
-  Clock,
-  BookOpen,
+import {
   CheckCircle,
   PlayCircle,
   Lock,
-  ShieldCheck,
-  Globe,
+  ShieldCheck,
   ArrowRight,
   ChevronDown,
-  X,
-  Compass,
-  Milestone,
+  X,
 } from 'lucide-react';
-import { Button, ButtonLink, Field, Input, Marker, Panel, Tag } from '@/components/ui';
+import { Block, Button, ButtonLink, Field, Input, Label, Marker, Tag } from '@/components/ui';
 import MuxPlayer from '@mux/mux-player-react';
 import { getCourse, getInstructor, Course, Instructor } from '@/lib/data';
 import { categoryLabel } from '@/lib/course-categories';
@@ -190,84 +184,61 @@ export default function CourseDetailClientPage({
       )}
 
       {/* Hero Header */}
-      <section className="relative pt-32 sm:pt-36 pb-16 sm:pb-20 overflow-hidden bg-page border-b border-sky/15">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'radial-gradient(ellipse at top left, rgba(168, 216, 255, 0.14), transparent 60%)',
-          }}
-        />
+      <section className="relative pt-32 sm:pt-36 pb-16 sm:pb-20 bg-page border-b border-white/10">
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
             {/* Left 2 Cols */}
             <div className="lg:col-span-2 space-y-6">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-white/65">
+              <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-small text-white/60">
                 <Link href="/courses" className="hit-44 hover:text-white transition-colors">Courses</Link>
                 <span>/</span>
                 <span>{categoryLabel(course.category)}</span>
                 <span>/</span>
-                <span className="text-sky truncate max-w-[200px]">{course.title}</span>
-              </div>
+                <span className="text-white/80 truncate max-w-[200px]" aria-current="page">{course.title}</span>
+              </nav>
 
               {course.seriesName && (
                 <p className="flex flex-wrap items-center gap-2 text-small">
-                  <Tag tone="sky">
-                    <Compass size={14} aria-hidden />
-                    Part of {course.seriesName} · Week {course.seriesOrder ?? 0}
-                  </Tag>
-                  <Link href="/roadmap" className="hit-44 text-white/70 hover:text-white underline">
-                    View the roadmap
-                  </Link>
+                  <Label as="span">
+                    {course.seriesName}
+                    {typeof course.seriesOrder === 'number' && <> · Week {course.seriesOrder}</>}
+                  </Label>
                 </p>
               )}
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-white tracking-tight leading-tight">
+              <h1 className="font-heading text-h1 font-bold text-white">
                 {course.title}
               </h1>
 
-              <p className="text-base sm:text-lg text-white/80 leading-relaxed">
+              <p className="text-body text-white/80 max-w-reading">
                 {course.longDescription}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 text-sm text-white/80 pt-2">
-                {duration && (
-                  <div className="flex items-center gap-1.5 text-white/70">
-                    <Clock size={16} className="text-sky" />
-                    <span>{duration.label} total</span>
-                  </div>
-                )}
-
-                {course.hasCertificate && (
-                  <Tag tone="sky">
-                    <Award size={14} aria-hidden />
-                    Certificate of completion
-                  </Tag>
-                )}
-
-                {lessonCount > 0 && (
-                  <div className="flex items-center gap-1.5 text-white/70">
-                    <BookOpen size={16} className="text-sky" />
-                    <span>{lessonCount} {lessonCount === 1 ? 'lesson' : 'lessons'}</span>
-                  </div>
-                )}
-
-                {updatedLabel && (
-                  <div className="flex items-center gap-1.5 text-white/70">
-                    <Globe size={16} className="text-sky" />
-                    <span>Updated {updatedLabel}</span>
-                  </div>
-                )}
-              </div>
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-small text-white/70 tabular-nums">
+                {[
+                  lessonCount > 0 ? `${lessonCount} ${lessonCount === 1 ? 'lesson' : 'lessons'}` : null,
+                  duration ? `${duration.label} of video` : null,
+                  course.hasCertificate ? 'Certificate of completion' : null,
+                  updatedLabel ? `Updated ${updatedLabel}` : null,
+                ]
+                  .filter(Boolean)
+                  .map((item, i) => (
+                    <span key={i} className="flex items-center gap-2">
+                      {i > 0 && <span aria-hidden className="text-white/30">·</span>}
+                      {item}
+                    </span>
+                  ))}
+              </p>
 
               {instructor && (
-                <div className="flex items-center gap-4 pt-4 border-t border-sky/15">
-                  <div className="relative w-12 h-12 rounded-full overflow-hidden border border-sky/40">
+                <div className="flex items-center gap-4 pt-4 border-t border-white/10">
+                  <div className="relative w-12 h-12 rounded-full overflow-hidden">
                     <Image src={instructor.avatar} alt={instructor.name} fill className="object-cover" />
                   </div>
                   <div>
-                    <p className="text-xs text-white/60">Created by</p>
-                    <Link href={`/instructors/${instructor.id}`} className="font-bold text-white hover:text-sky transition-colors">
+                    <p className="text-small text-white/60">Instructor</p>
+                    <Link href={`/instructors/${instructor.id}`} className="font-bold text-white hover:underline">
                       {instructor.name}
                     </Link>
                   </div>
@@ -277,7 +248,7 @@ export default function CourseDetailClientPage({
 
             {/* Right Sticky Sidebar */}
             <div className="lg:col-span-1 lg:sticky lg:top-28">
-              <Panel className="space-y-6">
+              <Block className="space-y-6">
                 <button
                   type="button"
                   aria-label={`Watch a preview of ${course.title}`}
@@ -291,19 +262,10 @@ export default function CourseDetailClientPage({
                   }}
                   className="relative block aspect-video w-full rounded-container overflow-hidden bg-page group cursor-pointer border border-white/10 p-0"
                 >
-                  <Image
-                    src={getCourseImageUrl(course.image)}
-                    alt={course.title}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <span className="absolute inset-0 bg-page/45 flex flex-col items-center justify-center gap-2 group-hover:bg-page/60 transition-colors">
-                    <span className="w-14 h-14 rounded-full bg-brand-coral flex items-center justify-center text-brand-navy transition-colors group-hover:bg-brand-coral-hover">
-                      <PlayCircle size={32} className="ml-0.5" aria-hidden />
-                    </span>
-                    <span className="text-label font-bold text-white bg-page/80 px-3 py-1 rounded-tag">
-                      Watch preview
-                    </span>
+                  <CourseThumbnail course={course} showSeries={false} sizes="(min-width: 1024px) 400px, 100vw" />
+                  <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-control bg-page/85 px-3 py-1.5 text-small font-semibold text-white transition-colors group-hover:bg-brand-coral group-hover:text-brand-navy">
+                    <PlayCircle size={16} aria-hidden />
+                    Watch preview
                   </span>
                 </button>
 
@@ -412,26 +374,7 @@ export default function CourseDetailClientPage({
                     30-day money-back guarantee
                   </p>
                 )}
-              </Panel>
-
-              {course.seriesName && (
-                <Panel compact className="mt-4 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-small font-bold text-white flex items-center gap-2">
-                      <Milestone size={16} className="text-sky" aria-hidden />
-                      Learning track
-                    </span>
-                    <Tag tone="sky">Week {course.seriesOrder ?? 1}</Tag>
-                  </div>
-                  <p className="text-small text-white/70">
-                    Part of the <strong>{course.seriesName}</strong> series, from the foundations to production systems.
-                  </p>
-                  <Link href="/roadmap" className="hit-44 inline-flex items-center gap-1 text-small text-sky hover:text-white font-bold transition-colors">
-                    View the 12-month roadmap
-                    <ArrowRight size={16} aria-hidden />
-                  </Link>
-                </Panel>
-              )}
+              </Block>
             </div>
           </div>
         </div>
@@ -440,8 +383,8 @@ export default function CourseDetailClientPage({
       {/* Main Body */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         {/* What You'll Learn */}
-        <Panel className="sm:p-8 space-y-6">
-          <h2 className="font-heading text-h3 font-bold text-white">What you&apos;ll learn</h2>
+        <section className="space-y-6">
+          <h2 className="font-heading text-h2 font-bold text-white">What you&apos;ll learn</h2>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
             {course.whatYouLearn.map((item, idx) => (
               <li key={idx} className="flex items-start gap-3">
@@ -450,36 +393,34 @@ export default function CourseDetailClientPage({
               </li>
             ))}
           </ul>
-        </Panel>
+        </section>
 
         {(course.hasCertificate || course.completionCriteria) && (
-          <Panel className="sm:p-8 space-y-4">
-            <div className="flex items-center gap-3">
-              <Award size={24} className="text-sky shrink-0" aria-hidden />
-              <div>
-                <h3 className="font-heading text-h4 font-bold text-white">Certificate requirements</h3>
-                <p className="text-small text-white/60">
-                  {course.hasCertificate
-                    ? 'Upon satisfying completion requirements, you receive a cryptographically verified digital certificate.'
-                    : 'Course completion requirements and milestones.'}
-                </p>
-              </div>
+          <section className="space-y-4 border-t border-white/10 pt-12">
+            <div>
+              <h2 className="font-heading text-h3 font-bold text-white">
+                {course.hasCertificate ? 'Certificate' : 'Completing the course'}
+              </h2>
+              <p className="mt-1 text-small text-white/60 max-w-reading">
+                {course.hasCertificate
+                  ? 'Finish the course to get a certificate with its own verification code and public page.'
+                  : 'What counts as finishing this course.'}
+              </p>
             </div>
 
             {course.completionCriteria && (
-              <div className="border-l-2 border-brand-coral pl-4 text-small text-white/80">
-                <span className="font-bold text-white block mb-1">To earn the certificate:</span>
+              <div className="border-l-2 border-brand-coral pl-4 text-small text-white/80 max-w-reading">
                 {course.completionCriteria}
               </div>
             )}
-          </Panel>
+          </section>
         )}
 
         {/* Course Curriculum Accordion */}
-        <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        <section className="space-y-6 border-t border-white/10 pt-12">
+          <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <h2 className="font-heading text-h3 font-bold text-white">Course curriculum</h2>
+              <h2 className="font-heading text-h2 font-bold text-white">Curriculum</h2>
               <p className="text-small text-white/60 mt-1">Lessons marked &ldquo;Free preview&rdquo; play without enrolling.</p>
             </div>
             <span className="text-small text-white/60 tabular-nums">
@@ -487,68 +428,74 @@ export default function CourseDetailClientPage({
             </span>
           </div>
 
-          <div className="space-y-4">
+          <ol className="border-t border-white/10">
             {course.curriculum.map((section, sIdx) => {
               const isOpen = openSections.includes(sIdx);
 
               return (
-                <div key={sIdx} className="rounded-container border border-white/10 bg-panel overflow-hidden">
+                <li key={sIdx} className="border-b border-white/10">
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => toggleSection(sIdx)}
-                    className="w-full p-5 bg-panel hover:bg-panel-raised flex items-center justify-between gap-4 transition-colors text-left"
+                    className="w-full py-5 px-2 hover:bg-white/5 flex items-center justify-between gap-4 transition-colors text-left cursor-pointer"
                   >
-                    <span className="flex items-center gap-3 min-w-0">
-                      <ChevronDown size={18} className={`text-sky shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-                      <span className="font-bold text-white text-base">{section.title}</span>
+                    <span className="flex items-center gap-4 min-w-0">
+                      <span className="w-10 shrink-0 font-heading text-h3 font-bold tabular-nums text-white/50" aria-hidden>
+                        {String(sIdx + 1).padStart(2, '0')}
+                      </span>
+                      <span className="font-heading text-h4 font-bold text-white">{section.title}</span>
                     </span>
-                    <span className="text-small text-white/60 tabular-nums shrink-0">{section.lessons.length} {section.lessons.length === 1 ? 'lesson' : 'lessons'}</span>
+                    <span className="flex items-center gap-3 text-small text-white/60 tabular-nums shrink-0">
+                      {section.lessons.length} {section.lessons.length === 1 ? 'lesson' : 'lessons'}
+                      <ChevronDown size={20} className={`shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} aria-hidden />
+                    </span>
                   </button>
 
                   {isOpen && (
-                    <div className="divide-y divide-white/10 border-t border-white/10">
+                    <ul className="pb-4 pl-16 pr-2">
                       {section.lessons.map((lesson) => {
-                        const Row = lesson.preview ? 'button' : 'div';
+                        const LessonRow = lesson.preview ? 'button' : 'div';
                         return (
-                        <Row
-                          key={lesson.id}
+                        <li key={lesson.id}>
+                        <LessonRow
                           type={lesson.preview ? 'button' : undefined}
                           onClick={
                             lesson.preview
                               ? () => openPreviewVideo(lesson.id, lesson.title, lesson.muxPlaybackId || '')
                               : undefined
                           }
-                          className={`w-full text-left p-4 flex items-center justify-between gap-3 transition-colors ${
-                            lesson.preview ? 'hover:bg-panel-raised cursor-pointer' : 'hover:bg-page/50'
+                          className={`w-full text-left py-2.5 flex items-center justify-between gap-3 transition-colors ${
+                            lesson.preview ? 'hover:text-white cursor-pointer' : ''
                           }`}
                         >
                           <span className="flex flex-wrap items-center gap-3 min-w-0">
                             {lesson.preview ? (
-                              <PlayCircle size={18} className="text-brand-coral shrink-0" />
+                              <PlayCircle size={16} className="text-brand-coral shrink-0" aria-hidden />
                             ) : (
-                              <Lock size={18} className="text-white/50 shrink-0" />
+                              <Marker className="bg-white/30" />
                             )}
-                            <span className="text-sm text-white/85 font-medium">{lesson.title}</span>
+                            <span className="text-small text-white/85">{lesson.title}</span>
                             {lesson.preview && (
                               <Tag tone="sky">Free preview</Tag>
                             )}
                           </span>
                           <span className="text-small text-white/60 tabular-nums shrink-0">{lessonDurationLabel(lesson)}</span>
-                        </Row>
+                        </LessonRow>
+                        </li>
                         );
                       })}
-                    </div>
+                    </ul>
                   )}
-                </div>
+                </li>
               );
             })}
-          </div>
-        </div>
+          </ol>
+        </section>
 
         {/* Instructor Bio */}
         {instructor && (
-          <Panel className="sm:p-8 flex flex-col md:flex-row items-start gap-6">
+          <section className="border-t border-white/10 pt-12 flex flex-col md:flex-row items-start gap-6">
             <div className="relative w-24 h-24 rounded-container overflow-hidden shrink-0">
               <Image src={instructor.avatar} alt={instructor.name} fill className="object-cover" />
             </div>
@@ -561,15 +508,15 @@ export default function CourseDetailClientPage({
                 </div>
                 <Link
                   href={`/instructors/${instructor.id}`}
-                  className="hit-44 text-small text-sky hover:text-white hover:underline font-semibold"
+                  className="hit-44 text-small text-white/80 hover:text-white underline font-semibold"
                 >
                   View full profile
                 </Link>
               </div>
 
-              <p className="text-small text-white/75 leading-relaxed max-w-[60ch]">{instructor.bio}</p>
+              <p className="text-small text-white/75 max-w-reading">{instructor.bio}</p>
             </div>
-          </Panel>
+          </section>
         )}
       </section>
     </div>

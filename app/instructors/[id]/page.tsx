@@ -4,7 +4,7 @@ import { ButtonLink, Label, Tag } from '@/components/ui';
 import { notFound } from 'next/navigation';
 import { INSTRUCTORS } from '@/lib/data';
 import { getInstructorAsync, getInstructorCoursesAsync, getInstructorsAsync } from '@/lib/db-data';
-import { getCourseImageUrl } from '@/lib/course-image';
+import { CourseThumbnail } from '@/components/course-thumbnail';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 
 export function generateStaticParams() {
@@ -52,7 +52,7 @@ export default async function InstructorProfilePage({
             <div className="space-y-4 flex-1">
               <div>
                 <Label className="justify-center md:justify-start">Instructor</Label>
-                <h1 className="font-heading text-h1 font-bold text-white mt-2">{instructor.name}</h1>
+                <h1 className="font-heading text-display font-bold text-white mt-2">{instructor.name}</h1>
                 <p className="text-white/70 font-semibold text-body">{instructor.title}</p>
               </div>
 
@@ -65,11 +65,6 @@ export default async function InstructorProfilePage({
               </div>
             </div>
           </div>
-
-          <p className="mt-8 text-small text-white/70">
-            <span className="font-bold text-white">{instructor.courses}</span>{' '}
-            {instructor.courses === 1 ? 'published course' : 'published courses'}
-          </p>
         </div>
       </section>
 
@@ -80,7 +75,7 @@ export default async function InstructorProfilePage({
           {courses.map((course) => (
             <article key={course.slug} className="rounded-container border border-white/10 bg-panel overflow-hidden flex flex-col hover:border-white/25 transition-colors">
               <div className="relative aspect-video w-full overflow-hidden bg-page">
-                <Image src={getCourseImageUrl(course.image)} alt={course.title} fill className="object-cover" />
+                <CourseThumbnail course={course} sizes="(min-width: 768px) 50vw, 100vw" />
               </div>
 
               <div className="p-6 flex-1 flex flex-col justify-between space-y-4">

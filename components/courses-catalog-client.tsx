@@ -1,24 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
 import { Course } from '@/lib/data';
-import { getCourseImageUrl } from '@/lib/course-image';
-import { courseDuration } from '@/lib/course-stats';
+import { courseDuration, courseLessonCount, priceInfo } from '@/lib/course-stats';
 import { COURSE_CATEGORIES } from '@/lib/course-categories';
+import { groupCatalog, ledgerNumeral } from '@/lib/courses/catalog-ledger';
 import CurriculumSection from '@/components/curriculum-section';
-import {
-  Search,
-  BookOpen,
-  Filter,
-  LayoutGrid,
-  List,
-  X,
-  Compass,
-  Clock,
-} from 'lucide-react';
-import { Button, Chip, Input, Label, Panel, Select, Tag } from '@/components/ui';
+import { Search, X } from 'lucide-react';
+import { Button, Chip, Input, Label, Panel, Row, Select, Tag } from '@/components/ui';
 
 interface CoursesCatalogClientProps {
   initialCourses: Course[];
@@ -33,8 +22,6 @@ export default function CoursesCatalogClient({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedLevel, setSelectedLevel] = useState<string>('all');
-  const [sortBy, setSortBy] = useState<'order' | 'price-low' | 'price-high'>('order');
-  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
   const handleTabChange = (tab: 'catalog' | 'roadmap') => {
     setMainTab(tab);
@@ -61,45 +48,30 @@ export default function CoursesCatalogClient({
       const matchesLevel = selectedLevel === 'all' || course.level === selectedLevel;
 
       return matchesSearch && matchesCategory && matchesLevel;
-    })
-    .sort((a, b) => {
-      if (sortBy === 'price-low') return a.price - b.price;
-      if (sortBy === 'price-high') return b.price - a.price;
-      // Course order: series first, in series order, then by title.
-      const sa = a.seriesName ?? '\uffff';
-      const sb = b.seriesName ?? '\uffff';
-      if (sa !== sb) return sa.localeCompare(sb);
-      const oa = a.seriesOrder ?? Number.MAX_SAFE_INTEGER;
-      const ob = b.seriesOrder ?? Number.MAX_SAFE_INTEGER;
-      if (oa !== ob) return oa - ob;
-      return a.title.localeCompare(b.title);
     });
+  const groups = groupCatalog(filteredCourses);
 
   return (
     <div className="min-h-screen bg-page text-white selection:bg-sky selection:text-page font-sans">
       {/* Header Banner */}
       <section className="relative pt-32 sm:pt-36 pb-14 sm:pb-16 overflow-hidden bg-page border-b border-white/10">
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Label className="justify-center mb-6">Courses and learning tracks</Label>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Label className="mb-6">Courses</Label>
 
-          <h1 className="font-heading text-h1 font-bold text-white mb-4">
-            Master production-ready AI and engineering skills
+          <h1 className="max-w-4xl font-heading text-h1 font-bold text-white mb-4">
+            Every course in the program, in the order you&apos;ll take them.
           </h1>
 
-          <p className="max-w-2xl mx-auto text-white/70 text-body mb-8">
-            Explore hands-on courses and interactive curriculum roadmaps that take you from web fundamentals to AI engineering.
+          <p className="max-w-reading text-white/70 text-body mb-8">
+            Each course lists its real lesson count and video time. Start at the top of a series and work down.
           </p>
 
-          {/* Primary View Switcher */}
-          <div className="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="View">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="View">
             <Chip selected={mainTab === 'catalog'} onClick={() => handleTabChange('catalog')}>
-              <BookOpen size={16} aria-hidden />
               All courses ({initialCourses.length})
             </Chip>
             <Chip selected={mainTab === 'roadmap'} onClick={() => handleTabChange('roadmap')}>
-              <Compass size={16} aria-hidden />
               12-month roadmap
-              <Tag tone="sky">New</Tag>
             </Chip>
           </div>
         </div>
@@ -114,7 +86,7 @@ export default function CoursesCatalogClient({
         ) : (
           <>
             {/* Catalog Search bar */}
-            <div className="max-w-2xl mx-auto relative group">
+            <div className="max-w-reading relative group">
               <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/50 group-focus-within:text-sky transition-colors pointer-events-none" aria-hidden />
               <Input
                 type="search"
@@ -164,38 +136,6 @@ export default function CoursesCatalogClient({
                   <option value="Intermediate" className="bg-page text-white">Intermediate</option>
                   <option value="Advanced" className="bg-page text-white">Advanced</option>
                 </Select>
-
-                <Select
-                  aria-label="Sort by"
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                  className="w-auto"
-                >
-                  <option value="order" className="bg-page text-white">Course order</option>
-                  <option value="price-low" className="bg-page text-white">Price: low to high</option>
-                  <option value="price-high" className="bg-page text-white">Price: high to low</option>
-                </Select>
-
-                <div className="flex items-center gap-1 rounded-control border border-white/10 p-1" role="group" aria-label="Layout">
-                  <button
-                    type="button"
-                    onClick={() => setViewMode('grid')}
-                    aria-pressed={viewMode === 'grid'}
-                    className={`hit-44 p-1.5 rounded-tag transition-colors cursor-pointer ${viewMode === 'grid' ? 'bg-sky/15 text-white' : 'text-white/60 hover:text-white'}`}
-                    aria-label="Grid view"
-                  >
-                    <LayoutGrid size={16} aria-hidden />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setViewMode('list')}
-                    aria-pressed={viewMode === 'list'}
-                    className={`hit-44 p-1.5 rounded-tag transition-colors cursor-pointer ${viewMode === 'list' ? 'bg-sky/15 text-white' : 'text-white/60 hover:text-white'}`}
-                    aria-label="List view"
-                  >
-                    <List size={16} aria-hidden />
-                  </button>
-                </div>
               </div>
             </div>
 
@@ -207,7 +147,6 @@ export default function CoursesCatalogClient({
 
             {filteredCourses.length === 0 ? (
               <Panel className="text-center py-20">
-                <Filter size={40} className="mx-auto text-white/40 mb-4" aria-hidden />
                 <h2 className="font-heading text-h4 font-bold text-white mb-2">No courses match these filters</h2>
                 <p className="text-white/60 text-small mb-6">Clear the filters or try a different search.</p>
                 <Button
@@ -220,16 +159,24 @@ export default function CoursesCatalogClient({
                   Reset filters
                 </Button>
               </Panel>
-            ) : viewMode === 'grid' ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {filteredCourses.map((course) => (
-                  <UnifiedCourseCard key={course.slug} course={course} />
-                ))}
-              </div>
             ) : (
-              <div className="space-y-4">
-                {filteredCourses.map((course) => (
-                  <UnifiedListCard key={course.slug} course={course} />
+              <div className="space-y-12">
+                {groups.map((group) => (
+                  <section key={group.series ?? 'other'} aria-labelledby={`group-${group.series ?? 'other'}`}>
+                    <div className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-3">
+                      <h2 id={`group-${group.series ?? 'other'}`} className="font-heading text-h3 font-bold text-white">
+                        {group.series ?? 'Other courses'}
+                      </h2>
+                      <span className="text-small text-white/60 tabular-nums">
+                        {group.courses.length} course{group.courses.length === 1 ? '' : 's'}
+                      </span>
+                    </div>
+                    <ol>
+                      {group.courses.map((course) => (
+                        <LedgerRow key={course.slug} course={course} />
+                      ))}
+                    </ol>
+                  </section>
                 ))}
               </div>
             )}
@@ -240,92 +187,36 @@ export default function CoursesCatalogClient({
   );
 }
 
-function UnifiedCourseCard({ course }: { course: Course }) {
-  const imageUrl = getCourseImageUrl(course.image);
-  const level = course.level || 'Beginner';
+function LedgerRow({ course }: { course: Course }) {
+  const lessons = courseLessonCount(course);
   const duration = courseDuration(course);
-  const mentor = course.instructors && course.instructors[0];
+  const price = priceInfo(course.price, course.originalPrice);
+  const numeral = ledgerNumeral(course);
+  const meta = [
+    lessons ? `${lessons} lesson${lessons === 1 ? '' : 's'}` : null,
+    duration?.label ?? null,
+    course.level || null,
+  ].filter(Boolean).join(' · ');
 
   return (
-    <Link
+    <Row
+      large
       href={`/courses/${course.slug}`}
-      className="group rounded-container border border-white/10 bg-panel overflow-hidden flex flex-col hover:border-sky/30 transition-colors duration-150 no-underline"
-    >
-      <div className="relative w-full aspect-video overflow-hidden bg-page shrink-0">
-        {imageUrl ? (
-          <img
-            src={imageUrl}
-            alt={course.title}
-            className="w-full h-full object-cover block"
-            loading="lazy"
-          />
-        ) : (
-          <div className="w-full h-full bg-panel-raised flex items-center justify-center text-sky font-bold">
-            BitScholar Academy
-          </div>
-        )}
-        <Tag className="absolute bottom-3 left-3 bg-page/90 text-white">{level}</Tag>
-      </div>
-
-      <div className="p-5 flex flex-col flex-1">
-        {duration && (
-          <p className="flex items-center gap-1.5 mb-2.5 text-small text-white/60 tabular-nums">
-            <Clock size={16} aria-hidden />
-            {duration.label}
-          </p>
-        )}
-
-        <h2 className="font-heading text-h4 font-bold text-white mb-2 group-hover:text-sky transition-colors">
-          {course.title}
-        </h2>
-        <p className="text-small text-white/70 line-clamp-2 mb-4">
-          {course.tagline || course.description}
-        </p>
-
-        <div className="mt-auto pt-3.5 border-t border-white/10 flex items-center justify-between gap-2 text-small">
-          <span className="truncate text-white/60">{mentor}</span>
-          <span className="font-bold text-sky shrink-0">View course &rarr;</span>
-        </div>
-      </div>
-    </Link>
-  );
-}
-
-function UnifiedListCard({ course }: { course: Course }) {
-  const imageUrl = getCourseImageUrl(course.image);
-  const duration = courseDuration(course);
-
-  return (
-    <Link
-      href={`/courses/${course.slug}`}
-      className="group block rounded-container border border-white/10 bg-panel p-4 sm:p-5 hover:border-sky/30 transition-colors duration-150 no-underline"
-    >
-      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-        <div className="relative w-full sm:w-48 aspect-video rounded-container overflow-hidden shrink-0 bg-page">
-          <Image src={imageUrl} alt={course.title} fill className="object-cover" />
-        </div>
-
-        <div className="flex-1 min-w-0 space-y-2">
-          <div className="flex flex-wrap items-center gap-2 text-small">
-            <Tag>{course.level}</Tag>
-            {duration && <span className="text-white/60 tabular-nums">{duration.label}</span>}
-          </div>
-
-          <h2 className="font-heading text-h4 font-bold text-white group-hover:text-sky transition-colors truncate">
-            {course.title}
-          </h2>
-
-          <p className="text-small text-white/70 line-clamp-2">
-            {course.tagline || course.description}
-          </p>
-        </div>
-
-        <div className="sm:text-right shrink-0">
-          <span className="text-small font-bold text-sky flex items-center gap-1">
-            View course &rarr;
-          </span>
-        </div>
-      </div>
-    </Link>
+      numeral={numeral ?? '—'}
+      title={course.title}
+      meta={meta || undefined}
+      className="px-2 -mx-2"
+      action={
+        <span className="flex items-center gap-3">
+          {course.isComingSoon ? (
+            <Tag>Coming soon</Tag>
+          ) : price.isFree ? (
+            <Tag tone="sky">Free</Tag>
+          ) : (
+            <span className="font-heading text-h4 font-bold text-white tabular-nums">${course.price}</span>
+          )}
+        </span>
+      }
+    />
   );
 }

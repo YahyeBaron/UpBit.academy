@@ -3,6 +3,6 @@ export { Button, ButtonLink, buttonClasses, type ButtonVariant, type ButtonSize 
 export { Field, Input, Textarea, Select } from './field';
 export { Panel, Block } from './surfaces';
 export { Row } from './row';
-export { Marker, Label, Tag, Chip, type TagTone } from './marks';
+export { Marker, Label, Tag, Chip, ProgressSquares, type TagTone } from './marks';
 export { Modal } from './modal';
 export { Icon, ICON_SIZES, type IconSize } from './icon';

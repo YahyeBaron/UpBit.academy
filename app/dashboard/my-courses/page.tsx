@@ -1,8 +1,7 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import DashboardLayout from '@/components/dashboard-layout';
 import { getCoursesAsync, getCurrentDbUserAsync } from '@/lib/db-data';
-import { getCourseImageUrl } from '@/lib/course-image';
+import { CourseThumbnail } from '@/components/course-thumbnail';
 import { PlayCircle, BookOpen, Search } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -38,7 +37,7 @@ export default async function MyCoursesPage() {
                   className="rounded-container border border-sky/20 bg-panel overflow-hidden flex flex-col hover:border-sky/50 transition-all p-6 space-y-4"
                 >
                   <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-page">
-                    <Image src={getCourseImageUrl(course.image)} alt={course.title} fill className="object-cover" />
+                    <CourseThumbnail course={course} />
                   </div>
 
                   <div className="space-y-2 flex-1">

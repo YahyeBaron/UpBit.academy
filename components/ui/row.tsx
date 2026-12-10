@@ -13,6 +13,7 @@ export function Row({
   meta,
   action,
   href,
+  large = false,
   className,
 }: {
   numeral?: ReactNode;
@@ -20,12 +21,20 @@ export function Row({
   meta?: ReactNode;
   action?: ReactNode;
   href?: string;
+  /** A big numeral column (catalog ledger, signature 3: numerals as architecture). */
+  large?: boolean;
   className?: string;
 }) {
   const body = (
     <>
       {numeral !== undefined && (
-        <span className="w-12 shrink-0 font-heading text-h3 font-bold tabular-nums text-white/50" aria-hidden>
+        <span
+          className={cn(
+            'shrink-0 font-heading font-bold tabular-nums text-white/50',
+            large ? 'w-16 text-h2 sm:w-24 sm:text-h1' : 'w-12 text-h3',
+          )}
+          aria-hidden
+        >
           {numeral}
         </span>
       )}

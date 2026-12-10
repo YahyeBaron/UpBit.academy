@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
+import { filledSquares } from '@/lib/dashboard/next-up';
 
 /**
  * Small marks (UI plan phase 4).
@@ -50,5 +51,18 @@ export function Chip({ selected = false, className, children, type = 'button', .
     >
       {children}
     </button>
+  );
+}
+
+/** Progress as a row of squares, coral when done (signature 1). Announces the percentage. */
+export function ProgressSquares({ progress, total = 10, className }: { progress: number; total?: number; className?: string }) {
+  const filled = filledSquares(progress, total);
+  const pct = Math.max(0, Math.min(100, Math.round(progress)));
+  return (
+    <span role="img" aria-label={`${pct}% complete`} className={cn('inline-flex gap-1', className)}>
+      {Array.from({ length: total }, (_, i) => (
+        <span key={i} aria-hidden className={cn('inline-block size-3', i < filled ? 'bg-brand-coral' : 'bg-white/15')} />
+      ))}
+    </span>
   );
 }
