@@ -3,6 +3,7 @@
  * Provides type-safe, cached read access to course data.
  */
 import { z } from 'zod';
+import { publicPlaybackId } from '@/lib/courses/public-lesson';
 import { TRPCError } from '@trpc/server';
 import { createTRPCRouter, publicProcedure, protectedProcedure } from '../server';
 import { COURSE_LEVELS, publicCourseWhere } from '@/lib/courses/visibility';
@@ -88,7 +89,18 @@ export const coursesRouter = createTRPCRouter({
       });
 
       if (!course) throw new TRPCError({ code: 'NOT_FOUND', message: 'Course not found' });
-      return course;
+      // Plan 3.2 (N-3): paid lessons' playback IDs never leave through this public procedure.
+      return {
+        ...course,
+        curriculum: course.curriculum.map((section) => ({
+          ...section,
+          lessons: section.lessons.map((lesson) => ({
+            ...lesson,
+            hasVideo: !!lesson.muxPlaybackId,
+            muxPlaybackId: publicPlaybackId(lesson) ?? null,
+          })),
+        })),
+      };
     }),
 
   /** Check if authenticated user is enrolled in a course */
