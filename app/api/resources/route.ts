@@ -3,16 +3,16 @@ import { prisma } from '@/lib/prisma';
 import {
   requireAuthUser,
   requireCourseAccess,
+  requireResourceManager,
   validateLessonRelationship,
-  validateOwnership,
   handleApiError,
   badRequestResponse,
   notFoundResponse,
   forbiddenResponse,
-  AuthError,
 } from '@/lib/auth-policy';
 import { logger } from '@/lib/logger';
 import { sanitizeText } from '@/lib/sanitize';
+import { isVideoResource } from '@/lib/courses/resources';
 
 // ─────────────────────────────────────────────────────────────
 // Constants
@@ -40,9 +40,6 @@ const ALLOWED_MIME_TYPES = new Set([
   'image/gif',
   'image/webp',
   'image/svg+xml',
-  // Video (slide/demo resources, not Mux streams)
-  'video/mp4',
-  'video/webm',
   // Office documents
   'application/msword',
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -65,15 +62,6 @@ function sanitizeFilename(raw: string): string {
     .replace(/[/\\]/g, '')
     .trim()
     .slice(0, 255);
-}
-
-/**
- * Only ADMIN and INSTRUCTOR roles may create or manage resources.
- */
-function requireStaffRole(userRole: string) {
-  if (userRole !== 'ADMIN' && userRole !== 'INSTRUCTOR') {
-    throw new AuthError('Forbidden: Only instructors and admins can manage resources', 403);
-  }
 }
 
 // ─────────────────────────────────────────────
@@ -132,14 +120,11 @@ export async function GET(req: NextRequest) {
 // ─────────────────────────────────────────────
 // POST /api/resources
 // Save uploaded resource metadata.
-// Restricted to INSTRUCTOR and ADMIN roles.
+// Staff only (admin session, ADMIN or INSTRUCTOR). Students never upload.
 // ─────────────────────────────────────────────
 export async function POST(req: NextRequest) {
   try {
-    const dbUser = await requireAuthUser();
-
-    // Restrict resource creation to staff roles only
-    requireStaffRole(dbUser.role);
+    const dbUser = await requireResourceManager();
 
     const body = await req.json().catch(() => null);
     if (!body) return badRequestResponse('Invalid JSON payload');
@@ -152,7 +137,11 @@ export async function POST(req: NextRequest) {
     }
 
     // MIME type validation
-    const mimeType = (type || 'application/octet-stream').toLowerCase();
+    const mimeType = (typeof type === 'string' && type ? type : 'application/octet-stream').toLowerCase();
+    if (typeof name === 'string' && isVideoResource(name, mimeType)) {
+      logger.warn('Resource upload rejected: video file', { mimeType, courseId });
+      return badRequestResponse('Video files cannot be course resources. Lesson videos stream from Mux.');
+    }
     if (!ALLOWED_MIME_TYPES.has(mimeType)) {
       logger.warn('Resource upload rejected: unsupported MIME type', { mimeType, courseId });
       return badRequestResponse(`File type '${mimeType}' is not permitted for course resources`);
@@ -165,7 +154,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Filename sanitization
-    const safeName = sanitizeFilename(sanitizeText(name));
+    const safeName = sanitizeFilename(sanitizeText(name, { singleLine: true }));
     if (!safeName || safeName.length < 1) {
       return badRequestResponse('Invalid or empty filename provided');
     }
@@ -229,11 +218,11 @@ export async function POST(req: NextRequest) {
 // DELETE /api/resources
 // Delete an uploaded resource.
 // Requires: resource ID + courseId (never by ID alone).
-// Restricted to owner + course staff verification.
+// Staff only (admin session, ADMIN or INSTRUCTOR).
 // ─────────────────────────────────────────────
 export async function DELETE(req: NextRequest) {
   try {
-    const dbUser = await requireAuthUser();
+    const dbUser = await requireResourceManager();
 
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
@@ -265,9 +254,6 @@ export async function DELETE(req: NextRequest) {
       });
       return forbiddenResponse('Resource does not belong to the specified course');
     }
-
-    // Verify ownership or staff role
-    validateOwnership(existingFile.userId, dbUser.id, dbUser.role);
 
     await prisma.uploadedFile.delete({
       where: { id },

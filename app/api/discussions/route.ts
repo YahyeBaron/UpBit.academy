@@ -77,7 +77,7 @@ export async function POST(req: NextRequest) {
 
     const { courseId, lessonId, title, content } = body;
 
-    const sanitizedTitle = sanitizeText(title);
+    const sanitizedTitle = sanitizeText(title, { singleLine: true });
     const sanitizedContent = sanitizeText(content);
 
     if (!sanitizedTitle || !sanitizedContent) {

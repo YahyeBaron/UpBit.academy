@@ -146,7 +146,10 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
 
   const deleteResource = async (id: string) => {
     try {
-      await fetch(`/api/resources?id=${id}`, { method: 'DELETE' });
+      const res = await fetch(`/api/resources?id=${encodeURIComponent(id)}&courseId=${encodeURIComponent(formData.slug)}`, {
+        method: 'DELETE',
+      });
+      if (!res.ok) throw new Error('delete failed');
       setResources((prev) => prev.filter((r) => r.id !== id));
       showToast('Resource removed');
     } catch {

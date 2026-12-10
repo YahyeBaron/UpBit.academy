@@ -6,7 +6,6 @@ import { notFound, useParams } from 'next/navigation';
 import MuxPlayer from '@mux/mux-player-react';
 import { Course, Lesson } from '@/lib/data';
 import { lessonDurationLabel, lessonHasVideo } from '@/lib/course-stats';
-import { UploadDropzone } from '@/lib/uploadthing';
 import CodeSandbox from '@/components/code-sandbox';
 import CertificateModal from '@/components/certificate-modal';
 import { BRAND } from '@/lib/brand';
@@ -1093,7 +1092,11 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
         <div className="flex-1 flex flex-col overflow-y-auto min-w-0">
 
           {/* Video Player Container */}
-          <div className="relative aspect-video w-full bg-black overflow-hidden border-b border-white/10">
+          {/* No right-click menu on the player: lesson videos are never offered for download. */}
+          <div
+            className="relative aspect-video w-full bg-black overflow-hidden border-b border-white/10"
+            onContextMenu={(e) => e.preventDefault()}
+          >
             {activeLesson.type === 'video' && <VideoWatermark />}
 
             {/* Loading skeleton */}
@@ -1197,18 +1200,15 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                 </div>
                 <h3 className="text-xl font-bold text-white">Project submission</h3>
                 <p className="text-sm text-white/60 text-center max-w-xs">
-                  Upload your project files for review. Accepted: ZIP archives, PDFs, and images.
+                  Build the project from the brief and starter files in the Resources tab, then mark this lesson complete.
                 </p>
-                <UploadDropzone
-                  endpoint="courseResourceUploader"
-                  headers={{ 'x-course-id': slug, 'x-lesson-id': activeLesson.id }}
-                  onClientUploadComplete={(res) => {
-                    showToast(`Project uploaded: ${res[0]?.name}`);
-                    markComplete(activeLesson.id);
-                  }}
-                  onUploadError={(err) => showToast(`Upload failed: ${err.message}`)}
-                  className="ut-label:text-white/60 ut-allowed-content:text-white/50 ut-upload-icon:text-sky border-white/10 bg-white/5 rounded-xl"
-                />
+                <button
+                  onClick={() => markComplete(activeLesson.id)}
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-coral/80 hover:bg-brand-coral border border-sky/30 text-brand-navy text-xs font-bold transition-colors"
+                >
+                  <Check size={14} />
+                  {completedIds.includes(activeLesson.id) ? (nextLesson ? 'Next Lesson →' : 'All Done!') : 'Mark Complete & Continue'}
+                </button>
               </div>
             )}
           </div>
@@ -1414,7 +1414,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                             </div>
                           </div>
                         ) : (
-                          <p className="leading-relaxed mt-1">{note.content}</p>
+                          <p className="leading-relaxed mt-1 whitespace-pre-wrap break-words">{note.content}</p>
                         )}
                       </div>
                     ))}
@@ -1466,29 +1466,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                 ))}
 
                 {!resourcesLoading && !resourcesError && resources.length === 0 && (
-                  <div className="space-y-4">
-                    <p className="text-xs text-white/50">No resources uploaded yet for this lesson.</p>
-                    <div className="pt-2">
-                      <p className="text-xs font-bold text-white/60 mb-3">Upload a resource for this lesson:</p>
-                      <UploadDropzone
-                        endpoint="courseResourceUploader"
-                        headers={{ 'x-course-id': slug, 'x-lesson-id': activeLesson.id }}
-                        onClientUploadComplete={(res) => {
-                          const newFiles = res.map((f) => ({
-                            id: f.key,
-                            name: f.name,
-                            url: f.ufsUrl ?? f.url,
-                            size: f.size,
-                            type: f.type ?? '',
-                          }));
-                          setResources((prev) => [...newFiles, ...prev]);
-                          showToast(`${res.length} file(s) uploaded!`);
-                        }}
-                        onUploadError={(err) => showToast(`Error: ${err.message}`)}
-                        className="ut-label:text-white/60 ut-allowed-content:text-white/50 ut-upload-icon:text-sky border-white/10 bg-white/5 rounded-xl min-h-[120px]"
-                      />
-                    </div>
-                  </div>
+                  <p className="text-xs text-white/50">No resources for this lesson yet.</p>
                 )}
               </div>
             )}
@@ -1786,7 +1764,7 @@ function ThreadCard({
             )}
           </div>
         </div>
-        <p className="text-xs text-white/75 leading-relaxed">{thread.content}</p>
+        <p className="text-xs text-white/75 leading-relaxed whitespace-pre-wrap break-words">{thread.content}</p>
         <div className="flex items-center gap-2 text-label tracking-normal text-white/50">
           <span className="font-semibold text-white/60">{thread.user.name}</span>
           <span>•</span>
@@ -1799,7 +1777,7 @@ function ThreadCard({
           {replies.map((reply) => (
             <div key={reply.id} className="space-y-0.5 group/reply flex items-start justify-between">
               <div>
-                <p className="text-xs text-white/75 leading-relaxed">{reply.content}</p>
+                <p className="text-xs text-white/75 leading-relaxed whitespace-pre-wrap break-words">{reply.content}</p>
                 <div className="flex items-center gap-1.5 text-label tracking-normal text-white/50">
                   <span className="font-semibold text-white/60">{reply.user.name}</span>
                   {reply.user.role === 'INSTRUCTOR' && (

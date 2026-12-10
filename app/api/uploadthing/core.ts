@@ -1,7 +1,9 @@
 import { createUploadthing, type FileRouter } from 'uploadthing/next';
+import { UploadThingError } from 'uploadthing/server';
 import { auth } from '@clerk/nextjs/server';
 import { getCurrentDbUserAsync } from '@/lib/db-data';
 import { prisma } from '@/lib/prisma';
+import { AuthError, requireResourceManager, validateLessonRelationship } from '@/lib/auth-policy';
 
 const f = createUploadthing();
 
@@ -41,7 +43,9 @@ export const ourFileRouter = {
       return { uploadedBy: metadata.dbUserId, url: file.ufsUrl ?? file.url };
     }),
 
-  // Course resource uploader — any authenticated user (instructors attach to lessons)
+  // Course resource and cover image uploader: staff only (admin session, ADMIN or INSTRUCTOR).
+  // Students can open and download resources but never upload them. No video types: lesson
+  // videos are streamed from Mux and are never offered as downloads.
   courseResourceUploader: f({
     pdf: { maxFileSize: '32MB', maxFileCount: 5 },
     'application/zip': { maxFileSize: '32MB', maxFileCount: 5 },
@@ -49,16 +53,33 @@ export const ourFileRouter = {
     image: { maxFileSize: '8MB', maxFileCount: 5 },
   })
     .middleware(async ({ req }) => {
-      const { userId } = await auth();
-      if (!userId) throw new Error('Unauthorized');
-      const dbUser = await getCurrentDbUserAsync();
-      if (!dbUser) throw new Error('User record not found');
+      let dbUserId: string;
+      try {
+        dbUserId = (await requireResourceManager()).id;
+      } catch (err) {
+        if (err instanceof AuthError) throw new UploadThingError({ code: 'FORBIDDEN', message: err.message });
+        throw err;
+      }
 
-      // Read courseId and lessonId from request headers
-      const courseId = req.headers.get('x-course-id') ?? undefined;
-      const lessonId = req.headers.get('x-lesson-id') ?? undefined;
+      // Optional course/lesson context from request headers; the lesson must belong to the course.
+      const courseId = req.headers.get('x-course-id') || undefined;
+      const lessonId = req.headers.get('x-lesson-id') || undefined;
+      if (lessonId && !courseId) {
+        throw new UploadThingError({ code: 'BAD_REQUEST', message: 'A lesson resource needs its course' });
+      }
+      if (courseId) {
+        const course = await prisma.course.findUnique({ where: { slug: courseId }, select: { slug: true } });
+        if (!course) throw new UploadThingError({ code: 'BAD_REQUEST', message: 'Unknown course' });
+        if (lessonId) {
+          try {
+            await validateLessonRelationship(courseId, lessonId);
+          } catch {
+            throw new UploadThingError({ code: 'BAD_REQUEST', message: 'Lesson does not belong to this course' });
+          }
+        }
+      }
 
-      return { dbUserId: dbUser.id, courseId, lessonId };
+      return { dbUserId, courseId, lessonId };
     })
     .onUploadComplete(async ({ metadata, file }) => {
       // Resolve lessonId — it must exist in DB if provided

@@ -16,6 +16,7 @@ export class AuthError extends Error {
 }
 
 import { getAdminSession } from '@/lib/admin-auth';
+import { canManageCourseResources } from '@/lib/courses/resources';
 
 /**
  * Requires an authenticated Clerk user and resolves their internal DB User record.
@@ -59,6 +60,29 @@ export async function requireStaffOrAdmin() {
   }
 
   return { user: dbUser, isDatabaseAdmin: false, role: dbUser.role, id: dbUser.id };
+}
+
+/**
+ * Requires a signed-in user who may manage course resources: an active admin session, or a
+ * Clerk user with the ADMIN or INSTRUCTOR role. Returns the DB user (uploads are stored against it).
+ */
+export async function requireResourceManager() {
+  const admin = await getAdminSession();
+  const { userId: clerkId } = await auth();
+  if (!clerkId) {
+    throw new AuthError('Unauthorized: sign in with your staff account to manage resources', 401);
+  }
+
+  const dbUser = await getCurrentDbUserAsync();
+  if (!dbUser) {
+    throw new AuthError('Forbidden: User record not found', 403);
+  }
+
+  if (!canManageCourseResources({ adminSessionActive: Boolean(admin?.isActive), role: dbUser.role })) {
+    throw new AuthError('Forbidden: Only instructors and admins can manage course resources', 403);
+  }
+
+  return dbUser;
 }
 
 /**
