@@ -7,6 +7,13 @@ import MuxPlayer from '@mux/mux-player-react';
 import { Course, Lesson } from '@/lib/data';
 import { lessonDurationLabel, lessonHasVideo } from '@/lib/course-stats';
 import CodeSandbox from '@/components/code-sandbox';
+import dynamic from 'next/dynamic';
+
+// Markdown + diagram renderer, loaded only when a lesson has an overview (feature F-1).
+const LessonMarkdown = dynamic(() => import('@/components/lesson/markdown-content'), {
+  ssr: false,
+  loading: () => <p className="text-xs text-white/50">Loading overview…</p>,
+});
 import CertificateModal from '@/components/certificate-modal';
 import { BRAND } from '@/lib/brand';
 import VideoWatermark from '@/components/video-watermark';
@@ -336,6 +343,10 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
   const [resourcesLoading, setResourcesLoading] = useState(false);
   const [resourcesError, setResourcesError] = useState<string | null>(null);
 
+  // Lesson overview (Markdown written by staff), feature F-1
+  const [overviewMarkdown, setOverviewMarkdown] = useState<string | null>(null);
+  const [overviewLoading, setOverviewLoading] = useState(false);
+
   // Discussion state
   const [threads, setThreads] = useState<DiscussionThread[]>([]);
   const [threadsLoading, setThreadsLoading] = useState(false);
@@ -488,6 +499,24 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
       })
       .catch(() => {/* offline or auth error — silently skip */});
   }, [slug]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ─── Load the lesson overview on lesson change ────────
+  useEffect(() => {
+    if (!activeLesson?.id) return;
+    let active = true;
+    setOverviewMarkdown(null);
+    setOverviewLoading(true);
+    fetch(`/api/courses/${encodeURIComponent(slug)}/lessons/${encodeURIComponent(activeLesson.id)}/overview`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { markdown?: string | null } | null) => {
+        if (active) setOverviewMarkdown(data?.markdown || null);
+      })
+      .catch(() => undefined)
+      .finally(() => active && setOverviewLoading(false));
+    return () => {
+      active = false;
+    };
+  }, [slug, activeLesson?.id]);
 
   // ─── Load notes and resources on lesson change ────────
   useEffect(() => {
@@ -1296,11 +1325,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
             {activeTab === 'overview' && (
               <div className="space-y-4 text-sm text-white/75">
                 <h2 className="text-xl font-bold text-white">{activeLesson.title}</h2>
-                <p className="leading-relaxed text-white/60">
-                  In this lesson, we explore <strong className="text-white/90">{activeLesson.title}</strong>. Follow along
-                  with the starter source code provided in the resources section.
-                </p>
-                <div className="flex items-center gap-3 text-xs text-white/50 pt-2">
+                <div className="flex items-center gap-3 text-xs text-white/50">
                   <span className="flex items-center gap-1">
                     <span className={`w-2 h-2 rounded-full ${completedIds.includes(activeLesson.id) ? 'bg-sky' : 'bg-white/20'}`} />
                     {completedIds.includes(activeLesson.id) ? 'Completed' : 'In progress'}
@@ -1310,6 +1335,20 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
                   <span>•</span>
                   <span className="capitalize">{activeLesson.type}</span>
                 </div>
+                {overviewLoading ? (
+                  <p className="flex items-center gap-2 text-xs text-white/50">
+                    <Loader2 size={14} className="animate-spin" /> Loading overview…
+                  </p>
+                ) : overviewMarkdown ? (
+                  <div className="pt-2 border-t border-white/10">
+                    <LessonMarkdown markdown={overviewMarkdown} />
+                  </div>
+                ) : (
+                  <p className="leading-relaxed text-white/60">
+                    In this lesson, we explore <strong className="text-white/90">{activeLesson.title}</strong>. Follow along
+                    with the starter source code provided in the resources section.
+                  </p>
+                )}
               </div>
             )}
 
