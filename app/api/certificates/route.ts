@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import crypto from 'node:crypto';
 import { prisma } from '@/lib/prisma';
 import {
   requireAuthUser,
@@ -10,19 +9,7 @@ import {
   serverErrorResponse,
 } from '@/lib/auth-policy';
 import { logger } from '@/lib/logger';
-
-/**
- * Generates a cryptographically secure, human-readable verification code.
- * Format: CERT-XXXX-XXXX-XXXX (16-char uppercase hex)
- */
-function generateVerificationCode(): string {
-  const randomBytes = crypto.randomBytes(8).toString('hex').toUpperCase();
-  const part1 = randomBytes.slice(0, 4);
-  const part2 = randomBytes.slice(4, 8);
-  const part3 = randomBytes.slice(8, 12);
-  const part4 = randomBytes.slice(12, 16);
-  return `CERT-${part1}-${part2}-${part3}-${part4}`;
-}
+import { issueCertificateIfComplete } from '@/lib/learning/progress';
 
 // ─────────────────────────────────────────────
 // GET /api/certificates?code=x OR ?courseId=y
@@ -104,82 +91,28 @@ export async function GET(req: NextRequest) {
       // Enforce course access / active enrollment check
       await requireCourseAccess(dbUser.id, dbUser.role, courseId);
 
-      // Verify certificate eligibility for this course
-      const targetCourse = await prisma.course.findUnique({
-        where: { slug: courseId },
-        select: { hasCertificate: true },
-      });
-
-      if (targetCourse && targetCourse.hasCertificate === false) {
-        return badRequestResponse('Certificates are not available for this course');
+      // Plan 3.1: the shared issuer decides (completed enrollment, course offers certificates,
+      // every lesson complete). No role bypass: a certificate always means the course was completed.
+      const check = await issueCertificateIfComplete(prisma, dbUser.id, courseId);
+      if (!check.issued) {
+        const messages = {
+          not_enrolled: 'Certificates are issued to enrolled students',
+          no_certificate: 'Certificates are not available for this course',
+          no_lessons: 'This course has no lessons yet',
+          incomplete: `Course completion requirements not fulfilled (${check.completedCount}/${check.totalLessons} lessons completed)`,
+        } as const;
+        logger.warn('Certificate not issued', { userId: dbUser.id, courseId, reason: check.reason });
+        return badRequestResponse(messages[check.reason]);
       }
 
-      // Check if certificate already exists (idempotent lookup)
-      const existingCert = await prisma.certificate.findUnique({
-        where: { userId_courseId: { userId: dbUser.id, courseId } },
+      const certificate = await prisma.certificate.findUniqueOrThrow({
+        where: { id: check.certificateId },
         include: {
           user: { select: { name: true, email: true } },
           course: { select: { title: true, slug: true, instructors: true } },
         },
       });
-
-      if (existingCert) {
-        return NextResponse.json({ certificate: existingCert });
-      }
-
-      // Authoritative server-side completion recalculation:
-      // Count total published lessons in course vs user completed lessons
-      const totalLessons = await prisma.lesson.count({
-        where: { section: { courseId } },
-      });
-
-      const completedCount = await prisma.lessonProgress.count({
-        where: { userId: dbUser.id, courseId, completed: true },
-      });
-
-      const calculatedProgress =
-        totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
-
-      // Restrict certificate issuance to 100% completion (with Admin role bypass)
-      if (calculatedProgress < 100 && dbUser.role !== 'ADMIN') {
-        logger.warn('Certificate issuance rejected: incomplete course', {
-          userId: dbUser.id,
-          courseId,
-          completedCount,
-          totalLessons,
-          calculatedProgress,
-        });
-        return badRequestResponse(
-          `Course completion requirements not fulfilled (${completedCount}/${totalLessons} lessons completed, ${calculatedProgress}%)`
-        );
-      }
-
-      // Generate cryptographically safe verification code
-      const verificationCode = generateVerificationCode();
-
-      // Idempotently create certificate record
-      const certificate = await prisma.certificate.upsert({
-        where: { userId_courseId: { userId: dbUser.id, courseId } },
-        update: {},
-        create: {
-          userId: dbUser.id,
-          courseId,
-          verificationCode,
-        },
-        include: {
-          user: { select: { name: true, email: true } },
-          course: { select: { title: true, slug: true, instructors: true } },
-        },
-      });
-
-      logger.info('Certificate issued', {
-        certificateId: certificate.id,
-        userId: dbUser.id,
-        courseId,
-        verificationCode: certificate.verificationCode,
-      });
-
-      return NextResponse.json({ certificate }, { status: 201 });
+      return NextResponse.json({ certificate }, { status: check.created ? 201 : 200 });
     }
 
     return badRequestResponse('Missing code or courseId query parameter');

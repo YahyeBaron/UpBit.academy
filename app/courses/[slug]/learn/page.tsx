@@ -423,9 +423,8 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
       lessonId?: string;
       positionSeconds?: number;
       durationSeconds?: number;
-      completed?: boolean;
-      explicitComplete?: boolean;
-      watchedPct?: number;
+      /** "Mark complete" pressed. The server decides whether the lesson is complete (plan 3.1). */
+      markComplete?: boolean;
     }) => {
       const lessonId = opts.lessonId ?? lessonIdRef.current;
       if (!lessonId) return;
@@ -436,11 +435,8 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
           body: JSON.stringify({
             courseId: slug,
             lessonId,
-            positionSeconds: opts.positionSeconds ?? videoTimeRef.current,
+            ...(opts.markComplete ? { markComplete: true } : { positionSeconds: opts.positionSeconds ?? videoTimeRef.current }),
             durationSeconds: opts.durationSeconds,
-            completed: opts.completed,
-            explicitComplete: opts.explicitComplete,
-            watchedPct: opts.watchedPct,
           }),
         });
 
@@ -678,22 +674,21 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
   };
 
   // ─── Mark Complete (manual) ───────────────────────────
+  // Plan 3.1 (N-22): completion is one-way and decided by the server. Pressing the button on a
+  // completed lesson moves on; otherwise the server completes the lesson only if its rule allows
+  // (videos complete by watching, quizzes by passing).
   const markComplete = async (lessonId: string) => {
-    const alreadyDone = completedIds.includes(lessonId);
-    // Optimistic update
-    setCompletedIds((prev) =>
-      alreadyDone ? prev.filter((i) => i !== lessonId) : [...prev, lessonId]
-    );
-    const result = await sendProgressUpdate({
-      lessonId,
-      completed: !alreadyDone,
-      explicitComplete: !alreadyDone,
-    });
-    // Reconcile with server response
-    if (result && typeof result.completed === 'boolean') {
-      setCompletedIds((prev) =>
-        result.completed ? (prev.includes(lessonId) ? prev : [...prev, lessonId]) : prev.filter((i) => i !== lessonId)
-      );
+    if (completedIds.includes(lessonId)) {
+      if (nextLesson) goToLesson(nextLesson);
+      return;
+    }
+    const result = await sendProgressUpdate({ lessonId, markComplete: true });
+    if (result?.completed) {
+      setCompletedIds((prev) => (prev.includes(lessonId) ? prev : [...prev, lessonId]));
+    } else if (result?.notCompletedReason === 'pass_quiz') {
+      showToast('Pass the quiz to complete this lesson.');
+    } else if (result?.notCompletedReason === 'watch_more') {
+      showToast('Watch the video to complete this lesson.');
     }
   };
 
@@ -743,18 +738,13 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
         // 5-second throttle flush
         if (Math.abs(curr - lastSavedTimeRef.current) >= 5) {
           lastSavedTimeRef.current = curr;
-          sendProgressUpdate({ positionSeconds: curr, durationSeconds: dur, watchedPct: pct });
+          sendProgressUpdate({ positionSeconds: curr, durationSeconds: dur });
         }
 
         // 90% threshold trigger
         if (pct >= 90 && !ninetyPctFiredRef.current && !completedIds.includes(activeLesson.id)) {
           ninetyPctFiredRef.current = true;
-          sendProgressUpdate({
-            positionSeconds: curr,
-            durationSeconds: dur,
-            completed: true,
-            watchedPct: pct,
-          }).then((data) => {
+          sendProgressUpdate({ positionSeconds: curr, durationSeconds: dur }).then((data) => {
             if (data?.completed) {
               setCompletedIds((prev) =>
                 prev.includes(activeLesson.id) ? prev : [...prev, activeLesson.id]
@@ -771,12 +761,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
     setPlayerState('ended');
     if (!completionSentRef.current) {
       completionSentRef.current = true;
-      sendProgressUpdate({
-        positionSeconds: videoTimeRef.current,
-        completed: true,
-        explicitComplete: true,
-        watchedPct: 100,
-      }).then((data) => {
+      sendProgressUpdate({ positionSeconds: videoTimeRef.current }).then((data) => {
         if (data?.completed) {
           setCompletedIds((prev) =>
             prev.includes(activeLesson.id) ? prev : [...prev, activeLesson.id]
@@ -1254,18 +1239,29 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
 
           {/* ── Action Bar ─────────────────────────── */}
           <div className="px-4 py-3 bg-white/[0.03] border-b border-white/10 flex items-center justify-between flex-wrap gap-3">
-            <button
-              id="btn-mark-complete"
-              onClick={() => markComplete(activeLesson.id)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
-                completedIds.includes(activeLesson.id)
-                  ? 'bg-sky/20 text-sky border border-sky/40'
-                  : 'bg-brand-coral text-brand-navy hover:bg-brand-coral-hover'
-              }`}
-            >
-              <CheckCircle size={14} />
-              {completedIds.includes(activeLesson.id) ? 'Completed ✓' : 'Mark Complete'}
-            </button>
+            {(() => {
+              const done = completedIds.includes(activeLesson.id);
+              // Videos complete by watching (server-checked); the button is not a shortcut.
+              const watchToComplete = !done && activeLesson.type === 'video' && lessonHasVideo(activeLesson);
+              return (
+                <button
+                  id="btn-mark-complete"
+                  onClick={() => !done && !watchToComplete && markComplete(activeLesson.id)}
+                  disabled={done || watchToComplete}
+                  title={watchToComplete ? 'Completes automatically when you have watched 90% of the video' : undefined}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                    done
+                      ? 'bg-sky/20 text-sky border border-sky/40 cursor-default'
+                      : watchToComplete
+                        ? 'bg-white/5 text-white/60 border border-white/10 cursor-default'
+                        : 'bg-brand-coral text-brand-navy hover:bg-brand-coral-hover'
+                  }`}
+                >
+                  <CheckCircle size={14} />
+                  {done ? 'Completed ✓' : watchToComplete ? 'Watch to complete' : 'Mark Complete'}
+                </button>
+              );
+            })()}
 
             <div className="flex items-center gap-2">
               <button
@@ -2078,17 +2074,8 @@ function StudentQuizPlayer({
             {submitting ? 'Submitting & Grading…' : 'Submit Quiz Answers'}
           </button>
 
-          <button
-            type="button"
-            onClick={onMarkComplete}
-            className={`px-4 py-2.5 rounded-xl border text-xs font-bold transition-all ${
-              isCompleted
-                ? 'bg-sky/20 text-sky border-sky/30'
-                : 'bg-white/5 text-white/60 border-white/10 hover:bg-white/10'
-            }`}
-          >
-            {isCompleted ? 'Completed ✓' : 'Mark Completed'}
-          </button>
+          {/* Plan 3.1: a quiz lesson completes by passing the quiz; there is no skip button. */}
+          {isCompleted && <span className="text-xs font-bold text-sky">Completed ✓</span>}
         </div>
       </form>
     </div>
