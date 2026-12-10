@@ -19,6 +19,7 @@ import {
   EmailDispatchResult,
 } from '@/lib/email';
 import { prisma } from '@/lib/prisma';
+import { issueCertificateIfComplete } from '@/lib/learning/progress';
 import { captureException, captureAlert } from '@/lib/telemetry';
 import { recordEmailDelivery, buildUnsubscribeUrl } from '@/lib/email-delivery';
 
@@ -190,78 +191,25 @@ export const generateCourseCertificateFn = inngest.createFunction(
 
     const { userId, courseId, userEmail, courseTitle } = parseResult.data;
 
-    // Step 1: Verify enrollment payment AND authoritative 100% course completion in DB
-    const verification = await step.run('verify-course-completion', async () => {
-      const enrollment = await prisma.enrollment.findUnique({
-        where: { userId_courseId: { userId, courseId } },
-        include: {
-          course: {
-            select: {
-              title: true,
-              hasCertificate: true,
-            },
-          },
-        },
-      });
-
-      if (!enrollment || enrollment.paymentStatus !== 'COMPLETED') {
-        return { eligible: false, reason: 'enrollment_not_completed' as const };
-      }
-
-      if (enrollment.course && enrollment.course.hasCertificate === false) {
-        return { eligible: false, reason: 'course_has_no_certificate' as const };
-      }
-
-      // Authoritative completion validation: count published lessons vs user completed lessons
-      const totalLessons = await prisma.lesson.count({
-        where: { section: { courseId } },
-      });
-
-      const completedCount = await prisma.lessonProgress.count({
-        where: { userId, courseId, completed: true },
-      });
-
-      const isCompleted =
-        enrollment.progress >= 100 ||
-        (totalLessons > 0 && completedCount >= totalLessons);
-
-      if (!isCompleted) {
-        return {
-          eligible: false,
-          reason: 'course_not_completed' as string,
-          progress: enrollment.progress,
-          completedCount,
-          totalLessons,
-        };
-      }
-
-      return {
-        eligible: true,
-        reason: null as string | null,
-        progress: enrollment.progress,
-        completedCount,
-        totalLessons,
-      };
-    });
-
-    if (!verification.eligible) {
-      const denialReason = ('reason' in verification && verification.reason) ? String(verification.reason) : 'course_not_completed';
+    // Steps 1+2 (plan 3.1): the shared issuer checks the completed enrollment, that the course
+    // offers certificates and that every lesson is complete, then creates the certificate once.
+    const check = await step.run('issue-certificate-if-complete', () =>
+      issueCertificateIfComplete(prisma, userId, courseId)
+    );
+    if (!check.issued) {
       captureAlert(
         'Certificate Generation Blocked: Course Not Completed',
-        `Certificate was requested prematurely before full completion (reason: ${denialReason})`,
-        { userId, courseId, verification }
+        `Certificate was requested before the requirements were met (reason: ${check.reason})`,
+        { userId, courseId, check }
       );
-      return { skipped: true, reason: denialReason, details: verification };
+      return { skipped: true, reason: check.reason, details: check };
     }
-
-    // Step 2: Upsert certificate record
-    const certificate = await step.run('upsert-certificate-record', async () => {
-      return await prisma.certificate.upsert({
-        where: { userId_courseId: { userId, courseId } },
-        create: { userId, courseId },
-        update: {},
-      });
-    });
+    const certificate = await step.run('load-certificate', () =>
+      prisma.certificate.findUniqueOrThrow({
+        where: { id: check.certificateId },
+        select: { id: true, verificationCode: true },
+      })
+    );
 
     // Step 3: Dispatch certificate email through the unified email/send outbox pipeline.
     // This ensures consistent delivery tracking, retry logic, and consent checks

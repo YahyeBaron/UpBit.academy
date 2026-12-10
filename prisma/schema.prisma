@@ -200,6 +200,9 @@ model LessonProgress {
   course              Course    @relation(fields: [courseId], references: [slug], onDelete: Cascade)
   completed           Boolean   @default(false)
   watchedPct          Int       @default(0)
+  /// Seconds of playback the server has credited (plan 3.1): grows no faster than real time
+  /// allows, so a lesson cannot be completed by reporting the end position.
+  watchedSeconds      Float     @default(0)
   lastPositionSeconds Float     @default(0)
   durationSeconds     Float?
   completedAt         DateTime?
