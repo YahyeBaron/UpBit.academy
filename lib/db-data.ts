@@ -3,8 +3,20 @@ import { unstable_noStore as noStore } from 'next/cache';
 import { COURSES, INSTRUCTORS, Course, Instructor, Lesson } from './data';
 import { publicPlaybackId, withoutPaidPlayback } from './courses/public-lesson';
 import { withDbRetry } from './prisma';
+import type { Prisma } from '@prisma/client';
+import {
+  DEFAULT_AVATAR,
+  displayName,
+  findOrCreateUserForClerk,
+  joinedDateLabel,
+  type ClerkIdentity,
+} from './auth/user-sync';
 import { logger } from './logger';
 import { publicCourseWhere } from './courses/visibility';
+
+type CurrentDbUser = Prisma.UserGetPayload<{
+  include: { enrollments: { include: { course: true } }; achievements: true };
+}>;
 
 // Static catalogue as served publicly: paid lessons without playback IDs (plan 3.2, N-3).
 const PUBLIC_COURSES = COURSES.map(withoutPaidPlayback);
@@ -362,89 +374,41 @@ export const getCurrentDbUserAsync = cache(async () => {
     const user = await currentUser();
     if (!user) return null;
 
-    // Require a verified primary email — no anonymous sessions
+    // A Clerk session with no email cannot be mapped to a student row
     const email = user.primaryEmailAddress?.emailAddress;
     if (!email) return null;
 
-    const fullName = `${user.firstName || ''} ${user.lastName || ''}`.trim() || user.username || 'Student';
-    const avatar = user.imageUrl || '/assets/w-rc.jpg';
-    const joinedDate = new Date(user.createdAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-
+    const identity: ClerkIdentity = {
+      clerkId: user.id,
+      email,
+      emailVerified: user.primaryEmailAddress?.verification?.status === 'verified',
+      name: displayName(user.firstName, user.lastName, user.username),
+      avatar: user.imageUrl || DEFAULT_AVATAR,
+      joinedDate: joinedDateLabel(user.createdAt),
+    };
+    const fullName = identity.name;
+    const avatar = identity.avatar;
+    const joinedDate = identity.joinedDate;
     const defaultRole = 'student';
 
     if (process.env.DATABASE_URL) {
       const { prisma } = await import('@/lib/prisma');
 
-      /**
-       * Single-query upsert by clerkId — eliminates the find+update two-connection
-       * pattern that was draining the connection pool.
-       *
-       * Strategy:
-       *  • If a user with this clerkId already exists → update name/avatar/email.
-       *  • If not → create a fresh record (clerkId as the authoritative key).
-       *
-       * We deliberately do NOT upsert on email here because email can change and
-       * we don't want to silently merge different accounts.  The old email-fallback
-       * path is preserved below as a one-time migration for users who signed up
-       * before clerkId was stored.
-       */
-      try {
-        const upserted = await withDbRetry(() =>
-          prisma.user.upsert({
-            where: { clerkId: user.id },
-            update: {
-              name: fullName,
-              avatar: avatar,
-              // Only overwrite email when it has actually changed (no hijacking)
-              email: email,
-            },
-            create: {
-              clerkId: user.id,
-              email: email,
-              name: fullName,
-              avatar: avatar,
-              role: defaultRole,
-              joinedDate: joinedDate,
-            },
-            include: {
-              enrollments: { include: { course: true } },
-              achievements: true,
-            },
-          })
-        );
-        return upserted;
-      } catch (upsertErr: any) {
-        // Unique-constraint on email: another record owns this email without a clerkId.
-        // Fall back to the email-based lookup + link path (one-time migration).
-        if (upsertErr?.code !== 'P2002') throw upsertErr;
-      }
-
-      // Migration fallback: link clerkId to an existing email-based account
-      const byEmail = await withDbRetry(() =>
-        prisma.user.findUnique({
-          where: { email },
+      // Plan 2.2 (N-7, N-8): read-only for existing rows; create once; link by email only when
+      // the Clerk email is verified and the row has no real Clerk account. See lib/auth/user-sync.
+      const result = await withDbRetry(() =>
+        findOrCreateUserForClerk<CurrentDbUser>(prisma, identity, {
           include: {
             enrollments: { include: { course: true } },
             achievements: true,
           },
         })
       );
-
-      if (byEmail) {
-        const linked = await withDbRetry(() =>
-          prisma.user.update({
-            where: { email },
-            data: { clerkId: user.id, name: fullName, avatar: avatar },
-            include: {
-              enrollments: { include: { course: true } },
-              achievements: true,
-            },
-          })
-        );
-        return linked;
+      if (result.status === 'conflict') {
+        logger.warn('Current Clerk user not mapped to a DB user', { clerkId: user.id, reason: result.reason });
+        return null;
       }
-
-      return null;
+      return result.user;
     }
 
     // No DATABASE_URL — only allow session-only user in non-production
