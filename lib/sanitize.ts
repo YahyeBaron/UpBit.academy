@@ -14,8 +14,10 @@ export function sanitizeHTML(dirty: string): string {
 // C0/C1 control characters except tab (\u0009) and newline (\u000A).
 // eslint-disable-next-line no-control-regex
 const CONTROL_CHARS = /[\u0000-\u0008\u000B-\u001F\u007F-\u009F]/g;
-// Invisible characters that can hide or reorder text: zero-width, BOM, bidi overrides/isolates.
-const INVISIBLE_CHARS = /[\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/g;
+// Invisible characters that can hide or reorder text: zero-width space, BOM, direction marks,
+// bidi overrides/isolates. Zero-width (non-)joiners \u200C/\u200D are kept: emoji sequences and
+// some scripts (Persian, Indic) need them.
+const INVISIBLE_CHARS = /[\u200B\u200E\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/g;
 
 /**
  * Plan 2.3 (audit N-15): plain text for storage, exactly as the student typed it.

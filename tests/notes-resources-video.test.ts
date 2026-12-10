@@ -30,8 +30,13 @@ describe('N-15: plain-text notes and posts', () => {
 
   test('removes control and invisible characters', () => {
     assert.strictEqual(sanitizeText('a\u0000b\u0007c\u007Fd'), 'abcd');
-    assert.strictEqual(sanitizeText('pay‮exe.pdf'), 'payexe.pdf'); // bidi override
-    assert.strictEqual(sanitizeText('zero​width﻿'), 'zerowidth');
+    assert.strictEqual(sanitizeText('pay\u202Eexe.pdf'), 'payexe.pdf'); // bidi override
+    assert.strictEqual(sanitizeText('zero\u200Bwidth\uFEFF'), 'zerowidth');
+  });
+
+  test('keeps zero-width joiners used by emoji and some scripts', () => {
+    assert.strictEqual(sanitizeText('dev \u{1F469}\u200D\u{1F4BB}'), 'dev \u{1F469}\u200D\u{1F4BB}');
+    assert.strictEqual(sanitizeText('\u0645\u06CC\u200C\u062E\u0648\u0627\u0647\u0645'), '\u0645\u06CC\u200C\u062E\u0648\u0627\u0647\u0645');
   });
 
   test('single-line fields fold whitespace; non-strings become empty', () => {
@@ -42,7 +47,7 @@ describe('N-15: plain-text notes and posts', () => {
   });
 
   test('Unicode is normalised (NFC) so lengths and comparisons are stable', () => {
-    assert.strictEqual(sanitizeText('Café'), 'Café');
+    assert.strictEqual(sanitizeText('Cafe\u0301'), 'Caf\u00E9');
     assert.strictEqual(sanitizeText('مرحبا 👋'), 'مرحبا 👋');
   });
 
