@@ -1,7 +1,13 @@
 import { NextResponse, after } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { getAdminCourseBySlugAsync } from '@/lib/db-data';
-import { requireStaffOrAdmin, requireAdminOnly, handleApiError } from '@/lib/auth-policy';
+import {
+  requireAdminOnly,
+  requireCourseManager,
+  assertCanManageCourse,
+  isAdminManager,
+  handleApiError,
+} from '@/lib/auth-policy';
 import { CourseUpdateSchema } from '@/lib/validation-schemas';
 import { getCourseImageUrl } from '@/lib/course-image';
 import { prisma } from '@/lib/prisma';
@@ -21,7 +27,9 @@ export async function GET(
 ) {
   try {
     const { slug } = await params;
-    await requireStaffOrAdmin();
+    // Plan 6.1 (M-2): admins any course; instructors only their own.
+    const manager = await requireCourseManager();
+    if (process.env.DATABASE_URL) await assertCanManageCourse(manager, slug, { allowDeletedForAdmins: true });
 
     const course = await getAdminCourseBySlugAsync(slug);
     if (!course) {
@@ -40,7 +48,9 @@ export async function PUT(
 ) {
   try {
     const { slug } = await params;
-    await requireStaffOrAdmin();
+    // Plan 6.1 (M-2): admins any course; instructors only their own, and they cannot hand it over.
+    const manager = await requireCourseManager();
+    if (process.env.DATABASE_URL) await assertCanManageCourse(manager, slug, { allowDeletedForAdmins: true });
 
     const rawBody = await req.json().catch(() => null);
     if (!rawBody) {
@@ -48,6 +58,9 @@ export async function PUT(
     }
 
     const parsedData = CourseUpdateSchema.parse(rawBody);
+    if (!isAdminManager(manager) && parsedData.instructorId !== undefined && manager.kind === 'staff' && parsedData.instructorId !== manager.instructorId) {
+      return NextResponse.json({ error: 'Only an admin can change the course instructor' }, { status: 403 });
+    }
 
     if (process.env.DATABASE_URL) {
       const existing = await prisma.course.findUnique({
@@ -210,7 +223,8 @@ export async function DELETE(
 ) {
   try {
     const { slug } = await params;
-    const authContext = await requireStaffOrAdmin();
+    // Plan 6.1 (M-2): archiving a course is for admins only.
+    const authContext = await requireAdminOnly();
     const adminName = authContext.isDatabaseAdmin
       ? authContext.admin?.username || 'ADMIN'
       : authContext.user?.name || 'STAFF';

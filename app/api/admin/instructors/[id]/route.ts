@@ -1,6 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { requireStaffOrAdmin, handleApiError, notFoundResponse, badRequestResponse } from '@/lib/auth-policy';
+import {
+  requireStaffOrAdmin,
+  requireAdminOnly,
+  requireCourseManager,
+  isAdminManager,
+  managedInstructorId,
+  handleApiError,
+  notFoundResponse,
+  badRequestResponse,
+} from '@/lib/auth-policy';
 import { z } from 'zod';
 
 const InstructorUpdateSchema = z.object({
@@ -60,8 +69,12 @@ export async function PUT(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    await requireStaffOrAdmin();
+    // Plan 6.1 (M-2): admins edit any profile; an instructor only their own.
+    const manager = await requireCourseManager();
     const { id } = await params;
+    if (!isAdminManager(manager) && managedInstructorId(manager) !== id) {
+      return NextResponse.json({ error: 'Forbidden: you can only edit your own instructor profile' }, { status: 403 });
+    }
 
     const body = await req.json().catch(() => null);
     if (!body) return badRequestResponse('Invalid JSON body');
@@ -113,7 +126,8 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    await requireStaffOrAdmin();
+    // Plan 6.1 (M-2): removing a tutor profile is for admins only.
+    await requireAdminOnly();
     const { id } = await params;
 
     if (!process.env.DATABASE_URL) {

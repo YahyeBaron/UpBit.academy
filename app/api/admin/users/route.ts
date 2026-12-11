@@ -37,6 +37,7 @@ export async function GET(req: NextRequest) {
           name: true,
           email: true,
           role: true,
+          instructorId: true,
           avatar: true,
           joinedDate: true,
           createdAt: true,

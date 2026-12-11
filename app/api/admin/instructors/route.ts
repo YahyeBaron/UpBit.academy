@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { requireStaffOrAdmin, handleApiError, badRequestResponse } from '@/lib/auth-policy';
+import { requireStaffOrAdmin, requireAdminOnly, handleApiError, badRequestResponse } from '@/lib/auth-policy';
 import { z } from 'zod';
 
 const InstructorInputSchema = z.object({
@@ -74,7 +74,8 @@ export async function GET() {
 // ── POST /api/admin/instructors ───────────────────────────────────────────────
 export async function POST(req: NextRequest) {
   try {
-    await requireStaffOrAdmin();
+    // Plan 6.1 (M-2): adding a tutor profile is for admins only.
+    await requireAdminOnly();
 
     const body = await req.json().catch(() => null);
     if (!body) {

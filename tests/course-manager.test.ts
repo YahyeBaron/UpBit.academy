@@ -22,7 +22,8 @@ after(async () => {
 describe('H-3: who may manage a course', () => {
   const admin: CourseManager = { kind: 'admin', adminId: 'a1', userId: null, uploadedBy: 'admin:a1' };
   const staffAdmin: CourseManager = { kind: 'staff', userId: 'u1', role: 'ADMIN', uploadedBy: 'u1' };
-  const instructor: CourseManager = { kind: 'staff', userId: 'u2', role: 'INSTRUCTOR', uploadedBy: 'u2' };
+  const instructor: CourseManager = { kind: 'staff', userId: 'u2', role: 'INSTRUCTOR', uploadedBy: 'u2', instructorId: 'someone' };
+  const unlinked: CourseManager = { kind: 'staff', userId: 'u3', role: 'INSTRUCTOR', uploadedBy: 'u3', instructorId: null };
   const live = { isDeleted: false, instructorId: 'someone' };
   const deleted = { isDeleted: true, instructorId: 'someone' };
 
@@ -33,9 +34,11 @@ describe('H-3: who may manage a course', () => {
     assert.strictEqual(canManageCourse(staffAdmin, deleted), false);
   });
 
-  test('instructors manage courses until Phase 6 narrows it to their own', () => {
+  test('plan 6.1: instructors manage only their own courses; unlinked instructors nothing', () => {
     assert.strictEqual(canManageCourse(instructor, live), true);
+    assert.strictEqual(canManageCourse(instructor, { isDeleted: false, instructorId: 'other' }), false);
     assert.strictEqual(canManageCourse(instructor, deleted), false);
+    assert.strictEqual(canManageCourse(unlinked, live), false);
   });
 });
 

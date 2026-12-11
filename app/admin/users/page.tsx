@@ -20,6 +20,8 @@ interface User {
   name: string;
   email: string;
   role: string;
+  /** Plan 6.1: the tutor profile an INSTRUCTOR account manages. */
+  instructorId?: string | null;
   avatar: string;
   joinedDate: string;
   createdAt: string;
@@ -43,6 +45,14 @@ export default function AdminUsersPage() {
   const [userToDelete, setUserToDelete] = useState<User | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [toast, setToast] = useState<{ msg: string; type: 'success' | 'error' } | null>(null);
+  const [profiles, setProfiles] = useState<{ id: string; name: string }[]>([]);
+
+  useEffect(() => {
+    fetch('/api/admin/instructors')
+      .then((r) => (r.ok ? r.json() : { instructors: [] }))
+      .then((d) => setProfiles((d.instructors || []).map((i: { id: string; name: string }) => ({ id: i.id, name: i.name }))))
+      .catch(() => setProfiles([]));
+  }, []);
 
   const showToast = (msg: string, type: 'success' | 'error') => {
     setToast({ msg, type });
@@ -85,6 +95,26 @@ export default function AdminUsersPage() {
       showToast(`Role updated to ${newRole}`, 'success');
     } catch (e: any) {
       showToast(e.message || 'Failed to update role', 'error');
+    } finally {
+      setUpdatingId(null);
+    }
+  };
+
+  // Plan 6.1 (M-2): an instructor manages only the courses of the tutor profile linked here.
+  const linkProfile = async (userId: string, instructorId: string) => {
+    setUpdatingId(userId);
+    try {
+      const res = await fetch(`/api/admin/users/${userId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ instructorId: instructorId || null }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to link tutor profile');
+      setUsers((prev) => prev.map((u) => (u.id === userId ? { ...u, instructorId: instructorId || null } : u)));
+      showToast(instructorId ? 'Tutor profile linked' : 'Tutor profile unlinked', 'success');
+    } catch (e: any) {
+      showToast(e.message || 'Failed to link tutor profile', 'error');
     } finally {
       setUpdatingId(null);
     }
@@ -218,6 +248,22 @@ export default function AdminUsersPage() {
                       >
                         <Shield size={10} /> {user.role}
                       </span>
+                      {user.role === 'INSTRUCTOR' && (
+                        <select
+                          aria-label={`Tutor profile for ${user.name}`}
+                          value={user.instructorId || ''}
+                          disabled={updatingId === user.id}
+                          onChange={(e) => linkProfile(user.id, e.target.value)}
+                          className="mt-2 block w-44 px-2 py-1 rounded-lg bg-page border border-white/10 text-xs text-white/75 focus:border-sky/50"
+                        >
+                          <option value="">No tutor profile (manages nothing)</option>
+                          {profiles.map((p) => (
+                            <option key={p.id} value={p.id}>
+                              {p.name}
+                            </option>
+                          ))}
+                        </select>
+                      )}
                     </td>
                     <td className="px-4 py-4 text-center">
                       <span className="flex items-center justify-center gap-1 text-sm font-bold text-white">

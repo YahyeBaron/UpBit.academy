@@ -1,10 +1,17 @@
 import { NextResponse } from 'next/server';
-import { requireStaffOrAdmin, handleApiError, badRequestResponse } from '@/lib/auth-policy';
+import {
+  requireCourseManager,
+  assertCanManageLesson,
+  isAdminManager,
+  managedInstructorId,
+  handleApiError,
+  badRequestResponse,
+} from '@/lib/auth-policy';
 import { prisma } from '@/lib/prisma';
 
 export async function GET(req: Request) {
   try {
-    await requireStaffOrAdmin();
+    const manager = await requireCourseManager();
 
     const { searchParams } = new URL(req.url);
     const lessonId = searchParams.get('lessonId');
@@ -13,8 +20,22 @@ export async function GET(req: Request) {
       return NextResponse.json({ quizzes: [] });
     }
 
+    // Plan 6.1 (M-2): one lesson → that lesson's course must be manageable; all quizzes → admins
+    // see every quiz, instructors only quizzes of lessons in their own courses.
+    let where: { lessonId: string | { in: string[] } } | undefined;
+    if (lessonId) {
+      await assertCanManageLesson(manager, lessonId);
+      where = { lessonId };
+    } else if (!isAdminManager(manager)) {
+      const own = managedInstructorId(manager);
+      const lessons = own
+        ? await prisma.lesson.findMany({ where: { section: { course: { instructorId: own, isDeleted: false } } }, select: { id: true } })
+        : [];
+      where = { lessonId: { in: lessons.map((l) => l.id) } };
+    }
+
     const quizzes = await prisma.quiz.findMany({
-      where: lessonId ? { lessonId } : undefined,
+      where,
       include: {
         questions: {
           orderBy: { order: 'asc' },
@@ -32,7 +53,7 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   try {
-    await requireStaffOrAdmin();
+    const manager = await requireCourseManager();
 
     const body = await req.json().catch(() => null);
     if (!body) {
@@ -44,6 +65,8 @@ export async function POST(req: Request) {
     if (!lessonId || !title) {
       return badRequestResponse('Lesson ID and Title are required.');
     }
+    // Plan 6.1 (M-2): only for a lesson in a course this manager may change.
+    if (process.env.DATABASE_URL) await assertCanManageLesson(manager, lessonId);
 
     if (!process.env.DATABASE_URL) {
       return NextResponse.json({

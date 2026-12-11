@@ -24,15 +24,21 @@ export function canManageCourseResources(viewer: {
  */
 export type CourseManager =
   | { kind: 'admin'; adminId: string; userId: null; uploadedBy: string }
-  | { kind: 'staff'; userId: string; role: 'ADMIN' | 'INSTRUCTOR'; uploadedBy: string };
+  | { kind: 'staff'; userId: string; role: 'ADMIN' | 'INSTRUCTOR'; uploadedBy: string; instructorId?: string | null };
+
+/** Admin-panel login or a Clerk ADMIN: may manage every course. */
+export function isAdminManager(manager: CourseManager): boolean {
+  return manager.kind === 'admin' || manager.role === 'ADMIN';
+}
 
 /**
- * May this manager change this course's content? Admins: any course. Instructors: any course for
- * now; Phase 6 links instructor accounts to their courses and narrows this to their own.
- * Deleted courses take no new content.
+ * Plan 6.1 (M-2): may this manager change this course? Admins: any course. Instructors: only
+ * courses whose instructor is their own tutor profile (User.instructorId); an instructor account
+ * with no linked profile manages nothing. Deleted courses take no changes (admins restore them
+ * through the restore action).
  */
 export function canManageCourse(manager: CourseManager, course: { isDeleted: boolean; instructorId: string }): boolean {
   if (course.isDeleted) return false;
-  if (manager.kind === 'admin' || manager.role === 'ADMIN') return true;
-  return manager.role === 'INSTRUCTOR'; // Phase 6: && course.instructorId === <the instructor's own id>
+  if (isAdminManager(manager)) return true;
+  return manager.kind === 'staff' && manager.role === 'INSTRUCTOR' && !!manager.instructorId && course.instructorId === manager.instructorId;
 }

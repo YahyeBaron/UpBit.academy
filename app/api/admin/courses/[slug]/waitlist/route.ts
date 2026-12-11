@@ -1,14 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { requireStaffOrAdmin, handleApiError } from '@/lib/auth-policy';
+import { requireCourseManager, assertCanManageCourse, handleApiError } from '@/lib/auth-policy';
 
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ slug: string }> }
 ) {
   try {
-    await requireStaffOrAdmin();
     const { slug } = await params;
+    // Plan 6.1 (M-2): admins any course; instructors only their own.
+    const manager = await requireCourseManager();
+    if (process.env.DATABASE_URL) await assertCanManageCourse(manager, slug, { allowDeletedForAdmins: true });
 
     if (!process.env.DATABASE_URL) {
       return NextResponse.json({

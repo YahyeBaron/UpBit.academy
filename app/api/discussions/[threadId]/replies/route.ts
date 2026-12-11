@@ -3,7 +3,7 @@ import { prisma } from '@/lib/prisma';
 import {
   requireAuthUser,
   requireCourseAccess,
-  validateOwnership,
+  assertCanModerateDiscussion,
   handleApiError,
   badRequestResponse,
   notFoundResponse,
@@ -120,6 +120,7 @@ export async function DELETE(
 
     const reply = await prisma.discussionReply.findUnique({
       where: { id: replyId },
+      include: { thread: { select: { courseId: true } } },
     });
 
     if (!reply) {
@@ -132,7 +133,8 @@ export async function DELETE(
       return badRequestResponse('Reply does not belong to the specified thread');
     }
 
-    validateOwnership(reply.userId, dbUser.id, dbUser.role);
+    // Plan 6.1 (M-2): the author, an admin, or the course's own instructor.
+    await assertCanModerateDiscussion(dbUser, { userId: reply.userId, courseId: reply.thread.courseId });
 
     await prisma.discussionReply.delete({ where: { id: replyId } });
 
