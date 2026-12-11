@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
 import path from 'node:path';
 import { assertSafeTestDatabaseUrl, isBlockedTestDbHost } from '../../lib/test-db-guard.ts';
 
@@ -52,6 +53,8 @@ export function applyTestDatabaseEnv(root = process.cwd()) {
   // tests the production Redis (rate limits). Empty values are never overridden by that loader.
   process.env.UPSTASH_REDIS_REST_URL = '';
   process.env.UPSTASH_REDIS_REST_TOKEN = '';
+  // Plan 7 (M-6): unsubscribe links need their own secret; a random one per test run.
+  process.env.UNSUBSCRIBE_SECRET ||= randomBytes(32).toString('hex');
   try {
     assertSafeTestDatabaseUrl(process.env.DATABASE_URL);
     if (isBlockedTestDbHost(hostOf(db.directUrl) ?? '')) throw new Error('TEST_DIRECT_URL points at a blocked host.');

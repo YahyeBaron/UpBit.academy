@@ -2,6 +2,15 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getCurrentDbUserAsync } from '@/lib/db-data';
 import { z } from 'zod';
+import { checkPublicApiRateLimit } from '@/lib/rate-limit';
+import { getClientIp } from '@/lib/client-ip';
+import { logger } from '@/lib/logger';
+
+/**
+ * Plan 7 (N-14): the waitlist never reveals whether an email address is on it, except the
+ * signed-in user's own address; requests are rate limited per IP; errors are generic (details
+ * are logged on the server only).
+ */
 
 const WaitlistJoinSchema = z.object({
   email: z
@@ -18,6 +27,10 @@ export async function POST(
 ) {
   try {
     const { slug } = await params;
+    const limit = await checkPublicApiRateLimit(`waitlist:${getClientIp(req.headers)}`);
+    if (!limit.allowed) {
+      return NextResponse.json({ error: 'Too many requests. Please try again in a minute.' }, { status: 429 });
+    }
     const body = await req.json().catch(() => null);
 
     const parseResult = WaitlistJoinSchema.safeParse(body);
@@ -58,6 +71,16 @@ export async function POST(
       `;
       const currentCount = Number(countResult?.[0]?.count ?? 0);
 
+      // Only the signed-in owner of this address may learn it was already on the list.
+      const ownsEmail = Boolean(authUser?.email && authUser.email.toLowerCase() === email);
+      if (existing && existing.length > 0 && !ownsEmail) {
+        return NextResponse.json({
+          success: true,
+          alreadyJoined: false,
+          message: 'Successfully joined the waitlist! We will notify you when enrollment opens.',
+          waitlistCount: currentCount,
+        });
+      }
       if (existing && existing.length > 0) {
         return NextResponse.json({
           success: true,
@@ -93,12 +116,9 @@ export async function POST(
       message: 'Successfully joined the waitlist!',
       waitlistCount: 42,
     });
-  } catch (error: any) {
-    console.error('Error joining waitlist:', error);
-    return NextResponse.json(
-      { error: error?.message || 'Failed to join waitlist. Please try again.' },
-      { status: 500 }
-    );
+  } catch (error: unknown) {
+    logger.error('Error joining waitlist', error);
+    return NextResponse.json({ error: 'Failed to join waitlist. Please try again.' }, { status: 500 });
   }
 }
 
@@ -108,9 +128,11 @@ export async function GET(
 ) {
   try {
     const { slug } = await params;
+    const limit = await checkPublicApiRateLimit(`waitlist:${getClientIp(req.headers)}`);
+    if (!limit.allowed) {
+      return NextResponse.json({ error: 'Too many requests. Please try again in a minute.' }, { status: 429 });
+    }
     const authUser = await getCurrentDbUserAsync().catch(() => null);
-    const { searchParams } = new URL(req.url);
-    const emailParam = searchParams.get('email')?.toLowerCase();
 
     if (!process.env.DATABASE_URL) {
       return NextResponse.json({
@@ -125,7 +147,8 @@ export async function GET(
     const count = Number(countResult?.[0]?.count ?? 0);
 
     let isUserWaitlisted = false;
-    const targetEmail = authUser?.email || emailParam;
+    // Only the signed-in user's own address is checked; an ?email= parameter is ignored.
+    const targetEmail = authUser?.email?.toLowerCase();
 
     if (targetEmail) {
       const entry: any = await prisma.$queryRaw`
@@ -140,8 +163,8 @@ export async function GET(
       waitlistCount: count,
       isUserWaitlisted,
     });
-  } catch (error: any) {
-    console.error('Error checking waitlist status:', error);
+  } catch (error: unknown) {
+    logger.error('Error checking waitlist status', error);
     return NextResponse.json(
       { error: 'Failed to check waitlist status' },
       { status: 500 }

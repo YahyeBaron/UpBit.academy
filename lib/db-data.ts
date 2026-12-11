@@ -26,10 +26,14 @@ const PUBLIC_COURSES = COURSES.map(withoutPaidPlayback);
 // ───────────────────────────────────────────
 // In production (NODE_ENV === 'production'), we NEVER silently substitute
 // database failures or missing data with static mock fixtures.
-// ALLOW_STATIC_FALLBACK=true enables static fallback explicitly (dev/demo only).
+// ALLOW_STATIC_FALLBACK only matters outside production (development is allowed anyway).
+// Plan 7 (N-17): in production the flag is ignored and reported, so a slow or unreachable database
+// never shows the hardcoded catalogue and its prices.
 const isProduction = process.env.NODE_ENV === 'production';
-const allowStaticFallback = process.env.ALLOW_STATIC_FALLBACK === 'true';
-const canUseFallback = !isProduction || allowStaticFallback;
+if (isProduction && process.env.ALLOW_STATIC_FALLBACK === 'true') {
+  console.error('[Config] ALLOW_STATIC_FALLBACK=true is ignored in production. Remove it from the deployment environment.');
+}
+const canUseFallback = !isProduction;
 
 // ───────────────────────────────────────────
 // PRISMA ORM DATABASE QUERIES (SERVER ONLY, REACT CACHED)

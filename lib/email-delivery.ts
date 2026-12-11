@@ -10,48 +10,71 @@ import { prisma } from '@/lib/prisma';
 import { captureAlert, captureException } from '@/lib/telemetry';
 import { getAppUrl } from '@/lib/email-templates';
 
-const TOKEN_SECRET =
-  process.env.RESEND_API_KEY ||
-  process.env.CLERK_SECRET_KEY ||
-  process.env.SIFALO_WEBHOOK_SECRET ||
-  'bitscholar-academy-default-secure-email-salt-2026';
-
 /**
- * Generates an opaque, cryptographic HMAC token for one-click unsubscribe links.
+ * Plan 7 (M-6): unsubscribe links are signed with their own secret, UNSUBSCRIBE_SECRET (at least
+ * 32 characters), never with another service's key or a hardcoded string. Without it no
+ * unsubscribe link is generated (emails still go out) and staff are alerted.
  */
-export function generateUnsubscribeToken(email: string): string {
-  const normalizedEmail = email.trim().toLowerCase();
-  return crypto
-    .createHmac('sha256', TOKEN_SECRET)
-    .update(`unsubscribe:${normalizedEmail}`)
-    .digest('hex');
+export const MIN_UNSUBSCRIBE_SECRET_LENGTH = 32;
+
+function unsubscribeSecret(): string | null {
+  const s = process.env.UNSUBSCRIBE_SECRET?.trim();
+  return s && s.length >= MIN_UNSUBSCRIBE_SECRET_LENGTH ? s : null;
 }
 
 /**
- * Cryptographically verifies an unsubscribe token using timing-safe comparison.
+ * Links sent before M-6 were signed with the first of these keys that was set. They are still
+ * accepted when verifying (never used to sign new links), so old emails keep working.
  */
+function legacySecret(): string | null {
+  return process.env.RESEND_API_KEY || process.env.CLERK_SECRET_KEY || process.env.SIFALO_WEBHOOK_SECRET || null;
+}
+
+let missingSecretReported = false;
+function reportMissingSecret() {
+  if (missingSecretReported) return;
+  missingSecretReported = true;
+  captureAlert('UNSUBSCRIBE_SECRET is not set', 'Emails are sent without unsubscribe links until it is configured (32+ characters).', {});
+}
+
+function sign(secret: string, email: string): string {
+  return crypto.createHmac('sha256', secret).update(`unsubscribe:${email.trim().toLowerCase()}`).digest('hex');
+}
+
+/** Opaque HMAC token for one-click unsubscribe links; null when UNSUBSCRIBE_SECRET is not set. */
+export function generateUnsubscribeToken(email: string): string | null {
+  const secret = unsubscribeSecret();
+  if (!secret) {
+    reportMissingSecret();
+    return null;
+  }
+  return sign(secret, email);
+}
+
+function tokensMatch(expected: string, token: string): boolean {
+  const expectedBuf = Buffer.from(expected, 'hex');
+  const receivedBuf = Buffer.from(token, 'hex');
+  return expectedBuf.length === receivedBuf.length && crypto.timingSafeEqual(expectedBuf, receivedBuf);
+}
+
+/** Verifies an unsubscribe token (timing-safe), against the current secret or the pre-M-6 key. */
 export function verifyUnsubscribeToken(email: string, token: string): boolean {
   try {
-    const expected = generateUnsubscribeToken(email);
-    const expectedBuf = Buffer.from(expected, 'hex');
-    const receivedBuf = Buffer.from(token, 'hex');
-
-    if (expectedBuf.length !== receivedBuf.length) {
-      return false;
-    }
-    return crypto.timingSafeEqual(expectedBuf, receivedBuf);
+    if (typeof token !== 'string' || !/^[0-9a-f]{64}$/i.test(token)) return false;
+    const secret = unsubscribeSecret();
+    if (secret && tokensMatch(sign(secret, email), token)) return true;
+    const legacy = legacySecret();
+    return Boolean(legacy && tokensMatch(sign(legacy, email), token));
   } catch {
     return false;
   }
 }
 
-/**
- * Generates the full canonical unsubscribe URL for an email recipient.
- */
-export function buildUnsubscribeUrl(email: string): string {
-  const appUrl = getAppUrl();
+/** The full unsubscribe URL for a recipient, or undefined when UNSUBSCRIBE_SECRET is not set. */
+export function buildUnsubscribeUrl(email: string): string | undefined {
   const token = generateUnsubscribeToken(email);
-  return `${appUrl}/api/unsubscribe?email=${encodeURIComponent(email)}&token=${token}`;
+  if (!token) return undefined;
+  return `${getAppUrl()}/api/unsubscribe?email=${encodeURIComponent(email)}&token=${token}`;
 }
 
 export interface EmailDeliveryRecord {

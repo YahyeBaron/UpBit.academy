@@ -19,6 +19,15 @@ const envSchema = z.object({
 
   // Mux Video Webhook (Optional)
   MUX_WEBHOOK_SECRET: z.string().optional(),
+
+  // Plan 7 (M-6): signs unsubscribe links; at least 32 characters.
+  UNSUBSCRIBE_SECRET: z.string().min(32, 'UNSUBSCRIBE_SECRET must be at least 32 characters'),
+
+  // Plan 7 (N-17): the static catalogue fallback is for development only.
+  ALLOW_STATIC_FALLBACK: z.string().optional(),
+}).refine((env) => process.env.NODE_ENV !== 'production' || env.ALLOW_STATIC_FALLBACK !== 'true', {
+  message: 'ALLOW_STATIC_FALLBACK must not be set in production',
+  path: ['ALLOW_STATIC_FALLBACK'],
 });
 
 export type EnvConfig = z.infer<typeof envSchema>;
