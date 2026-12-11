@@ -46,6 +46,7 @@ function VerifyContent() {
     : '';
 
   const [state, setState] = useState<VerifyState>(initialError ? 'error' : 'loading');
+  const [paymentReceived, setPaymentReceived] = useState(false);
   const [receipt, setReceipt] = useState<{
     sid: string;
     amount: string;
@@ -75,6 +76,14 @@ function VerifyContent() {
       });
 
       const data = await res.json();
+
+      // Plan 4.2: the payment is confirmed but the enrollment is still being completed. Not
+      // "success" yet (the course would not open), so show the pending view with that message.
+      if (data?.status === 'PAID_NOT_ENROLLED') {
+        setPaymentReceived(true);
+        setState('pending');
+        return;
+      }
 
       if (data?.success) {
         setReceipt({
@@ -202,9 +211,11 @@ function VerifyContent() {
           <div className="w-16 h-16 rounded-full bg-sky/15 border border-sky/30 flex items-center justify-center mx-auto">
             <Loader2 size={28} className="text-sky animate-spin" />
           </div>
-          <h2 className="text-xl font-black text-white">Payment pending</h2>
+          <h2 className="text-xl font-black text-white">{paymentReceived ? 'Payment received' : 'Payment pending'}</h2>
           <p className="text-sm text-white/75 leading-relaxed">
-            Your payment is still being processed by Sifalo Pay. This can take a few minutes.
+            {paymentReceived
+              ? 'We received your payment and are finishing your enrollment. It will appear in a few minutes. Please do not pay again.'
+              : 'Your payment is still being processed by Sifalo Pay. This can take a few minutes.'}
           </p>
           <p className="text-xs text-sky/80 font-mono">
             Reference: {sid || orderId || '—'}

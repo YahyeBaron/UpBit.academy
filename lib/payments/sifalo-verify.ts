@@ -12,8 +12,9 @@
  *    CheckoutOrder.providerRef is unique.
  */
 import { prisma } from '../prisma.ts';
-import { PAYMENT_STATUS } from './domain.ts';
-import { finalizeSuccessfulPayment, handlePaymentFailure, PaymentError } from './service.ts';
+import { CHECKOUT_ORDER_STATUS, PAYMENT_STATUS } from './domain.ts';
+import { handlePaymentFailure, PaymentError } from './service.ts';
+import { finalizeGatewayPayment, retryPaidOrder, type RetryNotifier } from './paid-order.ts';
 import { isGatewayExplicitFailure, isGatewayPending, isGatewaySuccess } from './sifalo.ts';
 
 /** Calls Sifalo's verify endpoint; resolves to the parsed JSON, or null on a network/HTTP error. */
@@ -25,6 +26,8 @@ export interface VerifyInput {
   /** Optional gateway session ID from the return URL; sent to the gateway alongside the order ID. */
   sid?: string | null;
   verify: SifaloVerifyFn;
+  /** Queues the paid-order retry (plan 4.2); defaults to the Inngest event. */
+  notify?: RetryNotifier;
 }
 
 export interface VerifyResult {
@@ -52,6 +55,26 @@ const fail = (httpStatus: number, status: string, error: string, code?: string):
   newlyCompleted: false,
 });
 
+/** Plan 4.2: the gateway took the money and the enrollment is being completed by a retry. */
+function paidNotEnrolled(
+  sid: string,
+  channel: string,
+  summary: { orderId: string; amount: number; courseTitle: string; courseSlug: string }
+): VerifyResult {
+  return {
+    httpStatus: 202,
+    body: {
+      success: true,
+      status: CHECKOUT_ORDER_STATUS.PAID_NOT_ENROLLED,
+      sid,
+      channel,
+      message: 'Payment received. We are finishing your enrollment; it will appear in a few minutes. No need to pay again.',
+      ...summary,
+    },
+    newlyCompleted: false,
+  };
+}
+
 export async function verifySifaloOrderForUser(input: VerifyInput): Promise<VerifyResult> {
   const { userId, verify } = input;
   const orderId = typeof input.orderId === 'string' ? input.orderId.trim() : '';
@@ -77,6 +100,18 @@ export async function verifySifaloOrderForUser(input: VerifyInput): Promise<Veri
       newlyCompleted: false,
     };
   }
+  if (order.status === CHECKOUT_ORDER_STATUS.PAID_NOT_ENROLLED) {
+    // Plan 4.2: the payment is confirmed; try to finish the enrollment now.
+    const retry = await retryPaidOrder(order.id).catch(() => null);
+    if (retry?.status === 'completed') {
+      return {
+        httpStatus: 200,
+        body: { success: true, status: PAYMENT_STATUS.COMPLETED, sid: order.providerRef || order.id, channel: order.provider, message: 'Payment verified successfully!', ...summary },
+        newlyCompleted: retry.newlyCompleted,
+      };
+    }
+    return paidNotEnrolled(order.providerRef || order.id, order.provider, summary);
+  }
   if (order.status !== PAYMENT_STATUS.PENDING) {
     return fail(400, order.status, 'This payment attempt is no longer open. Please start a new checkout.', 'ORDER_CLOSED');
   }
@@ -91,14 +126,18 @@ export async function verifySifaloOrderForUser(input: VerifyInput): Promise<Veri
     }
     const providerRef = typeof data.sid === 'string' && data.sid.trim() ? data.sid.trim() : order.id;
     try {
-      const result = await finalizeSuccessfulPayment({
-        orderId: order.id,
-        userId,
-        provider: data.payment_type || order.provider || 'SIFALO_PAY',
-        providerRef,
-        providerPayload: data,
-        payment: { kind: 'gateway', amount: data.amount, currency: data.currency },
-      });
+      const result = await finalizeGatewayPayment(
+        {
+          orderId: order.id,
+          userId,
+          provider: data.payment_type || order.provider || 'SIFALO_PAY',
+          providerRef,
+          providerPayload: data,
+          payment: { kind: 'gateway', amount: data.amount, currency: data.currency },
+        },
+        { notify: input.notify }
+      );
+      if (result.paidNotEnrolled) return paidNotEnrolled(providerRef, data.payment_type || order.provider, summary);
       return {
         httpStatus: 200,
         body: { success: true, status: PAYMENT_STATUS.COMPLETED, sid: providerRef, channel: data.payment_type || order.provider, message: 'Payment verified successfully!', ...summary },
