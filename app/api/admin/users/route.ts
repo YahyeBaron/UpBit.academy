@@ -8,7 +8,9 @@ export async function GET(req: NextRequest) {
 
     const { searchParams } = new URL(req.url);
     const search = searchParams.get('search') || '';
-    const role = searchParams.get('role') || '';
+    // Plan 6.2: roles are an enum (STUDENT, INSTRUCTOR, ADMIN, DELETED); unknown filters are ignored.
+    const roleParam = (searchParams.get('role') || '').toUpperCase();
+    const role = (['STUDENT', 'INSTRUCTOR', 'ADMIN', 'DELETED'] as const).find((r) => r === roleParam);
     const page = parseInt(searchParams.get('page') || '1');
     const limit = Math.min(parseInt(searchParams.get('limit') || '50'), 100);
     const skip = (page - 1) * limit;

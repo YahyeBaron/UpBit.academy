@@ -96,7 +96,7 @@ describe('M-2: course management by ownership', () => {
 
 describe('M-2: moderation and private notes', () => {
   test('a post can be removed by its author, an admin, or the course’s own instructor', async () => {
-    const author = { id: 'author', role: 'student' };
+    const author = { id: 'author', role: 'STUDENT' };
     const post = (courseId: string) => ({ userId: 'author', courseId });
     await assertCanModerateDiscussion(author, post(COURSE_B));
     await assertCanModerateDiscussion({ id: 'adm', role: 'ADMIN' }, post(COURSE_B));
@@ -105,7 +105,7 @@ describe('M-2: moderation and private notes', () => {
       () => assertCanModerateDiscussion({ id: 'ia', role: 'INSTRUCTOR', instructorId: INST_A }, post(COURSE_B)),
       status(403)
     );
-    await assert.rejects(() => assertCanModerateDiscussion({ id: 'other', role: 'student' }, post(COURSE_A)), status(403));
+    await assert.rejects(() => assertCanModerateDiscussion({ id: 'other', role: 'STUDENT' }, post(COURSE_A)), status(403));
   });
 
   test('notes belong to their owner only, whatever the role', () => {

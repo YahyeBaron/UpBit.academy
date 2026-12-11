@@ -136,7 +136,7 @@ export async function POST(req: Request) {
         await prisma.user.updateMany({
           where: { clerkId: id },
           data: {
-            role: 'deleted',
+            role: 'DELETED',
             clerkId: null, // Release clerkId so the slot can be reused
           },
         });

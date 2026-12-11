@@ -95,7 +95,7 @@ export async function findOrCreateUserForClerk<T>(
         email: identity.email,
         name: identity.name,
         avatar: identity.avatar,
-        role: 'student',
+        role: 'STUDENT',
         joinedDate: identity.joinedDate,
       },
       ...query,
