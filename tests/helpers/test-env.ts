@@ -48,6 +48,10 @@ export function applyTestDatabaseEnv(root = process.cwd()) {
   process.env.TEST_DATABASE_URL = db.url;
   process.env.DATABASE_URL = db.url;
   process.env.DIRECT_URL = db.directUrl;
+  // Prisma loads the project's .env for any variable that is not set yet, which would hand the
+  // tests the production Redis (rate limits). Empty values are never overridden by that loader.
+  process.env.UPSTASH_REDIS_REST_URL = '';
+  process.env.UPSTASH_REDIS_REST_TOKEN = '';
   try {
     assertSafeTestDatabaseUrl(process.env.DATABASE_URL);
     if (isBlockedTestDbHost(hostOf(db.directUrl) ?? '')) throw new Error('TEST_DIRECT_URL points at a blocked host.');

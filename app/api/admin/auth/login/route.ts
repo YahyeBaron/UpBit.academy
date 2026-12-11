@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { getClientIp } from '@/lib/client-ip';
 import { cookies } from 'next/headers';
 import bcrypt from 'bcrypt';
 import crypto from 'crypto';
@@ -15,9 +16,7 @@ void getDummyAdminHash();
 export async function POST(req: Request) {
   try {
     // 1. IP-based rate limiting (5 attempts per 15 mins)
-    const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() ||
-               req.headers.get('x-real-ip') ||
-               '127.0.0.1';
+    const ip = getClientIp(req.headers);
 
     const rateLimit = await checkAdminLoginRateLimit(ip);
     if (!rateLimit.allowed) {

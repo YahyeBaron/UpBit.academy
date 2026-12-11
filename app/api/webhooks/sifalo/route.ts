@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getClientIp } from '@/lib/client-ip';
 import { prisma } from '@/lib/prisma';
 import crypto from 'crypto';
 import { z } from 'zod';
@@ -43,7 +44,7 @@ function verifyHmacSignature(rawBody: string, signature: string, secret: string)
 
 export async function POST(req: NextRequest) {
   try {
-    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'anon';
+    const ip = getClientIp(req.headers);
     const rateLimit = await checkSifaloCallbackRateLimit(ip);
 
     if (!rateLimit.allowed) {

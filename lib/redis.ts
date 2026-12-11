@@ -9,7 +9,13 @@
 const UPSTASH_REST_URL = process.env.UPSTASH_REDIS_REST_URL?.trim();
 const UPSTASH_REST_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
 
-export const isRedisConfigured = Boolean(UPSTASH_REST_URL && UPSTASH_REST_TOKEN);
+/**
+ * Never under tests: Prisma can load the project's .env (production Redis keys) into a test
+ * process, and tests must not write rate-limit or lockout keys there (plan 4.3).
+ */
+const UNDER_TEST = process.env.NODE_ENV === 'test' || Boolean(process.env.TEST_DATABASE_URL);
+
+export const isRedisConfigured = Boolean(UPSTASH_REST_URL && UPSTASH_REST_TOKEN) && !UNDER_TEST;
 
 /**
  * Execute a REST command against Upstash Redis

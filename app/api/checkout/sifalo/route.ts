@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuthUser, AuthError } from '@/lib/auth-policy';
-import { checkCheckoutRateLimit, checkPromoRateLimit } from '@/lib/rate-limit';
+import { checkCheckoutRateLimit, checkPromoRateLimit, recordInvalidPromoAttempt } from '@/lib/rate-limit';
+import { getClientIp } from '@/lib/client-ip';
+import { absoluteUrl } from '@/lib/brand';
 import { getSifaloAuthHeaders } from '@/lib/sifalo-config';
 import { inngest } from '@/lib/inngest/client';
 import { captureException } from '@/lib/telemetry';
@@ -42,7 +44,7 @@ export async function GET(req: NextRequest) {
   try {
     const dbUser = await requireAuthUser();
 
-    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'anon';
+    const ip = getClientIp(req.headers);
     const rateLimit = await checkCheckoutRateLimit(ip, dbUser.id);
     if (!rateLimit.allowed) {
       return NextResponse.json({ success: false, error: 'Rate limit exceeded.' }, { status: 429 });
@@ -73,7 +75,7 @@ export async function POST(req: NextRequest) {
   try {
     const dbUser = await requireAuthUser();
 
-    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'anon';
+    const ip = getClientIp(req.headers);
     const rateLimit = await checkCheckoutRateLimit(ip, dbUser.id);
     if (!rateLimit.allowed) {
       return NextResponse.json({ success: false, error: 'Too many checkout attempts. Please wait.' }, { status: 429 });
@@ -124,9 +126,9 @@ export async function POST(req: NextRequest) {
     }
 
     if (promoCode) {
-      const promoCheck = await checkPromoRateLimit(ip, dbUser.id, promoCode);
+      const promoCheck = await checkPromoRateLimit(ip, dbUser.id);
       if (!promoCheck.allowed) {
-        return NextResponse.json({ success: false, error: 'Too many promo code attempts.' }, { status: 429 });
+        return NextResponse.json({ success: false, error: 'Too many promo code attempts. Please try again later.' }, { status: 429 });
       }
     }
 
@@ -144,6 +146,8 @@ export async function POST(req: NextRequest) {
       });
     } catch (err: any) {
       if (err instanceof PaymentError || err?.name === 'PaymentError') {
+        // N-12: invalid codes count towards the promo lockout.
+        if (err.code === 'INVALID_PROMO') await recordInvalidPromoAttempt(dbUser.id);
         return NextResponse.json({ success: false, error: err.message }, { status: err.statusCode || 400 });
       }
       throw err;
@@ -202,9 +206,9 @@ export async function POST(req: NextRequest) {
 
     // ── Action: HOSTED_CHECKOUT ───────────────────────────────────────────────
     if (action === 'HOSTED_CHECKOUT') {
-      const origin = req.headers.get('origin') || 'http://localhost:3000';
-      const cancelUrl = `${origin}/checkout?course=${encodeURIComponent(courseSlug)}&cancelled=true&order_id=${encodeURIComponent(orderId)}`;
-      const returnUrl = `${origin}/checkout/verify?order_id=${encodeURIComponent(orderId)}&course=${encodeURIComponent(courseSlug)}&courseSlug=${encodeURIComponent(courseSlug)}`;
+      // M-5: gateway URLs come from the site's own address, never from the request's Origin header.
+      const cancelUrl = absoluteUrl(`/checkout?course=${encodeURIComponent(courseSlug)}&cancelled=true&order_id=${encodeURIComponent(orderId)}`);
+      const returnUrl = absoluteUrl(`/checkout/verify?order_id=${encodeURIComponent(orderId)}&course=${encodeURIComponent(courseSlug)}&courseSlug=${encodeURIComponent(courseSlug)}`);
 
       const checkoutPayload = {
         amount: String(quote.finalAmount),
@@ -213,7 +217,7 @@ export async function POST(req: NextRequest) {
         order_id: orderId,
         return_url: returnUrl,
         cancel_url: cancelUrl,
-        callback_url: `${origin}/api/webhooks/sifalo`,
+        callback_url: absoluteUrl('/api/webhooks/sifalo'),
       };
 
       try {

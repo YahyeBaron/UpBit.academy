@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getClientIp } from '@/lib/client-ip';
 import { prisma } from '@/lib/prisma';
 import { checkPublicApiRateLimit } from '@/lib/rate-limit';
 import { captureException } from '@/lib/telemetry';
@@ -11,7 +12,7 @@ function isValidEmail(email: string): boolean {
 
 export async function POST(req: NextRequest) {
   try {
-    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'anon';
+    const ip = getClientIp(req.headers);
     const rateLimit = await checkPublicApiRateLimit(`subscribe:${ip}`);
 
     if (!rateLimit.allowed) {
