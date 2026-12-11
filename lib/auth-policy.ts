@@ -16,7 +16,7 @@ export class AuthError extends Error {
 }
 
 import { getAdminSession } from '@/lib/admin-auth';
-import { canManageCourseResources } from '@/lib/courses/resources';
+import { canManageCourse, type CourseManager } from '@/lib/courses/resources';
 
 /**
  * Requires an authenticated Clerk user and resolves their internal DB User record.
@@ -63,26 +63,37 @@ export async function requireStaffOrAdmin() {
 }
 
 /**
- * Requires a signed-in user who may manage course resources: an active admin session, or a
- * Clerk user with the ADMIN or INSTRUCTOR role. Returns the DB user (uploads are stored against it).
+ * Plan 3.5 (H-3): requires someone who may manage course content: a Clerk user with the ADMIN or
+ * INSTRUCTOR role, or an active admin-panel session on its own (no Clerk account needed).
+ * A Clerk staff account wins when both are present, so uploads keep their user link; an admin
+ * session is never attributed to a student account.
  */
-export async function requireResourceManager() {
+export async function requireCourseManager(): Promise<CourseManager> {
   const admin = await getAdminSession();
   const { userId: clerkId } = await auth();
-  if (!clerkId) {
-    throw new AuthError('Unauthorized: sign in with your staff account to manage resources', 401);
+  if (clerkId) {
+    const dbUser = await getCurrentDbUserAsync();
+    if (dbUser && (dbUser.role === 'ADMIN' || dbUser.role === 'INSTRUCTOR')) {
+      return { kind: 'staff', userId: dbUser.id, role: dbUser.role, uploadedBy: dbUser.id };
+    }
   }
-
-  const dbUser = await getCurrentDbUserAsync();
-  if (!dbUser) {
-    throw new AuthError('Forbidden: User record not found', 403);
+  if (admin?.isActive) {
+    return { kind: 'admin', adminId: admin.id, userId: null, uploadedBy: `admin:${admin.id}` };
   }
+  if (!clerkId) throw new AuthError('Unauthorized: sign in with a staff account to manage course content', 401);
+  throw new AuthError('Forbidden: Only instructors and admins can manage course content', 403);
+}
 
-  if (!canManageCourseResources({ adminSessionActive: Boolean(admin?.isActive), role: dbUser.role })) {
-    throw new AuthError('Forbidden: Only instructors and admins can manage course resources', 403);
+/** Throws 404 for a missing or deleted course and 403 when this manager may not change it. */
+export async function assertCanManageCourse(manager: CourseManager, courseSlug: string) {
+  const course = await prisma.course.findUnique({
+    where: { slug: courseSlug },
+    select: { isDeleted: true, instructorId: true },
+  });
+  if (!course || course.isDeleted) throw new AuthError('Course not found', 404);
+  if (!canManageCourse(manager, course)) {
+    throw new AuthError('Forbidden: you cannot manage this course', 403);
   }
-
-  return dbUser;
 }
 
 /**

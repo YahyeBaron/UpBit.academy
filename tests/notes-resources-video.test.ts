@@ -86,7 +86,7 @@ describe('Course resources: staff upload, students read', () => {
   test('the UploadThing course uploader is staff-only and checks the course and lesson', () => {
     const src = read('app/api/uploadthing/core.ts');
     const uploader = src.slice(src.indexOf('courseResourceUploader'));
-    assert.ok(uploader.includes('requireResourceManager()'));
+    assert.ok(uploader.includes('requireCourseManager()'));
     assert.ok(uploader.includes('validateLessonRelationship(courseId, lessonId)'));
     assert.ok(!/video\s*:/.test(uploader), 'no video file type on the uploader');
   });
@@ -94,8 +94,8 @@ describe('Course resources: staff upload, students read', () => {
   test('resource POST and DELETE are staff-only; GET stays open to enrolled students', () => {
     const src = read('app/api/resources/route.ts');
     const section = (name: string) => src.slice(src.indexOf(`export async function ${name}`)).split('export async function')[1];
-    assert.ok(section('POST').includes('requireResourceManager()'));
-    assert.ok(section('DELETE').includes('requireResourceManager()'));
+    assert.ok(section('POST').includes('requireCourseManager()'));
+    assert.ok(section('DELETE').includes('requireCourseManager()'));
     assert.ok(section('GET').includes('requireCourseAccess('));
   });
 

@@ -3,7 +3,8 @@ import { prisma } from '@/lib/prisma';
 import {
   requireAuthUser,
   requireCourseAccess,
-  requireResourceManager,
+  requireCourseManager,
+  assertCanManageCourse,
   validateLessonRelationship,
   handleApiError,
   badRequestResponse,
@@ -13,6 +14,7 @@ import {
 import { logger } from '@/lib/logger';
 import { sanitizeText } from '@/lib/sanitize';
 import { isVideoResource } from '@/lib/courses/resources';
+import { getCourseViewer } from '@/lib/courses/session-viewer';
 
 // ─────────────────────────────────────────────────────────────
 // Constants
@@ -72,7 +74,9 @@ function sanitizeFilename(raw: string): string {
 // ─────────────────────────────────────────────
 export async function GET(req: NextRequest) {
   try {
-    const dbUser = await requireAuthUser();
+    // Staff (admin-panel login or ADMIN/INSTRUCTOR) see every course's resources; students need
+    // access to the course (plan 3.5: the admin editor works with an admin-panel login alone).
+    const viewer = await getCourseViewer();
 
     const { searchParams } = new URL(req.url);
     const courseId = searchParams.get('courseId');
@@ -82,7 +86,10 @@ export async function GET(req: NextRequest) {
       return badRequestResponse('Missing required courseId parameter');
     }
 
-    await requireCourseAccess(dbUser.id, dbUser.role, courseId);
+    if (!viewer.isStaff) {
+      const dbUser = await requireAuthUser();
+      await requireCourseAccess(dbUser.id, dbUser.role, courseId);
+    }
 
     if (lessonId) {
       await validateLessonRelationship(courseId, lessonId);
@@ -120,11 +127,11 @@ export async function GET(req: NextRequest) {
 // ─────────────────────────────────────────────
 // POST /api/resources
 // Save uploaded resource metadata.
-// Staff only (admin session, ADMIN or INSTRUCTOR). Students never upload.
+// Staff only (admin-panel login, ADMIN or INSTRUCTOR) who may manage the course.
 // ─────────────────────────────────────────────
 export async function POST(req: NextRequest) {
   try {
-    const dbUser = await requireResourceManager();
+    const manager = await requireCourseManager();
 
     const body = await req.json().catch(() => null);
     if (!body) return badRequestResponse('Invalid JSON payload');
@@ -159,8 +166,8 @@ export async function POST(req: NextRequest) {
       return badRequestResponse('Invalid or empty filename provided');
     }
 
-    // Course & lesson relationship verification
-    await requireCourseAccess(dbUser.id, dbUser.role, courseId);
+    // The manager must be allowed to change this course; the lesson must belong to it.
+    await assertCanManageCourse(manager, courseId);
     if (lessonId) {
       await validateLessonRelationship(courseId, lessonId);
     }
@@ -201,12 +208,12 @@ export async function POST(req: NextRequest) {
         name: safeName,
         size: fileSize,
         type: mimeType,
-        uploadedBy: dbUser.id,
-        userId: dbUser.id,
+        uploadedBy: manager.uploadedBy,
+        userId: manager.userId,
       },
     });
 
-    logger.info('Resource uploaded', { courseId, lessonId, name: safeName, uploadedBy: dbUser.id });
+    logger.info('Resource uploaded', { courseId, lessonId, name: safeName, uploadedBy: manager.uploadedBy });
 
     return NextResponse.json({ resource }, { status: 201 });
   } catch (error) {
@@ -218,11 +225,11 @@ export async function POST(req: NextRequest) {
 // DELETE /api/resources
 // Delete an uploaded resource.
 // Requires: resource ID + courseId (never by ID alone).
-// Staff only (admin session, ADMIN or INSTRUCTOR).
+// Staff only (admin-panel login, ADMIN or INSTRUCTOR) who may manage the course.
 // ─────────────────────────────────────────────
 export async function DELETE(req: NextRequest) {
   try {
-    const dbUser = await requireResourceManager();
+    const manager = await requireCourseManager();
 
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
@@ -250,16 +257,17 @@ export async function DELETE(req: NextRequest) {
         resourceId: id,
         requestedCourseId: courseId,
         actualCourseId: existingFile.courseId,
-        requestedBy: dbUser.id,
+        requestedBy: manager.uploadedBy,
       });
       return forbiddenResponse('Resource does not belong to the specified course');
     }
+    await assertCanManageCourse(manager, courseId);
 
     await prisma.uploadedFile.delete({
       where: { id },
     });
 
-    logger.info('Resource deleted', { resourceId: id, courseId, deletedBy: dbUser.id });
+    logger.info('Resource deleted', { resourceId: id, courseId, deletedBy: manager.uploadedBy });
 
     return NextResponse.json({ message: 'Resource deleted successfully' });
   } catch (error) {

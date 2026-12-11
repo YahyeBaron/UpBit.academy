@@ -138,10 +138,11 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
         ? `/api/resources?courseId=${formData.slug}&lessonId=${selectedLessonForResource}`
         : `/api/resources?courseId=${formData.slug}`;
       const res = await fetch(url);
-      const data = await res.json();
-      if (data.resources) setResources(data.resources);
-    } catch {
-      showToast('Failed to fetch resources');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Failed to fetch resources');
+      setResources(data.resources || []);
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Failed to fetch resources');
     } finally {
       setLoadingResources(false);
     }
@@ -651,9 +652,14 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
             <div className="pt-2">
               <UploadDropzone
                 endpoint="courseResourceUploader"
+                headers={{
+                  'x-course-id': formData.slug,
+                  ...(selectedLessonForResource ? { 'x-lesson-id': selectedLessonForResource } : {}),
+                }}
                 onClientUploadComplete={async (res) => {
+                  let failed = 0;
                   for (const f of res) {
-                    await fetch('/api/resources', {
+                    const saved = await fetch('/api/resources', {
                       method: 'POST',
                       headers: { 'Content-Type': 'application/json' },
                       body: JSON.stringify({
@@ -666,8 +672,13 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                         type: f.type,
                       }),
                     });
+                    if (!saved.ok) failed++;
                   }
-                  showToast(`${res.length} resource(s) uploaded successfully!`);
+                  showToast(
+                    failed
+                      ? `${failed} of ${res.length} file(s) could not be saved`
+                      : `${res.length} resource(s) uploaded successfully!`
+                  );
                   fetchResources();
                 }}
                 onUploadError={(err) => showToast(`Upload failed: ${err.message}`)}
