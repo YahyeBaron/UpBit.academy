@@ -3,7 +3,8 @@ import { prisma } from '@/lib/prisma';
 import { calculatePromoDiscount } from '@/lib/payments/domain';
 import { COURSES } from '@/lib/data';
 import { requireAuthUser, AuthError } from '@/lib/auth-policy';
-import { checkPromoRateLimit } from '@/lib/rate-limit';
+import { checkPromoRateLimit, recordInvalidPromoAttempt } from '@/lib/rate-limit';
+import { getClientIp } from '@/lib/client-ip';
 import { publicCourseWhere } from '@/lib/courses/visibility';
 
 export async function POST(req: NextRequest) {
@@ -19,10 +20,11 @@ export async function POST(req: NextRequest) {
 
     const cleanCode = code.trim().toUpperCase();
 
-    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'anon';
-    const promoCheck = await checkPromoRateLimit(ip, dbUser.id, cleanCode);
+    // N-12: limited per student and per IP (not per code), with a lockout after repeated invalid codes.
+    const ip = getClientIp(req.headers);
+    const promoCheck = await checkPromoRateLimit(ip, dbUser.id);
     if (!promoCheck.allowed) {
-      return NextResponse.json({ isValid: false, error: 'Too many promo code validation attempts. Please wait.' }, { status: 429 });
+      return NextResponse.json({ isValid: false, error: 'Too many promo code attempts. Please try again later.' }, { status: 429 });
     }
 
     // Determine course base price
@@ -61,6 +63,10 @@ export async function POST(req: NextRequest) {
     });
 
     if (!result.isValid) {
+      const { lockedOut } = await recordInvalidPromoAttempt(dbUser.id);
+      if (lockedOut) {
+        return NextResponse.json({ isValid: false, error: 'Too many invalid promo codes. Please try again later.' }, { status: 429 });
+      }
       return NextResponse.json({
         isValid: false,
         error: result.error || 'Invalid or expired coupon code.',

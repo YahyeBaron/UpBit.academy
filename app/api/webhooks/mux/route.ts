@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getClientIp } from '@/lib/client-ip';
 import { prisma } from '@/lib/prisma';
 import { inngest } from '@/lib/inngest/client';
 import { logger } from '@/lib/logger';
@@ -11,7 +12,7 @@ const MAX_PAYLOAD_SIZE_BYTES = 131072; // 128 KB
 
 export async function POST(req: NextRequest) {
   try {
-    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'anon';
+    const ip = getClientIp(req.headers);
     const rateLimit = await checkRateLimitAsync(`mux_webhook:${ip}`, { limit: 120, windowMs: 60 * 1000 });
 
     if (!rateLimit.allowed) {

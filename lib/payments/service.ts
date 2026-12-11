@@ -194,7 +194,7 @@ export async function createCheckoutQuoteAndOrder(input: CreateQuoteInput): Prom
   }
 
   if (!promoResult.isValid) {
-    throw new PaymentError(promoResult.error || 'Invalid promo code.', 400);
+    throw new PaymentError(promoResult.error || 'Invalid promo code.', 400, 'INVALID_PROMO');
   }
 
   const finalAmount = promoResult.finalPrice;

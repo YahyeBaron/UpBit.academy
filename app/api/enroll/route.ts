@@ -5,7 +5,6 @@ import {
   resolveCourseBySlug,
   handleApiError,
   badRequestResponse,
-  conflictResponse,
   notFoundResponse,
   unauthorizedResponse,
 } from '@/lib/auth-policy';
@@ -68,19 +67,19 @@ export async function GET(req: NextRequest) {
 
 // ─────────────────────────────────────────────
 // POST /api/enroll
-// Creates a free or verified payment-triggered enrollment.
-// Direct paid enrollment without verified order is blocked.
+// Enrolls in a free course, or records the enrollment for a paid course that has a verified
+// COMPLETED order. Plan 4.3 (M-3): the amount and payment reference come from that order or the
+// course price, never from the request body.
 // ─────────────────────────────────────────────
 export async function POST(req: NextRequest) {
   try {
     const dbUser = await requireAuthUser();
 
     const body = await req.json().catch(() => null);
-    if (!body || !body.courseId) {
+    const courseId = typeof body?.courseId === 'string' ? body.courseId : '';
+    if (!courseId) {
       return badRequestResponse('Missing courseId');
     }
-
-    const { courseId, transactionRef, amountPaid = 0 } = body;
 
     if (!process.env.DATABASE_URL) {
       return NextResponse.json({
@@ -103,65 +102,46 @@ export async function POST(req: NextRequest) {
       return badRequestResponse('This course is currently in Coming Soon mode and enrollment is locked. Please join the waitlist.');
     }
 
-    // Verify paid courses have a verified completed order or existing completed payment record
-    const isPaidCourse = Number(course.price) > 0;
     const existing = await prisma.enrollment.findUnique({
       where: { userId_courseId: { userId: dbUser.id, courseId } },
     });
+    if (existing?.paymentStatus === 'COMPLETED') {
+      // Already enrolled: nothing to change.
+      return NextResponse.json({ message: 'Already enrolled', enrollment: existing }, { status: 200 });
+    }
 
-    let verifiedOrderId: string | null = null;
-
+    // Paid courses need a verified COMPLETED order; its amount and reference are recorded.
+    const isPaidCourse = Number(course.price) > 0;
+    let payment: { amountPaid: unknown; transactionRef: string | null; orderId: string | null } = {
+      amountPaid: 0,
+      transactionRef: null,
+      orderId: null,
+    };
     if (isPaidCourse) {
-      const isAlreadyPaid = existing?.paymentStatus === 'COMPLETED';
-
-      if (!isAlreadyPaid) {
-        // Strict requirement: paid courses MUST have a verified COMPLETED order in DB
-        const matchingCompletedOrder = await prisma.checkoutOrder.findFirst({
-          where: {
-            userId: dbUser.id,
-            courseId,
-            status: 'COMPLETED',
-          },
-        });
-
-        if (!matchingCompletedOrder) {
-          return badRequestResponse('Paid courses require a completed and verified checkout order. Direct paid enrollment is not allowed.');
-        }
-
-        verifiedOrderId = matchingCompletedOrder.id;
+      const order = await prisma.checkoutOrder.findFirst({
+        where: { userId: dbUser.id, courseId, status: 'COMPLETED' },
+        orderBy: { completedAt: 'desc' },
+        select: { id: true, finalAmount: true, providerRef: true },
+      });
+      if (!order) {
+        return badRequestResponse('Paid courses require a completed and verified checkout order. Direct paid enrollment is not allowed.');
       }
+      payment = { amountPaid: order.finalAmount, transactionRef: order.providerRef || order.id, orderId: order.id };
     }
 
-    // Guard against duplicate paid enrollments with different payment refs
-    if (existing?.paymentStatus === 'COMPLETED' && transactionRef && existing.transactionRef && existing.transactionRef !== transactionRef) {
-      return conflictResponse('An active enrollment for this course already exists');
-    }
-
+    const data = {
+      paymentStatus: 'COMPLETED',
+      amountPaid: payment.amountPaid as any,
+      transactionRef: payment.transactionRef,
+      ...(payment.orderId ? { orderId: payment.orderId } : {}),
+    };
     const enrollment = await prisma.enrollment.upsert({
       where: { userId_courseId: { userId: dbUser.id, courseId } },
-      update: {
-        // Preserve existing completed payment state & financial attributes
-        ...(existing?.paymentStatus === 'COMPLETED'
-          ? {}
-          : {
-              paymentStatus: 'COMPLETED',
-              ...(transactionRef ? { transactionRef } : {}),
-              ...(amountPaid > 0 ? { amountPaid } : {}),
-              ...(verifiedOrderId ? { orderId: verifiedOrderId } : {}),
-            }),
-      },
-      create: {
-        userId: dbUser.id,
-        courseId,
-        progress: 0,
-        paymentStatus: 'COMPLETED',
-        transactionRef: transactionRef || undefined,
-        amountPaid: isPaidCourse ? amountPaid : 0,
-        orderId: verifiedOrderId || undefined,
-      },
+      update: data,
+      create: { userId: dbUser.id, courseId, progress: 0, ...data },
     });
 
-    logger.info('User enrolled', { userId: dbUser.id, courseId, paymentStatus: 'COMPLETED' });
+    logger.info('User enrolled', { userId: dbUser.id, courseId, paymentStatus: 'COMPLETED', paid: isPaidCourse });
 
     return NextResponse.json({ message: 'Enrolled successfully', enrollment }, { status: 200 });
   } catch (error) {

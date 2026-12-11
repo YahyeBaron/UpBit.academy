@@ -1,4 +1,4 @@
-import { redisSlidingWindow, isRedisConfigured } from '@/lib/redis';
+import { redisCommand, redisSlidingWindow, isRedisConfigured } from '@/lib/redis';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -12,6 +12,11 @@ type RateLimitRecord = {
 export interface RateLimitOptions {
   limit: number;      // Maximum allowed requests in window
   windowMs: number;   // Window size in milliseconds
+  /**
+   * Plan 4.3 (M-1): for payment and sign-in routes. In production without Redis the limiter
+   * cannot work across instances; these routes then refuse instead of allowing everything.
+   */
+  failClosed?: boolean;
 }
 
 export interface RateLimitResult {
@@ -109,11 +114,16 @@ export async function checkRateLimitAsync(
   if (isProduction && !isRedisConfigured) {
     if (!_prodNoRedisFallbackWarned) {
       _prodNoRedisFallbackWarned = true;
-      console.warn('[RateLimit] Upstash Redis is not configured in production. Rate limiting is disabled. Configure UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN.');
+      console.error('[RateLimit] Upstash Redis is not configured in production. Payment and sign-in routes are refused; others are not limited. Configure UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN.');
     }
-    // Fail open in production without Redis to preserve availability
+    if (options.failClosed) {
+      return { allowed: false, remaining: 0, resetTimeMs: Date.now() + options.windowMs };
+    }
     return { allowed: true, remaining: options.limit, resetTimeMs: Date.now() + options.windowMs };
   }
+
+  // Redis configured but the call failed (null above), or development: per-instance limiter.
+  // Never "allow everything".
 
   // Development-only in-memory fallback
   return _checkInMemoryRateLimit(identifier, options);
@@ -133,25 +143,71 @@ export async function checkCheckoutRateLimit(
 ): Promise<RateLimitResult> {
   return checkRateLimitAsync(
     `checkout:${ip}:${userId}`,
-    { limit: 10, windowMs: 60 * 1000 }
+    { limit: 10, windowMs: 60 * 1000, failClosed: true }
   );
 }
 
 /**
- * Promo code validation: 10 attempts per minute.
- * Key: composite of IP + userId + normalized promo code.
- * Prevents info-probing of code existence by unauthenticated users.
+ * Plan 4.3 (N-12): promo code checks. The code itself is NOT part of the key (it used to be, so
+ * every new guess got a fresh limit). 10 checks per 10 minutes per student, and 30 per IP (a
+ * shared network may have several students). A student who is locked out (see below) is refused.
  */
-export async function checkPromoRateLimit(
-  ip: string,
-  userId: string,
-  promoCode: string
-): Promise<RateLimitResult> {
-  const normalizedCode = promoCode.trim().toUpperCase().slice(0, 30);
-  return checkRateLimitAsync(
-    `promo:${ip}:${userId}:${normalizedCode}`,
-    { limit: 10, windowMs: 60 * 1000 }
-  );
+export const PROMO_USER_LIMIT = 10;
+export const PROMO_IP_LIMIT = 30;
+export const PROMO_WINDOW_MS = 10 * 60 * 1000;
+export const PROMO_INVALID_LIMIT = 5;
+export const PROMO_INVALID_WINDOW_MS = 60 * 60 * 1000;
+export const PROMO_LOCKOUT_MS = 30 * 60 * 1000;
+
+export async function checkPromoRateLimit(ip: string, userId: string): Promise<RateLimitResult> {
+  if (await isPromoLockedOut(userId)) {
+    return { allowed: false, remaining: 0, resetTimeMs: Date.now() + PROMO_LOCKOUT_MS };
+  }
+  const byUser = await checkRateLimitAsync(`promo_user:${userId}`, {
+    limit: PROMO_USER_LIMIT,
+    windowMs: PROMO_WINDOW_MS,
+    failClosed: true,
+  });
+  if (!byUser.allowed) return byUser;
+  return checkRateLimitAsync(`promo_ip:${ip}`, { limit: PROMO_IP_LIMIT, windowMs: PROMO_WINDOW_MS, failClosed: true });
+}
+
+// Lockout flags (Redis key with expiry; per-instance map in development).
+const _devFlags = new Map<string, number>();
+
+async function setFlag(key: string, ttlMs: number) {
+  if (isRedisConfigured && (await redisCommand(['SET', `flag:${key}`, '1', 'PX', ttlMs])) !== null) return;
+  _devFlags.set(key, Date.now() + ttlMs);
+}
+
+async function hasFlag(key: string): Promise<boolean> {
+  if (isRedisConfigured) {
+    const v = await redisCommand<string | null>(['GET', `flag:${key}`]);
+    if (v !== null) return true;
+  }
+  const until = _devFlags.get(key);
+  if (until && until > Date.now()) return true;
+  if (until) _devFlags.delete(key);
+  return false;
+}
+
+export async function isPromoLockedOut(userId: string): Promise<boolean> {
+  if (process.env.NODE_ENV === 'production' && !isRedisConfigured) return true; // fail closed (M-1)
+  return hasFlag(`promo_lock:${userId}`);
+}
+
+/**
+ * Call when a promo code was rejected as invalid. After PROMO_INVALID_LIMIT invalid codes within
+ * an hour, promo codes are refused for that student for PROMO_LOCKOUT_MS.
+ */
+export async function recordInvalidPromoAttempt(userId: string): Promise<{ lockedOut: boolean }> {
+  const r = await checkRateLimitAsync(`promo_invalid:${userId}`, {
+    limit: PROMO_INVALID_LIMIT,
+    windowMs: PROMO_INVALID_WINDOW_MS,
+  });
+  if (r.remaining > 0 && r.allowed) return { lockedOut: false };
+  await setFlag(`promo_lock:${userId}`, PROMO_LOCKOUT_MS);
+  return { lockedOut: true };
 }
 
 /**
@@ -168,7 +224,7 @@ export async function checkSifaloCallbackRateLimit(ip: string): Promise<RateLimi
  * Auth endpoints: 5 attempts per 15 minutes.
  */
 export async function checkAuthRateLimit(identifier: string): Promise<RateLimitResult> {
-  return checkRateLimitAsync(`auth:${identifier}`, { limit: 5, windowMs: 15 * 60 * 1000 });
+  return checkRateLimitAsync(`auth:${identifier}`, { limit: 5, windowMs: 15 * 60 * 1000, failClosed: true });
 }
 
 /**
@@ -182,5 +238,5 @@ export async function checkPublicApiRateLimit(identifier: string): Promise<RateL
  * Admin login: 5 attempts per 15 minutes keyed by IP.
  */
 export async function checkAdminLoginRateLimit(ip: string): Promise<RateLimitResult> {
-  return checkRateLimitAsync(`admin_login:${ip}`, { limit: 5, windowMs: 15 * 60 * 1000 });
+  return checkRateLimitAsync(`admin_login:${ip}`, { limit: 5, windowMs: 15 * 60 * 1000, failClosed: true });
 }
