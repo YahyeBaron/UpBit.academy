@@ -31,6 +31,8 @@ model Instructor {
   updatedAt DateTime @updatedAt
 
   courseList Course[]
+  /// The tutor account that manages this profile's courses (plan 6.1).
+  user       User?
 }
 
 model Course {
@@ -148,6 +150,10 @@ model User {
   joinedDate String
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
+
+  /// Plan 6.1 (M-2): for INSTRUCTOR accounts, the tutor profile whose courses they manage.
+  instructorId String?     @unique
+  instructor   Instructor? @relation(fields: [instructorId], references: [id], onDelete: SetNull)
 
   enrollments       Enrollment[]
   achievements      Achievement[]

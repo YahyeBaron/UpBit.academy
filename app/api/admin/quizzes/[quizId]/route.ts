@@ -1,6 +1,31 @@
 import { NextResponse } from 'next/server';
-import { requireStaffOrAdmin, handleApiError, notFoundResponse, badRequestResponse } from '@/lib/auth-policy';
+import {
+  requireCourseManager,
+  assertCanManageLesson,
+  isAdminManager,
+  AuthError,
+  handleApiError,
+  notFoundResponse,
+  badRequestResponse,
+} from '@/lib/auth-policy';
 import { prisma } from '@/lib/prisma';
+
+/**
+ * Plan 6.1 (M-2): admins manage every quiz; instructors only quizzes of lessons in their own
+ * courses. A quiz whose lesson is gone is for admins only.
+ */
+async function authorizeQuiz(quizId: string) {
+  const manager = await requireCourseManager();
+  if (!process.env.DATABASE_URL) return;
+  const quiz = await prisma.quiz.findUnique({ where: { id: quizId }, select: { lessonId: true } });
+  if (!quiz) throw new AuthError('Quiz not found', 404);
+  const lessonExists = await prisma.lesson.count({ where: { id: quiz.lessonId } });
+  if (!lessonExists) {
+    if (!isAdminManager(manager)) throw new AuthError('Forbidden: you cannot manage this quiz', 403);
+    return;
+  }
+  await assertCanManageLesson(manager, quiz.lessonId);
+}
 
 export async function GET(
   req: Request,
@@ -8,7 +33,7 @@ export async function GET(
 ) {
   try {
     const { quizId } = await params;
-    await requireStaffOrAdmin();
+    await authorizeQuiz(quizId);
 
     if (!process.env.DATABASE_URL) {
       return notFoundResponse('Database unavailable');
@@ -37,7 +62,7 @@ export async function PUT(
 ) {
   try {
     const { quizId } = await params;
-    await requireStaffOrAdmin();
+    await authorizeQuiz(quizId);
 
     const body = await req.json().catch(() => null);
     if (!body) {
@@ -103,7 +128,7 @@ export async function DELETE(
 ) {
   try {
     const { quizId } = await params;
-    await requireStaffOrAdmin();
+    await authorizeQuiz(quizId);
 
     if (process.env.DATABASE_URL) {
       await prisma.quiz.delete({ where: { id: quizId } });

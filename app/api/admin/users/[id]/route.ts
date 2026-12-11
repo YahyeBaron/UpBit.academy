@@ -56,13 +56,34 @@ export async function PATCH(
 
     const nameToUpdate = body.name !== undefined ? String(body.name).trim().slice(0, 100) : undefined;
 
+    // Plan 6.1 (M-2): link an INSTRUCTOR account to the tutor profile whose courses it manages
+    // (null unlinks). One account per profile.
+    let instructorIdToUpdate: string | null | undefined = undefined;
+    if (body.instructorId !== undefined) {
+      if (body.instructorId === null || body.instructorId === '') {
+        instructorIdToUpdate = null;
+      } else if (typeof body.instructorId === 'string') {
+        const profile = await prisma.instructor.findUnique({ where: { id: body.instructorId }, select: { id: true } });
+        if (!profile) return badRequestResponse('Instructor profile not found');
+        const taken = await prisma.user.findFirst({
+          where: { instructorId: body.instructorId, NOT: { id } },
+          select: { id: true },
+        });
+        if (taken) return badRequestResponse('That instructor profile is already linked to another account');
+        instructorIdToUpdate = body.instructorId;
+      } else {
+        return badRequestResponse('instructorId must be a string or null');
+      }
+    }
+
     const updated = await prisma.user.update({
       where: { id },
       data: {
         ...(roleToUpdate !== undefined ? { role: roleToUpdate } : {}),
         ...(nameToUpdate !== undefined ? { name: nameToUpdate } : {}),
+        ...(instructorIdToUpdate !== undefined ? { instructorId: instructorIdToUpdate } : {}),
       },
-      select: { id: true, name: true, email: true, role: true },
+      select: { id: true, name: true, email: true, role: true, instructorId: true },
     });
 
     return NextResponse.json({ user: updated, message: 'User updated successfully' });

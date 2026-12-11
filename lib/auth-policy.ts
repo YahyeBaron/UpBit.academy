@@ -16,7 +16,8 @@ export class AuthError extends Error {
 }
 
 import { getAdminSession } from '@/lib/admin-auth';
-import { canManageCourse, type CourseManager } from '@/lib/courses/resources';
+import { canManageCourse, isAdminManager, type CourseManager } from '@/lib/courses/resources';
+export { isAdminManager } from '@/lib/courses/resources';
 
 /**
  * Requires an authenticated Clerk user and resolves their internal DB User record.
@@ -74,7 +75,13 @@ export async function requireCourseManager(): Promise<CourseManager> {
   if (clerkId) {
     const dbUser = await getCurrentDbUserAsync();
     if (dbUser && (dbUser.role === 'ADMIN' || dbUser.role === 'INSTRUCTOR')) {
-      return { kind: 'staff', userId: dbUser.id, role: dbUser.role, uploadedBy: dbUser.id };
+      return {
+        kind: 'staff',
+        userId: dbUser.id,
+        role: dbUser.role,
+        uploadedBy: dbUser.id,
+        instructorId: (dbUser as { instructorId?: string | null }).instructorId ?? null,
+      };
     }
   }
   if (admin?.isActive) {
@@ -84,16 +91,58 @@ export async function requireCourseManager(): Promise<CourseManager> {
   throw new AuthError('Forbidden: Only instructors and admins can manage course content', 403);
 }
 
-/** Throws 404 for a missing or deleted course and 403 when this manager may not change it. */
-export async function assertCanManageCourse(manager: CourseManager, courseSlug: string) {
+/**
+ * Throws 404 for a missing (or deleted) course and 403 when this manager may not change it.
+ * `allowDeletedForAdmins`: admins may still open an archived course (to view it or restore it).
+ */
+export async function assertCanManageCourse(
+  manager: CourseManager,
+  courseSlug: string,
+  opts: { allowDeletedForAdmins?: boolean } = {}
+) {
   const course = await prisma.course.findUnique({
     where: { slug: courseSlug },
     select: { isDeleted: true, instructorId: true },
   });
-  if (!course || course.isDeleted) throw new AuthError('Course not found', 404);
+  if (!course) throw new AuthError('Course not found', 404);
+  if (course.isDeleted && opts.allowDeletedForAdmins && isAdminManager(manager)) return;
+  if (course.isDeleted) throw new AuthError('Course not found', 404);
   if (!canManageCourse(manager, course)) {
     throw new AuthError('Forbidden: you cannot manage this course', 403);
   }
+}
+
+/** Plan 6.1: the lesson's course must be one this manager may change. Returns the course slug. */
+export async function assertCanManageLesson(manager: CourseManager, lessonId: string): Promise<string> {
+  const lesson = await prisma.lesson.findUnique({
+    where: { id: lessonId },
+    select: { section: { select: { courseId: true } } },
+  });
+  if (!lesson) throw new AuthError('Lesson not found', 404);
+  await assertCanManageCourse(manager, lesson.section.courseId);
+  return lesson.section.courseId;
+}
+
+/**
+ * Plan 6.1 (M-2): who may delete a discussion thread or reply: its author, an ADMIN, or the
+ * instructor of the course it belongs to. Throws 403 otherwise.
+ */
+export async function assertCanModerateDiscussion(
+  user: { id: string; role: string; instructorId?: string | null },
+  entity: { userId: string; courseId: string }
+) {
+  if (entity.userId === user.id || user.role === 'ADMIN') return;
+  if (user.role === 'INSTRUCTOR' && user.instructorId) {
+    const course = await prisma.course.findUnique({ where: { slug: entity.courseId }, select: { instructorId: true } });
+    if (course?.instructorId === user.instructorId) return;
+  }
+  logger.warn('Discussion moderation refused', { userId: user.id, role: user.role, courseId: entity.courseId });
+  throw new AuthError('Forbidden: You cannot remove this post', 403);
+}
+
+/** Plan 6.1: the instructor profile an instructor manager may act for (null for admins). */
+export function managedInstructorId(manager: CourseManager): string | null {
+  return isAdminManager(manager) ? null : manager.kind === 'staff' ? manager.instructorId ?? null : null;
 }
 
 /**
@@ -221,18 +270,14 @@ export async function validateLessonRelationship(courseSlug: string, lessonId: s
 }
 
 /**
- * Verifies resource or note ownership.
- * Allows Admin and Instructor bypass. Throws 403 if unauthorized.
+ * Verifies ownership of a private record (a note). Plan 6.1 (M-2): no role bypass; only the owner.
+ * Discussion moderation is checked by assertCanModerateDiscussion. Throws 403 otherwise.
  */
 export function validateOwnership(
   entityUserId: string,
   currentUserId: string,
   currentUserRole: string
 ) {
-  if (currentUserRole === 'ADMIN' || currentUserRole === 'INSTRUCTOR') {
-    return true;
-  }
-
   if (entityUserId !== currentUserId) {
     logger.warn('IDOR attempt or unauthorized access blocked', {
       entityUserId,

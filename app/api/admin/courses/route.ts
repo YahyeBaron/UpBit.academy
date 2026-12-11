@@ -1,7 +1,7 @@
 import { NextResponse, after } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { getAdminCoursesAsync } from '@/lib/db-data';
-import { requireStaffOrAdmin, handleApiError } from '@/lib/auth-policy';
+import { requireCourseManager, isAdminManager, managedInstructorId, handleApiError } from '@/lib/auth-policy';
 import { CourseCreateSchema } from '@/lib/validation-schemas';
 import { getCourseImageUrl } from '@/lib/course-image';
 import { prisma } from '@/lib/prisma';
@@ -10,10 +10,12 @@ import { fillVideoDurations } from '@/lib/courses/lesson-durations';
 
 export async function GET() {
   try {
-    await requireStaffOrAdmin();
-
+    // Plan 6.1 (M-2): admins see every course; instructors only their own.
+    const manager = await requireCourseManager();
     const courses = await getAdminCoursesAsync();
-    return NextResponse.json({ courses });
+    if (isAdminManager(manager)) return NextResponse.json({ courses });
+    const own = managedInstructorId(manager);
+    return NextResponse.json({ courses: own ? courses.filter((c) => c.instructorId === own) : [] });
   } catch (error: any) {
     return handleApiError(error);
   }
@@ -21,7 +23,12 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
-    await requireStaffOrAdmin();
+    // Plan 6.1 (M-2): instructors create courses for their own profile only.
+    const manager = await requireCourseManager();
+    const ownInstructorId = managedInstructorId(manager);
+    if (!isAdminManager(manager) && !ownInstructorId) {
+      return NextResponse.json({ error: 'Your account is not linked to an instructor profile yet' }, { status: 403 });
+    }
 
     const rawBody = await req.json().catch(() => null);
     if (!rawBody) {
@@ -57,7 +64,7 @@ export async function POST(req: Request) {
         );
       }
 
-      let instructorId = parsedData.instructorId;
+      let instructorId = isAdminManager(manager) ? parsedData.instructorId : (ownInstructorId as string);
       let instructorName = 'Yahye Baron';
       const foundInstructor = await prisma.instructor.findUnique({
         where: { id: instructorId },

@@ -132,11 +132,11 @@ describe('F-1: who can read an overview', () => {
     }
   });
 
-  test('the staff endpoint requires an admin session, ADMIN or INSTRUCTOR', () => {
+  test('the staff endpoint requires a course manager for the lesson (plan 6.1)', () => {
     const src = readFileSync('app/api/admin/lessons/[lessonId]/overview/route.ts', 'utf8');
     for (const method of ['GET', 'PUT', 'DELETE']) {
       const body = src.slice(src.indexOf(`export async function ${method}`)).split('export async function')[1];
-      assert.ok(body.includes('requireStaffOrAdmin()'), method);
+      assert.ok(body.includes('await authorize(lessonId)'), method);
     }
   });
 });

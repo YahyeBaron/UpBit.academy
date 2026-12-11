@@ -4,7 +4,7 @@ import {
   requireAuthUser,
   requireCourseAccess,
   validateLessonRelationship,
-  validateOwnership,
+  assertCanModerateDiscussion,
   handleApiError,
   badRequestResponse,
   notFoundResponse,
@@ -170,7 +170,8 @@ export async function DELETE(req: NextRequest) {
       return notFoundResponse('Discussion thread not found');
     }
 
-    validateOwnership(existingThread.userId, dbUser.id, dbUser.role);
+    // Plan 6.1 (M-2): the author, an admin, or the course's own instructor.
+    await assertCanModerateDiscussion(dbUser, { userId: existingThread.userId, courseId: existingThread.courseId });
 
     await prisma.discussionThread.delete({
       where: { id: threadId },
