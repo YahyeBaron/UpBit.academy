@@ -236,7 +236,9 @@ describe('Wiring', () => {
   });
 
   test('the verify page shows a paid-not-enrolled order as received, not as enrolled', () => {
+    // Plan 4.4 moved the status check into lib/payments/verify-polling.ts ('received').
     const src = read('app/checkout/verify/page.tsx');
-    assert.ok(src.includes("data?.status === 'PAID_NOT_ENROLLED'"));
+    assert.ok(src.includes("if (outcome === 'received') setPaymentReceived(true);"));
+    assert.ok(read('lib/payments/verify-polling.ts').includes("if (status === 'paid_not_enrolled') return 'received';"));
   });
 });

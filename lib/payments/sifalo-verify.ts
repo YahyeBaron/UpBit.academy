@@ -169,5 +169,6 @@ export async function verifySifaloOrderForUser(input: VerifyInput): Promise<Veri
     return fail(400, PAYMENT_STATUS.FAILED, data.response || 'Payment was rejected or cancelled. Please try again.');
   }
 
-  return fail(200, data.status || 'pending', 'Payment verification pending or unconfirmed.');
+  // Plan 4.4 (N-23): any other gateway status (processing, initiated, ...) is not a decision yet.
+  return fail(200, 'pending', 'Payment verification pending or unconfirmed.');
 }
