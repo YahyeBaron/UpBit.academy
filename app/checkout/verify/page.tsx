@@ -10,6 +10,7 @@ import {
   ArrowRight,
   LayoutDashboard,
 } from 'lucide-react';
+import { classifyVerifyResponse, nextPollDelayMs, verifyRequestBody } from '@/lib/payments/verify-polling';
 
 export default function CheckoutVerifyPage() {
   return (
@@ -41,7 +42,7 @@ function VerifyContent() {
 
   const initialError = isCancelled
     ? 'Payment was not completed or was cancelled. Your account has not been charged.'
-    : !sid && !orderId
+    : !orderId
     ? 'Missing payment reference. Could not verify this transaction.'
     : '';
 
@@ -56,73 +57,96 @@ function VerifyContent() {
   } | null>(null);
   const [errorMsg, setErrorMsg] = useState(initialError);
   const redirectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Plan 4.4 (N-23): automatic re-checks with backoff (2 s → 30 s, about 3 minutes).
+  const pollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pollAttemptRef = useRef(0);
+  const pollStartedAtRef = useRef(0);
+  const [autoChecking, setAutoChecking] = useState(true);
+  const verifyRef = useRef<(manual?: boolean) => Promise<void>>(async () => {});
 
   const backToCheckoutUrl = courseSlug
     ? `/checkout?course=${encodeURIComponent(courseSlug)}&cancelled=true`
     : '/courses';
 
-  const verifyPayment = useCallback(async (withLoadingState = true) => {
-    if (withLoadingState) setState('loading');
+  const verifyPayment = useCallback(async (manual = false) => {
+    if (pollTimerRef.current) clearTimeout(pollTimerRef.current);
+    if (manual) {
+      // "Check again" restarts the automatic checks.
+      pollAttemptRef.current = 0;
+      pollStartedAtRef.current = Date.now();
+      setState('loading');
+    }
+
+    let httpStatus = 0;
+    let data: any = null;
     try {
       const res = await fetch('/api/checkout/sifalo', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'VERIFY',
-          courseSlug,
-          sid: sid || orderId,
-          orderId,
-        }),
+        body: JSON.stringify(verifyRequestBody({ orderId, sid, courseSlug })),
       });
-
-      const data = await res.json();
-
-      // Plan 4.2: the payment is confirmed but the enrollment is still being completed. Not
-      // "success" yet (the course would not open), so show the pending view with that message.
-      if (data?.status === 'PAID_NOT_ENROLLED') {
-        setPaymentReceived(true);
-        setState('pending');
-        return;
-      }
-
-      if (data?.success) {
-        setReceipt({
-          sid: data.sid || sid || orderId,
-          amount: String(data.amount || '—'),
-          paymentType: data.channel || 'Sifalo Pay',
-          account: data.account || '—',
-          courseSlug: data.courseSlug || courseSlug,
-        });
-        setState('success');
-
-        const destinationSlug = data.courseSlug || courseSlug;
-        if (destinationSlug) {
-          if (redirectTimerRef.current) clearTimeout(redirectTimerRef.current);
-          redirectTimerRef.current = setTimeout(() => {
-            router.push(`/courses/${destinationSlug}/learn`);
-          }, 5000);
-        }
-      } else if (data?.status === 'pending') {
-        setState('pending');
-      } else {
-        setState('error');
-        setErrorMsg(data?.error || 'Payment was not approved or verification failed.');
-      }
-    } catch (err) {
-      console.error('Verify page error:', err);
-      setState('error');
-      setErrorMsg('Network error while verifying payment. Please try refreshing the page or returning to checkout.');
+      httpStatus = res.status;
+      data = await res.json().catch(() => null);
+    } catch {
+      // Network error: treated as "not decided yet" below; the payment may still go through.
     }
+
+    const outcome = classifyVerifyResponse(httpStatus, data);
+
+    if (outcome === 'success') {
+      setReceipt({
+        sid: data?.sid || sid || orderId,
+        amount: String(data?.amount || '—'),
+        paymentType: data?.channel || 'Sifalo Pay',
+        account: data?.account || '—',
+        courseSlug: data?.courseSlug || courseSlug,
+      });
+      setState('success');
+      const destinationSlug = data?.courseSlug || courseSlug;
+      if (destinationSlug) {
+        if (redirectTimerRef.current) clearTimeout(redirectTimerRef.current);
+        redirectTimerRef.current = setTimeout(() => {
+          router.push(`/courses/${destinationSlug}/learn`);
+        }, 5000);
+      }
+      return;
+    }
+
+    if (outcome === 'failed') {
+      setState('error');
+      setErrorMsg(data?.error || 'Payment was not approved or verification failed.');
+      return;
+    }
+
+    // 'received' (paid, enrollment being finished; plan 4.2) or 'pending': ask again later.
+    if (outcome === 'received') setPaymentReceived(true);
+    setState('pending');
+    const delay = nextPollDelayMs(pollAttemptRef.current, Date.now() - pollStartedAtRef.current);
+    if (delay === null) {
+      setAutoChecking(false);
+      return;
+    }
+    setAutoChecking(true);
+    pollAttemptRef.current += 1;
+    pollTimerRef.current = setTimeout(() => {
+      void verifyRef.current(false);
+    }, delay);
   }, [courseSlug, sid, orderId, router]);
 
   useEffect(() => {
+    verifyRef.current = verifyPayment;
+  }, [verifyPayment]);
+
+  useEffect(() => {
     if (initialError) return;
-    // Defer invocation to a microtask so React effect body has no synchronous setState
+    pollStartedAtRef.current = Date.now();
+    // Defer invocation so the effect body has no synchronous setState
     const id = setTimeout(() => {
       void verifyPayment(false);
     }, 0);
     return () => {
       clearTimeout(id);
+      if (pollTimerRef.current) clearTimeout(pollTimerRef.current);
       if (redirectTimerRef.current) clearTimeout(redirectTimerRef.current);
     };
   }, [initialError, verifyPayment]);
@@ -217,6 +241,11 @@ function VerifyContent() {
               ? 'We received your payment and are finishing your enrollment. It will appear in a few minutes. Please do not pay again.'
               : 'Your payment is still being processed by Sifalo Pay. This can take a few minutes.'}
           </p>
+          <p className="text-xs text-white/60" aria-live="polite">
+            {autoChecking
+              ? 'Checking automatically…'
+              : "We stopped checking automatically. Press Check again, or come back later. If you were charged, don't pay again."}
+          </p>
           <p className="text-xs text-sky/80 font-mono">
             Reference: {sid || orderId || '—'}
           </p>
@@ -226,7 +255,7 @@ function VerifyContent() {
               onClick={() => void verifyPayment(true)}
               className="flex items-center justify-center gap-2 w-full py-3 px-6 rounded-container bg-brand-coral hover:bg-brand-coral-hover text-brand-navy text-sm font-bold transition-colors"
             >
-              <Loader2 size={16} className="animate-spin" /> Retry Verification
+              <Loader2 size={16} className={autoChecking ? 'animate-spin' : ''} /> Check again
             </button>
             <Link href={backToCheckoutUrl} className="text-xs text-sky/75 hover:text-white transition-colors">
               ← Back to Checkout
