@@ -236,9 +236,11 @@ model UploadedFile {
   courseId   String?
   lessonId   String?
   lesson     Lesson?  @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  /// "admin:<Admin.id>" for uploads made with an admin-panel login, else the User id.
   uploadedBy String
-  userId     String
-  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// Null for uploads made with an admin-panel login (no student account), plan 3.5.
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
   key        String   @unique
   url        String
   name       String

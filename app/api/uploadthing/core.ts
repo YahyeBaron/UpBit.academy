@@ -3,7 +3,7 @@ import { UploadThingError } from 'uploadthing/server';
 import { auth } from '@clerk/nextjs/server';
 import { getCurrentDbUserAsync } from '@/lib/db-data';
 import { prisma } from '@/lib/prisma';
-import { AuthError, requireResourceManager, validateLessonRelationship } from '@/lib/auth-policy';
+import { AuthError, assertCanManageCourse, requireCourseManager, validateLessonRelationship } from '@/lib/auth-policy';
 
 const f = createUploadthing();
 
@@ -53,33 +53,33 @@ export const ourFileRouter = {
     image: { maxFileSize: '8MB', maxFileCount: 5 },
   })
     .middleware(async ({ req }) => {
-      let dbUserId: string;
-      try {
-        dbUserId = (await requireResourceManager()).id;
-      } catch (err) {
-        if (err instanceof AuthError) throw new UploadThingError({ code: 'FORBIDDEN', message: err.message });
-        throw err;
-      }
-
       // Optional course/lesson context from request headers; the lesson must belong to the course.
       const courseId = req.headers.get('x-course-id') || undefined;
       const lessonId = req.headers.get('x-lesson-id') || undefined;
       if (lessonId && !courseId) {
         throw new UploadThingError({ code: 'BAD_REQUEST', message: 'A lesson resource needs its course' });
       }
-      if (courseId) {
-        const course = await prisma.course.findUnique({ where: { slug: courseId }, select: { slug: true } });
-        if (!course) throw new UploadThingError({ code: 'BAD_REQUEST', message: 'Unknown course' });
-        if (lessonId) {
-          try {
-            await validateLessonRelationship(courseId, lessonId);
-          } catch {
-            throw new UploadThingError({ code: 'BAD_REQUEST', message: 'Lesson does not belong to this course' });
-          }
+
+      // Plan 3.5: an admin-panel login works on its own; staff may only upload to courses they manage.
+      let manager;
+      try {
+        manager = await requireCourseManager();
+        if (courseId) await assertCanManageCourse(manager, courseId);
+      } catch (err) {
+        if (err instanceof AuthError) {
+          throw new UploadThingError({ code: err.statusCode === 404 ? 'BAD_REQUEST' : 'FORBIDDEN', message: err.message });
+        }
+        throw err;
+      }
+      if (courseId && lessonId) {
+        try {
+          await validateLessonRelationship(courseId, lessonId);
+        } catch {
+          throw new UploadThingError({ code: 'BAD_REQUEST', message: 'Lesson does not belong to this course' });
         }
       }
 
-      return { dbUserId, courseId, lessonId };
+      return { userId: manager.userId, uploadedBy: manager.uploadedBy, courseId, lessonId };
     })
     .onUploadComplete(async ({ metadata, file }) => {
       // Resolve lessonId — it must exist in DB if provided
@@ -94,8 +94,8 @@ export const ourFileRouter = {
 
       await prisma.uploadedFile.create({
         data: {
-          userId: metadata.dbUserId,
-          uploadedBy: metadata.dbUserId,
+          userId: metadata.userId,
+          uploadedBy: metadata.uploadedBy,
           key: file.key,
           url: file.ufsUrl ?? file.url,
           name: file.name,
@@ -107,7 +107,7 @@ export const ourFileRouter = {
       });
 
       return {
-        uploadedBy: metadata.dbUserId,
+        uploadedBy: metadata.uploadedBy,
         url: file.ufsUrl ?? file.url,
         name: file.name,
       };
