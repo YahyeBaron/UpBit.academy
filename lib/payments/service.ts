@@ -92,6 +92,17 @@ export async function createCheckoutQuoteAndOrder(input: CreateQuoteInput): Prom
     }
   }
 
+  // 1c. N-11: no second purchase of a course the student already owns.
+  if (process.env.DATABASE_URL) {
+    const owned = await prisma.enrollment.findUnique({
+      where: { userId_courseId: { userId, courseId: courseSlug } },
+      select: { paymentStatus: true },
+    });
+    if (owned?.paymentStatus === PAYMENT_STATUS.COMPLETED) {
+      throw new PaymentError('You are already enrolled in this course.', 409, 'ALREADY_ENROLLED');
+    }
+  }
+
   // 2. Load course by slug requiring isPublished: true and isDeleted: false
   let coursePrice: number;
   let courseTitle: string;
@@ -309,6 +320,11 @@ export interface FinalizePaymentResult {
   orderId: string;
   status: string;
   amountPaid: number;
+  /**
+   * Plan 4.2 (H-4): the order's promo code was over its limits when the payment arrived. The
+   * customer paid the quoted price, so the enrollment still completes; staff get an alert.
+   */
+  promoLimitExceeded?: boolean;
 }
 
 /**
@@ -373,12 +389,21 @@ export async function finalizeSuccessfulPayment(input: FinalizePaymentInput): Pr
     }
 
     // 3. Promo Code Redemption & Usage Lock (if order used a promo code)
+    // H-4: limits are enforced when the quote is made. Once the gateway has taken the money at the
+    // quoted price, an exhausted code must not block the enrollment: complete and flag it instead.
+    // A zero-value order (no money) is still refused.
+    const paid = payment.kind === 'gateway';
+    let promoLimitExceeded = false;
+    const promoLimitHit = (message: string) => {
+      if (!paid) throw new PaymentError(message, 400);
+      promoLimitExceeded = true;
+    };
     if (order.promoCodeId && order.promoCode) {
       const promo = order.promoCode;
 
       // Global max uses check
       if (promo.maxUses !== null && promo.maxUses !== undefined && promo.usedCount >= promo.maxUses) {
-        throw new PaymentError('Promo code maximum uses limit exceeded.', 400);
+        promoLimitHit('Promo code maximum uses limit exceeded.');
       }
 
       // Per-user limit check
@@ -392,7 +417,7 @@ export async function finalizeSuccessfulPayment(input: FinalizePaymentInput): Pr
       });
 
       if (existingUserUsages >= promo.maxPerUser) {
-        throw new PaymentError('User maximum allowed promo usages reached.', 400);
+        promoLimitHit('User maximum allowed promo usages reached.');
       }
 
       // Upsert PromoCodeUsage row with financial snapshots & redeemedAt timestamp
@@ -429,7 +454,7 @@ export async function finalizeSuccessfulPayment(input: FinalizePaymentInput): Pr
       });
 
       // Increment usedCount EXACTLY ONCE with atomic concurrency check
-      if (promo.maxUses !== null && promo.maxUses !== undefined) {
+      if (promo.maxUses !== null && promo.maxUses !== undefined && !promoLimitExceeded) {
         const updateResult = await tx.promoCode.updateMany({
           where: {
             id: promo.id,
@@ -441,7 +466,9 @@ export async function finalizeSuccessfulPayment(input: FinalizePaymentInput): Pr
         });
 
         if (updateResult.count === 0) {
-          throw new PaymentError('Promo code maximum uses limit exceeded.', 400);
+          // Lost a race for the last use: count it anyway for a paid order (see above).
+          promoLimitHit('Promo code maximum uses limit exceeded.');
+          await tx.promoCode.update({ where: { id: promo.id }, data: { usedCount: { increment: 1 } } });
         }
       } else {
         await tx.promoCode.update({
@@ -518,6 +545,7 @@ export async function finalizeSuccessfulPayment(input: FinalizePaymentInput): Pr
       orderId: updatedOrder.id,
       status: PAYMENT_STATUS.COMPLETED,
       amountPaid: roundMoney(updatedOrder.finalAmount),
+      ...(promoLimitExceeded ? { promoLimitExceeded: true } : {}),
     };
   }, { maxWait: 15000, timeout: 30000 });
 }

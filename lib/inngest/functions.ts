@@ -20,6 +20,9 @@ import {
 } from '@/lib/email';
 import { prisma } from '@/lib/prisma';
 import { issueCertificateIfComplete } from '@/lib/learning/progress';
+import { retryPaidOrder } from '@/lib/payments/paid-order';
+import { reconcilePayments } from '@/lib/payments/reconcile';
+import { callSifaloVerify } from '@/lib/payments/sifalo-client';
 import { captureException, captureAlert } from '@/lib/telemetry';
 import { recordEmailDelivery, buildUnsubscribeUrl } from '@/lib/email-delivery';
 
@@ -360,9 +363,76 @@ export const processStorageUploadFn = inngest.createFunction(
 );
 
 // All functions exported for the Inngest handler
+// ─────────────────────────────────────────────────────────────────────────────
+// Plan 4.2 (H-4): payments the gateway confirmed always reach an enrollment
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Retries a PAID_NOT_ENROLLED order from its stored gateway proof, then sends the receipt once. */
+export const retryPaidOrderFn = inngest.createFunction(
+  {
+    id: 'retry-paid-order',
+    name: 'Enroll a paid order that failed to enroll',
+    retries: 5,
+    triggers: [{ event: 'payments/paid-order.retry' as const }],
+  },
+  async ({ event, step }) => {
+    const orderId = typeof event.data?.orderId === 'string' ? event.data.orderId : '';
+    if (!orderId) return { skipped: true, reason: 'missing_order_id' };
+
+    const result = await step.run('retry-paid-order', () => retryPaidOrder(orderId));
+    if (result.status === 'completed' && result.newlyCompleted) {
+      await step.run('send-receipt', async () => {
+        const order = await prisma.checkoutOrder.findUnique({
+          where: { id: orderId },
+          select: { finalAmount: true, provider: true, providerRef: true, user: { select: { email: true } }, course: { select: { title: true } } },
+        });
+        if (!order?.user.email) return;
+        await inngest.send({
+          name: 'email/send',
+          data: {
+            type: 'receipt',
+            to: order.user.email,
+            data: {
+              courseTitle: order.course.title,
+              amountPaid: Number(order.finalAmount),
+              transactionRef: order.providerRef || orderId,
+              provider: order.provider,
+            },
+            idempotencyKey: `receipt/${order.providerRef || orderId}`,
+          },
+        });
+      });
+    }
+    return result;
+  }
+);
+
+/** Nightly: finish PAID_NOT_ENROLLED orders, re-check recent pending ones, report the rest. */
+export const reconcilePaymentsFn = inngest.createFunction(
+  {
+    id: 'reconcile-payments',
+    name: 'Nightly payment reconciliation',
+    retries: 1,
+    triggers: [{ cron: 'TZ=UTC 30 2 * * *' }, { event: 'payments/reconcile' as const }],
+  },
+  async ({ step }) => {
+    return step.run('reconcile', async () => {
+      const summary = await reconcilePayments({ verify: callSifaloVerify });
+      return {
+        paidNotEnrolled: summary.paidNotEnrolled,
+        recentPending: summary.recentPending,
+        completedWithoutEnrollment: summary.report.completedWithoutEnrollment.length,
+        stalePending: summary.report.stalePending,
+      };
+    });
+  }
+);
+
 export const inngestFunctions = [
   sendTransactionalEmailFn,
   generateCourseCertificateFn,
   reconcileMuxVideoStateFn,
   processStorageUploadFn,
+  retryPaidOrderFn,
+  reconcilePaymentsFn,
 ];

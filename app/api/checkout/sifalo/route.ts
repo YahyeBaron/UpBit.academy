@@ -12,29 +12,12 @@ import {
   handlePaymentFailure,
   PaymentError,
 } from '@/lib/payments/service';
+import { finalizeGatewayPayment } from '@/lib/payments/paid-order';
 import { checkGatewayAmount, isGatewayPending, mapChannelToGateway, validateSifaloAccount } from '@/lib/payments/sifalo';
 import { verifySifaloOrderForUser, type VerifyResult } from '@/lib/payments/sifalo-verify';
+import { callSifaloVerify, SIFALO_GATEWAY_URL } from '@/lib/payments/sifalo-client';
 
 // ─── Sifalo Pay Endpoints ────────────────────────────────────────────────────
-const SIFALO_GATEWAY_URL = 'https://api.sifalopay.com/gateway/';
-const SIFALO_VERIFY_URL  = 'https://api.sifalopay.com/gateway/verify.php';
-
-/** Asks Sifalo about an order; null on a network or HTTP error. */
-async function callSifaloVerify(body: Record<string, string>): Promise<any | null> {
-  try {
-    const res = await fetch(SIFALO_VERIFY_URL, {
-      method: 'POST',
-      headers: getSifaloAuthHeaders(),
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) return null;
-    return await res.json().catch(() => null);
-  } catch (err) {
-    captureException(err, { endpoint: 'Sifalo verify call' });
-    return null;
-  }
-}
-
 /** Sends the purchase receipt the first time an order is completed by verification. */
 function sendVerifiedReceipt(email: string | null | undefined, result: VerifyResult) {
   if (!result.newlyCompleted || !email || !result.body.sid) return;
@@ -364,8 +347,9 @@ export async function POST(req: NextRequest) {
 
     const sidResult = sifaloResponseData?.sid || orderId;
 
-    // Phase 5: Atomic single-transaction payment completion
-    const finalizeResult = await finalizeSuccessfulPayment({
+    // Phase 5: Atomic single-transaction payment completion. Plan 4.2 (H-4): if enrolling fails
+    // after the gateway confirmed the payment, the order is kept as PAID_NOT_ENROLLED and retried.
+    const finalizeResult = await finalizeGatewayPayment({
       orderId,
       userId: dbUser.id,
       provider: `${channel} (${gateway})`,
@@ -373,6 +357,20 @@ export async function POST(req: NextRequest) {
       providerPayload: sifaloResponseData,
       payment: { kind: 'gateway', amount: sifaloResponseData?.amount, currency: sifaloResponseData?.currency },
     });
+    if (finalizeResult.paidNotEnrolled) {
+      return NextResponse.json(
+        {
+          success: true,
+          status: 'PAID_NOT_ENROLLED',
+          sid: sidResult,
+          orderId,
+          amount: quote.finalAmount,
+          channel,
+          message: 'Payment received. We are finishing your enrollment; it will appear in a few minutes. No need to pay again.',
+        },
+        { status: 202 }
+      );
+    }
 
     if (!finalizeResult.idempotent && dbUser.email) {
       inngest.send({

@@ -8,7 +8,8 @@ import { inngest } from '@/lib/inngest/client';
 import { trackServerEvent, ANALYTICS_EVENTS } from '@/lib/posthog';
 import { PAYMENT_STATUS } from '@/lib/payments/domain';
 import { getSifaloWebhookSecret } from '@/lib/sifalo-config';
-import { finalizeSuccessfulPayment, handlePaymentReversal, handlePaymentFailure } from '@/lib/payments/service';
+import { handlePaymentReversal, handlePaymentFailure } from '@/lib/payments/service';
+import { finalizeGatewayPayment } from '@/lib/payments/paid-order';
 import { logger } from '@/lib/logger';
 
 const MAX_PAYLOAD_SIZE_BYTES = 65536; // 64 KB
@@ -208,7 +209,9 @@ export async function POST(req: NextRequest) {
     let finalizeResult: any = null;
     try {
       if (paymentStatus === PAYMENT_STATUS.COMPLETED) {
-        finalizeResult = await finalizeSuccessfulPayment({
+        // Plan 4.2 (H-4): if enrolling fails after a confirmed payment, the order becomes
+        // PAID_NOT_ENROLLED and a retry is queued instead of losing the payment.
+        finalizeResult = await finalizeGatewayPayment({
           orderId: existingOrder.id,
           userId: existingOrder.userId,
           provider: channel || 'SIFALO',
