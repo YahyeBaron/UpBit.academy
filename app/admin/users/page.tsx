@@ -28,9 +28,10 @@ interface User {
   _count: { enrollments: number; notes: number };
 }
 
-const ROLES = ['student', 'INSTRUCTOR', 'ADMIN'];
+const ROLES = ['STUDENT', 'INSTRUCTOR', 'ADMIN'];
 const ROLE_COLORS: Record<string, string> = {
-  student: 'bg-white/10 text-white/75 border-white/20',
+  STUDENT: 'bg-white/10 text-white/75 border-white/20',
+  DELETED: 'bg-white/5 text-white/50 border-white/10',
   INSTRUCTOR: 'bg-sky/10 text-sky border-sky/20',
   ADMIN: 'bg-brand-coral/10 text-brand-coral border-brand-coral/20',
 };
@@ -193,7 +194,7 @@ export default function AdminUsersPage() {
           className="px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-sm focus:border-sky/50 cursor-pointer"
         >
           <option value="">All Roles</option>
-          <option value="student">Students</option>
+          <option value="STUDENT">Students</option>
           <option value="INSTRUCTOR">Instructors</option>
           <option value="ADMIN">Admins</option>
         </select>
@@ -243,7 +244,7 @@ export default function AdminUsersPage() {
                     <td className="px-4 py-4">
                       <span
                         className={`inline-flex items-center gap-1 text-label font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border ${
-                          ROLE_COLORS[user.role] || ROLE_COLORS.student
+                          ROLE_COLORS[user.role] || ROLE_COLORS.STUDENT
                         }`}
                       >
                         <Shield size={10} /> {user.role}

@@ -389,7 +389,7 @@ export const getCurrentDbUserAsync = cache(async () => {
     const fullName = identity.name;
     const avatar = identity.avatar;
     const joinedDate = identity.joinedDate;
-    const defaultRole = 'student';
+    const defaultRole = 'STUDENT' as const;
 
     if (process.env.DATABASE_URL) {
       const { prisma } = await import('@/lib/prisma');

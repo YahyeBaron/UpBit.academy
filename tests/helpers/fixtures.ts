@@ -14,7 +14,7 @@ export async function createTestUser(label: string) {
       email: `test+${label}-${suffix}@example.test`,
       name: `Test ${label}`,
       avatar: '/assets/w-rc.jpg',
-      role: 'student',
+      role: 'STUDENT',
       joinedDate: 'Test',
     },
   });

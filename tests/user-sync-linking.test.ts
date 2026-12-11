@@ -37,7 +37,7 @@ async function existingRow(label: string, clerkId: string | null) {
   const email = `test+n8-row-${label}-${tag}@example.test`;
   emails.push(email);
   return prisma.user.create({
-    data: { clerkId, email, name: 'Existing', avatar: '/assets/w-rc.jpg', role: 'student', joinedDate: 'Test' },
+    data: { clerkId, email, name: 'Existing', avatar: '/assets/w-rc.jpg', role: 'STUDENT', joinedDate: 'Test' },
   });
 }
 

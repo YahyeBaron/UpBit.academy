@@ -95,7 +95,7 @@ async function main() {
       name: MOCK_STUDENT.name,
       email: MOCK_STUDENT.email,
       avatar: MOCK_STUDENT.avatar,
-      role: 'student',
+      role: 'STUDENT',
       joinedDate: MOCK_STUDENT.joinedDate,
     },
   });

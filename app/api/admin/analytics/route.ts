@@ -24,7 +24,7 @@ export async function GET(req: NextRequest) {
     if (type === 'overview') {
       const [totalCourses, totalStudents, revenueAggregation, recentEnrollments] = await Promise.all([
         prisma.course.count({ where: { isDeleted: false } }),
-        prisma.user.count({ where: { role: { in: ['student', 'STUDENT'] } } }),
+        prisma.user.count({ where: { role: 'STUDENT' } }),
         prisma.enrollment.aggregate({
           _sum: { amountPaid: true },
           where: { paymentStatus: 'COMPLETED' },

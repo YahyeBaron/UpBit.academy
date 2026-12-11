@@ -20,14 +20,14 @@ async function getOrCreateTestUser(clerkId = 'test_sifalo_user_1', email = 'sifa
           email,
           name: 'Sifalo Test Learner',
           avatar: '/assets/w-rc.jpg',
-          role: 'student',
+          role: 'STUDENT',
           joinedDate: 'March 2026',
         },
       });
     }
     return user;
   }
-  return { id: 'mock_sifalo_user_1', email, role: 'student' };
+  return { id: 'mock_sifalo_user_1', email, role: 'STUDENT' };
 }
 
 describe('Sifalo Payment & Enrollment Security Audit Verification', () => {

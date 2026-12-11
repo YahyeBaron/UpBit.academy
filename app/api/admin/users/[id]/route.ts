@@ -44,7 +44,7 @@ export async function PATCH(
       return badRequestResponse('Invalid JSON payload');
     }
 
-    let roleToUpdate: string | undefined = undefined;
+    let roleToUpdate: 'STUDENT' | 'INSTRUCTOR' | 'ADMIN' | undefined = undefined;
     if (body.role !== undefined) {
       const normalizedRole = String(body.role).toUpperCase();
       const parsed = UserRoleUpdateSchema.safeParse({ role: normalizedRole });
