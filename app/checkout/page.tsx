@@ -5,7 +5,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useUser } from '@clerk/nextjs';
-import { COURSES, Course } from '@/lib/data';
+import type { Course } from '@/lib/data';
 import { courseDuration, courseIncludes, courseLessonCount } from '@/lib/course-stats';
 import {
   ShieldCheck,
@@ -42,13 +42,13 @@ function CheckoutContent() {
   const courseSlugParam = searchParams?.get('course') || searchParams?.get('courseSlug');
   const isCancelled = searchParams?.get('cancelled') === 'true';
 
-  const initialCourse = courseSlugParam
-    ? COURSES.find((c) => c.slug === courseSlugParam) || null
-    : null;
-
-  const [selectedCourse, setSelectedCourse] = useState<Course | null>(initialCourse);
+  // Plan 8 (N-19): the price shown always comes from the server. If the course can't be loaded,
+  // checkout says so (with a retry) instead of showing the built-in sample catalogue's price.
+  const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const [courseNotFound, setCourseNotFound] = useState(false);
+  const [loadError, setLoadError] = useState(false);
   const [priceLoading, setPriceLoading] = useState(Boolean(courseSlugParam));
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   useEffect(() => {
     if (!courseSlugParam) return;
@@ -56,31 +56,21 @@ function CheckoutContent() {
     let alive = true;
 
     fetch(`/api/courses/${encodeURIComponent(courseSlugParam)}`)
-      .then((r) => r.json())
-      .then((d) => {
+      .then(async (r) => {
         if (!alive) return;
-        if (d?.course) {
+        const d = await r.json().catch(() => null);
+        if (r.ok && d?.course) {
           setSelectedCourse(d.course);
           setCourseNotFound(false);
+          setLoadError(false);
+        } else if (r.status === 404) {
+          setCourseNotFound(true);
         } else {
-          const staticMatch = COURSES.find((c) => c.slug === courseSlugParam);
-          if (staticMatch) {
-            setSelectedCourse(staticMatch);
-            setCourseNotFound(false);
-          } else {
-            setCourseNotFound(true);
-          }
+          setLoadError(true);
         }
       })
       .catch(() => {
-        if (!alive) return;
-        const staticMatch = COURSES.find((c) => c.slug === courseSlugParam);
-        if (staticMatch) {
-          setSelectedCourse(staticMatch);
-          setCourseNotFound(false);
-        } else {
-          setCourseNotFound(true);
-        }
+        if (alive) setLoadError(true);
       })
       .finally(() => {
         if (alive) setPriceLoading(false);
@@ -89,7 +79,7 @@ function CheckoutContent() {
     return () => {
       alive = false;
     };
-  }, [courseSlugParam]);
+  }, [courseSlugParam, loadAttempt]);
 
   const [isAlreadyEnrolled, setIsAlreadyEnrolled] = useState(false);
   useEffect(() => {
@@ -250,6 +240,30 @@ function CheckoutContent() {
               Go to dashboard
             </Link>
           </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (loadError && !selectedCourse && !priceLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-[80vh] px-4 pt-24">
+        <div className="max-w-md w-full text-center space-y-6 p-8 rounded-container border border-sky/20 bg-panel">
+          <div>
+            <h2 className="text-2xl font-black text-white">We couldn&apos;t load this course</h2>
+            <p className="text-sm text-white/70 mt-2">Nothing was charged. Check your connection and try again.</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setLoadError(false);
+              setPriceLoading(true);
+              setLoadAttempt((n) => n + 1);
+            }}
+            className="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-container bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-black text-sm transition-all"
+          >
+            Try again
+          </button>
         </div>
       </div>
     );

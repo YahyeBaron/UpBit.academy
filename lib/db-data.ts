@@ -184,43 +184,21 @@ export const getCourseAsync = cache(async (slug: string): Promise<Course | undef
   return course;
 });
 
-export const getCoursesAsync = cache(async (): Promise<Course[]> => {
-  noStore();
+type DbCourseWithCurriculum = Prisma.CourseGetPayload<{
+  include: { instructor: true; curriculum: { include: { lessons: true } } };
+}>;
 
-  if (!process.env.DATABASE_URL) {
-    if (!canUseFallback) {
-      logger.error('Database is not configured in production for getCoursesAsync');
-      return [];
-    }
-    return PUBLIC_COURSES;
-  }
+const COURSE_INCLUDE = {
+  instructor: true,
+  curriculum: {
+    orderBy: { order: 'asc' as const },
+    include: { lessons: { orderBy: { order: 'asc' as const } } },
+  },
+};
 
-  try {
-    const { prisma } = await import('@/lib/prisma');
-    const courses = await withDbRetry(() =>
-      prisma.course.findMany({
-        where: publicCourseWhere,
-        include: {
-          instructor: true,
-          curriculum: {
-            orderBy: { order: 'asc' },
-            include: {
-              lessons: { orderBy: { order: 'asc' } },
-            },
-          },
-        },
-      })
-    );
-
-    if (!courses || courses.length === 0) {
-      if (canUseFallback) {
-        logger.warn('No courses in DB, using static fallback for course list');
-        return PUBLIC_COURSES;
-      }
-      return [];
-    }
-
-    return courses.map((course) => ({
+/** A course row with its curriculum, as the site shows it (paid lessons without playback IDs). */
+function mapDbCourse(course: DbCourseWithCurriculum): Course {
+  return {
       slug: course.slug,
       title: course.title,
       tagline: course.tagline,
@@ -267,13 +245,75 @@ export const getCoursesAsync = cache(async (): Promise<Course[]> => {
             hasVideo: !!les.muxPlaybackId,
         })),
       })),
-    }));
+    };
+}
+
+export const getCoursesAsync = cache(async (): Promise<Course[]> => {
+  noStore();
+
+  if (!process.env.DATABASE_URL) {
+    if (!canUseFallback) {
+      logger.error('Database is not configured in production for getCoursesAsync');
+      return [];
+    }
+    return PUBLIC_COURSES;
+  }
+
+  try {
+    const { prisma } = await import('@/lib/prisma');
+    const courses = await withDbRetry(() =>
+      prisma.course.findMany({
+        where: publicCourseWhere,
+        include: {
+          instructor: true,
+          curriculum: {
+            orderBy: { order: 'asc' },
+            include: {
+              lessons: { orderBy: { order: 'asc' } },
+            },
+          },
+        },
+      })
+    );
+
+    if (!courses || courses.length === 0) {
+      if (canUseFallback) {
+        logger.warn('No courses in DB, using static fallback for course list');
+        return PUBLIC_COURSES;
+      }
+      return [];
+    }
+
+    return courses.map(mapDbCourse);
   } catch (error) {
     if (canUseFallback) {
       logger.warn('Prisma DB query failed for getCoursesAsync, using static fallback');
       return PUBLIC_COURSES;
     }
     logger.error('Prisma DB query failed in production for getCoursesAsync', error);
+    return [];
+  }
+});
+
+/**
+ * Plan 8 (FU-9, N-21): the courses a student is enrolled in, for the dashboard and "My courses".
+ * Unlike getCoursesAsync this includes courses unpublished after purchase (so they do not vanish
+ * from the student's list); deleted courses are never shown.
+ */
+export const getEnrolledCoursesAsync = cache(async (slugs: string[]): Promise<Course[]> => {
+  noStore();
+  if (slugs.length === 0) return [];
+  if (!process.env.DATABASE_URL) {
+    return canUseFallback ? PUBLIC_COURSES.filter((c) => slugs.includes(c.slug)) : [];
+  }
+  try {
+    const { prisma } = await import('@/lib/prisma');
+    const courses = await withDbRetry(() =>
+      prisma.course.findMany({ where: { slug: { in: slugs }, isDeleted: false }, include: COURSE_INCLUDE })
+    );
+    return courses.map(mapDbCourse);
+  } catch (error) {
+    logger.error('Prisma DB query failed for getEnrolledCoursesAsync', error);
     return [];
   }
 });
