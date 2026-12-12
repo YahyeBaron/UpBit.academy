@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import DashboardLayout from '@/components/dashboard-layout';
-import { getCoursesAsync, getCurrentDbUserAsync } from '@/lib/db-data';
+import { getCurrentDbUserAsync, getEnrolledCoursesAsync } from '@/lib/db-data';
 import { CourseThumbnail } from '@/components/course-thumbnail';
 import { PlayCircle, BookOpen, Search } from 'lucide-react';
 
@@ -8,13 +8,13 @@ export const dynamic = 'force-dynamic';
 
 export default async function MyCoursesPage() {
   const dbUser = await getCurrentDbUserAsync();
-  const allCourses = await getCoursesAsync();
   const userEnrollments = dbUser?.enrollments || [];
 
   const enrolledSlugs = userEnrollments
     .filter((e) => e.paymentStatus === 'COMPLETED')
     .map((e) => e.courseId);
-  const enrolledCourses = allCourses.filter((c) => enrolledSlugs.includes(c.slug));
+  // Plan 8 (FU-9): load by enrollment, so a course unpublished after purchase stays listed.
+  const enrolledCourses = await getEnrolledCoursesAsync(enrolledSlugs);
   const hasEnrollments = enrolledCourses.length > 0;
 
   return (

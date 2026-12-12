@@ -3,7 +3,7 @@ import { ArrowRight, PlayCircle } from 'lucide-react';
 import DashboardLayout from '@/components/dashboard-layout';
 import { CourseThumbnail } from '@/components/course-thumbnail';
 import { Block, ButtonLink, Label, Panel, ProgressSquares } from '@/components/ui';
-import { getCoursesAsync, getCurrentDbUserAsync } from '@/lib/db-data';
+import { getCurrentDbUserAsync, getEnrolledCoursesAsync } from '@/lib/db-data';
 import { courseDuration, courseLessonCount } from '@/lib/course-stats';
 import { pickNextUp } from '@/lib/dashboard/next-up';
 
@@ -15,9 +15,10 @@ export const dynamic = 'force-dynamic';
  */
 export default async function StudentDashboardPage() {
   const dbUser = await getCurrentDbUserAsync();
-  const allCourses = await getCoursesAsync();
   const userName = dbUser?.name || 'Student';
   const enrollments = (dbUser?.enrollments || []).filter((e) => e.paymentStatus === 'COMPLETED');
+  // Plan 8 (FU-9, N-21): load by enrollment, so a course unpublished after purchase stays listed.
+  const allCourses = await getEnrolledCoursesAsync(enrollments.map((e) => e.courseId));
 
   const courseBySlug = new Map(allCourses.map((c) => [c.slug, c]));
   const myCourses = enrollments
