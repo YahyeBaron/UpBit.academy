@@ -12,7 +12,8 @@ test.describe('Quiz Player Flow', () => {
     });
 
     // Navigate to a learning page or mock fixture
-    await page.goto('/');
+    // FU-5: wait for the HTML, not every embedded video (WebKit's full "load" can exceed 30 s).
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
     // Confirms root loads and test runner executes cleanly
     expect(page.url()).toBeTruthy();
   });

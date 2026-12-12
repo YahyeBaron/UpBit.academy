@@ -1,6 +1,8 @@
-import { test, describe } from 'node:test';
+import { test, describe, after } from 'node:test';
+import { randomUUID } from 'node:crypto';
 import assert from 'node:assert';
 import { prisma } from '../lib/prisma.ts';
+import { createTestUser, deleteTestUsers } from './helpers/fixtures.ts';
 import { PAYMENT_STATUS } from '../lib/payments/domain.ts';
 import {
   checkEnrollment,
@@ -8,25 +10,27 @@ import {
   handlePaymentFailure
   } from '../lib/payments/service.ts';
 
-async function getOrCreateTestUser(clerkId = 'test_sifalo_user_1', email = 'sifalo_test@example.com') {
+// FU-1: throwaway users and courses with unique names, always removed afterwards (the old fixed
+// test users once ended up in the live database).
+const tag = randomUUID().slice(0, 8);
+const COURSE_AUDIT = `test-sifalo-audit-${tag}`;
+const COURSE_FAIL = `test-sifalo-fail-${tag}`;
+const userIds: string[] = [];
+
+async function getOrCreateTestUser(label: string) {
   if (process.env.DATABASE_URL) {
-    let user = await prisma.user.findFirst({ where: { clerkId } });
-    if (!user) {
-      user = await prisma.user.create({
-        data: {
-          clerkId,
-          email,
-          name: 'Sifalo Test Learner',
-          avatar: '/assets/w-rc.jpg',
-          role: 'STUDENT',
-          joinedDate: 'March 2026'
-        }
-      });
-    }
+    const user = await createTestUser(label);
+    userIds.push(user.id);
     return user;
   }
-  return { id: 'mock_sifalo_user_1', email, role: 'STUDENT' };
+  return { id: 'mock_sifalo_user_1', email: 'sifalo_test@example.test', role: 'STUDENT' };
 }
+
+after(async () => {
+  if (!process.env.DATABASE_URL) return;
+  await deleteTestUsers(userIds);
+  await prisma.course.deleteMany({ where: { slug: { in: [COURSE_AUDIT, COURSE_FAIL] } } });
+});
 
 describe('Sifalo Payment & Enrollment Security Audit Verification', () => {
 
@@ -40,8 +44,8 @@ describe('Sifalo Payment & Enrollment Security Audit Verification', () => {
     test('checkEnrollment strictly rejects PENDING or FAILED enrollment statuses', async () => {
       if (!process.env.DATABASE_URL) return;
 
-      const user = await getOrCreateTestUser('test_sifalo_pending_user', 'pending_user@example.com');
-      const testCourseSlug = 'sifalo-audit-test-course';
+      const user = await getOrCreateTestUser('sifalo_pending');
+      const testCourseSlug = COURSE_AUDIT;
 
       // Ensure test course exists
       await prisma.course.upsert({
@@ -111,8 +115,8 @@ describe('Sifalo Payment & Enrollment Security Audit Verification', () => {
     test('handlePaymentFailure transitions order to FAILED and cleans up promo reservation', async () => {
       if (!process.env.DATABASE_URL) return;
 
-      const user = await getOrCreateTestUser('test_sifalo_fail_user', 'fail_user@example.com');
-      const testCourseSlug = 'sifalo-fail-cleanup-course';
+      const user = await getOrCreateTestUser('sifalo_fail');
+      const testCourseSlug = COURSE_FAIL;
 
       await prisma.course.upsert({
         where: { slug: testCourseSlug },
