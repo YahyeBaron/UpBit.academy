@@ -126,6 +126,37 @@ interface CodeSandboxProps {
   initialLanguage?: 'javascript' | 'html';
 }
 
+/**
+ * FU-16: JavaScript runs in a hidden sandboxed iframe (opaque origin: no access to the page, its
+ * cookies or the student's session) instead of `new Function` in the page. The code goes in as a
+ * normal inline <script> (no eval), so an enforced CSP keeps the playground working. Console
+ * output and errors come back by postMessage, tagged with the run id.
+ */
+export const RUN_TIMEOUT_MS = 5000;
+
+export function buildRunnerDocument(code: string, runId: string): string {
+  const id = JSON.stringify(runId);
+  const safeCode = code.replace(/<\/script/gi, '<\\/script');
+  return `<!doctype html><html><body><script>
+(function () {
+  var id = ${id};
+  function send(type, msg) { parent.postMessage({ __playground: id, type: type, msg: msg }, '*'); }
+  function fmt(args) {
+    return Array.prototype.map.call(args, function (x) {
+      try { return typeof x === 'object' ? JSON.stringify(x, null, 2) : String(x); } catch (e) { return String(x); }
+    }).join(' ');
+  }
+  console.log = function () { send('log', fmt(arguments)); };
+  console.info = console.log;
+  console.warn = function () { send('log', '[WARN] ' + fmt(arguments)); };
+  console.error = function () { send('log', '[ERROR] ' + fmt(arguments)); };
+  window.onerror = function (message) { send('error', String(message)); return true; };
+})();
+</script><script>
+${safeCode}
+</script><script>parent.postMessage({ __playground: ${id}, type: 'done' }, '*');</script></body></html>`;
+}
+
 export default function CodeSandbox({ initialCode, initialLanguage = 'javascript' }: CodeSandboxProps) {
   const [selectedPreset, setSelectedPreset] = useState<string>(DEFAULT_PRESETS[0].id);
   const [code, setCode] = useState<string>(initialCode || DEFAULT_PRESETS[0].code);
@@ -138,6 +169,33 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
   const [viewMode, setViewMode] = useState<'split' | 'console' | 'preview'>('split');
 
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const runnerRef = useRef<HTMLIFrameElement>(null);
+  const runIdRef = useRef<string | null>(null);
+  const runTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const runLogsRef = useRef<string[]>([]);
+
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      const data = event.data as { __playground?: string; type?: string; msg?: string } | null;
+      // Only messages from our own runner frame, for the current run.
+      if (!data || event.source !== runnerRef.current?.contentWindow || data.__playground !== runIdRef.current) return;
+      if (data.type === 'log') {
+        runLogsRef.current = [...runLogsRef.current, String(data.msg ?? '')];
+        setLogs(runLogsRef.current);
+      } else if (data.type === 'error') {
+        setError(String(data.msg || 'Runtime error'));
+      } else if (data.type === 'done') {
+        if (runTimerRef.current) clearTimeout(runTimerRef.current);
+        if (runLogsRef.current.length === 0) setLogs(['// Code executed with no console output']);
+        setExecuting(false);
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => {
+      window.removeEventListener('message', onMessage);
+      if (runTimerRef.current) clearTimeout(runTimerRef.current);
+    };
+  }, []);
 
   const handlePresetSelect = (presetId: string) => {
     const preset = DEFAULT_PRESETS.find((p) => p.id === presetId);
@@ -168,37 +226,19 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
       return;
     }
 
-    const capturedLogs: string[] = [];
-    const customConsole = {
-      log: (...args: any[]) => {
-        capturedLogs.push(args.map((a) => (typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a))).join(' '));
-      },
-      warn: (...args: any[]) => {
-        capturedLogs.push(`[WARN] ` + args.map((a) => (typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a))).join(' '));
-      },
-      error: (...args: any[]) => {
-        capturedLogs.push(`[ERROR] ` + args.map((a) => (typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a))).join(' '));
-      },
-    };
-
-    try {
-      const runFn = new Function('console', 'setTimeout', code);
-      runFn(customConsole, (fn: () => void, delay: number) => {
-        setTimeout(() => {
-          try {
-            fn();
-            setLogs([...capturedLogs]);
-          } catch (e: any) {
-            setError(e?.message || 'Async runtime error');
-          }
-        }, delay);
-      });
-      setLogs(capturedLogs.length ? capturedLogs : ['// Code executed with no console output']);
-    } catch (err: any) {
-      setError(err?.message || 'Syntax/Runtime error');
-    } finally {
+    // FU-16: run in the hidden sandboxed frame; output arrives by postMessage (see above).
+    const runId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    runIdRef.current = runId;
+    runLogsRef.current = [];
+    if (runTimerRef.current) clearTimeout(runTimerRef.current);
+    runTimerRef.current = setTimeout(() => {
+      if (runIdRef.current !== runId) return;
+      runIdRef.current = null;
+      if (runnerRef.current) runnerRef.current.srcdoc = '';
+      setError(`Stopped: the code ran longer than ${RUN_TIMEOUT_MS / 1000} seconds.`);
       setExecuting(false);
-    }
+    }, RUN_TIMEOUT_MS);
+    if (runnerRef.current) runnerRef.current.srcdoc = buildRunnerDocument(code, runId);
   };
 
   useEffect(() => {
@@ -224,6 +264,8 @@ export default function CodeSandbox({ initialCode, initialLanguage = 'javascript
 
   return (
     <div className="rounded-container border border-sky/20 bg-panel overflow-hidden flex flex-col font-sans">
+      {/* Hidden sandbox that runs the JavaScript (FU-16). No allow-same-origin: opaque origin. */}
+      <iframe ref={runnerRef} title="JavaScript runner" sandbox="allow-scripts" className="hidden" aria-hidden="true" tabIndex={-1} />
       <div className="px-4 py-3 bg-page border-b border-sky/15 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5 mr-2">

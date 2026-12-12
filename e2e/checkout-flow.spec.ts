@@ -1,16 +1,15 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Checkout & Pricing Flow', () => {
-  test('should display pricing plans or course purchase CTA', async ({ page }) => {
-    await page.goto('/pricing');
+  // FU-4: there is no /pricing page; prices live on the course catalogue and course pages.
+  test('the course catalogue lists courses that link to their pages', async ({ page }) => {
+    await page.goto('/courses', { waitUntil: 'domcontentloaded' });
 
-    // Check pricing page content
-    const heading = page.locator('h1, h2').first();
+    const heading = page.locator('h1').first();
     await expect(heading).toBeVisible();
 
-    // Check buttons/cards exist
-    const ctaButtons = page.locator('button, a[href*="checkout"], a[href*="sign-in"]');
-    await expect(ctaButtons.first()).toBeVisible();
+    const courseLinks = page.locator('a[href^="/courses/"]');
+    await expect(courseLinks.first()).toBeVisible();
   });
 
   test('checkout requires authentication when accessed directly unauthenticated', async ({ page }) => {

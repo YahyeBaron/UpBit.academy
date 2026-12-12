@@ -1,4 +1,5 @@
 import { PrismaClient } from '@prisma/client';
+import { syncCurriculum } from '../lib/courses/curriculum-sync.ts';
 
 const prisma = new PrismaClient();
 
@@ -550,19 +551,18 @@ async function seedCS50Series() {
       },
     });
 
-    await prisma.curriculumSection.deleteMany({
-      where: { courseId: c.slug },
-    });
-
-    for (let sIdx = 0; sIdx < c.sections.length; sIdx++) {
-      const sec = c.sections[sIdx];
-      await prisma.curriculumSection.create({
-        data: {
-          courseId: c.slug,
-          title: sec.title,
-          order: sIdx + 1,
-          lessons: {
-            create: sec.lessons.map((les, lIdx) => ({
+    // FU-3: update the curriculum in place (lesson IDs are stable: <slug>-s<n>-l<n>) instead of
+    // deleting and recreating it, which would erase students' progress, notes and quiz links.
+    // Removing a lesson that has student data stops the script (CurriculumDeleteConflict).
+    await prisma.$transaction(
+      (tx) =>
+        syncCurriculum(
+          tx as unknown as Parameters<typeof syncCurriculum>[0],
+          c.slug,
+          c.sections.map((sec, sIdx) => ({
+            title: sec.title,
+            order: sIdx + 1,
+            lessons: sec.lessons.map((les, lIdx) => ({
               id: `${c.slug}-s${sIdx + 1}-l${lIdx + 1}`,
               title: les.title,
               duration: les.duration,
@@ -570,10 +570,10 @@ async function seedCS50Series() {
               preview: les.preview,
               order: lIdx + 1,
             })),
-          },
-        },
-      });
-    }
+          }))
+        ),
+      { maxWait: 15000, timeout: 60000 }
+    );
 
     console.log(`  ✅ Week ${c.seriesOrder}: ${c.title} seeded (${totalLessons} lessons)`);
   }

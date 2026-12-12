@@ -21,7 +21,8 @@ const SifaloWebhookPayloadSchema = z.object({
   amount: z.union([z.number(), z.string()]).transform((val) => Number(val)).refine((n) => Number.isFinite(n) && n >= 0, {
     message: 'Amount must be a non-negative finite number',
   }),
-  currency: z.string().max(10).optional().default('USD'),
+  // FU-8: the gateway must state the currency (no USD default), like the verify path (N-13).
+  currency: z.string().trim().min(3, 'currency is required').max(10),
   channel: z.string().max(64).optional(),
   eventId: z.string().max(256).optional(),
   payerAccount: z.string().max(128).optional(),
