@@ -78,7 +78,7 @@ export async function POST(req: Request) {
       'svix-timestamp': svix_timestamp,
       'svix-signature': svix_signature,
     }) as WebhookEvent;
-  } catch (err) {
+  } catch {
     captureAlert('Clerk Webhook Signature Invalid', 'Svix HMAC verification failed', { svix_id });
     return NextResponse.json({ error: 'Invalid webhook signature' }, { status: 401 });
   }

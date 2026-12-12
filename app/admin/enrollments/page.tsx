@@ -3,9 +3,8 @@
 import { Tag, type TagTone } from '@/components/ui';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
-  CreditCard, Search, Plus, Trash2, RefreshCw, Check, X,
-  ChevronDown, Filter, Download
-} from 'lucide-react';
+  CreditCard, Search, Plus, Trash2, RefreshCw, Check, X
+  } from 'lucide-react';
 
 interface Enrollment {
   id: string;
@@ -21,7 +20,7 @@ interface Enrollment {
 const STATUS_TONES: Record<string, TagTone> = {
   COMPLETED: 'sky',
   FAILED: 'coral',
-  REVERSED: 'coral',
+  REVERSED: 'coral'
 };
 const statusLabel = (s: string) => (s === 'COMPLETED' ? 'Paid' : s.charAt(0) + s.slice(1).toLowerCase());
 
@@ -38,13 +37,13 @@ export default function AdminEnrollmentsPage() {
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const sp = new URLSearchParams(window.location.search);
-      const cs = sp.get('courseSlug');
-      if (cs) {
-        setCourseFilter(cs);
-      }
-    }
+    if (typeof window === 'undefined') return;
+    // Read the ?courseSlug= filter on the next tick (no synchronous setState in the effect body).
+    const t = setTimeout(() => {
+      const cs = new URLSearchParams(window.location.search).get('courseSlug');
+      if (cs) setCourseFilter(cs);
+    }, 0);
+    return () => clearTimeout(t);
   }, []);
 
   const showToast = (msg: string, type: 'success' | 'error') => {
@@ -68,7 +67,11 @@ export default function AdminEnrollmentsPage() {
     }
   }, [statusFilter, courseFilter]);
 
-  useEffect(() => { fetchEnrollments(); }, [fetchEnrollments]);
+  useEffect(() => {
+    // Start on the next tick so the effect body sets no state synchronously.
+    const t = setTimeout(() => void fetchEnrollments(), 0);
+    return () => clearTimeout(t);
+  }, [fetchEnrollments]);
 
   const handleManualEnroll = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -77,7 +80,7 @@ export default function AdminEnrollmentsPage() {
       const res = await fetch('/api/admin/enrollments', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, amountPaid: parseFloat(form.amountPaid) }),
+        body: JSON.stringify({ ...form, amountPaid: parseFloat(form.amountPaid) })
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);

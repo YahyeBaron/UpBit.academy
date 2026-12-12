@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import {
   GraduationCap,
   Plus,
@@ -12,12 +11,11 @@ import {
   Search,
   X,
   Check,
-  Globe,
   Github,
   Twitter,
   Linkedin,
   AlertCircle,
-  RefreshCw,
+  RefreshCw
 } from 'lucide-react';
 
 interface InstructorItem {
@@ -57,7 +55,7 @@ export default function AdminInstructorsPage() {
     expertise: 'Next.js 15, TypeScript, Full-Stack Architecture',
     github: '',
     twitter: '',
-    linkedin: '',
+    linkedin: ''
   });
 
   const showToast = (msg: string, type: 'success' | 'error' = 'success') => {
@@ -79,7 +77,9 @@ export default function AdminInstructorsPage() {
   }, []);
 
   useEffect(() => {
-    fetchInstructors();
+    // Start on the next tick so the effect body sets no state synchronously.
+    const t = setTimeout(() => void fetchInstructors(), 0);
+    return () => clearTimeout(t);
   }, [fetchInstructors]);
 
   const openCreateModal = () => {
@@ -93,7 +93,7 @@ export default function AdminInstructorsPage() {
       expertise: 'Next.js 15, TypeScript, Full-Stack Architecture',
       github: '',
       twitter: '',
-      linkedin: '',
+      linkedin: ''
     });
     setModalOpen(true);
   };
@@ -109,7 +109,7 @@ export default function AdminInstructorsPage() {
       expertise: Array.isArray(inst.expertise) ? inst.expertise.join(', ') : '',
       github: inst.social?.github || '',
       twitter: inst.social?.twitter || '',
-      linkedin: inst.social?.linkedin || '',
+      linkedin: inst.social?.linkedin || ''
     });
     setModalOpen(true);
   };
@@ -132,7 +132,7 @@ export default function AdminInstructorsPage() {
         expertise: form.expertise.split(',').map((s) => s.trim()).filter(Boolean),
         github: form.github || null,
         twitter: form.twitter || null,
-        linkedin: form.linkedin || null,
+        linkedin: form.linkedin || null
       };
 
       const url = editingInstructor
@@ -143,7 +143,7 @@ export default function AdminInstructorsPage() {
       const res = await fetch(url, {
         method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(payload)
       });
 
       const data = await res.json();

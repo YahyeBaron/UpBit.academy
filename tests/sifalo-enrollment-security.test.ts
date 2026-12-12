@@ -1,14 +1,12 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert';
 import { prisma } from '../lib/prisma.ts';
-import { PAYMENT_STATUS, PROMO_USAGE_STATUS } from '../lib/payments/domain.ts';
+import { PAYMENT_STATUS } from '../lib/payments/domain.ts';
 import {
   checkEnrollment,
   createCheckoutQuoteAndOrder,
-  finalizeSuccessfulPayment,
-  handlePaymentFailure,
-  PaymentError,
-} from '../lib/payments/service.ts';
+  handlePaymentFailure
+  } from '../lib/payments/service.ts';
 
 async function getOrCreateTestUser(clerkId = 'test_sifalo_user_1', email = 'sifalo_test@example.com') {
   if (process.env.DATABASE_URL) {
@@ -21,8 +19,8 @@ async function getOrCreateTestUser(clerkId = 'test_sifalo_user_1', email = 'sifa
           name: 'Sifalo Test Learner',
           avatar: '/assets/w-rc.jpg',
           role: 'STUDENT',
-          joinedDate: 'March 2026',
-        },
+          joinedDate: 'March 2026'
+        }
       });
     }
     return user;
@@ -61,9 +59,9 @@ describe('Sifalo Payment & Enrollment Security Audit Verification', () => {
           level: 'Beginner',
           price: 49.00,
           originalPrice: 49.00,
-          lastUpdated: '2026',
+          lastUpdated: '2026'
         },
-        update: {},
+        update: {}
       });
 
       // 1. Create a PENDING enrollment
@@ -73,12 +71,12 @@ describe('Sifalo Payment & Enrollment Security Audit Verification', () => {
           userId: user.id,
           courseId: testCourseSlug,
           paymentStatus: 'PENDING',
-          amountPaid: 0,
+          amountPaid: 0
         },
         update: {
           paymentStatus: 'PENDING',
-          amountPaid: 0,
-        },
+          amountPaid: 0
+        }
       });
 
       const pendingCheck = await checkEnrollment(user.id, testCourseSlug);
@@ -87,7 +85,7 @@ describe('Sifalo Payment & Enrollment Security Audit Verification', () => {
       // 2. Update to FAILED
       await prisma.enrollment.update({
         where: { userId_courseId: { userId: user.id, courseId: testCourseSlug } },
-        data: { paymentStatus: 'FAILED' },
+        data: { paymentStatus: 'FAILED' }
       });
 
       const failedCheck = await checkEnrollment(user.id, testCourseSlug);
@@ -96,7 +94,7 @@ describe('Sifalo Payment & Enrollment Security Audit Verification', () => {
       // 3. Update to COMPLETED
       await prisma.enrollment.update({
         where: { userId_courseId: { userId: user.id, courseId: testCourseSlug } },
-        data: { paymentStatus: 'COMPLETED', amountPaid: 49.00 },
+        data: { paymentStatus: 'COMPLETED', amountPaid: 49.00 }
       });
 
       const completedCheck = await checkEnrollment(user.id, testCourseSlug);
@@ -104,7 +102,7 @@ describe('Sifalo Payment & Enrollment Security Audit Verification', () => {
 
       // Clean up
       await prisma.enrollment.deleteMany({
-        where: { userId: user.id, courseId: testCourseSlug },
+        where: { userId: user.id, courseId: testCourseSlug }
       });
     });
   });
@@ -131,22 +129,22 @@ describe('Sifalo Payment & Enrollment Security Audit Verification', () => {
           level: 'Beginner',
           price: 29.00,
           originalPrice: 29.00,
-          lastUpdated: '2026',
+          lastUpdated: '2026'
         },
-        update: {},
+        update: {}
       });
 
       const quote = await createCheckoutQuoteAndOrder({
         userId: user.id,
         userEmail: user.email,
-        courseSlug: testCourseSlug,
+        courseSlug: testCourseSlug
       });
 
       assert.strictEqual(quote.status, PAYMENT_STATUS.PENDING);
 
       // Verify pending order in database
       const orderBefore = await prisma.checkoutOrder.findUnique({
-        where: { id: quote.orderId },
+        where: { id: quote.orderId }
       });
       assert.strictEqual(orderBefore?.status, PAYMENT_STATUS.PENDING);
 
@@ -155,14 +153,14 @@ describe('Sifalo Payment & Enrollment Security Audit Verification', () => {
         orderId: quote.orderId,
         userId: user.id,
         provider: 'SIFALO',
-        reason: 'INSUFFICIENT_FUNDS',
+        reason: 'INSUFFICIENT_FUNDS'
       });
 
       assert.strictEqual(failResult.success, true);
 
       // Verify order is now FAILED, not PENDING
       const orderAfter = await prisma.checkoutOrder.findUnique({
-        where: { id: quote.orderId },
+        where: { id: quote.orderId }
       });
       assert.strictEqual(orderAfter?.status, PAYMENT_STATUS.FAILED);
 

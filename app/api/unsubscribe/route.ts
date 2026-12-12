@@ -104,7 +104,7 @@ export async function POST(req: NextRequest) {
       message: 'Unsubscribed successfully from marketing dispatches.',
       email,
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json({ success: false, error: 'Internal error' }, { status: 500 });
   }
 }

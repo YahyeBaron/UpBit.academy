@@ -3,9 +3,8 @@ import assert from 'node:assert';
 import {
   roundMoney,
   calculatePromoDiscount,
-  PAYMENT_STATUS,
   PROMO_USAGE_STATUS,
-  CHECKOUT_ORDER_STATUS,
+  CHECKOUT_ORDER_STATUS
 } from '../lib/payments/domain.ts';
 
 describe('Phase 3 — Decimal, CheckoutOrder, and PromoCodeCourse Unit Tests', () => {
@@ -52,8 +51,8 @@ describe('Phase 3 — Decimal, CheckoutOrder, and PromoCodeCourse Unit Tests', (
           expiresAt: new Date(Date.now() + 86400000),
           usedCount: 0,
           maxPerUser: 1,
-          isActive: true,
-        },
+          isActive: true
+        }
       });
 
       assert.strictEqual(res.isValid, true);
@@ -74,8 +73,8 @@ describe('Phase 3 — Decimal, CheckoutOrder, and PromoCodeCourse Unit Tests', (
           expiresAt: new Date(Date.now() + 86400000),
           usedCount: 0,
           maxPerUser: 1,
-          isActive: true,
-        },
+          isActive: true
+        }
       });
 
       assert.strictEqual(res.isValid, false);
@@ -97,8 +96,8 @@ describe('Phase 3 — Decimal, CheckoutOrder, and PromoCodeCourse Unit Tests', (
           expiresAt: new Date(Date.now() + 86400000),
           usedCount: 0,
           maxPerUser: 1,
-          isActive: true,
-        },
+          isActive: true
+        }
       });
 
       assert.strictEqual(res.isValid, true);
@@ -120,8 +119,8 @@ describe('Phase 3 — Decimal, CheckoutOrder, and PromoCodeCourse Unit Tests', (
           expiresAt: new Date(Date.now() + 86400000),
           usedCount: 0,
           maxPerUser: 1,
-          isActive: true,
-        },
+          isActive: true
+        }
       });
 
       assert.strictEqual(res.isValid, true);
