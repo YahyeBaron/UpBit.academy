@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { BRAND } from '@/lib/brand';
+import { getAdminSession } from '@/lib/admin-auth';
 
 const C = BRAND.colors;
 const MUTED = 'rgba(255, 255, 255, 0.7)';
@@ -10,7 +11,14 @@ import {
   renderOperationalAlertEmail,
 } from '@/lib/email-templates';
 
+/**
+ * GET /api/email-preview — renders sample emails for design checks. Plan 8 (L-1): sample data only
+ * (no real names or addresses); in production only for an active admin-panel session (404 otherwise).
+ */
 export async function GET(req: NextRequest) {
+  if (process.env.NODE_ENV === 'production' && !(await getAdminSession())) {
+    return NextResponse.json({ error: 'Not found' }, { status: 404 });
+  }
   const { searchParams } = new URL(req.url);
   const template = searchParams.get('template') || 'welcome';
   const format = searchParams.get('format') || 'html';
@@ -20,7 +28,7 @@ export async function GET(req: NextRequest) {
   switch (template) {
     case 'receipt':
       rendered = renderEnrollmentReceiptEmail({
-        recipientEmail: 'yahyebaron@gmail.com',
+        recipientEmail: 'student@example.com',
         courseTitle: 'Full-Stack Next.js 15, Three.js Shaders & Cloud Architecture',
         amountPaid: 49.0,
         transactionRef: 'EST-884920',
@@ -31,11 +39,11 @@ export async function GET(req: NextRequest) {
 
     case 'certificate':
       rendered = renderCertificateIssuedEmail({
-        recipientEmail: 'yahyebaron@gmail.com',
+        recipientEmail: 'student@example.com',
         courseTitle: 'Full-Stack Next.js 15, Three.js Shaders & Cloud Architecture',
-        studentName: 'Yahye Baron',
-        verificationCode: 'BITSCHOLAR-CERT-2026-YB99',
-        certificateId: 'cert_sample_yahye',
+        studentName: 'Sample Student',
+        verificationCode: 'CERT-SAMPLE-0000-0000',
+        certificateId: 'cert_sample',
       });
       break;
 
@@ -47,7 +55,7 @@ export async function GET(req: NextRequest) {
           {
             gateway: 'Resend REST v1',
             status: 'HEALTHY',
-            recipient: 'yahyebaron@gmail.com',
+            recipient: 'student@example.com',
             timestamp: new Date().toISOString(),
           },
           null,
@@ -59,8 +67,8 @@ export async function GET(req: NextRequest) {
     case 'welcome':
     default:
       rendered = renderWelcomeEmail({
-        recipientEmail: 'yahyebaron@gmail.com',
-        unsubscribeUrl: 'http://localhost:3000/api/unsubscribe?email=yahyebaron@gmail.com&token=sample_token',
+        recipientEmail: 'student@example.com',
+        unsubscribeUrl: 'http://localhost:3000/api/unsubscribe?email=student@example.com&token=sample_token',
       });
       break;
   }

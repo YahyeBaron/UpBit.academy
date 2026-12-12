@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { verifyUnsubscribeToken } from '@/lib/email-delivery';
+import { emailFingerprint } from '@/lib/security/internal-auth';
 import { captureAlert } from '@/lib/telemetry';
 import { BRAND } from '@/lib/brand';
 
@@ -28,7 +29,8 @@ export async function GET(req: NextRequest) {
 
   const isValid = verifyUnsubscribeToken(email, token);
   if (!isValid) {
-    captureAlert('Unsubscribe Token Forgery Attempt', `Invalid token received for ${email}`);
+    // Plan 8 (N-29): no raw email address in alerts; a short fingerprint is enough to correlate.
+    captureAlert('Unsubscribe Token Forgery Attempt', `Invalid token received (email fingerprint ${emailFingerprint(email)})`);
     return new NextResponse(
       `<!DOCTYPE html>
       <html lang="en">

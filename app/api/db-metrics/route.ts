@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { dbTelemetry } from '@/lib/db-telemetry';
 import { isRedisConfigured } from '@/lib/redis';
 import { getAdminSession } from '@/lib/admin-auth';
+import { hasValidMetricsToken } from '@/lib/security/internal-auth';
 
 /**
  * GET /api/db-metrics
@@ -17,14 +18,8 @@ import { getAdminSession } from '@/lib/admin-auth';
  */
 export async function GET(request: Request) {
   // ── 1. Token-based internal access (monitoring systems / dashboards) ──────
-  const authHeader = request.headers.get('authorization') || '';
-  const bearerToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
-  const metricsToken = process.env.INTERNAL_METRICS_TOKEN;
-
-  const tokenValid =
-    metricsToken &&
-    metricsToken.length >= 32 &&
-    bearerToken === metricsToken;
+  // Plan 8 (N-29): constant-time comparison.
+  const tokenValid = hasValidMetricsToken(request.headers);
 
   // ── 2. Admin session fallback (browser-accessible admin dashboard) ─────────
   const admin = tokenValid ? null : await getAdminSession();

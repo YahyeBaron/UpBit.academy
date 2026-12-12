@@ -56,7 +56,6 @@
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
     "sanitize-html": "^2.17.6",
-    "stripe": "^22.4.0",
     "svix": "^1.99.1",
     "swiper": "12.2.0",
     "tailwind-merge": "^3.4.0",

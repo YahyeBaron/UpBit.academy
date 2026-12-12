@@ -135,11 +135,14 @@ describe('H-1: videos complete by watching, not by asking', () => {
   test('a seek to the end after a few seconds credits only a little', async () => {
     const userId = await enrolledStudent();
     await recordLessonProgress(userId, COURSE, L.video, { positionSeconds: 0 });
+    const started = Date.now();
     await ageProgress(userId, L.video, 5);
     const r = await recordLessonProgress(userId, COURSE, L.video, { positionSeconds: 59 });
+    const elapsed = 5 + (Date.now() - started) / 1000; // the backdated 5 s plus real time spent on the database
     assert.strictEqual(r.completed, false);
-    // About 5 s of wall clock (plus database round-trips) can credit ~15-20 s, far from the 54 s needed.
-    assert.ok(r.watchedSeconds < 30, String(r.watchedSeconds));
+    // Credit is limited by wall-clock time (2x speed + slack), never the 59 s position jump.
+    assert.ok(r.watchedSeconds <= elapsed * MAX_PLAYBACK_RATE + HEARTBEAT_SLACK_SECONDS + 1, `${r.watchedSeconds} > bound for ${elapsed}s`);
+    assert.ok(r.watchedSeconds < 59, 'the jump itself is not credited');
   });
 
   test('watching the video in real time completes it at 90%', async () => {
