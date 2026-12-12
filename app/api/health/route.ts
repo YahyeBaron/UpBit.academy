@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { getAdminSession } from '@/lib/admin-auth';
+import { hasValidMetricsToken } from '@/lib/security/internal-auth';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // GET /api/health
@@ -7,9 +9,9 @@ import { prisma } from '@/lib/prisma';
 // Minimal liveness probe — safe to expose publicly.
 // Returns only: { status, timestamp } without internal details.
 //
-// Readiness check (database connectivity + config warnings) is guarded by an
-// optional query parameter: ?probe=readiness
-// Even then it only reports pass/fail, never schema, env values, or diagnostics.
+// Readiness check (database connectivity + config warnings): ?probe=readiness.
+// Plan 8 (N-27): internal only (admin-panel session or INTERNAL_METRICS_TOKEN), because it
+// reveals which integrations are misconfigured and runs a database query (which wakes Neon).
 // ─────────────────────────────────────────────────────────────────────────────
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -29,6 +31,9 @@ export async function GET(request: Request) {
   // Reports pass/fail only — no latency numbers, error messages, or schema info
   // in the response body (those details go to server-side logs only).
   if (probe === 'readiness') {
+    if (!hasValidMetricsToken(request.headers) && !(await getAdminSession())) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
     let dbOk = false;
     try {
       await prisma.$queryRaw`SELECT 1`;

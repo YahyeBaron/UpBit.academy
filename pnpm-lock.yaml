@@ -127,9 +127,6 @@ importers:
       sanitize-html:
         specifier: ^2.17.6
         version: 2.17.6
-      stripe:
-        specifier: ^22.4.0
-        version: 22.4.0(@types/node@22.20.1)
       svix:
         specifier: ^1.99.1
         version: 1.99.1
@@ -6623,15 +6620,6 @@ packages:
   strip-indent@4.1.1:
     resolution: {integrity: sha512-SlyRoSkdh1dYP0PzclLE7r0M9sgbFKKMFXpFRUMNuKhQSbC6VQIGzq3E0qsfvGJaUFJPGv6Ws1NZ/haTAjfbMA==}
     engines: {node: '>=12'}
-
-  stripe@22.4.0:
-    resolution: {integrity: sha512-LVJ+tcSYeqOSnXr3i+Kz2tZ7y0crLLdP2uwD/4wccrmEVyn0g/Heo0pF7as7rxS/sOjJzrb1lxgZY0Y0Dx1pSA==}
-    engines: {node: '>=18'}
-    peerDependencies:
-      '@types/node': '>=18'
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
 
   style-loader@3.3.4:
     resolution: {integrity: sha512-0WqXzrsMTyb8yjZJHDqwmnwRJvhALK9LfRtRc6B4UTWe8AijYLZYZ9thuJTZc2VfQWINADW/j+LiJnfy2RoC1w==}
@@ -14477,10 +14465,6 @@ snapshots:
       min-indent: 1.0.1
 
   strip-indent@4.1.1: {}
-
-  stripe@22.4.0(@types/node@22.20.1):
-    optionalDependencies:
-      '@types/node': 22.20.1
 
   style-loader@3.3.4(webpack@5.111.1(postcss@8.5.34)):
     dependencies:
