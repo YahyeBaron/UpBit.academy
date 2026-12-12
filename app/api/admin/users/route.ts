@@ -28,7 +28,8 @@ export async function GET(req: NextRequest) {
             ],
           }
         : {}),
-      ...(role ? { role } : {}),
+      // Plan 7 (N-16): deleted (anonymized) accounts are listed only when asked for.
+      ...(role ? { role } : { role: { not: 'DELETED' as const } }),
     };
 
     const [users, total] = await Promise.all([
