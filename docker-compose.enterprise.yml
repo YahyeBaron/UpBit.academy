@@ -160,9 +160,27 @@ services:
     restart: unless-stopped
     ports:
       - "6432:6432"
-    volumes:
-      - ./docker/pgbouncer/pgbouncer.ini:/etc/pgbouncer/pgbouncer.ini:ro
-      - ./docker/pgbouncer/userlist.txt:/etc/pgbouncer/userlist.txt:ro
+    # Plan 7 (N-18): no config or password files in git. The image writes pgbouncer.ini and
+    # userlist.txt at container start from these variables (passwords from the environment).
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: academy_db
+      DB_USER: app_user
+      DB_PASSWORD: "${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}"
+      AUTH_TYPE: scram-sha-256
+      ADMIN_USERS: app_user
+      LISTEN_PORT: "6432"
+      POOL_MODE: transaction
+      MAX_CLIENT_CONN: "5000"
+      DEFAULT_POOL_SIZE: "50"
+      MIN_POOL_SIZE: "10"
+      RESERVE_POOL_SIZE: "5"
+      RESERVE_POOL_TIMEOUT: "5"
+      SERVER_CONNECT_TIMEOUT: "15"
+      QUERY_TIMEOUT: "30"
+      CLIENT_IDLE_TIMEOUT: "60"
+      SERVER_IDLE_TIMEOUT: "300"
     depends_on:
       db:
         condition: service_healthy

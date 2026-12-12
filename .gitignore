@@ -59,3 +59,7 @@ storybook-static/
 .turbo/
 *.pem
 
+
+# Plan 7 (N-18): PgBouncer config and password lists are generated at container start, never committed.
+docker/pgbouncer/userlist.txt
+docker/pgbouncer/pgbouncer.ini
