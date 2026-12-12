@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { requireAdminOnly, handleApiError, notFoundResponse, badRequestResponse } from '@/lib/auth-policy';
 import { UserRoleUpdateSchema } from '@/lib/validation-schemas';
+import { anonymizeUser } from '@/lib/users/anonymize';
 
 export async function GET(
   _req: NextRequest,
@@ -100,10 +101,6 @@ export async function DELETE(
     const caller = await requireAdminOnly();
     const { id } = await params;
 
-    if (caller.id === id) {
-      return badRequestResponse('You cannot delete your own administrative account.');
-    }
-
     const user = await prisma.user.findUnique({
       where: { id },
       select: { id: true, email: true, clerkId: true, role: true },
@@ -111,6 +108,14 @@ export async function DELETE(
 
     if (!user) {
       return notFoundResponse('User not found');
+    }
+
+    // Plan 7 (N-16): "yourself" means your own student-site account: the signed-in Clerk user, or
+    // for an admin-panel login, the account with the admin's email (an Admin id never equals a User id).
+    const callerEmail = caller.admin?.email?.toLowerCase();
+    const isSelf = caller.user?.id === id || (Boolean(callerEmail) && user.email.toLowerCase() === callerEmail);
+    if (isSelf) {
+      return badRequestResponse('You cannot delete your own administrative account.');
     }
 
     if (user.role === 'ADMIN' && caller.role !== 'SUPER_ADMIN') {
@@ -128,27 +133,13 @@ export async function DELETE(
       }
     }
 
-    // 2. Perform atomic cascading delete of all user-dependent records
-    await prisma.$transaction(async (tx) => {
-      await tx.note.deleteMany({ where: { userId: id } });
-      await tx.lessonProgress.deleteMany({ where: { userId: id } });
-      await tx.discussionReply.deleteMany({ where: { userId: id } });
-      await tx.discussionThread.deleteMany({ where: { userId: id } });
-      await tx.quizAttempt.deleteMany({ where: { userId: id } });
-      await tx.achievement.deleteMany({ where: { userId: id } });
-      await tx.certificate.deleteMany({ where: { userId: id } });
-      await tx.uploadedFile.deleteMany({ where: { userId: id } });
-      await tx.promoCodeUsage.deleteMany({ where: { userId: id } });
-      await tx.enrollment.deleteMany({ where: { userId: id } });
-      await tx.checkoutOrder.deleteMany({ where: { userId: id } });
-      await tx.courseWaitlist.deleteMany({ where: { userId: id } });
-
-      await tx.user.delete({ where: { id } });
-    });
+    // 2. Plan 7 (N-16): anonymize instead of erasing. Orders, payments, enrollments and
+    // certificates stay (revenue and dispute history); personal data is removed.
+    await anonymizeUser(prisma, id);
 
     return NextResponse.json({
       success: true,
-      message: `User ${user.email} and all associated data have been permanently deleted.`,
+      message: `User ${user.email} was deleted: personal data removed, orders and enrollments kept for records.`,
     });
   } catch (error: any) {
     return handleApiError(error);

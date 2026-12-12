@@ -133,7 +133,7 @@ export default function AdminUsersPage() {
 
       setUsers((prev) => prev.filter((u) => u.id !== userToDelete.id));
       setTotal((prev) => Math.max(0, prev - 1));
-      showToast(data.message || 'User permanently deleted', 'success');
+      showToast(data.message || 'User deleted', 'success');
       setUserToDelete(null);
     } catch (e: any) {
       showToast(e.message || 'Failed to delete user', 'error');
@@ -197,6 +197,7 @@ export default function AdminUsersPage() {
           <option value="STUDENT">Students</option>
           <option value="INSTRUCTOR">Instructors</option>
           <option value="ADMIN">Admins</option>
+          <option value="DELETED">Deleted</option>
         </select>
       </div>
 
@@ -317,7 +318,7 @@ export default function AdminUsersPage() {
                         {/* Standalone Delete Button with explicit label */}
                         <button
                           onClick={() => setUserToDelete(user)}
-                          title="Delete User Permanently"
+                          title="Delete user (personal data removed, orders kept)"
                           className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-coral/15 hover:bg-brand-coral border border-brand-coral/30 hover:border-brand-coral text-brand-coral hover:text-brand-navy text-xs font-bold transition-all cursor-pointer"
                         >
                           <Trash2 size={13} />
@@ -375,7 +376,7 @@ export default function AdminUsersPage() {
             </div>
 
             <p className="text-sm text-white/75 leading-relaxed">
-              Are you sure you want to permanently delete this user? All their course enrollments, notes, progress, and certificates will be completely removed.
+              Delete this user? Their name, email, notes and sign-in are removed for good. Their orders, payments, enrollments and certificates are kept for your records under "Deleted user".
             </p>
 
             <div className="flex items-center justify-end gap-3 pt-2">
@@ -399,7 +400,7 @@ export default function AdminUsersPage() {
                   </>
                 ) : (
                   <>
-                    <Trash2 size={13} /> Delete Permanently
+                    <Trash2 size={13} /> Delete user
                   </>
                 )}
               </button>

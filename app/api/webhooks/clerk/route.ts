@@ -10,6 +10,7 @@ import {
   joinedDateLabel,
   syncUserFromClerkWebhook,
 } from '@/lib/auth/user-sync';
+import { anonymizeUser } from '@/lib/users/anonymize';
 
 const PLACEHOLDER_SECRET = 'whsec_placeholder_clerk_webhook_secret';
 const MAX_PAYLOAD_SIZE_BYTES = 65536; // 64 KB
@@ -131,17 +132,12 @@ export async function POST(req: Request) {
       const { id } = evt.data;
 
       if (id) {
-        // Soft-delete: preserves enrollment history, certificates, and purchase records
-        // for compliance and dispute resolution. Hard deletes would orphan critical data.
-        await prisma.user.updateMany({
-          where: { clerkId: id },
-          data: {
-            role: 'DELETED',
-            clerkId: null, // Release clerkId so the slot can be reused
-          },
-        });
+        // Plan 7 (N-16): anonymize, keeping orders, enrollments and certificates; the email is
+        // scrubbed, so a new account with the same address starts fresh (FU-13).
+        const row = await prisma.user.findUnique({ where: { clerkId: id }, select: { id: true } });
+        if (row) await anonymizeUser(prisma, row.id);
 
-        logger.info('Clerk user soft-deleted', { clerkId: id });
+        logger.info('Clerk user anonymized', { clerkId: id, found: Boolean(row) });
       }
     }
 

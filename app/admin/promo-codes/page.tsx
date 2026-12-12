@@ -8,9 +8,9 @@ interface PromoCode {
   code: string;
   discount: number;
   discountType: 'PERCENTAGE' | 'FIXED_AMOUNT';
-  discountAmount: number | null;
-  minOrderAmount: number | null;
-  maxDiscountAmount: number | null;
+  discountAmount: number | string | null;
+  minOrderAmount: number | string | null;
+  maxDiscountAmount: number | string | null;
   applicableCourses: string[];
   description: string | null;
   expiresAt: string;
@@ -336,10 +336,11 @@ export default function AdminPromoCodesPage() {
                 </div>
 
                 {/* Additional constraints badge */}
-                {(code.minOrderAmount || code.maxDiscountAmount) && (
+                {/* Plan 7 (L-4): exact decimals arrive as strings ("10.00"); compare as numbers. */}
+                {(Number(code.minOrderAmount) > 0 || Number(code.maxDiscountAmount) > 0) && (
                   <div className="flex flex-wrap gap-1 text-label tracking-normal text-white/60">
-                    {code.minOrderAmount && <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10">Min order: ${code.minOrderAmount}</span>}
-                    {code.maxDiscountAmount && <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10">Max cap: ${code.maxDiscountAmount}</span>}
+                    {Number(code.minOrderAmount) > 0 && <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10">Min order: ${code.minOrderAmount}</span>}
+                    {Number(code.maxDiscountAmount) > 0 && <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10">Max cap: ${code.maxDiscountAmount}</span>}
                   </div>
                 )}
 

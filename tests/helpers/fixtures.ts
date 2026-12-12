@@ -20,9 +20,21 @@ export async function createTestUser(label: string) {
   });
 }
 
+/**
+ * Removes throwaway users. Plan 7 (N-16): orders, promo usages and enrollments no longer cascade
+ * from a user delete (the database refuses it), so tests remove them first.
+ */
+export async function deleteTestUsers(userIds: string[]) {
+  if (!userIds.length) return;
+  const where = { userId: { in: userIds } };
+  await prisma.promoCodeUsage.deleteMany({ where });
+  await prisma.enrollment.deleteMany({ where });
+  await prisma.checkoutOrder.deleteMany({ where });
+  await prisma.user.deleteMany({ where: { id: { in: userIds } } });
+}
+
 export async function deleteTestUser(userId: string | undefined) {
-  if (!userId) return;
-  await prisma.user.deleteMany({ where: { id: userId } });
+  if (userId) await deleteTestUsers([userId]);
 }
 
 /**
@@ -38,7 +50,7 @@ export function testUserPool(label: string) {
       return user.id;
     },
     async cleanup(): Promise<void> {
-      if (ids.length) await prisma.user.deleteMany({ where: { id: { in: ids } } });
+      await deleteTestUsers(ids);
     },
   };
 }
