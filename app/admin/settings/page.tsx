@@ -2,8 +2,7 @@
 
 import React, { useState } from 'react';
 import {
-  Settings, Shield, Database, Globe, Bell, Eye, EyeOff,
-  Check, AlertTriangle, Info, Save, Key
+  Settings, Shield, Database, Globe, Check, AlertTriangle, Info, Save, Key
 } from 'lucide-react';
 
 const ENV_VARS = [
@@ -33,11 +32,7 @@ const SECURITY_CHECKLIST = [
 ];
 
 export default function AdminSettingsPage() {
-  const [showSecrets, setShowSecrets] = useState<Record<string, boolean>>({});
   const [toast, setToast] = useState<string | null>(null);
-
-  const toggleSecret = (key: string) =>
-    setShowSecrets((prev) => ({ ...prev, [key]: !prev[key] }));
 
   const copyEnvTemplate = () => {
     const template = ENV_VARS

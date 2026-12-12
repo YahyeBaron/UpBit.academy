@@ -112,6 +112,8 @@ export const getAdminSession = cache(async () => {
     }
 
     // Populate cache
+    // Keep the cache bounded (drop expired entries, cap the size) before adding one.
+    pruneExpiredAndBoundCache();
     sessionCache.set(token, {
       admin: session.admin,
       expiresAt: now + SESSION_CACHE_TTL_MS,

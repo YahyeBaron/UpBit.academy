@@ -29,7 +29,6 @@ import {
   ArrowLeft,
   Share2,
   Send,
-  ThumbsUp,
   Check,
   Trash2,
   ChevronDown,
@@ -133,6 +132,7 @@ export default function CoursePlayerPage() {
 
   useEffect(() => {
     if (!slug) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- show the loader again when the course changes
     setPageState('loading');
 
     fetch(`/api/courses/${slug}`)
@@ -372,6 +372,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
 
   // ─── Fetch Mux signed playback tokens ──────────────────
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- never keep the previous lesson's video while the new one is authorized
     setAuthorizedPlaybackId(null);
     if (activeLesson.type !== 'video' || !lessonHasVideo(activeLesson)) {
       setPlaybackTokens(null);
@@ -500,6 +501,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
   useEffect(() => {
     if (!activeLesson?.id) return;
     let active = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- clear the previous lesson's overview before loading this one
     setOverviewMarkdown(null);
     setOverviewLoading(true);
     fetch(`/api/courses/${encodeURIComponent(slug)}/lessons/${encodeURIComponent(activeLesson.id)}/overview`)
@@ -517,6 +519,7 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
   // ─── Load notes and resources on lesson change ────────
   useEffect(() => {
     let isMounted = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- clear the previous lesson's notes and resources before loading this one
     setNotes([]);
     setResources([]);
     setResourcesError(null);
@@ -558,12 +561,13 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
     return () => {
       isMounted = false;
     };
-  }, [activeLesson.id, slug]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [activeLesson.id, slug]);
 
   // ─── Load discussions when tab opened ────────────────
   useEffect(() => {
     if (activeTab !== 'discussion') return;
     let isMounted = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- show the loader while the discussions load
     setThreadsLoading(true);
     fetch(`/api/discussions?courseId=${slug}`)
       .then((r) => (r.ok ? r.json() : {}) as Promise<{ threads?: DiscussionThread[] }>)
@@ -1703,7 +1707,6 @@ function CoursePlayer({ course, slug }: { course: Course; slug: string }) {
 // ─── Discussion Thread Card ────────────────────────────
 function ThreadCard({
   thread,
-  courseId,
   onDeleteThread,
 }: {
   thread: DiscussionThread;
@@ -1902,6 +1905,7 @@ function StudentQuizPlayer({
   const [result, setResult] = useState<any>(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset the quiz (answers, result) when the lesson changes
     setLoading(true);
     setResult(null);
     setUserAnswers({});

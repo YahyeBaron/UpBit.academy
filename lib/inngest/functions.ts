@@ -23,7 +23,7 @@ import { issueCertificateIfComplete } from '@/lib/learning/progress';
 import { retryPaidOrder } from '@/lib/payments/paid-order';
 import { reconcilePayments } from '@/lib/payments/reconcile';
 import { callSifaloVerify } from '@/lib/payments/sifalo-client';
-import { captureException, captureAlert } from '@/lib/telemetry';
+import { captureAlert } from '@/lib/telemetry';
 import { recordEmailDelivery, buildUnsubscribeUrl } from '@/lib/email-delivery';
 
 // ─────────────────────────────────────────────────────────────────────────────

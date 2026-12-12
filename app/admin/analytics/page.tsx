@@ -48,7 +48,11 @@ export default function AdminAnalyticsPage() {
     }
   };
 
-  useEffect(() => { fetchAll(); }, []);
+  useEffect(() => {
+    // Start on the next tick so the effect body sets no state synchronously.
+    const t = setTimeout(() => void fetchAll(), 0);
+    return () => clearTimeout(t);
+  }, []);
 
   const totalProviderRevenue = providers.reduce((sum, p) => sum + (p._sum.amountPaid || 0), 0);
 

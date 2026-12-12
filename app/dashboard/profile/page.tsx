@@ -24,11 +24,14 @@ export default function ProfileSettingsPage() {
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    if (isLoaded && user) {
+    if (!isLoaded || !user) return;
+    // Fill the form from the Clerk account on the next tick (no synchronous setState in the effect).
+    const t = setTimeout(() => {
       setName(user.fullName || user.firstName || MOCK_STUDENT.name);
       setEmail(user.primaryEmailAddress?.emailAddress || MOCK_STUDENT.email);
       setAvatar(user.imageUrl || MOCK_STUDENT.avatar);
-    }
+    }, 0);
+    return () => clearTimeout(t);
   }, [isLoaded, user]);
 
   const handleImageUpload = async (uploadedUrl: string) => {

@@ -2,11 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import {
   requireAuthUser,
-  resolveCourseBySlug,
   handleApiError,
   badRequestResponse,
   notFoundResponse,
-  unauthorizedResponse,
 } from '@/lib/auth-policy';
 import { logger } from '@/lib/logger';
 

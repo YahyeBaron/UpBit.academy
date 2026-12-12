@@ -9,21 +9,15 @@ import {
   Save,
   Plus,
   Trash2,
-  Video,
-  FileText,
   Check,
   AlertCircle,
   Layers,
   Settings,
-  ChevronDown,
-  ChevronUp,
-  Eye,
   Play,
   Download,
   HelpCircle,
-  CheckCircle2,
   X,
-  File,
+  File
 } from 'lucide-react';
 
 interface CourseEditorProps {
@@ -92,7 +86,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
     instructorId: initialCourse.instructorId || 'yahye',
     seriesName: initialCourse.seriesName || '',
     seriesOrder: initialCourse.seriesOrder ?? undefined,
-    nextCourseSlug: initialCourse.nextCourseSlug || '',
+    nextCourseSlug: initialCourse.nextCourseSlug || ''
   });
 
   const [curriculum, setCurriculum] = useState<CurriculumSection[]>(initialCourse.curriculum || []);
@@ -121,9 +115,10 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
       setSelectedLessonForResource(allLessons[0].id);
     }
     if (allLessons.length > 0 && !selectedLessonForQuiz) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSelectedLessonForQuiz(allLessons[0].id);
     }
+    // Pick a default lesson only when the curriculum changes, never when the selection does.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [curriculum]);
 
   const showToast = (msg: string) => {
@@ -151,7 +146,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
   const deleteResource = async (id: string) => {
     try {
       const res = await fetch(`/api/resources?id=${encodeURIComponent(id)}&courseId=${encodeURIComponent(formData.slug)}`, {
-        method: 'DELETE',
+        method: 'DELETE'
       });
       if (!res.ok) throw new Error('delete failed');
       setResources((prev) => prev.filter((r) => r.id !== id));
@@ -182,9 +177,9 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
             choices: quest.choices.map((c: any) => ({
               id: c.id,
               text: c.text,
-              isCorrect: Boolean(c.isCorrect),
-            })),
-          })),
+              isCorrect: Boolean(c.isCorrect)
+            }))
+          }))
         });
       } else {
         const lesson = allLessons.find((l) => l.id === lessonId);
@@ -202,9 +197,9 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                 { text: 'Option A (Correct answer)', isCorrect: true },
                 { text: 'Option B (Incorrect answer)', isCorrect: false },
                 { text: 'Option C (Incorrect answer)', isCorrect: false },
-              ],
+              ]
             },
-          ],
+          ]
         });
       }
     } catch {
@@ -240,7 +235,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
       const res = await fetch('/api/admin/quizzes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(activeQuiz),
+        body: JSON.stringify(activeQuiz)
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to save quiz');
@@ -266,9 +261,9 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
           duration: '',
           type: 'video',
           preview: true,
-          muxPlaybackId: '',
+          muxPlaybackId: ''
         },
-      ],
+      ]
     };
     setCurriculum([...curriculum, newSection]);
   };
@@ -292,7 +287,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
       duration: '',
       type: 'video',
       preview: false,
-      muxPlaybackId: '',
+      muxPlaybackId: ''
     };
     updated[sIdx].lessons.push(newLesson);
     setCurriculum(updated);
@@ -302,7 +297,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
     const updated = [...curriculum];
     updated[sIdx].lessons[lIdx] = {
       ...updated[sIdx].lessons[lIdx],
-      [key]: value,
+      [key]: value
     };
     setCurriculum(updated);
   };
@@ -337,8 +332,8 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
           tags: tagArray,
           curriculum,
           totalLessons: curriculum.reduce((acc, s) => acc + s.lessons.length, 0),
-          ...(confirmDeleteLessonIds ? { confirmDeleteLessonIds } : {}),
-        }),
+          ...(confirmDeleteLessonIds ? { confirmDeleteLessonIds } : {})
+        })
       });
 
       const data = await res.json();
@@ -654,7 +649,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                 endpoint="courseResourceUploader"
                 headers={{
                   'x-course-id': formData.slug,
-                  ...(selectedLessonForResource ? { 'x-lesson-id': selectedLessonForResource } : {}),
+                  ...(selectedLessonForResource ? { 'x-lesson-id': selectedLessonForResource } : {})
                 }}
                 onClientUploadComplete={async (res) => {
                   let failed = 0;
@@ -669,8 +664,8 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                         url: f.ufsUrl || f.url,
                         name: f.name,
                         size: f.size,
-                        type: f.type,
-                      }),
+                        type: f.type
+                      })
                     });
                     if (!saved.ok) failed++;
                   }
@@ -818,11 +813,11 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                         choices: [
                           { text: 'Choice 1', isCorrect: true },
                           { text: 'Choice 2', isCorrect: false },
-                        ],
+                        ]
                       };
                       setActiveQuiz({
                         ...activeQuiz,
-                        questions: [...activeQuiz.questions, newQ],
+                        questions: [...activeQuiz.questions, newQ]
                       });
                     }}
                     className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-brand-coral hover:bg-brand-coral-hover text-brand-navy font-bold text-xs transition-colors"
@@ -874,7 +869,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                               // If checking, set other choices to false for single select
                               updated[qIdx].choices = updated[qIdx].choices.map((ch, idx) => ({
                                 ...ch,
-                                isCorrect: idx === cIdx ? e.target.checked : e.target.checked ? false : ch.isCorrect,
+                                isCorrect: idx === cIdx ? e.target.checked : e.target.checked ? false : ch.isCorrect
                               }));
                               setActiveQuiz({ ...activeQuiz, questions: updated });
                             }}
@@ -911,7 +906,7 @@ export default function CourseEditor({ course: initialCourse }: CourseEditorProp
                           const updated = [...activeQuiz.questions];
                           updated[qIdx].choices.push({
                             text: `Option ${updated[qIdx].choices.length + 1}`,
-                            isCorrect: false,
+                            isCorrect: false
                           });
                           setActiveQuiz({ ...activeQuiz, questions: updated });
                         }}

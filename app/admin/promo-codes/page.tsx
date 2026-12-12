@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { Tag, Plus, Trash2, RefreshCw, Check, X, ToggleLeft, ToggleRight, Copy, DollarSign, Percent } from 'lucide-react';
+import { Tag, Plus, RefreshCw, Check, X, ToggleLeft, ToggleRight, Copy } from 'lucide-react';
 
 interface PromoCode {
   id: string;
@@ -36,7 +36,7 @@ export default function AdminPromoCodesPage() {
     expiresAt: '',
     maxUses: '',
     maxPerUser: '1',
-    description: '',
+    description: ''
   });
   const [submitting, setSubmitting] = useState(false);
   const [toast, setToast] = useState<{ msg: string; type: 'success' | 'error' } | null>(null);
@@ -59,7 +59,11 @@ export default function AdminPromoCodesPage() {
     }
   }, []);
 
-  useEffect(() => { fetchCodes(); }, [fetchCodes]);
+  useEffect(() => {
+    // Start on the next tick so the effect body sets no state synchronously.
+    const t = setTimeout(() => void fetchCodes(), 0);
+    return () => clearTimeout(t);
+  }, [fetchCodes]);
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -83,8 +87,8 @@ export default function AdminPromoCodesPage() {
           expiresAt: form.expiresAt,
           maxUses: form.maxUses ? parseInt(form.maxUses) : null,
           maxPerUser: parseInt(form.maxPerUser || '1'),
-          description: form.description || undefined,
-        }),
+          description: form.description || undefined
+        })
       });
       const data = await res.json();
       if (!res.ok) {
@@ -103,7 +107,7 @@ export default function AdminPromoCodesPage() {
         expiresAt: '',
         maxUses: '',
         maxPerUser: '1',
-        description: '',
+        description: ''
       });
       fetchCodes();
     } catch (e: any) {
@@ -118,7 +122,7 @@ export default function AdminPromoCodesPage() {
       const res = await fetch(`/api/admin/promo-codes/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ isActive: !currentState }),
+        body: JSON.stringify({ isActive: !currentState })
       });
       if (!res.ok) throw new Error();
       setCodes((prev) => prev.map((c) => c.id === id ? { ...c, isActive: !currentState } : c));

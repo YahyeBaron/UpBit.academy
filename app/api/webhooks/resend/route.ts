@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
       'svix-timestamp': svix_timestamp,
       'svix-signature': svix_signature,
     });
-  } catch (err) {
+  } catch {
     captureAlert('Resend Webhook Verification Failed', 'Invalid Svix signature on incoming webhook', {
       svix_id,
     });

@@ -3,10 +3,8 @@ import assert from 'node:assert';
 import crypto from 'crypto';
 import {
   roundMoney,
-  calculatePromoDiscount,
-  PAYMENT_STATUS,
-  PROMO_USAGE_STATUS,
-} from '../lib/payments/domain.ts';
+  calculatePromoDiscount
+  } from '../lib/payments/domain.ts';
 
 describe('Payment & Promo Domain Rules Test Suite', () => {
 
@@ -69,8 +67,8 @@ describe('Payment & Promo Domain Rules Test Suite', () => {
           expiresAt: new Date(Date.now() + 86400000),
           usedCount: 0,
           maxPerUser: 1,
-          isActive: false,
-        },
+          isActive: false
+        }
       });
       assert.strictEqual(res.isValid, false);
       assert.strictEqual(res.error, 'Promo code is inactive');
@@ -88,8 +86,8 @@ describe('Payment & Promo Domain Rules Test Suite', () => {
           expiresAt: new Date(Date.now() - 86400000), // yesterday
           usedCount: 0,
           maxPerUser: 1,
-          isActive: true,
-        },
+          isActive: true
+        }
       });
       assert.strictEqual(res.isValid, false);
       assert.strictEqual(res.error, 'Promo code has expired');
@@ -108,8 +106,8 @@ describe('Payment & Promo Domain Rules Test Suite', () => {
           maxUses: 5,
           usedCount: 5, // fully used
           maxPerUser: 1,
-          isActive: true,
-        },
+          isActive: true
+        }
       });
       assert.strictEqual(res.isValid, false);
       assert.strictEqual(res.error, 'Promo code maximum usage limit reached');
@@ -128,8 +126,8 @@ describe('Payment & Promo Domain Rules Test Suite', () => {
           expiresAt: new Date(Date.now() + 86400000),
           usedCount: 0,
           maxPerUser: 1,
-          isActive: true,
-        },
+          isActive: true
+        }
       });
       assert.strictEqual(res.isValid, false);
       assert.strictEqual(res.error, 'This promo code is not applicable to this course');
@@ -148,8 +146,8 @@ describe('Payment & Promo Domain Rules Test Suite', () => {
           expiresAt: new Date(Date.now() + 86400000),
           usedCount: 0,
           maxPerUser: 1,
-          isActive: true,
-        },
+          isActive: true
+        }
       });
       assert.strictEqual(res.isValid, false);
       assert.match(res.error || '', /Minimum order amount of \$100\.00 required/);
@@ -168,8 +166,8 @@ describe('Payment & Promo Domain Rules Test Suite', () => {
           expiresAt: new Date(Date.now() + 86400000),
           usedCount: 0,
           maxPerUser: 1,
-          isActive: true,
-        },
+          isActive: true
+        }
       });
       assert.strictEqual(res.isValid, true);
       assert.strictEqual(res.calculatedDiscount, 30.00);
@@ -190,8 +188,8 @@ describe('Payment & Promo Domain Rules Test Suite', () => {
           expiresAt: new Date(Date.now() + 86400000),
           usedCount: 0,
           maxPerUser: 1,
-          isActive: true,
-        },
+          isActive: true
+        }
       });
       assert.strictEqual(res.isValid, true);
       assert.strictEqual(res.calculatedDiscount, 25.00);
@@ -214,8 +212,8 @@ describe('Payment & Promo Domain Rules Test Suite', () => {
           isActive: true,
           usage: [
             { id: 'u-1', userId: 'usr-123', courseId: 'react-mastery', status: 'REDEEMED' },
-          ],
-        },
+          ]
+        }
       });
       assert.strictEqual(res.isValid, false);
       assert.strictEqual(res.error, 'You have reached the maximum allowed uses for this promo code');
@@ -237,8 +235,8 @@ describe('Payment & Promo Domain Rules Test Suite', () => {
           isActive: true,
           usage: [
             { id: 'u-1', userId: 'usr-123', courseId: 'react-mastery', status: 'REVERSED' },
-          ],
-        },
+          ]
+        }
       });
       assert.strictEqual(res.isValid, true);
       assert.strictEqual(res.finalPrice, 80.00);
