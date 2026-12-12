@@ -5,6 +5,7 @@ import {
   renderEnrollmentReceiptEmail,
   renderCertificateIssuedEmail,
   renderOperationalAlertEmail,
+  renderSubscribeConfirmEmail,
 } from '@/lib/email-templates';
 
 export type EmailCategory = 'TRANSACTIONAL' | 'LIFECYCLE' | 'MARKETING';
@@ -156,6 +157,21 @@ export async function dispatchResendEmail(payload: SendEmailPayload): Promise<Em
       idempotencyKey,
     };
   }
+}
+
+/**
+ * Plan 8 (N-28): the double opt-in confirmation email. Sent directly through Resend (no queue),
+ * so sign-up works without the background job service.
+ */
+export async function sendSubscribeConfirmEmail(recipientEmail: string, confirmUrl: string): Promise<EmailDispatchResult> {
+  const rendered = renderSubscribeConfirmEmail({ confirmUrl });
+  return dispatchResendEmail({
+    to: recipientEmail,
+    subject: rendered.subject,
+    html: rendered.html,
+    text: rendered.text,
+    category: 'TRANSACTIONAL',
+  });
 }
 
 /**

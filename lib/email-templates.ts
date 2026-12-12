@@ -250,6 +250,51 @@ ${params.unsubscribeUrl ? `Unsubscribe: ${params.unsubscribeUrl}` : ''}
 }
 
 /**
+ * Plan 8 (N-28): confirm a newsletter subscription (double opt-in). Nothing is sent to the address
+ * again until the link is clicked.
+ */
+export function renderSubscribeConfirmEmail(params: { confirmUrl: string }): RenderedEmail {
+  const subject = 'Confirm your BitScholar Academy subscription';
+  const preheader = 'One click to confirm. If you did not sign up, ignore this email.';
+  const url = escapeHtml(params.confirmUrl);
+
+  const contentHtml = `
+    <p style="color: ${C.slate}; margin-bottom: 20px;">
+      Someone (hopefully you) asked to receive BitScholar Academy's developer dispatch at this address.
+      Please confirm by clicking the button below. The link works for 7 days.
+    </p>
+    <div style="text-align: center; margin: 32px 0 16px 0;">
+      <a href="${url}" style="display: inline-block; background-color: ${C.coral}; color: ${C.navy}; font-weight: 700; text-decoration: none; padding: 12px 32px; border-radius: 9999px; font-size: 14px; box-shadow: 0 4px 14px ${CORAL_LINE};">
+        Confirm my subscription
+      </a>
+    </div>
+    <p style="color: ${C.slate}; font-size: 13px;">
+      If you did not sign up, you can ignore this email: you will not be subscribed.
+    </p>
+  `;
+
+  const text = `Confirm your BitScholar Academy subscription
+
+Someone (hopefully you) asked to receive BitScholar Academy's developer dispatch at this address.
+Confirm here (the link works for 7 days): ${params.confirmUrl}
+
+If you did not sign up, ignore this email: you will not be subscribed.
+`;
+
+  const html = wrapEmailLayout({
+    preheader,
+    badgeText: 'Confirm subscription',
+    badgeColor: C.navy,
+    badgeBg: CORAL_TINT,
+    badgeBorder: CORAL_LINE,
+    title: 'Confirm your subscription',
+    contentHtml,
+  });
+
+  return { subject, html, text };
+}
+
+/**
  * 2. Payment Receipt & Enrollment Confirmation Template
  */
 export function renderEnrollmentReceiptEmail(params: {
