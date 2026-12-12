@@ -3,7 +3,9 @@ import { getClientIp } from '@/lib/client-ip';
 import { prisma } from '@/lib/prisma';
 import { checkPublicApiRateLimit } from '@/lib/rate-limit';
 import { captureException } from '@/lib/telemetry';
-import { inngest } from '@/lib/inngest/client';
+import { requestSubscription, NEUTRAL_MESSAGE } from '@/lib/newsletter/subscribe';
+import { sendSubscribeConfirmEmail } from '@/lib/email';
+import { absoluteUrl } from '@/lib/brand';
 
 function isValidEmail(email: string): boolean {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -40,58 +42,18 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Check if subscriber exists in Prisma database
-    const existing = await prisma.newsletterSubscriber.findUnique({
-      where: { email },
-    });
-
-    if (existing) {
-      if (!existing.active) {
-        await prisma.newsletterSubscriber.update({
-          where: { email },
-          data: { active: true },
-        });
-
-        return NextResponse.json({
-          success: true,
-          message: 'Welcome back! Your subscription has been reactivated.',
-          isExisting: true,
-          reactivated: true,
-          emailDelivery: { queued: false, mode: 'None' },
-        });
+    // Plan 8 (N-28): double opt-in. Nothing is activated here; a confirmation link is emailed and
+    // the answer is the same for every address (it never says whether an address was on the list).
+    const outcome = await requestSubscription(prisma, email);
+    if (outcome.action === 'sent') {
+      const confirmUrl = absoluteUrl(`/api/subscribe/confirm?token=${outcome.token}`);
+      const sent = await sendSubscribeConfirmEmail(email, confirmUrl);
+      if (!sent.success) {
+        captureException(new Error('Subscription confirmation email failed'), { endpoint: 'POST /api/subscribe' });
       }
-
-      return NextResponse.json({
-        success: true,
-        message: "You're already subscribed! Stay tuned for our upcoming developer dispatch.",
-        isExisting: true,
-        reactivated: false,
-        emailDelivery: { queued: false, mode: 'None' },
-      });
     }
 
-    // Create new subscriber record in database
-    await prisma.newsletterSubscriber.create({
-      data: { email, active: true },
-    });
-
-    // Offload welcome email dispatch to Inngest background queue (first subscription only)
-    await inngest.send({
-      name: 'email/send',
-      data: {
-        type: 'welcome',
-        to: email,
-        idempotencyKey: `welcome/${email}`,
-      },
-    });
-
-    return NextResponse.json({
-      success: true,
-      message: "You're subscribed! Check your inbox for your free starter kit.",
-      emailDelivery: { queued: true, mode: 'Inngest' },
-    });
-
-
+    return NextResponse.json({ success: true, message: NEUTRAL_MESSAGE });
   } catch (error: unknown) {
     captureException(error, { endpoint: 'POST /api/subscribe' });
     return NextResponse.json(
