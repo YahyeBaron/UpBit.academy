@@ -1,4 +1,5 @@
 import { withSentryConfig } from '@sentry/nextjs/config';
+import { cspHeaders } from './lib/security/csp.mjs';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -67,6 +68,8 @@ const nextConfig = {
             key: 'Permissions-Policy',
             value: 'camera=(), microphone=(), geolocation=()',
           },
+          // Plan 7 (M-9): Content Security Policy, report-only until CSP_ENFORCE=true.
+          ...cspHeaders(),
         ],
       },
     ];
